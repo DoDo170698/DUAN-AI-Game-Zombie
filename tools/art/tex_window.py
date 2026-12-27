@@ -1,8 +1,9 @@
 """Sixteen rooms behind glass at night, 4 x 4 cells of 256: curtains, a lamp, a television, a shape that stands too still."""
 import math
+from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-R='D:/DuAn/DUAN-AI/Game-Zombie/'; rng=np.random.default_rng(9); Q=4; N=256*2; atlas=Image.new('RGB',(1024,1024))
+R=Path(__file__).resolve().parents[2].as_posix()+'/'; rng=np.random.default_rng(9); Q=4; N=256*2; atlas=Image.new('RGB',(1024,1024))
 def glow(w,h,cx,cy,r,inner,outer):
     y,x=np.mgrid[0:h,0:w]; d=np.clip(np.hypot(x-cx*w,(y-cy*h))/(r*w),0,1)[...,None]; d=d*d*(3-2*d); return np.array(inner,float)*(1-d)+np.array(outer,float)*d
 def room(k):

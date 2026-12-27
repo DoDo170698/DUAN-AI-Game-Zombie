@@ -7,7 +7,8 @@ Chạy từ gốc dự án:
     python -I tools/fetch-assets.py --lock       ghi sha256 cho mục đang để null (lần tải đầu)
 
 Kê khai: docs/team/first-playable/asset-manifest.json
-Asset có "manual": true cần đăng nhập nên không có url: chỉ kiểm mã băm, không bao giờ tải.
+Asset có "manual": true cần đăng nhập nên không có url. Kho git giữ sẵn tệp gốc của chúng trong SourceArt/ (Git LFS), script chép từ đó:
+    git lfs pull --include "SourceArt/**" --exclude ""
 Script không giải nén và không chạy tệp nào đã tải về.
 Mã thoát: 0 = mọi tệp đều đúng, 1 = có tệp hỏng, 2 = kê khai hoặc tham số sai.
 """
@@ -18,6 +19,7 @@ import io
 import json
 import os
 import re
+import shutil
 import struct
 import sys
 import threading
@@ -30,6 +32,7 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
 MANIFEST = PROJECT / "docs/team/first-playable/asset-manifest.json"
+KEPT = PROJECT / "SourceArt"
 HARD_LIMIT = 2_500_000_000
 USER_AGENT = "asset-fetch/1.0"
 CHUNK = 1 << 20
@@ -340,6 +343,20 @@ def is_good(entry, target):
             and target.stat().st_size == entry["bytes"] and sha256_of(target) == entry["sha256"])
 
 
+def take_kept(asset, entry, target):
+    """Chép tệp phải đăng nhập mới tải được từ SourceArt. Trả về lời báo lỗi, hoặc None khi xong."""
+    kept = safe_target(KEPT, asset["destination"] + "/" + entry["path"])
+    if not kept.is_file():
+        return "phải tự tải trong trình duyệt: " + asset["sourcePage"]
+    if not is_good(entry, kept):
+        return 'SourceArt chưa có tệp thật, chạy: git lfs pull --include "SourceArt/**" --exclude ""'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    part = target.with_name(target.name + ".part")
+    shutil.copyfile(kept, part)
+    os.replace(part, target)
+    return None
+
+
 def load(path):
     manifest = json.loads(path.read_text(encoding="utf-8"))
     root = (PROJECT / manifest["downloadRoot"]).resolve()
@@ -386,7 +403,7 @@ def main():
         return 2
 
     fetcher = Fetcher(manifest, args.lock)
-    failures, counts = [], {"đã có": 0, "tải mới": 0}
+    failures, counts = [], {"đã có": 0, "tải mới": 0, "chép": 0}
     guard = threading.Lock()
 
     def work(job):
@@ -398,7 +415,7 @@ def main():
         elif args.verify:
             state, error = None, "thiếu hoặc sai mã băm"
         elif asset.get("manual"):
-            state, error = None, "phải tự tải trong trình duyệt: " + asset["sourcePage"]
+            state, error = "chép", take_kept(asset, entry, target)
         elif entry["sha256"] is None and not args.lock:
             state, error = None, "chưa có sha256 trong kê khai (dùng --lock)"
         else:
@@ -433,7 +450,7 @@ def main():
                         encoding="utf-8", newline="\n")
         os.replace(temp, MANIFEST)
     on_disk = sum(p.stat().st_size for p in root.rglob("*") if p.is_file()) if root.exists() else 0
-    print(f"{counts['đã có']} tệp đã có, {counts['tải mới']} tệp tải mới, {len(failures)} hỏng; "
+    print(f"{counts['đã có']} tệp đã có, {counts['tải mới']} tệp tải mới, {counts['chép']} tệp chép từ SourceArt, {len(failures)} hỏng; "
           f"trên đĩa {on_disk / 1e6:.1f} MB")
     return 1 if failures else 0
 

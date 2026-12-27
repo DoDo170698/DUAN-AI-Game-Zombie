@@ -45,6 +45,9 @@ có yếu tố ngẫu nhiên (roguelite). Nền tảng: PC, phát hành qua Stea
 - Asset tải về nằm ở `.tmp/asset-staging/downloads/` (ngoài `Assets/`), tải lại được bằng
   `tools/fetch-assets.py` và `docs/team/first-playable/asset-manifest.json`. Quy trình:
   tải → ghi sổ `THIRD_PARTY_ASSETS.md` ở gốc dự án → xử lý → đưa vào `Assets/GameZombie/Art/`.
+- Gói phải đăng nhập mới tải được thì giữ bản gốc trong `SourceArt/` (Git LFS); `fetch-assets.py` tự chép từ
+  đó. Bản exe nén, phim và ảnh cửa hàng nằm trong `Release/` (Git LFS). Lệnh clone thường không tải hai
+  thư mục này (`.lfsconfig`); lấy bằng `git lfs pull --include "Release/**,SourceArt/**" --exclude ""`.
 - Asset từ Fab, Asset Store, Mixamo, Sonniss và tệp dẫn xuất chỉ nằm trong
   `Assets/GameZombie/Restricted/`. Khi thư mục này đã vào lịch sử git thì kho phải để
   riêng tư. Bản build phải có màn ghi công sinh từ sổ giấy phép.
@@ -53,6 +56,10 @@ có yếu tố ngẫu nhiên (roguelite). Nền tảng: PC, phát hành qua Stea
 
 ## Công cụ
 
+- Kho: `https://github.com/DoDo170698/DUAN-AI-Game-Zombie` (riêng tư), nhánh `main`, tệp lớn qua Git LFS.
+- Máy mới: làm theo README. Unity nằm chỗ khác thì đặt biến môi trường `UNITY_EXE`. Blender, ffmpeg, 7-Zip và
+  uv bản portable tải bằng `python -I tools/get-tools.py`, đúng phiên bản và mã băm ghi bên dưới.
+- Trước khi dựng, `python -X utf8 -I tools/check-light.py .` cho biết cảnh nào phải nướng sáng lại.
 - Unity Editor: `D:\PNN-Unity\6000.6.6f1\Editor\Unity.exe`.
 - MCP for Unity v10.3.0, gói `com.coplaydev.unity-mcp` ghim theo tag trong
   `Packages/manifest.json`. Chạy server bằng `tools\start-mcp-server.cmd`

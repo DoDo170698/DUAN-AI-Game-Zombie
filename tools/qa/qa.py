@@ -68,7 +68,10 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QA = os.path.join(ROOT, '.tmp', 'qa')
 AGENT = os.path.join(ROOT, 'tools', 'qa', 'agent')
-UNITY = r'D:\PNN-Unity\6000.6.6f1\Editor\Data'
+# The Editor of this machine: the same three places as tools/_env.cmd.
+UNITY = next((data for data in (os.path.join(os.path.dirname(exe), 'Data') for exe in (
+    os.environ.get('UNITY_EXE', ''), r'D:\PNN-Unity\6000.6.6f1\Editor\Unity.exe',
+    os.path.join(os.environ.get('ProgramFiles', ''), r'Unity\Hub\Editor\6000.6.6f1\Editor\Unity.exe'))) if os.path.isabs(data) and os.path.isdir(data)), '')
 # InternalsVisibleTo of the game names this assembly; the build does not contain it.
 AGENT_DLL = 'GameZombie.Tests.PlayMode.dll'
 GAME_DLLS = ('GameZombie.Sim.dll', 'GameZombie.Host.dll', 'GameZombie.Net.dll', 'GameZombie.Client.dll')

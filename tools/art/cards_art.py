@@ -1,10 +1,11 @@
-"""python -X utf8 -I cards_art.py   Puts the approved card art into the working copy, with import settings.
+"""python -X utf8 -I cards_art.py   Puts the approved card art into the project, with import settings.
 From the three papers it also cuts the shape of the price strip (bottom 192 of 1080 rows, white, the paper's own alpha):
 UI Toolkit cannot clip one picture by the alpha of another, so the strip is a picture of its own, tinted with the ink."""
 import hashlib, io, os, shutil
+from pathlib import Path
 from PIL import Image
-P = 'D:/DuAn/DUAN-AI/Game-Zombie/'
-SRC, ROOT = P + '.tmp/art/cards/', P + '.tmp/ws/rogue/Assets/GameZombie'
+P = Path(__file__).resolve().parents[2].as_posix() + '/'
+SRC, ROOT = P + '.tmp/art/cards/', P + 'Assets/GameZombie'
 DST = ROOT + '/UI/Cards'
 PICTURES = ['C01', 'C07', 'C08', 'C12', 'C13', 'C14', 'C15', 'D1', 'D2', 'D5']
 PAPERS = ['Common', 'Rare', 'Unique']

@@ -1,0 +1,21 @@
+# Bản hợp nhất (lead)
+Gộp gameplay + màn chơi vào dự án chính 2026-12-26. Không sửa Assets/ của dự án chính khi chưa có dòng "XONG".
+- 14:15:06 int-content: chạy
+- 14:58:22 int-content: mã 0, error CS 0, 2597 giây
+- 15:06:54 chars: SẴN SÀNG (252 giây)
+- 15:06:54 full-content: chạy
+- 15:08:41 full-content: mã 0, error CS 0, 107 giây
+- 15:08:41 full-player: chạy
+- 16:04:13 full-player: mã 0, error CS 0, 3332 giây
+- 16:04:13 XONG build
+- 16:04:15 env2: LỖI, xem .tmp/lead-check/snapshot-env2.txt
+- 16:28:14 test bản hợp nhất (1438 giây): total="196" passed="196" failed="0" start-time="2026-12-26 09:11:07Z"  total="24" passed="24" failed="0" start-time="2026-12-26 09:12:24Z"  
+- 16:28:14 ảnh trong game: xong, xem .tmp/lead-check/int-shots.txt
+- 16:30:07 G6b ĐÃ GỘP vào dự án chính (đồng đội, đèn pin, giảm máu). Ghế fpv được sửa các tệp tay súng trong Assets/; chưa dựng lại cảnh.
+- 16:31:53 đã chép bộ vá của lead vào dự án chính: nền menu, biểu tượng, sửa HUD theo QA, VSync, ghi âm trộn, bộ lọc biến thể và DLL.
+- 16:44:30 đã gộp bản vá bầy zombie tràn rộng (5 tệp Sim/Tests của ghế gameplay); test sẽ chạy trong dự án chính.
+- 17:07:22 đã gộp màu phim mới (RenderSetupBuilder, BuildAll gọi luôn), chế độ quay phim -gz-film, tools/film.cmd.
+- 17:15:48 đã gộp mô hình hộp cứu thương và thùng đạn thật, viền sáng, cân bằng 4/15/500.
+- 17:22:03 đã gộp bản vá bot dẫn đường (BotBrain, BotTests).
+- 17:33:32 botLeaderMaxWaitSeconds 15 → 12 (QA đo sau bản vá bot).
+- 17:41:54 màu phim: bớt bão hòa ở vùng rất sáng (ColorCurves.lumVsSat), hết cháy vàng chanh; play.cmd mở toàn màn hình trên màn chính.

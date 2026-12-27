@@ -12,10 +12,11 @@ import re
 import struct
 import sys
 import zlib
+from pathlib import Path
 
 import numpy as np
 
-ROOT = 'D:/DuAn/DUAN-AI/Game-Zombie/'
+ROOT = Path(__file__).resolve().parents[2].as_posix() + '/'
 STAGES = ['Stage_P01_P02', 'Stage_P02_P01', 'Stage_P04_P02', 'Stage_P01_P05', 'Stage_P03']
 EYE = 1.65
 NEAR = 1.5       # metres: what hangs this near to a sign belongs to its picture; walls and houses further on only hide it from odd corners

@@ -1,0 +1,18 @@
+- 21:26:01 cất mã bản 3c ở .tmp/ws/main-3c
+- 21:27:43 gộp lead4: mã 0,  0 Chép mới, 9 Chép đè (chỉ nguồn đổi), 0 Gộp ba chiều sạch, 0 XUNG ĐỘT, gỡ tay,
+- 21:27:49 độ bóng tóc: 7 bản đồ
+- 21:27:52 gộp rogue4: mã 0,  167 Chép mới, 83 Chép đè (chỉ nguồn đổi), 1 Gộp ba chiều sạch, 0 XUNG ĐỘT, gỡ tay,
+- 21:28:11 gộp gfx4: mã 2,  184 Chép mới, 31 Chép đè (chỉ nguồn đổi), 1 Gộp ba chiều sạch, 4 XUNG ĐỘT, gỡ tay,
+- 21:28:11 GỘP LÁT 1 XONG, xem .tmp/lead-check/merge4-*.txt
+- 21:30:27 full-content: chạy
+- 21:34:08 full-content: mã 0, error CS 0, 221 giây
+- 21:34:08 XONG content 4
+- 21:39:17 test bản 4 lượt đầu, EditMode (280 giây): total="716" passed="715" failed="1"  error CS 0
+- 21:41:26 test bản 4 lượt đầu, PlayMode chọn lọc (129 giây): total="1" passed="1" failed="0" 
+- 21:47:24 test bản 4 lượt đầu, PlayMode giao diện + màn (304 giây): total="28" passed="24" failed="4"  error CS 0
+- 22:00:45 test bản 4 lượt hai, PlayMode giao diện + màn (638 giây): total="29" passed="29" failed="0"  error CS 0
+- 22:03:33 gộp cân bằng cuối của ghế b (9 tệp, 0 xung đột)
+- 22:03:38 full-player: chạy
+- 22:42:52 full-player: mã 0, error CS 0, 2355 giây
+- 22:42:52 XONG build 4
+- 23:16:59 dừng lượt test trọn bộ của bản 4 (RAM cạn, Unity chưa khởi động xong sau 25 phút); chạy trọn bộ trên bản 5

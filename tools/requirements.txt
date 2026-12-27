@@ -1,0 +1,8 @@
+# Thư viện Python của các công cụ trong tools/ (đồ họa, âm thanh, phim, tự kiểm). Python 3.12.
+#   python -m venv .tools/py
+#   .tools/py/Scripts/python -m pip install --only-binary=:all: -r tools/requirements.txt
+# Phần giọng nói có danh sách riêng: tools/audio/voice/requirements.txt
+numpy==2.5.4
+opencv-python==5.0.0.93
+pillow==13.0.0
+scipy==1.18.1

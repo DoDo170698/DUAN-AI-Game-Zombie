@@ -1,8 +1,9 @@
 """Night sky over a flooded city, 4096 x 2048: thin torn clouds lit from below, glow of the city, far towers in the haze. Row means stay those of the old picture, so probes baked under it still fit."""
 import math
+from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
-R='D:/DuAn/DUAN-AI/Game-Zombie/'; W,H=4096,2048; HH=H//2; rng=np.random.default_rng(77)
+R=Path(__file__).resolve().parents[2].as_posix()+'/'; W,H=4096,2048; HH=H//2; rng=np.random.default_rng(77)
 old=np.array(Image.open(R+'Assets/GameZombie/Art/Textures/Surfaces/T_Env_NightSky_BC.png').convert('RGB').resize((64,H),Image.BOX)).astype(np.float32).mean(1)
 az=(np.arange(W,dtype=np.float32)+.5)/W*2*math.pi; el=(1-(np.arange(HH,dtype=np.float32)+.5)/HH)*math.pi/2
 def vnoise(u,v,seed):

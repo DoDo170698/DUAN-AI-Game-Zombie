@@ -4,7 +4,9 @@ rem (drive D:) instead of the user profile on C:. Called by the other scripts in
 
 for %%I in ("%~dp0..") do set "ROOT=%%~fI"
 
-set "UNITY_EXE=D:\PNN-Unity\6000.6.6f1\Editor\Unity.exe"
+rem The Editor: UNITY_EXE from outside wins, then the folder of the first machine, then the place where Unity Hub installs it.
+if not defined UNITY_EXE set "UNITY_EXE=D:\PNN-Unity\6000.6.6f1\Editor\Unity.exe"
+if not exist "%UNITY_EXE%" if exist "%ProgramFiles%\Unity\Hub\Editor\6000.6.6f1\Editor\Unity.exe" set "UNITY_EXE=%ProgramFiles%\Unity\Hub\Editor\6000.6.6f1\Editor\Unity.exe"
 
 rem Unity Package Manager global cache and Asset Store downloads
 set "UPM_CACHE_ROOT=%ROOT%\.cache\upm"

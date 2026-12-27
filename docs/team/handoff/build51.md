@@ -1,0 +1,23 @@
+- 09:13:07 ProjectSettings/QualitySettings.asset khác giữa rogue-gfx và dự án chính
+- 09:13:07 gộp rogue-gfx sang dự án chính: mã 1, Files : 5362 701 4661 0 0 0, 22 giây
+- 09:14:06 biên dịch ngoài Unity: 0 lỗi
+- 27/12 09:21 lead: Thức Trắng gộp QA 15/100 + C 12/150 = 27/250 = 10,8 % (khung 5-15 %): giữ hordeScale 1,1, không chạy thêm seed 301-500 (lượt đó mất theo lần máy tắt 08:48).
+- 09:29:50 cất exe bản 5 ở Builds/Windows-5
+- 09:29:50 full-player: chạy
+- 10:14:01 full-player: mã 0, error CS 0, 2651 giây
+- 10:14:01 XONG exe bản 5.1: Built Builds/Windows/GameZombie.exe, 1485 MB.
+- 15:06:59 bản 5.3: kiểm trước khi dựng
+- 15:09:35 chú ý: có cảnh cần nướng lại, FullBuildPlayer sẽ tự nướng
+- 15:09:48 full-player: chạy
+- 16:15:26 full-player: mã 0, error CS 0, 3938 giây
+- 16:15:26 XONG exe bản 5.3: Built Builds/Windows/GameZombie.exe, 1486 MB.
+- 19:39:06 bản 5.5: kiểm trước khi dựng
+- 19:40:05 cất exe cũ ở Builds/Windows-53
+- 19:40:05 full-player: chạy
+- 19:41:07 full-player: mã 1, error CS 0, 62 giây
+- 19:41:07 DỪNG: build hỏng, đã trả exe cũ về Builds/Windows
+- 19:42:34 bản 5.5: kiểm trước khi dựng
+- 19:42:49 cất exe cũ ở Builds/Windows-53
+- 19:42:49 full-player: chạy
+- 19:55:39 full-player: mã 0, error CS 0, 770 giây
+- 19:55:39 XONG exe bản 5.5: Built Builds/Windows/GameZombie.exe, 1984 MB.

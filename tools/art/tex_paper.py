@@ -1,8 +1,9 @@
 """Leaflets, stencils, plates, leaves and litter, cut out. Every name and number is made up: the numbers begin with 0000 or 1234."""
 import glob, math
+from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
-R='D:/DuAn/DUAN-AI/Game-Zombie/'; O=R+'.tmp/dense/art/'; F=R+'.tmp/asset-staging/downloads/googlefonts/'
+R=Path(__file__).resolve().parents[2].as_posix()+'/'; O=R+'.tmp/dense/art/'; F=R+'.tmp/asset-staging/downloads/googlefonts/'
 S=2048; rng=np.random.default_rng(5501); atlas=Image.new('RGBA',(S,S),(90,86,78,0))
 def font(word,size): return ImageFont.truetype(sorted(f for f in glob.glob(F+'**/*.ttf',recursive=True) if word.lower() in f.lower().replace('\\','/').split('/')[-1])[0],size)
 def fit(d,box,words,face,fill,top=900):

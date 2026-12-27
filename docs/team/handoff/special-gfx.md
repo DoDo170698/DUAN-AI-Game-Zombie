@@ -1,0 +1,18 @@
+SPECIAL GFX SẴN SÀNG GỘP
+Bản làm: `.tmp/ws/rogue-gfx`; đường dẫn dưới đây tính từ `Assets/GameZombie/`, tệp mới kèm `.meta`. Không gộp scene, ánh sáng nướng hay `Art/Environment` từ tôi.
+- Mã mới: `Scripts/Client/Views/ContactShadows.cs`, thư mục `Scripts/Client/Views/Specials/` (SpecialZombieArt, LooseHelmets, SpecialProps), `Scripts/Client/Vfx/SpecialVfx.cs`, `Scripts/Editor/Art/{ZombieSpecialBuilder,ZombieSceneCheck}.cs`, `Tests/EditMode/SpecialZombieViewTests.cs`, `Art/Shaders/Zombie/{GZ_ContactShadow,GZ_StunWave}.shader`.
+- Mã sửa: `Scripts/Client/Views/Zombies/{ZombieAnimationAsset,ZombieAnimator,ZombieRenderer}.cs`, `Scripts/Client/Vfx/CombatVfx.cs`, `Scripts/Editor/Art/{ZombieAnimBaker,ZombieArtBuilder,ZombieAssetImport}.cs`, `Art/Shaders/Zombie/{GZ_ZombieLit.shader,GZ_ZombieSkinning.hlsl}`.
+- `CombatVfx.cs`, chỗ của tôi: `partial`; `IsWired`; `Awake` (chặn đầu hàm, gọi `CreateSpecialPools`); `OnGameplayEvent` (`HitShell` trước `Bleed`, hai case SpecialPartHit/SpecialPartBroken); `LateUpdate` (gọi `DrawSpecialEffects`). Phần còn lại lấy bản chính.
+- Asset mới: `Art/Characters/Zombies/Special_{Helmet,Speaker,Mannequin}/**` (kèm `.meta` thư mục), `SpecialZombies.asset`, `M_ContactShadow.mat`, `M_StunWave.mat`. MOS của Nón và Loa đã qua hair_gloss.
+- Asset sửa: CHỈ `Female_Adult_05/T_Female_Adult_05_BC.png` (áo khoác). Đừng chép MOS hay `ZA_*` của bốn thân thường từ đây; `ZA_*` do BuildAll nướng lại.
+- Công cụ mới: `tools/zombie_tone.py` (jacket, denim, plastic); chạy đúng một lần trên BC gốc, dựng lại BC từ nguồn thì phải chạy lại.
+Sổ giấy phép (không tải gì mới, không đổi trạng thái duyệt):
+- TPA-083 thêm đích `Assets/GameZombie/Art/Characters/Zombies/Special_Helmet/**`; TPA-082 thêm đích `.../Special_Speaker/**`; phần "Thay đổi" lấy ở `.tmp/handoff/special-models.md`. TPA-084 đã đủ đích.
+- Thêm vào "Thay đổi": TPA-083, 084, 085 `tools/zombie_tone.py: hạ sáng áo bò / nhựa / áo khoác`; TPA-082, 083 `tools/art/hair_gloss.py: tóc bớt bóng`.
+BuildAll: `ZombieArtBuilder.Build` đã có sẵn trong đó và gọi `ZombieSpecialBuilder.Build` (thư viện, vật liệu, `SpecialZombies.asset`, gắn vào `ZA_Male_Adult_05`). Không cần bước mới. Scene do `PerfSceneBuilder` và `LevelBuilder` dựng ngay sau; tôi không thêm tham chiếu nào vào scene.
+Lỗi InterfaceFlowTests: `PerfHorde.unity` trong rogue-gfx là bản cũ, thiếu hẳn `_assets` và `Flashes`. Hai scene ở bản chính có đủ cả hai. Nay scene cũ chỉ báo một LogError rõ rồi tắt thành phần; dựng exe thì `ZombieSceneCheck` dừng với BuildFailedException.
+Đã chạy: `ZombieArtBuilder.Build` mã 0; EditMode lọc SpecialZombieView 9/9 đạt; 150 con gồm 8 đặc biệt: 99 lệnh vẽ (78 không mũ, trần 110), 0 byte trong 20 khung, bóng tiếp đất 0,093 ms (trần 0,1; hai lượt trước 0,044 và 0,080). Cả lượt này chạy TRƯỚC khi thêm phần chặn scene cũ; phần chặn chỉ mới qua csc 7 assembly, 0 lỗi.
+CHƯA kiểm: ảnh sau ba chỉnh sửa cuối (cỡ và độ đậm bóng, áo khoác và xen tông, áo bò và nhựa) và tóc cận Nón, Loa; ảnh 25 m; hai lỗi chặn scene cũ chưa thử cho nổ; InterfaceFlowTests sau khi dựng lại scene; FPS trong exe (PF-02); hiệu ứng từ sự kiện mô phỏng thật; bộ test đầy đủ.
+Chụp ảnh sau khi dựng: chép `.tmp/g7-special/SpecialPictures.cs` vào `Tests/PlayMode/`, chạy lọc `SpecialPictures`, rồi xóa; ảnh ra `.tmp/shots/special/`.
+ẢNH ĐẶC BIỆT ĐẠT (xem 42 ảnh chụp trên dự án chính lúc 21:40): bóng tiếp đất gọn và hiện ở cả chợ, bến, hẻm; áo khoác hết chói; áo bò và nhựa không cháy trắng; tóc Nón và Loa hết mảng xám; sóng loa đọc rõ mà không lóa; ở 25 m cả ba nhận ra được qua mũ vàng, quầng đèn, thân nhựa sáng.
+Còn yếu, không chặn: nhiều con cùng áo ghi lê ở hàng đầu (sẽ hết khi có thêm bộ quần áo); Nón ở góc tối 25 m chỉ nhận ra nhờ màu mũ.

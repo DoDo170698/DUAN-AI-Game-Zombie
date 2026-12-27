@@ -1,0 +1,16 @@
+- 18:42:20 full-content: chạy
+- 18:45:59 full-content: mã 0, error CS 0, 219 giây
+- 18:45:59 full-player: chạy
+- 18:59:55 full-player: mã 0, error CS 0, 836 giây
+- 18:59:55 XONG build 3
+- 19:06:43 3b player: chạy
+- 19:11:34 3b player: mã 1, error CS 0, 291 giây
+- 19:11:34 DỪNG 3b
+- 19:13:48 3b player: chạy
+- 19:28:25 3b player: mã 0, error CS 0, 876 giây
+- 19:28:25 XONG build 3b
+- 19:59:56 test bản 3b (1891 giây): total="442" passed="442" failed="0" total="27" passed="26" failed="1" 
+- 20:00:21 3c player: chạy
+- 20:17:38 3c player: mã 0, error CS 0, 1037 giây
+- 20:17:38 XONG build 3c
+- 21:23:51 test bản 3c (3972 giây): total="451" passed="451" failed="0" total="27" passed="23" failed="4" 

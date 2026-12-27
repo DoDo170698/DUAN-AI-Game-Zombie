@@ -10,7 +10,7 @@
 # Every take: .tmp/film/<name>/ with film.mp4, camera.jsonl and film.shots_1.jpg. The raw pictures are deleted at once.
 cd "$(dirname "$0")/../.." || exit 1
 P=$PWD want=" $* " number=0 missing=
-shoot=${SHOOT:-python -X utf8 -I tools/film/shoot.py} turn=${TURN:-bash .tmp/turn.sh film}      # others only to try this file without the game
+shoot=${SHOOT:-python -X utf8 -I tools/film/shoot.py} turn=${TURN-$([ -f .tmp/turn.sh ] && echo bash .tmp/turn.sh film)}      # others only to try this file without the game
 free(){ df -BG --output=avail "$P" | tail -1 | tr -dc 0-9; }
 if [ -z "$LIST" ]; then
   now=$($shoot build)

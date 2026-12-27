@@ -1,0 +1,32 @@
+# BẢN 5 — nhật ký dựng (lead)
+- 00:48:26 cất mã bản 4 ở .tmp/ws/main-4
+- 00:55:12 gộp run: mã 0,  1308 Chép mới, 189 Chép đè (chỉ nguồn đổi), 0 Gộp ba chiều sạch, 0 XUNG ĐỘT, gỡ tay, 0 Cùng đổi tệp nhị phân, chọn tay, 0 Cùng đổi tệp sinh từ mã, chạy lại ProjectBuilder.BuildAll, 0 Nguồn đã xóa, đích vẫn giữ, 0 TRÙNG GUID sau khi gộp,
+- 00:58:58 biên dịch ngoài Unity: 0 lỗi
+- 00:59:07 sổ giấy phép: mã 0, 187 asset, 20 cột, 71 dòng bắt buộc ghi công, 281 dòng tự làm, 0 lỗi
+- 01:02:58 full-content: chạy
+- 01:11:38 full-content: mã 1, error CS 9, 521 giây
+- 01:11:38 DỪNG: BuildAll hỏng, xem Logs/full-content.log
+- 01:12:24 full-content: chạy
+- 01:25:29 full-content: mã 1, error CS 0, 786 giây
+- 01:25:29 DỪNG: BuildAll hỏng, xem Logs/full-content.log
+- 01:30:31 full-content: chạy
+- 01:47:47 full-content: mã 0, error CS 0, 1036 giây
+- 01:47:47 XONG content 5
+- 01:47:47 CFG_Boss: 1 khóa bật; CFG_Run: <enabled>k__BackingField:1
+- 03:26:06 DỪNG: Unity đang mở rogue-gfx
+- 03:26:32 mirror: chạy (rogue-gfx chỉ còn mở để kiểm thử)
+- 03:30:12 gộp rogue-gfx sang dự án chính: mã 3, Files : 4972 3061 1911 0 0 2, 220 giây
+- 03:34:04 phủ run bản cuối: 144 tệp
+- 03:35:11 biên dịch ngoài Unity: 0 lỗi
+- 03:35:11 sổ giấy phép: mã 0, 187 asset, 20 cột, 71 dòng bắt buộc ghi công, 311 dòng tự làm, 0 lỗi
+- 03:42:17 CFG_Boss và CFG_Run: lấy lại số mặc định trong mã, khóa bật
+- 03:42:42 full-content: chạy
+- 03:57:20 full-content: mã 0, error CS 0, 878 giây
+- 03:57:22 ánh sáng còn mới sau BuildAll: 7/7
+- 03:58:00 keyart-stages: chạy
+- 04:03:00 keyart-stages: mã 0, error CS 0, 300 giây
+- 04:06:53 cất exe bản 4 ở Builds/Windows-4
+- 04:06:53 full-player: chạy
+- 04:27:07 full-player: mã 0, error CS 0, 1214 giây
+- 04:27:07 XONG exe bản 5: Built Builds/Windows/GameZombie.exe, 1422 MB.
+- 05:11:35 test bản 5 cuối (2559 giây): total="1040" passed="1040" failed="0" start-time="2026-12-26 21:31:07Z"  total="50" passed="46" failed="4" start-time="2026-12-26 21:54:52Z"  

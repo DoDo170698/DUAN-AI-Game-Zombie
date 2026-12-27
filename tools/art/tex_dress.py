@@ -1,8 +1,9 @@
 """Draws the two atlases of the dressing, 2048 px, from noise and type only. python -X utf8 -I tex_dress.py -> .tmp/dense/art/T_Env_Dress{Ground,Paper}_{BC,N,MOS}.png"""
 import glob, math, sys
+from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-R='D:/DuAn/DUAN-AI/Game-Zombie/'; O=R+'.tmp/dense/art/'; F=R+'.tmp/asset-staging/downloads/googlefonts/'
+R=Path(__file__).resolve().parents[2].as_posix()+'/'; O=R+'.tmp/dense/art/'; F=R+'.tmp/asset-staging/downloads/googlefonts/'
 S=2048; rng=np.random.default_rng(5500)
 def font(word,size): return ImageFont.truetype(sorted(f for f in glob.glob(F+'**/*.ttf',recursive=True) if word.lower() in f.lower().replace('\\','/').split('/')[-1])[0],size)
 def noise(h,w,cell,oct=4,wrap=False):

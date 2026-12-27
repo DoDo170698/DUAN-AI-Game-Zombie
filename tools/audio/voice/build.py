@@ -1,6 +1,6 @@
 """Giọng nói trong game: đọc lines.json, cho máy đọc bằng Supertonic 3, hậu kỳ theo người nói, ghi WAV 48 kHz mono.
 
-    source .tools/tts/env.sh
+    source tools/audio/voice/env.sh
     $PY tools/audio/voice/build.py tts [chuỗi]     bản thô vào .tmp/voice/raw (bỏ qua câu đã có và không đổi)
     $PY tools/audio/voice/build.py mix [chuỗi]     hậu kỳ bản được chọn vào .tmp/voice/clips/<Speaker>/<id>.wav
     $PY tools/audio/voice/check.py                 máy nghe lại; câu hỏng được ghi vào .tmp/voice/takes.json
