@@ -23,7 +23,7 @@ Phim giới thiệu và ảnh cửa hàng cũng nằm trong [`Release`](Release)
    git clone https://github.com/DoDo170698/DUAN-AI-Game-Zombie.git
    ```
 
-3. Mở dự án: `tools\open-unity.cmd`. Lần đầu Unity nhập lại toàn bộ tệp nên lâu, các lần sau nhanh. Để chơi trong Editor, mở cảnh `Assets/GameZombie/Scenes/MainMenu.unity` rồi bấm Play.
+3. Mở dự án: `tools\open-unity.cmd`. Lần đầu Unity nhập lại toàn bộ tệp, đo được 42 phút trên ổ cứng quay; các lần sau nhanh. Unity có thể tự sửa `Assets/Settings/UniversalRenderPipelineGlobalSettings.asset` ở lần mở đầu, thay đổi đó bỏ đi được. Để chơi trong Editor, mở cảnh `Assets/GameZombie/Scenes/MainMenu.unity` rồi bấm Play.
 4. Dựng ra exe: đóng Unity, chạy `tools\full-build.cmd`, rồi chơi bằng `tools\play.cmd`. Exe nằm ở `Builds\Windows`, thư mục này không có trong git.
 
 Các lệnh trong `tools` tìm Unity ở `D:\PNN-Unity\6000.6.6f1`, rồi ở chỗ mặc định của Unity Hub. Nằm chỗ khác thì đặt biến môi trường `UNITY_EXE` trỏ tới `Unity.exe`.

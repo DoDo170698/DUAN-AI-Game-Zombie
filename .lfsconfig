@@ -1,3 +1,3 @@
-# A normal clone leaves these out (2.1 GB). Get them with: git lfs pull --include "Release/**" --exclude ""
+# A normal clone leaves these out (2.0 GB). Get them with: git lfs pull --include "Release/**" --exclude ""
 [lfs]
 	fetchexclude = Release/**,SourceArt/**
