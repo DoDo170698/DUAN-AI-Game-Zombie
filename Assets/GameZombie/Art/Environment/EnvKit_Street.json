@@ -1,0 +1,1110 @@
+{
+ "materials": [
+  {
+   "name": "M_Env_Street",
+   "kind": "atlas",
+   "baseMap": "T_Env_Street_BC.png",
+   "normalMap": "T_Env_Street_N.png",
+   "maskMap": "T_Env_Street_MOS.png",
+   "emissionMap": "",
+   "baseColor": "",
+   "emissionColor": "",
+   "emissionIntensity": 0,
+   "alphaClip": 0,
+   "metresPerTile": 0
+  },
+  {
+   "name": "M_Env_StreetGlow",
+   "kind": "atlas",
+   "baseMap": "T_Env_Street_BC.png",
+   "normalMap": "T_Env_Street_N.png",
+   "maskMap": "T_Env_Street_MOS.png",
+   "emissionMap": "T_Env_Street_BC.png",
+   "baseColor": "",
+   "emissionColor": "",
+   "emissionIntensity": 3,
+   "alphaClip": 0,
+   "metresPerTile": 0
+  },
+  {
+   "name": "M_Env_GlassClear",
+   "kind": "glass",
+   "baseMap": "",
+   "normalMap": "",
+   "maskMap": "",
+   "emissionMap": "",
+   "baseColor": "#CCE6E61A",
+   "emissionColor": "",
+   "emissionIntensity": 0,
+   "alphaClip": 0,
+   "metresPerTile": 0
+  }
+ ],
+ "pieces": [
+  {
+   "name": "St_HuTieu_Cart",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_HuTieu_Cart.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    4712,
+    2174,
+    754
+   ],
+   "min": [
+    -1.2409,
+    0.0,
+    -0.62
+   ],
+   "max": [
+    1.2409,
+    2.102,
+    0.6603
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street",
+    "M_Env_TinGrey"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_HuTieu_Cart_Food",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_HuTieu_Cart_Food.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    1808,
+    548,
+    264
+   ],
+   "min": [
+    -0.1018,
+    0.905,
+    0.0829
+   ],
+   "max": [
+    0.9511,
+    1.16,
+    0.3111
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "St_HuTieu_Cart",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_HuTieu_Cart_Glass",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_HuTieu_Cart_Glass.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    6
+   ],
+   "min": [
+    -0.14,
+    0.9,
+    -0.2
+   ],
+   "max": [
+    0.98,
+    1.34,
+    0.42
+   ],
+   "slots": [
+    "M_Env_GlassClear"
+   ],
+   "of": "St_HuTieu_Cart",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_HuTieu_Cart_Lamp",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_HuTieu_Cart_Lamp.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    28
+   ],
+   "min": [
+    -0.3,
+    1.951,
+    -0.014
+   ],
+   "max": [
+    0.3,
+    1.979,
+    0.014
+   ],
+   "slots": [
+    "M_Env_GlowWarm"
+   ],
+   "of": "St_HuTieu_Cart",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Table_Beer",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Table_Beer.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    1004,
+    450,
+    254
+   ],
+   "min": [
+    -0.371,
+    -0.0008,
+    -0.31
+   ],
+   "max": [
+    0.37,
+    0.73,
+    0.31
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Table_HuTieu",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Table_HuTieu.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    936,
+    510,
+    108
+   ],
+   "min": [
+    -0.37,
+    -0.0008,
+    -0.31
+   ],
+   "max": [
+    0.37,
+    0.7204,
+    0.31
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Grill",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Grill.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    1426,
+    916,
+    340
+   ],
+   "min": [
+    -0.496,
+    -0.0004,
+    -0.17
+   ],
+   "max": [
+    0.496,
+    0.831,
+    0.26
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Grill_Ember",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Grill_Ember.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    260,
+    140
+   ],
+   "min": [
+    -0.4062,
+    0.6395,
+    -0.1437
+   ],
+   "max": [
+    0.4511,
+    0.6845,
+    0.1497
+   ],
+   "slots": [
+    "M_Env_GlowSodium"
+   ],
+   "of": "St_Grill",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Beer_Crates",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Beer_Crates.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    1280,
+    288,
+    216
+   ],
+   "min": [
+    -0.2326,
+    0.0,
+    -0.1811
+   ],
+   "max": [
+    0.2336,
+    0.814,
+    0.1811
+   ],
+   "slots": [
+    "M_Env_Street",
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Beer_Crates_Wide",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Beer_Crates_Wide.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    2648,
+    776,
+    584
+   ],
+   "min": [
+    -0.6677,
+    0.0,
+    -0.1812
+   ],
+   "max": [
+    0.6663,
+    0.814,
+    0.1742
+   ],
+   "slots": [
+    "M_Env_Street",
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Menu_Board",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Menu_Board.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    156
+   ],
+   "min": [
+    -0.31,
+    -0.0053,
+    -0.2581
+   ],
+   "max": [
+    0.3129,
+    0.9594,
+    0.2581
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Sign_Quan",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Sign_Quan.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    198
+   ],
+   "min": [
+    -1.23,
+    -0.33,
+    -0.0
+   ],
+   "max": [
+    1.23,
+    0.4696,
+    0.5
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Sign_Bia",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Sign_Bia.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    200,
+    72
+   ],
+   "min": [
+    -0.08,
+    -0.37,
+    -0.0
+   ],
+   "max": [
+    0.08,
+    0.37,
+    0.87
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Sign_Bia_Light",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Sign_Bia_Light.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    4
+   ],
+   "min": [
+    -0.072,
+    -0.34,
+    0.16
+   ],
+   "max": [
+    0.072,
+    0.34,
+    0.84
+   ],
+   "slots": [
+    "M_Env_StreetGlow"
+   ],
+   "of": "St_Sign_Bia",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Parasol",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Parasol.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    440,
+    300,
+    210
+   ],
+   "min": [
+    -1.1576,
+    0.0,
+    -1.1576
+   ],
+   "max": [
+    1.1576,
+    2.5,
+    1.1576
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Motorbike_Blue",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Motorbike_Blue.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    4762,
+    2164,
+    790
+   ],
+   "min": [
+    -0.9347,
+    0.0032,
+    -0.35
+   ],
+   "max": [
+    0.9044,
+    1.265,
+    0.3498
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Motorbike_Black",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Motorbike_Black.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    4762,
+    2164,
+    790
+   ],
+   "min": [
+    -0.9347,
+    0.0032,
+    -0.35
+   ],
+   "max": [
+    0.9044,
+    1.265,
+    0.3498
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Motorbike_White",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Motorbike_White.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    4762,
+    2164,
+    790
+   ],
+   "min": [
+    -0.9347,
+    0.0032,
+    -0.35
+   ],
+   "max": [
+    0.9044,
+    1.265,
+    0.3498
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Wash_Basin",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Wash_Basin.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    894,
+    472,
+    270
+   ],
+   "min": [
+    -1.51,
+    0.0,
+    -0.31
+   ],
+   "max": [
+    1.51,
+    1.206,
+    0.34
+   ],
+   "slots": [
+    "M_Env_TileWhite",
+    "M_Env_GlassDark",
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Coal_Stove",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Coal_Stove.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    1278,
+    564,
+    320
+   ],
+   "min": [
+    -0.4185,
+    0.0,
+    -0.2002
+   ],
+   "max": [
+    0.2235,
+    0.5862,
+    0.19
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Coal_Stove_Ember",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Coal_Stove_Ember.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    12
+   ],
+   "min": [
+    -0.0947,
+    0.205,
+    -0.0947
+   ],
+   "max": [
+    0.0947,
+    0.215,
+    0.0947
+   ],
+   "slots": [
+    "M_Env_GlowSodium"
+   ],
+   "of": "St_Coal_Stove",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Bicycle",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Bicycle.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    2730,
+    1510,
+    682
+   ],
+   "min": [
+    -0.8381,
+    0.0036,
+    -0.1971
+   ],
+   "max": [
+    0.8897,
+    1.0366,
+    0.4021
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Drying_Rack",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Drying_Rack.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    1052,
+    404,
+    152
+   ],
+   "min": [
+    -0.752,
+    0.0025,
+    -0.311
+   ],
+   "max": [
+    0.87,
+    1.4295,
+    0.311
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Home"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Meter_Row",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Meter_Row.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    974,
+    314,
+    220
+   ],
+   "min": [
+    -0.9593,
+    -0.275,
+    -0.0
+   ],
+   "max": [
+    0.95,
+    0.9,
+    0.126
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Room_1",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Room_1.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    12
+   ],
+   "min": [
+    -0.12,
+    -0.08,
+    -0.0
+   ],
+   "max": [
+    0.12,
+    0.08,
+    0.0085
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Room_2",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Room_2.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    12
+   ],
+   "min": [
+    -0.12,
+    -0.08,
+    -0.0
+   ],
+   "max": [
+    0.12,
+    0.08,
+    0.0085
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Room_3",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Room_3.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    12
+   ],
+   "min": [
+    -0.12,
+    -0.08,
+    -0.0
+   ],
+   "max": [
+    0.12,
+    0.08,
+    0.0085
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Room_4",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Room_4.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    12
+   ],
+   "min": [
+    -0.12,
+    -0.08,
+    -0.0
+   ],
+   "max": [
+    0.12,
+    0.08,
+    0.0085
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Room_5",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Room_5.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    12
+   ],
+   "min": [
+    -0.12,
+    -0.08,
+    -0.0
+   ],
+   "max": [
+    0.12,
+    0.08,
+    0.0085
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Room_6",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Room_6.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    12
+   ],
+   "min": [
+    -0.12,
+    -0.08,
+    -0.0
+   ],
+   "max": [
+    0.12,
+    0.08,
+    0.0085
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Sign_Tro",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Sign_Tro.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    46
+   ],
+   "min": [
+    -0.61,
+    -0.31,
+    -0.0
+   ],
+   "max": [
+    0.61,
+    0.31,
+    0.0315
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Rules_Tro",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Rules_Tro.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    12
+   ],
+   "min": [
+    -0.235,
+    -0.31,
+    -0.0
+   ],
+   "max": [
+    0.235,
+    0.31,
+    0.0115
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Stencil_Ads",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Stencil_Ads.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    2
+   ],
+   "min": [
+    -0.45,
+    -0.34,
+    0.004
+   ],
+   "max": [
+    0.45,
+    0.34,
+    0.004
+   ],
+   "slots": [
+    "M_Env_Street"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Room_Door",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Room_Door.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    266,
+    124
+   ],
+   "min": [
+    -0.8,
+    0.025,
+    0.015
+   ],
+   "max": [
+    -0.0,
+    2.355,
+    0.091
+   ],
+   "slots": [
+    "M_Env_MetalGreen",
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Window_Grille",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Window_Grille.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    2194,
+    1474
+   ],
+   "min": [
+    -0.6932,
+    -0.6,
+    -0.0
+   ],
+   "max": [
+    0.6932,
+    0.6,
+    0.13
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "St_Slippers",
+   "path": "Assets/GameZombie/Art/Environment/Street/MS_Env_St_Slippers.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    480
+   ],
+   "min": [
+    -0.4802,
+    0.0,
+    -0.1889
+   ],
+   "max": [
+    0.4295,
+    0.051,
+    0.1893
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

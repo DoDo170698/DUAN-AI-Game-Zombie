@@ -1,0 +1,23 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Watermelon_hit_(Gravity_Sound).wav
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 1256929725 ngày 2026-08-05T11:27:32Z)
+
+Tiêu đề: Watermelon hit (Gravity Sound).wav
+Tác giả: Gravity Sound
+Giấy phép ghi trên trang: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/a/a5/Watermelon_hit_%28Gravity_Sound%29.wav
+SHA-1 do Commons công bố: 678d17abd3ac0cfcc50ae9249ddb3cd398fd91ae
+
+--- Nguyên văn trang mô tả ---
+=={{int:filedesc}}==
+{{Information
+ |description = "''watermelon hit''" by Gravity Sound
+ |date        = 
+ |source      = [https://drive.google.com/drive/u/0/folders/13bVEtdqLG8cwxCvZ1UEtRHWFwN3JbvQT]
+ |author      = [https://www.gravitysound.studio/ Gravity Sound]
+ |permission  = [https://www.reddit.com/r/Filmmakers/comments/efjmb1/ho_ho_ho_sharing_my_6gb_sound_library_for_free/], [https://web.archive.org/web/20191228085637/https://www.reddit.com/r/Filmmakers/comments/efjmb1/ho_ho_ho_sharing_my_6gb_sound_library_for_free/], [https://www.gravitysound.studio/free-music-sound-effects], [https://web.archive.org/web/20191228085806/https://www.gravitysound.studio/free-music-sound-effects]
+}}
+
+=={{int:license-header}}==
+{{Cc-by-4.0}}
+
+[[Category:Audio files by Gravity Sound]]

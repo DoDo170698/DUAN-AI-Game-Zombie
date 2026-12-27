@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d74d3e92e442d59439d64c31e55d9cf0, type: 3}
+  m_Name: CFG_Zombie_Common
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.ZombieConfigAsset
+  _values:
+    <zombieHealth>k__BackingField: 100
+    <bodyHitRadius>k__BackingField: 0.3
+    <headHitRadius>k__BackingField: 0.16
+    <wanderSpeed>k__BackingField: 0.8
+    <chaseSpeed>k__BackingField: 4.4
+    <chaseSpeedCap>k__BackingField: 5.6
+    _variantSpeedMultipliers:
+    - 0.8
+    - 1
+    - 1.2
+    _variantWeights:
+    - 25
+    - 55
+    - 20
+    <attackDamage>k__BackingField: 10
+    <attackWindupSeconds>k__BackingField: 0.45
+    <attackIntervalSeconds>k__BackingField: 1.5
+    <attackStartRange>k__BackingField: 1.4
+    <attackHitRange>k__BackingField: 1.8
+    <maxAttackersPerTarget>k__BackingField: 4
+    <visionRange>k__BackingField: 25
+    <visionAngle>k__BackingField: 120
+    <visionConfirmSeconds>k__BackingField: 0.4
+    <proximityDetectRange>k__BackingField: 4
+    <hearingMultiplier>k__BackingField: 1
+    <retargetInterval>k__BackingField: 1
+    <retargetHysteresis>k__BackingField: 3
+    <downedTargetDistancePenalty>k__BackingField: 6
+    <searchSeconds>k__BackingField: 8
+    <hitSlowMultiplier>k__BackingField: 0.7
+    <hitSlowSeconds>k__BackingField: 0.2
+    <staggerDamageThreshold>k__BackingField: 50
+    <staggerWindowSeconds>k__BackingField: 0.2
+    <staggerSeconds>k__BackingField: 0.4
+    <staggerCooldown>k__BackingField: 1
+    <shotgunKnockback>k__BackingField: 0.8
+    <corpseSeconds>k__BackingField: 6
+    <corpseFadeSeconds>k__BackingField: 1
+    <corpseMax>k__BackingField: 40
+    <stuckRepathSeconds>k__BackingField: 3
+    <stuckRemoveSeconds>k__BackingField: 8
+    <stuckMoveThreshold>k__BackingField: 0.5
+    <waitCircleRadius>k__BackingField: 2.5

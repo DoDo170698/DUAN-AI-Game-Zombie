@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ zombie-hazmat/zombie_hazmat.zip (SHA-256 1a02ed06941ea6fd7f7a9138b8e489878915f7919a62505a99532cc68463730c).
+Trang nguồn: https://sketchfab.com/3d-models/zombie-hazmat-49b3b4307f6a4d2386fdb02354158d04
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:38:29

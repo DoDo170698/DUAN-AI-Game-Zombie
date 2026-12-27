@@ -1,0 +1,34 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Springlocked_cellar_door.ogg
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 1152324082 ngày 2026-01-24T08:10:05Z)
+
+Tiêu đề: Springlocked cellar door.ogg
+Tác giả: stephan
+Giấy phép ghi trên trang: Public domain (không có liên kết)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/9/9b/Springlocked_cellar_door.ogg
+SHA-1 do Commons công bố: 30ed8818c913857b86cb17a4b4109f44458eca83
+
+--- Nguyên văn trang mô tả ---
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|<br>
+:'''Title''' springlocked cellar door
+:'''Artist''' stephan
+:'''Original mp3 data''' Length:0:18 minutes (430.86 KB) Format:MP3 Stereo 44kHz 192Kbps (CBR)
+:'''User tags''' Basement, Door, Forest, Keys, Lock, Metal, opening, Springlock, squeaking
+:'''Type''' Single Subject, Natural
+:'''PDSounds record number''' 254
+:'''Comment''' Opening a springlocked wooden cellar door and closing it again.
+}}
+|Date =2007-05-15
+|Author = stephan
+|Source = http://www.pdsounds.org/audio/download/254/cellar-door-springlocked.mp3
+* PDSounds description: http://www.pdsounds.org/sounds/springlocked_cellar_door
+*Transferred by [[User:Fæ|Fæ]]
+|Permission={{PD-pdsounds.org}}
+}}
+== {{int:license-header}} ==
+{{PD-author|stephan}}
+[[Category:PDsounds.org]]
+[[Category:Sound files uploaded by Fæ]]
+[[Category:Sounds of doors]]
+[[Category:Doors]]

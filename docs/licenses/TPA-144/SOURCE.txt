@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ old-scooter/old_scooter.zip (SHA-256 32d4d50518842eba37e3016c25e2abbbd096001241a2469ccc509b32bf376e50).
+Trang nguồn: https://sketchfab.com/3d-models/old-scooter-5e9b5072b2224ba982366490ad5f31d9
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:40:09

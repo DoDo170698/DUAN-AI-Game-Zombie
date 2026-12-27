@@ -1,0 +1,22 @@
+{
+ "from": "GateActivated",
+ "lights": [{"camera": true, "pos": [-1.2, 1.2, 0], "strength": 0.3, "angle": 85}],
+ "shots": [
+  {"name": "bay-giu", "loop": true, "on": "team", "turn": "face", "lag": 0.8, "shake": 1.2, "keys": [
+   {"t": 0, "pos": [1.0, 1.5, -5.2], "look": [0, 1.25, 0], "fov": 40},
+   {"t": 6, "pos": [-0.3, 1.35, -4.4]}]},
+  {"name": "bay-hem", "at": "horde<11", "now": true, "shake": 0.6, "lights": [
+    {"pos": [1.5, 3.4, 40], "look": [-0.3, 1.2, 46], "strength": 1.1, "angle": 70, "colour": "FFC68A"},
+    {"camera": true, "pos": [-0.6, 0.6, 0], "strength": 0.3, "angle": 85}], "keys": [
+   {"t": 0, "pos": [1.45, 0.24, 49.5], "look": [-0.4, 1.45, 42.5], "fov": 46},
+   {"t": 6, "pos": [1.45, 0.3, 50.1], "look": [-0.3, 1.25, 44]}]},
+  {"name": "bay-mat", "at": "HordeStarted+3", "on": "horde", "turn": "face", "lag": 0.9, "shake": 1.4, "keys": [
+   {"t": 0, "pos": [0.5, 0.5, 6.5], "look": [0, 1.25, 0], "fov": 36},
+   {"t": 5, "pos": [0.3, 0.7, 5.0]}]},
+  {"name": "bay-cong", "at": "GateOpened+0.5", "now": true, "shake": 0.5, "lights": [
+    {"pos": [-1.2, 2.8, 57], "look": [0, 1, 62], "strength": 1.1, "angle": 80, "colour": "FFC68A"},
+    {"camera": true, "pos": [-0.6, 0.6, 0], "strength": 0.3, "angle": 85}], "keys": [
+   {"t": 0, "pos": [1.5, 0.22, 66.4], "look": [0, 1.2, 60], "fov": 44},
+   {"t": 14, "pos": [1.2, 0.26, 66.9], "look": [0, 1.15, 60.5]}]}
+ ]
+}

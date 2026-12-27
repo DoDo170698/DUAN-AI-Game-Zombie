@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ zombie-pxltiger/zombie.zip (SHA-256 bcff87cdc613aa6c7562d49034e261541e62760a5369fd2380917ffe67b742bb).
+Trang nguồn: https://sketchfab.com/3d-models/zombie-73ef58af341e46afba1da53366ed79cf
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:38:43

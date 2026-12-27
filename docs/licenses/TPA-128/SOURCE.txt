@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ akm/akm.zip (SHA-256 b4a9191b38a1b037429c580aa787331daaff7f776817746ae4199503be47e388).
+Trang nguồn: https://sketchfab.com/3d-models/akm-fe8b79ae8a8142fb9ba706912c6b9df8
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:37:52

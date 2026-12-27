@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ abandoned-old-bus/abandoned_old_bus.zip (SHA-256 6f660fb5f3cc123009678d45f5699572c5b6c35db7686190b70243680f662073).
+Trang nguồn: https://sketchfab.com/3d-models/abandoned-old-bus-7acca98c959a4740b5aa8a42647dfc58
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:40:15

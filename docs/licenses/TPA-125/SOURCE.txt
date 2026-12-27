@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ meat-market-stall/vietnamese_meat_market_stall.zip (SHA-256 68d7e4e1923374485be3acf8d722f903af52fc686c74ee3f538a88bf89d4f295).
+Trang nguồn: https://sketchfab.com/3d-models/vietnamese-meat-market-stall-0cd04f3c727347d9899b52b9b88be871
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:34:16

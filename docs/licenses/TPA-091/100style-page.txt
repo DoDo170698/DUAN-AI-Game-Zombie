@@ -1,0 +1,262 @@
+Nguồn: https://www.ianxmason.com/100style/
+Ngày đọc: 2026-12-25
+
+100STYLE - Ian Mason
+You are using an outdated browser. Please upgrade your browser to improve your experience.
+Ian Mason
+Publications
+Data
+Thoughts
+Ian Mason
+Researching artificial intelligence and m
+...
+aset Video
+This video shows example movements from the 100STYLE dataset. The framerate isn't always great due to overhead from data processing and screen capturing, but the data itself is 60 fps.
+Skeletal Hierarchy
+ROOT Hips
+{
+JOINT Chest
+{
+JOINT Chest2
+{
+JOINT Chest3
+{
+JOINT Chest4
+{
+JOINT Neck
+{
+JOINT Head
+{
+End Site
+{}
+}
+}
+JOINT RightCollar
+{
+JOINT RightShoulder
+{
+JOINT RightElbow
+{
+JOINT RightWrist
+{
+End Site
+{}
+}
+}
+}
+}
+JOINT LeftCollar
+{
+JOINT LeftShoulder
+{
+JOINT LeftElbow
+{
+JOINT LeftWrist
+{
+End Site
+{}
+}
+}
+}
+}
+}
+}
+}
+}
+JOINT RightHip
+{
+JOINT RightKnee
+{
+JOINT RightAnkle
+{
+JOINT RightToe
+{
+End Site
+{}
+}
+}
+}
+}
+JOINT LeftHip
+{
+JOINT LeftKnee
+{
+JOINT LeftAnkle
+{
+JOINT LeftToe
+{
+End Site
+{}
+}
+}
+}
+}
+}
+Citation, Creditation & Licensing
+If using this data in academic work please cite our work Real-Time Style Modelling of Human Locomotion via Feature-Wise Transformations and Local Motion Phases .
+@article{mason2022local,
+author = {Mason, Ian and Starke, Sebastian and Komura, Taku},
+title = {Real-Time Style Modelling of Human Locomotion via Feature-Wise Transformations and Local Motion Phases},
+year = {2022},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {5},
+number = {1},
+doi = {10.1145/3522618},
+journal = {Proceedings of the ACM on Computer Graphics and Interactive Techniques},
+month = {may},
+articleno = {6}
+}
+For creative or commercial work please credit in an appropriate way. E.g. "The 100STYLE Dataset - Ian Mason".
+This work is licensed under a Creative Commons Attribution 4.0 International License .
+Full Dataset Table
+Style
+Data Download
+Aeroplane
+Aeroplane_BR.bvh
+Aeroplane_BW.bvh
+Aeroplane_FR.bvh
+Aeroplane_FW.bvh
+Aeroplane_ID.bvh
+Aeroplane_SR.bvh
+Aeroplane_SW.bvh
+Aeroplane_TR1.bvh
+Akimbo
+Akimbo_BR.bvh
+Akimbo_BW.bvh
+Akimbo_FR.bvh
+Akimbo_FW.bvh
+Akimbo_ID.bvh
+Akimbo_SR.bvh
+Akimbo_SW.bvh
+Akimbo_TR1.bvh
+Angry
+Angry_BR.bvh
+Angry_BW.bvh
+Angry_FR.bvh
+Angry_FW.bvh
+Angry_ID.bvh
+Angry_SR.bvh
+Angry_SW.bvh
+Angry_TR1.bvh
+ArmsAboveHead
+ArmsAboveHead_BR.bvh
+ArmsAboveHead_BW.bvh
+ArmsAboveHead_FR.bvh
+ArmsAboveHead_FW.bvh
+ArmsAboveHead_ID.bvh
+ArmsAboveHead_SR.bvh
+ArmsAboveHead_SW.bvh
+ArmsAboveHead_TR1.bvh
+ArmsBehindBack
+ArmsBehindBack_BR.bvh
+ArmsBehindBack_BW.bvh
+ArmsBehindBack_FR.bvh
+ArmsBehindBack_FW.bvh
+ArmsBehindBack_ID.bvh
+ArmsBehindBack_SR.bvh
+ArmsBehindBack_SW.bvh
+ArmsBehindBack_TR1.bvh
+ArmsBySide
+ArmsBySide_BR.bvh
+ArmsBySide_BW.bvh
+ArmsBySide_FR.bvh
+ArmsBySide_FW.bvh
+ArmsBySide_ID.bvh
+ArmsBySide_SR.bvh
+ArmsBySide_SW.bvh
+ArmsBySide_TR1.bvh
+ArmsFolded
+ArmsFolded_BR.bvh
+ArmsFolded_BW.bvh
+ArmsFolded_FR.bvh
+ArmsFolded_FW.bvh
+ArmsFolded_ID.bvh
+ArmsFolded_SR.bvh
+ArmsFolded_SW.bvh
+ArmsFolded_TR1.bvh
+Balance
+Balance_BR.bvh
+Balance_BW.bvh
+Balance_FR.bvh
+Balance_FW.bvh
+Balance_ID.bvh
+Balance_SR.bvh
+Balance_SW.bvh
+Balance_TR1.bvh
+BeatChest
+BeatChest_BR.bvh
+BeatChest_BW.bvh
+BeatChest_FR.bvh
+BeatChest_FW.bvh
+BeatChest_ID.bvh
+BeatChest_SR.bvh
+BeatChest_SW.bvh
+BeatChest_TR1.bvh
+BentForward
+BentForward_BR.bvh
+BentForward_BW.bvh
+BentForward_FR.bvh
+BentForward_FW.bvh
+BentForward_ID.bvh
+BentForward_SR.bvh
+BentForward_SW.bvh
+BentForward_TR1.bvh
+BentKnees
+BentKnees_BR.bvh
+BentKnees_BW.bvh
+BentKnees_FR.bvh
+BentKnees_FW.bvh
+BentKnees_ID.bvh
+BentKnees_SR.bvh
+BentKnees_SW.bvh
+BentKnees_TR1.bvh
+BigSteps
+BigSteps_BR.bvh
+BigSteps_BW.bvh
+BigSteps_FR.bvh
+BigSteps_FW.bvh
+BigSteps_ID.bvh
+BigSteps_SR.bvh
+BigSteps_SW.bvh
+BigSteps_TR1.bvh
+BouncyLeft
+BouncyLeft_BR.bvh
+BouncyLeft_BW.bvh
+BouncyLeft_FR.bvh
+BouncyLeft_FW.bvh
+BouncyLeft_ID.bvh
+BouncyLeft_SR.bvh
+BouncyLeft_SW.bvh
+BouncyLeft_TR1.bvh
+BouncyLeft_TR2.bvh
+BouncyRight
+BouncyRight_BR.bvh
+BouncyRight_BW.bvh
+BouncyRight_FR.bvh
+BouncyRight_FW.bvh
+BouncyRight_ID.bvh
+BouncyRight_SR.bvh
+BouncyRight_SW.bvh
+BouncyRight_TR1.bvh
+BouncyRight_TR2.bvh
+Cat
+Cat_BR.bvh
+Cat_BW.bvh
+Cat_FR.bvh
+Cat_FW.bvh
+Cat_ID.bvh
+Cat_SR.bvh
+Cat_SW.bvh
+Cat_TR1.bvh
+Chicken
+Chicken_BR.bvh
+Chicken_BW.bvh
+Chicken_FR.bvh
+Chicken_FW.bvh
+Chicken_ID.bvh
+Chicken_SR.bvh
+Chicken_SW.bvh
+Chicken_TR1.bvh
+CrossOver
+Cross

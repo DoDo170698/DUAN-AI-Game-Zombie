@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ banhmi-cart/banhmi_cart.zip (SHA-256 1d86aed9562192fffaced23e8201cef3420fc060ae7d3833275c37bebf76ead8).
+Trang nguồn: https://sketchfab.com/3d-models/banhmi-cart-f45b8dfd3a874779ac18323399a10258
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:38:52

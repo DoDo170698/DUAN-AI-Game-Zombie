@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8322130ed0708a49bce07df39d16ed7, type: 3}
+  m_Name: CFG_Director
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.DirectorConfigAsset
+  _values:
+    <directorTickSeconds>k__BackingField: 0.5
+    <intensityPerDamage>k__BackingField: 1
+    <intensityNearRadius>k__BackingField: 8
+    <intensityPerNearZombie>k__BackingField: 0.8
+    <intensityNearCap>k__BackingField: 5
+    <intensityDecay>k__BackingField: 5
+    <intensityDecayDelay>k__BackingField: 3
+    <intensityHumanWeight>k__BackingField: 1
+    <intensityBotWeight>k__BackingField: 0.5
+    <teamAverageShare>k__BackingField: 0.5
+    <teamMaxShare>k__BackingField: 0.5
+    <openingGraceSeconds>k__BackingField: 25
+    <buildUpMinSeconds>k__BackingField: 40
+    <buildUpMaxSeconds>k__BackingField: 75
+    <peakEnterIntensity>k__BackingField: 55
+    <peakMinSeconds>k__BackingField: 15
+    <peakMaxSeconds>k__BackingField: 35
+    <peakExitIntensity>k__BackingField: 75
+    <peakExitHoldSeconds>k__BackingField: 3
+    <peakTrickleMultiplier>k__BackingField: 0.5
+    <restMinSeconds>k__BackingField: 20
+    <restMaxSeconds>k__BackingField: 35
+    <restExitIntensity>k__BackingField: 25
+    <gateRequestsPeak>k__BackingField: 1
+    _difficultyCurve:
+    - minute: 0
+      buildUpRate: 0.3
+      hordeSize: 16
+      maxAlive: 35
+      speedMultiplier: 0.9
+    - minute: 2
+      buildUpRate: 0.45
+      hordeSize: 24
+      maxAlive: 50
+      speedMultiplier: 0.95
+    - minute: 4
+      buildUpRate: 0.6
+      hordeSize: 32
+      maxAlive: 65
+      speedMultiplier: 1
+    - minute: 6
+      buildUpRate: 0.75
+      hordeSize: 40
+      maxAlive: 80
+      speedMultiplier: 1.05
+    - minute: 9
+      buildUpRate: 0.9
+      hordeSize: 50
+      maxAlive: 95
+      speedMultiplier: 1.1
+    - minute: 12
+      buildUpRate: 1.2
+      hordeSize: 65
+      maxAlive: 120
+      speedMultiplier: 1.15
+    - minute: 15
+      buildUpRate: 1.6
+      hordeSize: 80
+      maxAlive: 140
+      speedMultiplier: 1.2
+    <hardMaxAlive>k__BackingField: 150
+    <initialWanderers>k__BackingField: 20
+    <spawnMinDistance>k__BackingField: 18
+    <spawnMaxDistance>k__BackingField: 45
+    <spawnMaxPathLength>k__BackingField: 80
+    <spawnViewMarginDegrees>k__BackingField: 10
+    <botSpawnViewAngle>k__BackingField: 100
+    <spawnVisibilityRays>k__BackingField: 5
+    <spawnGroupMin>k__BackingField: 3
+    <spawnGroupMax>k__BackingField: 6
+    <hordeReleaseSeconds>k__BackingField: 10
+    <hordeDirectionsMin>k__BackingField: 1
+    <hordeDirectionsMax>k__BackingField: 2
+    <spawnWeightAhead>k__BackingField: 50
+    <spawnWeightSide>k__BackingField: 30
+    <spawnWeightBehind>k__BackingField: 20
+    <maxSpawnsPerSecond>k__BackingField: 10
+    <spawnBudgetCap>k__BackingField: 40
+    <recycleDistance>k__BackingField: 60
+    <recycleUnseenSeconds>k__BackingField: 15
+    _humanCountSpawnMultiplier:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    <hordeWarningSeconds>k__BackingField: 3

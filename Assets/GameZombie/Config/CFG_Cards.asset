@@ -1,0 +1,192 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d3177de113e86cdeccfd15654fa01a9, type: 3}
+  m_Name: CFG_Cards
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.CardConfigAsset
+  _values:
+    _cards:
+    - <id>k__BackingField: 1
+      <group>k__BackingField: 0
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 11
+      <group>k__BackingField: 0
+      <rarity>k__BackingField: 1
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 12
+      <group>k__BackingField: 0
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 13
+      <group>k__BackingField: 1
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 14
+      <group>k__BackingField: 1
+      <rarity>k__BackingField: 1
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 15
+      <group>k__BackingField: 1
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 2
+      <group>k__BackingField: 2
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 3
+      <group>k__BackingField: 2
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 16
+      <group>k__BackingField: 2
+      <rarity>k__BackingField: 1
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 17
+      <group>k__BackingField: 3
+      <rarity>k__BackingField: 1
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 1
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 18
+      <group>k__BackingField: 3
+      <rarity>k__BackingField: 2
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 4
+      <group>k__BackingField: 3
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 5
+      <group>k__BackingField: 4
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 6
+      <group>k__BackingField: 4
+      <rarity>k__BackingField: 1
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 7
+      <group>k__BackingField: 4
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 19
+      <group>k__BackingField: 4
+      <rarity>k__BackingField: 1
+      <team>k__BackingField: 0
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 8
+      <group>k__BackingField: 2
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 1
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 9
+      <group>k__BackingField: 2
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 1
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 10
+      <group>k__BackingField: 3
+      <rarity>k__BackingField: 1
+      <team>k__BackingField: 1
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 20
+      <group>k__BackingField: 4
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 1
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 21
+      <group>k__BackingField: 1
+      <rarity>k__BackingField: 1
+      <team>k__BackingField: 1
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 22
+      <group>k__BackingField: 0
+      <rarity>k__BackingField: 1
+      <team>k__BackingField: 1
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 23
+      <group>k__BackingField: 4
+      <rarity>k__BackingField: 0
+      <team>k__BackingField: 1
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    - <id>k__BackingField: 24
+      <group>k__BackingField: 3
+      <rarity>k__BackingField: 2
+      <team>k__BackingField: 1
+      <botRefuses>k__BackingField: 0
+      <enabled>k__BackingField: 1
+    <commonWeight>k__BackingField: 60
+    <rareWeight>k__BackingField: 30
+    <uniqueWeight>k__BackingField: 10
+    <reviveFloorSeconds>k__BackingField: 2
+    <reloadFloorScale>k__BackingField: 0.5
+    <shoveFloorCooldown>k__BackingField: 0.6
+    <lureRadius>k__BackingField: 25
+    <lureSeconds>k__BackingField: 4
+    <lureCooldown>k__BackingField: 20
+    <blockRange>k__BackingField: 2
+    <blockCooldown>k__BackingField: 6
+    <blockMateAngle>k__BackingField: 75
+    <blockHitAngle>k__BackingField: 90
+    <swapRange>k__BackingField: 3
+    <swapReloadScale>k__BackingField: 0.6
+    <swapRounds>k__BackingField: 5
+    <tauntBotCloseCards>k__BackingField: 2
+    <quickHoldSeconds>k__BackingField: 0.5
+    <quickHoldNoiseRadius>k__BackingField: 20
+    <lastRounds>k__BackingField: 5
+    <lastRoundsShotgun>k__BackingField: 2
+    <dominoShoveCooldown>k__BackingField: 1.6
+    <shareHealUser>k__BackingField: 40
+    <shareHealOthers>k__BackingField: 25
+    <shareHealRange>k__BackingField: 4
+    <shareAmmoTaker>k__BackingField: 0.5
+    <shareAmmoOthers>k__BackingField: 0.35
+    <shareAmmoCount>k__BackingField: 2
+    <shareAmmoRange>k__BackingField: 10
+    <rescueReviveSeconds>k__BackingField: 2.5
+    <rescueReloadScale>k__BackingField: 0.6666667
+    <rescueBleedoutSeconds>k__BackingField: 25

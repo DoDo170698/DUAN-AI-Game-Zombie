@@ -1,0 +1,1154 @@
+{
+ "materials": [
+  {
+   "name": "M_Env_K01",
+   "kind": "atlas",
+   "baseMap": "T_Env_K01_BC.png",
+   "normalMap": "T_Env_K01_N.png",
+   "maskMap": "T_Env_K01_MOS.png",
+   "emissionMap": "",
+   "baseColor": "",
+   "emissionColor": "",
+   "emissionIntensity": 0,
+   "alphaClip": 0,
+   "metresPerTile": 0
+  },
+  {
+   "name": "M_Env_K01Glow",
+   "kind": "atlas",
+   "baseMap": "T_Env_K01_BC.png",
+   "normalMap": "T_Env_K01_N.png",
+   "maskMap": "T_Env_K01_MOS.png",
+   "emissionMap": "T_Env_K01_BC.png",
+   "baseColor": "",
+   "emissionColor": "",
+   "emissionIntensity": 3,
+   "alphaClip": 0,
+   "metresPerTile": 0
+  },
+  {
+   "name": "M_Env_GlassClear",
+   "kind": "glass",
+   "baseMap": "",
+   "normalMap": "",
+   "maskMap": "",
+   "emissionMap": "",
+   "baseColor": "#CCE6E61A",
+   "emissionColor": "",
+   "emissionIntensity": 0,
+   "alphaClip": 0,
+   "metresPerTile": 0
+  }
+ ],
+ "pieces": [
+  {
+   "name": "K01_Shelf_Wall_A",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Shelf_Wall_A.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    974,
+    606
+   ],
+   "min": [
+    -1.9975,
+    0.0,
+    -0.39
+   ],
+   "max": [
+    1.9975,
+    2.29,
+    0.388
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Shelf_Wall_A_Goods",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Shelf_Wall_A_Goods.fbx",
+   "group": "hàng",
+   "structural": false,
+   "triangles": [
+    4496,
+    2468,
+    662
+   ],
+   "min": [
+    -1.9367,
+    0.1111,
+    -0.2581
+   ],
+   "max": [
+    1.9421,
+    2.3872,
+    0.3895
+   ],
+   "slots": [
+    "M_Env_K01"
+   ],
+   "of": "K01_Shelf_Wall_A",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Shelf_Wall_B",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Shelf_Wall_B.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    974,
+    606
+   ],
+   "min": [
+    -1.9975,
+    0.0,
+    -0.39
+   ],
+   "max": [
+    1.9975,
+    2.29,
+    0.388
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Shelf_Wall_B_Goods",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Shelf_Wall_B_Goods.fbx",
+   "group": "hàng",
+   "structural": false,
+   "triangles": [
+    1438,
+    310
+   ],
+   "min": [
+    -1.9287,
+    0.1226,
+    -0.2488
+   ],
+   "max": [
+    1.9199,
+    2.3872,
+    0.3895
+   ],
+   "slots": [
+    "M_Env_K01"
+   ],
+   "of": "K01_Shelf_Wall_B",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Shelf_Island",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Shelf_Island.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    196
+   ],
+   "min": [
+    -0.9975,
+    0.0,
+    -0.404
+   ],
+   "max": [
+    0.9975,
+    1.3,
+    0.404
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Shelf_Island_Goods",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Shelf_Island_Goods.fbx",
+   "group": "hàng",
+   "structural": false,
+   "triangles": [
+    1416,
+    1016,
+    258
+   ],
+   "min": [
+    -0.9716,
+    0.0839,
+    -0.3665
+   ],
+   "max": [
+    0.943,
+    1.432,
+    0.3864
+   ],
+   "slots": [
+    "M_Env_K01"
+   ],
+   "of": "K01_Shelf_Island",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Cooler",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Cooler.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    520,
+    240
+   ],
+   "min": [
+    -0.4,
+    0.0,
+    -0.35
+   ],
+   "max": [
+    0.4,
+    1.9,
+    0.382
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Cooler_Light",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Cooler_Light.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    6
+   ],
+   "min": [
+    -0.385,
+    0.36,
+    -0.302
+   ],
+   "max": [
+    0.385,
+    1.875,
+    0.314
+   ],
+   "slots": [
+    "M_Env_K01Glow"
+   ],
+   "of": "K01_Cooler",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Cooler_Goods",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Cooler_Goods.fbx",
+   "group": "hàng",
+   "structural": false,
+   "triangles": [
+    4340,
+    1172,
+    308
+   ],
+   "min": [
+    -0.347,
+    0.355,
+    -0.0971
+   ],
+   "max": [
+    0.3462,
+    1.555,
+    0.2466
+   ],
+   "slots": [
+    "M_Env_K01"
+   ],
+   "of": "K01_Cooler",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Cooler_Glass",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Cooler_Glass.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    2
+   ],
+   "min": [
+    -0.34,
+    0.4,
+    0.325
+   ],
+   "max": [
+    0.34,
+    1.58,
+    0.325
+   ],
+   "slots": [
+    "M_Env_GlassClear"
+   ],
+   "of": "K01_Cooler",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Counter",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Counter.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    548,
+    228
+   ],
+   "min": [
+    -1.0,
+    0.02,
+    -0.5
+   ],
+   "max": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Counter_Goods",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Counter_Goods.fbx",
+   "group": "hàng",
+   "structural": false,
+   "triangles": [
+    1042,
+    618,
+    124
+   ],
+   "min": [
+    -0.9471,
+    0.1269,
+    -0.1921
+   ],
+   "max": [
+    0.96,
+    0.69,
+    0.4164
+   ],
+   "slots": [
+    "M_Env_K01",
+    "M_Env_Swatch"
+   ],
+   "of": "K01_Counter",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Counter_Glass",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Counter_Glass.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    4
+   ],
+   "min": [
+    -1.0,
+    0.13,
+    -0.1
+   ],
+   "max": [
+    1.0,
+    0.799,
+    0.485
+   ],
+   "slots": [
+    "M_Env_GlassClear"
+   ],
+   "of": "K01_Counter",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_RollerDoor_Frame",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_RollerDoor_Frame.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    260,
+    188
+   ],
+   "min": [
+    -1.07,
+    0.0,
+    -0.105
+   ],
+   "max": [
+    1.1571,
+    2.64,
+    0.075
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "K01_RollerDoor",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_RollerDoor_Leaf",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_RollerDoor_Leaf.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    636,
+    324,
+    12
+   ],
+   "min": [
+    -0.99,
+    0.0,
+    -0.051
+   ],
+   "max": [
+    0.99,
+    2.4,
+    0.045
+   ],
+   "slots": [
+    "M_Env_MetalGrey",
+    "M_Env_Swatch"
+   ],
+   "of": "K01_RollerDoor",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_RollerDoor_Chain",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_RollerDoor_Chain.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    1880,
+    248,
+    104
+   ],
+   "min": [
+    1.0605,
+    0.9381,
+    -0.0995
+   ],
+   "max": [
+    1.1395,
+    2.4763,
+    -0.0805
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "K01_RollerDoor",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_RouteSign",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_RouteSign.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    18
+   ],
+   "min": [
+    -0.26,
+    -0.0012,
+    -0.15
+   ],
+   "max": [
+    0.26,
+    0.3521,
+    -0.0
+   ],
+   "slots": [
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Breaker",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Breaker.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    262,
+    102
+   ],
+   "min": [
+    -0.15,
+    -0.19,
+    -0.0
+   ],
+   "max": [
+    0.15,
+    1.5,
+    0.17
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Breaker_Lever",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Breaker_Lever.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    156
+   ],
+   "min": [
+    -0.05,
+    -0.0124,
+    -0.013
+   ],
+   "max": [
+    0.05,
+    0.2075,
+    0.1067
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "K01_Breaker",
+   "offset": [
+    -0.04,
+    0,
+    0.15
+   ]
+  },
+  {
+   "name": "K01_Breaker_Lamp",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Breaker_Lamp.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    56
+   ],
+   "min": [
+    -0.0152,
+    -0.016,
+    -0.0
+   ],
+   "max": [
+    0.0152,
+    0.016,
+    0.019
+   ],
+   "slots": [
+    "M_Env_GlowRed"
+   ],
+   "of": "K01_Breaker",
+   "offset": [
+    0.08,
+    0.17,
+    0.14
+   ]
+  },
+  {
+   "name": "K01_Medicine",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Medicine.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    164
+   ],
+   "min": [
+    -0.23,
+    -0.29,
+    -0.0
+   ],
+   "max": [
+    0.235,
+    0.41,
+    0.172
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_AmmoCarton",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_AmmoCarton.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    126
+   ],
+   "min": [
+    -0.3422,
+    0.0,
+    -0.3155
+   ],
+   "max": [
+    0.3422,
+    0.3616,
+    0.2985
+   ],
+   "slots": [
+    "M_Env_K01",
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Sachets_A",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Sachets_A.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    106
+   ],
+   "min": [
+    -0.0509,
+    -1.997,
+    -0.0017
+   ],
+   "max": [
+    0.051,
+    0.0007,
+    0.0346
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Sachets_B",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Sachets_B.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    106
+   ],
+   "min": [
+    -0.0509,
+    -1.997,
+    -0.0017
+   ],
+   "max": [
+    0.051,
+    0.0007,
+    0.0346
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Sachets_C",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Sachets_C.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    106
+   ],
+   "min": [
+    -0.0509,
+    -1.997,
+    -0.0017
+   ],
+   "max": [
+    0.051,
+    0.0007,
+    0.0346
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Sachets_D",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Sachets_D.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    106
+   ],
+   "min": [
+    -0.0509,
+    -1.997,
+    -0.0017
+   ],
+   "max": [
+    0.051,
+    0.0007,
+    0.0346
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Sachet_Rail",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Sachet_Rail.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    594,
+    162
+   ],
+   "min": [
+    -0.6,
+    -1.3313,
+    -0.0112
+   ],
+   "max": [
+    0.6,
+    0.35,
+    0.0361
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Scale",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Scale.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    442,
+    250,
+    156
+   ],
+   "min": [
+    -0.163,
+    0.0,
+    -0.163
+   ],
+   "max": [
+    0.163,
+    0.392,
+    0.163
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Hammock",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Hammock.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    800,
+    418,
+    236
+   ],
+   "min": [
+    -1.014,
+    0.0029,
+    -0.38
+   ],
+   "max": [
+    1.014,
+    1.0117,
+    0.38
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_PriceBoard",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_PriceBoard.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    58
+   ],
+   "min": [
+    -0.3,
+    -0.411,
+    -0.0
+   ],
+   "max": [
+    0.3,
+    0.4,
+    0.065
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Card_NoCredit",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Card_NoCredit.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    16
+   ],
+   "min": [
+    -0.21,
+    -0.125,
+    0.0026
+   ],
+   "max": [
+    0.21,
+    0.2014,
+    0.01
+   ],
+   "slots": [
+    "M_Env_K01",
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Card_TakeFree",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Card_TakeFree.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    16
+   ],
+   "min": [
+    -0.21,
+    -0.125,
+    0.0026
+   ],
+   "max": [
+    0.21,
+    0.2014,
+    0.01
+   ],
+   "slots": [
+    "M_Env_K01",
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Fan_Wall",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Fan_Wall.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    1058,
+    474,
+    322
+   ],
+   "min": [
+    -0.2128,
+    -0.4001,
+    -0.0
+   ],
+   "max": [
+    0.2121,
+    0.263,
+    0.4331
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Fan_Wall_Blades",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Fan_Wall_Blades.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    104
+   ],
+   "min": [
+    -0.175,
+    -0.1718,
+    -0.02
+   ],
+   "max": [
+    0.1254,
+    0.1718,
+    0.035
+   ],
+   "slots": [
+    "M_Env_Swatch"
+   ],
+   "of": "K01_Fan_Wall",
+   "offset": [
+    0,
+    0.0561,
+    0.3358
+   ]
+  },
+  {
+   "name": "K01_CalendarBloc",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_CalendarBloc.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    44
+   ],
+   "min": [
+    -0.15,
+    -0.22,
+    -0.0
+   ],
+   "max": [
+    0.15,
+    0.26,
+    0.074
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Clock",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Clock.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    188
+   ],
+   "min": [
+    -0.1586,
+    -0.1586,
+    -0.0
+   ],
+   "max": [
+    0.1586,
+    0.1586,
+    0.035
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Rice_Open",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Rice_Open.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    1054,
+    668,
+    402
+   ],
+   "min": [
+    -0.6613,
+    0.0,
+    -0.2308
+   ],
+   "max": [
+    0.6613,
+    0.6238,
+    0.2342
+   ],
+   "slots": [
+    "M_Env_Swatch",
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "K01_Cartons",
+   "path": "Assets/GameZombie/Art/Environment/K01/MS_Env_K01_Cartons.fbx",
+   "group": "đồ",
+   "structural": false,
+   "triangles": [
+    70
+   ],
+   "min": [
+    -0.4731,
+    0.0,
+    -0.2014
+   ],
+   "max": [
+    0.5331,
+    1.055,
+    0.2026
+   ],
+   "slots": [
+    "M_Env_K01"
+   ],
+   "of": "",
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ vietnamese-altar/vietnamese_altar.zip (SHA-256 02cc2d52b3b8ac35ad1853d3d4e9b0ed8f7d48770691eb70166eec1da656f3cd).
+Trang nguồn: https://sketchfab.com/3d-models/vietnamese-altar-5d65b1d0919c4394808727f461773c11
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:39:10

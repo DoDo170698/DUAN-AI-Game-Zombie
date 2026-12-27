@@ -1,0 +1,15 @@
+{
+ "from": "SurvivorDowned",
+ "lights": [{"camera": true, "pos": [-1.2, 1.0, 0], "strength": 0.35, "angle": 85}],
+ "shots": [
+  {"name": "cuu-dat", "at": "ReviveStarted+0.2", "again": true, "now": true, "on": "downed", "turn": "face", "lag": 0.3, "swing": 90, "shake": 1.1, "stop": 2.8, "keys": [
+   {"t": 0, "pos": [2.3, 0.45, 0.6], "look": [0, 0.65, 0.4], "fov": 40},
+   {"t": 5, "pos": [1.9, 0.5, 1.0]}]},
+  {"name": "cuu-nguoi", "loop": true, "on": "downed", "turn": "face", "lag": 0.4, "swing": 90, "shake": 1.2, "keys": [
+   {"t": 0, "pos": [-1.9, 0.5, -1.4], "look": [0, 0.6, 1.2], "fov": 44},
+   {"t": 4, "pos": [-1.7, 0.6, -1.0]}]},
+  {"name": "cuu-tren", "loop": true, "on": "downed", "turn": "face", "lag": 0.5, "swing": 90, "shake": 0.8, "keys": [
+   {"t": 0, "pos": [2.6, 3.2, -2.2], "look": [0, 0.5, 0.5], "fov": 44},
+   {"t": 4, "pos": [2.2, 2.9, -1.8]}]}
+ ]
+}

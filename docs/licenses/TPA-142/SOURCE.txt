@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ fences/fences.zip (SHA-256 ea14d6f451b4465226e338525848be8b471266069f3d2ecab70243f28908a2f2).
+Trang nguồn: https://sketchfab.com/3d-models/fences-8e4d9e0ad9224158a79a3ef0a76b3b31
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:39:16

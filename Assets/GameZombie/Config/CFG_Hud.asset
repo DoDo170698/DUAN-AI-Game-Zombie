@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951ff3740e52a9d45b278edf22bc80b5, type: 3}
+  m_Name: CFG_Hud
+  m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.HudConfigAsset
+  _values:
+    <hudSafeMargin>k__BackingField: 48
+    <hudMinFontSize>k__BackingField: 20
+    <damageArcRadius>k__BackingField: 140
+    <damageArcMax>k__BackingField: 4
+    <noticeMaxLines>k__BackingField: 4
+    <noticeSeconds>k__BackingField: 4
+    <hintSeconds>k__BackingField: 6
+    <healthWarnThreshold>k__BackingField: 60
+    <ammoWarnPercent>k__BackingField: 25

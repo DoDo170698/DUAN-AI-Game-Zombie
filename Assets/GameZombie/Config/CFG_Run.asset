@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db4875b7fff31b5d08057e2e9ad57562, type: 3}
+  m_Name: CFG_Run
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.RunConfigAsset
+  _values:
+    <enabled>k__BackingField: 1
+    _stages:
+    - <startMinute>k__BackingField: 4
+      <minuteRate>k__BackingField: 0.8
+      <maxAlive>k__BackingField: 100
+      <wayZombies>k__BackingField: 220
+      <ammoBoxes>k__BackingField: 5
+      <medkits>k__BackingField: 2
+      <specialBudget>k__BackingField: 6
+      <specialsAlive>k__BackingField: 1
+    - <startMinute>k__BackingField: 2
+      <minuteRate>k__BackingField: 0.8
+      <maxAlive>k__BackingField: 110
+      <wayZombies>k__BackingField: 200
+      <ammoBoxes>k__BackingField: 5
+      <medkits>k__BackingField: 3
+      <specialBudget>k__BackingField: 12
+      <specialsAlive>k__BackingField: 2
+    - <startMinute>k__BackingField: 3
+      <minuteRate>k__BackingField: 0.9
+      <maxAlive>k__BackingField: 120
+      <wayZombies>k__BackingField: 210
+      <ammoBoxes>k__BackingField: 6
+      <medkits>k__BackingField: 3
+      <specialBudget>k__BackingField: 18
+      <specialsAlive>k__BackingField: 3
+    - <startMinute>k__BackingField: 5
+      <minuteRate>k__BackingField: 0.8
+      <maxAlive>k__BackingField: 90
+      <wayZombies>k__BackingField: 70
+      <ammoBoxes>k__BackingField: 4
+      <medkits>k__BackingField: 2
+      <specialBudget>k__BackingField: 6
+      <specialsAlive>k__BackingField: 2
+    _holds:
+    - <seconds>k__BackingField: 60
+      <trickleRate>k__BackingField: 0.4
+      _waves:
+      - <at>k__BackingField: 5
+        <size>k__BackingField: 18
+      - <at>k__BackingField: 35
+        <size>k__BackingField: 34
+    - <seconds>k__BackingField: 75
+      <trickleRate>k__BackingField: 0.5
+      _waves:
+      - <at>k__BackingField: 5
+        <size>k__BackingField: 20
+      - <at>k__BackingField: 50
+        <size>k__BackingField: 36
+    - <seconds>k__BackingField: 90
+      <trickleRate>k__BackingField: 0.5
+      _waves:
+      - <at>k__BackingField: 5
+        <size>k__BackingField: 22
+      - <at>k__BackingField: 35
+        <size>k__BackingField: 28
+      - <at>k__BackingField: 65
+        <size>k__BackingField: 42
+    <breakerHoldSeconds>k__BackingField: 2
+    <doorHoldSeconds>k__BackingField: 2
+    <safeRoomMaxSeconds>k__BackingField: 90
+    <safeRoomBellSeconds>k__BackingField: 15
+    <safeHealth>k__BackingField: 60
+    <safeMedkits>k__BackingField: 1
+    <safeAmmoShare>k__BackingField: 0.85
+    <returnHealth>k__BackingField: 50
+    <returnAmmoShare>k__BackingField: 0.5
+    <routeVoteSeconds>k__BackingField: 20
+    <familiarAmmoBoxes>k__BackingField: 1
+    <crowdedHordeScale>k__BackingField: 1.15
+    <crowdedRerolls>k__BackingField: 1
+    <quietHordeScale>k__BackingField: 0.65
+    <quietNoiseScale>k__BackingField: 1.3
+    <quietGuards>k__BackingField: 2
+    <quietMedkits>k__BackingField: 2
+    <longWarningScale>k__BackingField: 1.5
+    _difficulties:
+    - <hordeScale>k__BackingField: 0.8
+      <chorusScale>k__BackingField: 0.98
+      <specialScale>k__BackingField: 0.6
+      <aliveScale>k__BackingField: 1
+      <warningScale>k__BackingField: 1.3
+      <safeAmmoShare>k__BackingField: 1
+    - <hordeScale>k__BackingField: 1
+      <chorusScale>k__BackingField: 1
+      <specialScale>k__BackingField: 1
+      <aliveScale>k__BackingField: 1
+      <warningScale>k__BackingField: 1
+      <safeAmmoShare>k__BackingField: 0
+    - <hordeScale>k__BackingField: 1.1
+      <chorusScale>k__BackingField: 1.2
+      <specialScale>k__BackingField: 1.4
+      <aliveScale>k__BackingField: 1.15
+      <warningScale>k__BackingField: 1
+      <safeAmmoShare>k__BackingField: 0.5
+    <rainChance>k__BackingField: 0.5
+    <jamChance>k__BackingField: 0.35
+    <jamAmmoBoxes>k__BackingField: 2
+    <morePairs>k__BackingField: 1
+    <rainNoiseScale>k__BackingField: 0.6
+    <rainFadeSeconds>k__BackingField: 6
+    <takeBodySeconds>k__BackingField: 15

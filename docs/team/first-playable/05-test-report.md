@@ -1,0 +1,281 @@
+# 05 — Báo cáo kiểm thử M1 "first playable"
+
+**Trạng thái (27/12/2026 06:55):** đã đo xong bản 5 trên exe (M1, roguelite, trùm Bầu Sô, Ông Gác, chuyến đi bốn chặng). Bản 5.1 (mưa, vũ khí mới, ba mức đêm, chuyến hôm nay) đang dựng, chưa đo trên exe.
+
+## 1. Kết luận
+
+**Bản 5: KHÔNG CHẶN.** Trận nhanh có trùm, chuyến bốn chặng, phòng hai máy và sáu máy đều chạy trọn. 0 exception, 0 lỗi trong log của game.
+
+**M1 chưa đóng:** 31 tiêu chí đạt, 2 hỏng mức thấp (AC-17, AC-20), 5 còn chờ. Năm tiêu chí chờ:
+- AC-25 và AC-29: đo lại khi máy rảnh.
+- AC-27 và AC-28: hai lượt chạy dài, làm trên bản 5.1.
+- AC-38: lần xem mắt cuối trên bản phát hành.
+
+Trên exe bản 5 có 1.157 mục kiểm: 1.076 đạt, 81 trượt. Các mục trượt gồm:
+
+| Số mục | Vì sao | Ảnh hưởng |
+|---|---|---|
+| 40 | Lỗi của bộ kiểm, đã sửa và có lượt khác chạy đạt. Còn 4 lần đếm con đi lang thang (AC-02) phải chạy lại ở 5.1 | Không phải lỗi game |
+| 32 | L-27: con đặc biệt đặt sẵn đứng trong tầm nhìn lúc vào trận (14 lần vào chặng và 2 trận nhanh, vài lần được chạy lặp) | Thấp, đã sửa trong mã 5.1 |
+| 3 | AC-20: một con đứng ép góc tường, cùng một chỗ được chạy lặp | Thấp, đã sửa trong mã 5.1 |
+| 3 | Ngoại lệ AC-13 và AC-14 trong trận trùm | Lead duyệt 27/12 |
+| 2 | AC-25: mỗi lần đúng 1 khung hình dài lúc máy bận | Đo lại khi máy rảnh |
+| 1 | Trùm đứng yên 5,9 giây một lần trong 12 trận | Thấp, theo dõi ở 5.1 |
+
+PlayMode bản 5 của lead: 46/50. QA đọc bốn ca trượt và thấy không ca nào chặn: `CoopFlow` quá 2 mili giây so với mốc 5 giây lúc máy bận; `CalledMarks` và `BossPanel` là lỗi bố cục HUD mức thấp ở 1280×720; ca AC-37 là lỗi của ca test. Ghế G sửa cả bốn trong 5.1.
+
+## 2. Cách kiểm
+
+- Công cụ: `tools/qa/qa.py` (cách dùng: `--help`) và `tools/qa/agent/*.cs`. Bản dựng được chép sang `.tmp/qa/<tên>`, thêm một DLL kiểm thử; các DLL của game giữ nguyên SHA-256.
+- Bàn phím và chuột ảo đi đúng đường của người chơi (Input System, UI Toolkit). QA không sửa mã game, `Assets/` hay cấu hình.
+- "Đạt" chỉ ghi khi có tệp kết quả của lượt chạy trên bản đó. Test của lead (bản 5: EditMode 1.040/1.040, PlayMode 46/50) là bằng chứng phụ, QA chỉ đọc kết quả.
+- Kết quả nằm trong `.tmp/qa/out/<bản>/`. Bảng ở mục 3 lập từ `python -I tools/qa/criteria.py <bản>`, đếm mọi mục kiểm theo từng tiêu chí.
+
+## 3. 38 tiêu chí nghiệm thu
+
+| Mã | Bản 2 | Bản 3–3c | Bản 4 | Bản 5 (lượt và số mục đạt; tệp ở `.tmp/qa/out/{b5,b5t,b5u}/<lượt>.json`) | Bằng chứng của bản 4 (tên là `.tmp/qa/out/<bản>/<lượt>.json`) |
+|---|---|---|---|---|---|
+| AC-01 | Đạt | Đạt | Đạt | Đạt: `suite` 7 | `b4/suite` 7 mục |
+| AC-02 | Đạt | Đạt | Đạt | Đạt: `player` 8, `suite` 28. Riêng 4 lần đếm con đi lang thang phải chạy lại ở 5.1 vì bộ kiểm chưa tính Ông Gác | `b4/suite` 32, `b4/player` 3 |
+| AC-03 | Đạt | Đạt | Đạt | Đạt: `player` 2, `suite` 28, `trip-r1` 1, `trip` 3 | `b4/suite` 28 mục phím và chuột, `b4/player` 1; `b4r/walk-*`: 2 lượt đi hết màn bằng phím và chuột ảo |
+| AC-04 | Đạt | Đạt | Đạt | Đạt: `suite` 3 | `b4/suite` 3, `b4t/again-1` 3 |
+| AC-05 | Đạt | Đạt | Đạt | Đạt: `ArchitectureTests` 10/10 (EditMode của lead 1.040/1.040) | `ArchitectureTests` 10/10 trong lượt EditMode của lead (715/716; mục trượt là độ hiếm của thẻ, không thuộc M1) |
+| AC-06 | Đạt | Đạt | Đạt | Đạt: `suite` 2 | `b4/suite` 2 mục; test AC06 |
+| AC-07 | Đạt | Đạt | Đạt | Đạt: `suite` 1 | `b4/suite`, `b4t/again-1` |
+| AC-08 | Đạt | Đạt | Đạt | Đạt: `suite` 1 | `b4/suite`, `b4t/again-1` |
+| AC-09 | Đạt | Đạt | Đạt | Đạt: `suite` 6 | `b4/suite` 6, `b4t/again-1` 5 |
+| AC-10 | Đạt | Đạt | Đạt | Đạt: `suite` 1 | `b4/suite`: 20/20 lần |
+| AC-11 | Đạt | Đạt | Đạt | Đạt: `suite` 1 | `b4/suite`, `b4t/again-1` |
+| AC-12 | Đạt | Đạt | Đạt | Đạt: `suite` 2 | `b4/suite` 2, `b4t/again-1` 2 |
+| AC-13 | Đạt | Đạt | Đạt | Đạt, trừ ngoại lệ trong trận trùm (lead duyệt 27/12): `bots-boss` 11 (trượt 1), `cards` 2, `suite` 2, `walk-rifle-1` 1, `bots-again` 3; 40 chặng trong `trips`: 1 lần trúng là ma-nơ-canh đang đóng băng, không tính | 229 trận bot và người giả lập, 0 lỗi; `b4/suite` trượt 1 mục vì bộ kiểm, lặp lại ở `b4t/again-1`: đạt |
+| AC-14 | Chờ | Đạt | Đạt | Đạt, trừ ngoại lệ trong trận trùm (lead duyệt 27/12): `bots-boss` 11 (trượt 1), `walk-rifle-1` 0 (trượt 1), `bots-again` 3 | 229/229 trận, gồm 2 lượt người chơi đi hết màn (`b4r/walk-*`) |
+| AC-15 | Đạt | Đạt | Đạt | Đạt: `player` 4, `suite` 6 | `b4/suite` 6, `b4/player` 2, `b4t/again-1` 6 |
+| AC-16 | Đạt | Đạt | Đạt | Đạt: `suite` 4 | `b4/suite` 4, `b4t/again-1` 4 |
+| AC-17 | Đạt | Đạt | **Hỏng hiếm** | **Hỏng, mức thấp** (L-27): con đặc biệt đặt sẵn lúc vào trận đứng trong tầm nhìn hoặc gần hơn 18 m, ở 14 lần vào chặng của 10 chuyến và 2/12 trận nhanh. Sinh ra trong trận: 0 lỗi (1 lần tia nhìn trúng nhưng 0 % thân lộ ra). `bots-boss` 10 (trượt 2), `suite` 1, `walk-rifle-1` 1, `bots-again` 3 | 229 lượt đạt, 1 trượt: `b4s/careful-r6` seed 9, giây 352, thấy 21,9 % thân một con ở 43 m (L-18) |
+| AC-18 | Đạt | Đạt | Đạt | Đạt: `bots-boss` 12, `walk-rifle-1` 1, `bots-again` 3 | 229/229 |
+| AC-19 | Đạt | Đạt | Đạt | Đạt: `bots-boss` 12, `walk-rifle-1` 1, `bots-again` 3 | 229/229 |
+| AC-20 | Đạt | Đạt | **Hỏng hiếm** | **Hỏng hiếm, mức thấp** (L-19): 2 trong 10 chuyến, 10,9 s và 12,6 s. Trận nhanh không gặp: `bots-boss` 12, `walk-rifle-1` 1, `bots-again` 3 | 225 lượt đạt, 4 trượt: đứng yên 10,2–12,1 s ở góc tường (L-19) |
+| AC-21 | Đạt | Đạt | Đạt | Đạt: `suite` 2 | `b4/suite` 2, `b4t/again-1` 2 |
+| AC-22 | Đạt | Đạt | Đạt | Đạt: `suite` 4 | `b4/suite` 4, giờ giữ 150–240 s. Từ bản 5 trận nhanh có trùm: trùm chết thay cho đồng hồ, luật cũ chỉ còn khi tắt trùm |
+| AC-23 | Đạt | Đạt | Đạt | Đạt: `suite` 4 | `b4/suite` 4 |
+| AC-24 | Đạt | Đạt | Đạt | Đạt: `suite` 4 | `b4/suite` 4 |
+| AC-25 | Đạt | Chờ đo lại | Chờ đo lại | Chờ đo lại khi máy rảnh: `player` 2, `rogue-ui` 6, `suite` 80, `trip-r1` 11, `trip` 8 (trượt 2). Hai mục trượt (315 và 326 ms, mốc 200) đều nằm trong đúng 1 khung hình lúc máy bận | 85 mục đạt, 2 trượt: 246 ms và 452 ms, đều trong đúng 1 khung hình, lúc CPU 100 % (`b4/suite`) |
+| AC-26 | Đạt | Đạt | Đạt | Đạt: `suite` 16, `boss` 2 | `b4/suite` 16 mục |
+| AC-27 | Đạt | Đạt | Chưa chạy lại | Chờ: lượt 3 × 300 s chạy trên 5.1 (lead 04:28) | Lần cuối: `b3/soak-1..3`, 3 seed × 300 s, 0 exception. Hàng đợi bản 5 có mục này |
+| AC-28 | Chờ | Đạt, có ghi chú | Chưa chạy lại | Chờ: lượt 30 phút chạy trên 5.1. 9 trận liền không rò: `suite` 2 | 9 trận liền không rò (`b4/suite` 2 mục). Lượt 30 phút gần nhất: `b3/memory-1`, heap +6,4 % từ phút 5 tới phút 30, +1,9 % nếu tính từ sau trận đầu; bộ nhớ tiến trình 1,80 → 2,10 GB ở trận thứ hai rồi đứng yên |
+| AC-29 | Chờ | Chờ | Chờ | Chờ: `horde-close` 152–156 fps, 1 % thấp 79–82; `market-wide` 121–130, 1 % thấp 59–65; mỗi góc 3 lượt hợp lệ. `holdout` 173–177 fps, 1 % thấp 88–97 nhưng **chưa đạt theo luật đo**: trung bình 35,3 xác, luật đòi 38, tải nhẹ hơn quy định 7 %. Lead đo, QA đọc `.tmp/perf/b5/ac29.json`; đo lại ở 5.1 | Đo khi máy rảnh: `qa.py quiet` |
+| AC-30 | Đạt | Đạt | Đạt | Đạt: log dựng 0 `error CS`, exe mở và chơi được khi Editor đóng | Log dựng bản 4: 0 `error CS`; exe chạy không cần Editor |
+| AC-31 | Đạt | Đạt | Đạt | Đạt: `suite` 10, `trip-r1` 4, `trip` 15 | `b4/suite` 10 mục, `b4r/walk-*` |
+| AC-32 | Đạt | Đạt | Đạt | Đạt: `bots-boss` 12, `suite` 7, `walk-rifle-1` 1, `bots-again` 3 | 236 mục đạt, gồm 229 trận |
+| AC-33 | Đạt | Đạt | Đạt | Đạt: `suite` 4 | `b4/suite` 4, `b4t/again-1` 3 |
+| AC-34 | Đạt | Đạt | Đạt | Đạt: `suite` 2 | `b4/suite` 2, `b4t/again-1` 1 |
+| AC-35 | Đạt | Đạt | Đạt | Đạt: `suite` 20 | `b4/suite` 20 mục ở 4 cỡ màn hình |
+| AC-36 | Đạt | Đạt | Đạt | Đạt: `check-ledger.py` 187 asset, 316 dòng tự làm, 0 lỗi; `qa.py assets` đạt; kho git chưa có remote | `tools/check-ledger.py`, `qa.py assets`; kho git chưa có remote |
+| AC-37 | Đạt | Đạt | Đạt | Đạt trên exe: `suite` 10. Ca PlayMode trượt 0,12 micromet vì ca test bước trước khi vật cản cắt NavMesh, ghế G sửa ca test | `b4/suite` 10/10 |
+| AC-38 | Chờ | Chờ | Chờ | Chờ lần xem mắt cuối trên bản phát hành: `suite` 2 | Không khối hộp, không vật liệu lỗi (`b4/suite` 2 mục, `b4r/walk-*`). Còn lần xem mắt cuối trên bản phát hành |
+
+Đếm: bản 2 đạt 34, chờ 4. Bản 3–3c đạt 35, chờ 3 (AC-25, AC-29, AC-38). Bản 4 đạt 31, hỏng hiếm 2 (AC-17, AC-20), chờ hoặc chưa chạy lại 5 (AC-25, AC-27, AC-28, AC-29, AC-38). Tổng mục kiểm của bản 4: 2.152 đạt, 15 trượt; 8 trong 15 là lỗi của bộ kiểm, đã sửa và chạy lại thì đạt.
+
+**Bản 5 đạt 31, hỏng mức thấp 2 (AC-17, AC-20), chờ 5 (AC-25, AC-27, AC-28, AC-29, AC-38).**
+
+## 4. Lỗi
+
+| Mã | Mức | Triệu chứng | Nhóm bản 3 | Bản 4 | Bản 5 |
+|---|---|---|---|---|---|
+| L-11 | **Cao** | Đứng ở một số chỗ (mép sạp, kệ, thùng xe) thì cả bầy đứng nhìn mà không đánh. Bản 3b: 33/126 chỗ, bản 3c: 28/126 (`b3c/repaired`) | Còn | Hết: 0 chỗ an toàn ở ba bộ vật cản, seed 1, 3, 5 (`b4/safe-*`) | Hết: 0 chỗ an toàn (`b5/safe-1`) |
+| L-12 | Vừa | Phím E cạnh công tắc đôi khi thành băng bó cho bot, mất túi: 4/120 lần | Hết ở 3c: 120/120 đúng | Chưa chạy lại | Chưa chạy lại, có trong hàng đợi 5.1 |
+| L-13 | Vừa | Tường và đồng đội cháy trắng khi soi đèn pin gần | Hết ở 3b: 234 hướng nhìn, xấu nhất 3,4 % ảnh | Còn nhẹ: 4,7 % ảnh khi soi tường ở khoảng 1 m | Còn nhẹ: 5,4 % ảnh ≥ 240 ở góc xấu nhất (`stage-P04_P02-way-04.png`) |
+| L-14 | Vừa | Khung hình dài trong phút đầu: tới 3.592 ms ở giây 21 (`b3w/again`), lúc ổ đĩa đang bận | Chưa tách được khỏi ổ đĩa | Chưa tách được, đo khi máy rảnh | Chưa tách được, đo khi máy rảnh |
+| L-15 | Thấp | Thanh độ sáng gần như không đổi hình | Hết ở 3c | Hết: 0,173 → 0,382 khi kéo từ 0 tới 100 (`b4/safe-1`) | Hết (`b5/safe-1`) |
+| L-16 | Thấp | Tiếng tiếp đất −40 dB, chìm dưới tiếng nền −37 dB (`b3c/feel`) | Còn | Chưa đo lại | Chưa đo lại, có trong hàng đợi 5.1 |
+| L-17 | Thấp | Chữ trong ô tên ở màn "Chơi cùng bạn" không thấy khi ô đang được chọn | Còn | Còn | Chưa chạy lại, có trong hàng đợi 5.1 |
+| L-18 | Thấp | AC-17: một con sinh ra ở 43 m với 21,9 % thân trong tầm nhìn; 1 trong khoảng 17.000 lần sinh. Trên năm cảnh chặng dày hơn: 43 trong 88.953 lần lộ quá 5 % thân, nhiều nhất 42 %, đều là bot nhìn (ghế T đo ngoài Unity, QA chưa đo lại) | – | Có, để 5.1 | Không thấy lại: 0 lần trong 40 chặng và 13 trận nhanh |
+| L-19 | Thấp | AC-20: con đang đuổi đứng ép vào tường 10–12 s ở vài góc. Nguyên nhân: coi như đã qua đỉnh góc khi còn cách 0,45 m. Bản vá đã thử: lâu nhất 14,4 → 5,2 s trên 40 chuyến | – | Có (4/229 trận), để 5.1 | Có: 2 trong 10 chuyến, 10,9 s tại (17,54; 107,74) ở `Stage_P02_P01` và 12,6 s tại (−20,86; 55,94) ở `Stage_P03`. Nhánh `corner` của ghế T đã sửa góc thứ nhất |
+| L-20 | Vừa | Tay cháy sáng ở bến xe và cạnh bộ đàm: 22–23 % điểm ảnh của tay ≥ 225 (mốc 3 %); cột dù cạnh bộ đàm cũng cháy (`b4v/aimed`) | N3 | Có, giao d1 | Hết: 0,0 % điểm ảnh của tay ≥ 225 ở mọi ảnh, sáng trung bình cao nhất 148 (`b5/arms.txt`). Cột dù cạnh bộ đàm vẫn cháy |
+| L-21 | **Cao** | Tệp `CFG_Boss.asset` giữ số bầy cũ 16/20/24 trong khi mã mới dùng 36/45/54: trùm chỉ gọi 4–16 con. Bắt được trước khi dựng exe | – | – | Hết: exe đọc đúng số mới (`b5/config` 2/2) |
+| L-22 | Vừa | Trong trận trùm, bot lấy túi cứu thương cạnh người chơi đang thiếu máu và không có túi (vỡ AC-13) | – | – | Hết ngoài trận trùm; trong trận trùm là ngoại lệ lead duyệt |
+| L-23 | Vừa | Khi cửa phòng an toàn đóng, zombie đứng ở ngưỡng cửa biến mất trước mắt đội ở 4–7 m: 25 lần trong 60 chuyến (ghế C đếm ngoài Unity). `StageFlow.ClearHorde` xóa cả bầy đúng tick cửa bắt đầu đóng | – | – | Có, thấy trên exe (`b5t/trip/trip-doorstep-0.png`, `-1.png`). Đã sửa trong mã 5.1: con đứng ở cửa ngã chết |
+| L-24 | Thấp | Cửa cuốn phòng an toàn mở và đóng trong đúng một khung hình: `GateSystem.Set` đặt tiến độ thẳng thành 1 hoặc 0 (đọc mã) | – | – | Có, thấy trên exe, cùng cặp ảnh. Đã sửa trong mã 5.1: cửa trượt 0,5 s |
+| L-25 | Vừa | Trùm khựng thì loa hở trên lưng là chỗ bắn, nhưng HUD không chỉ ra loa nào: người mới bắn nhầm chỗ | – | – | Có. Đã sửa trong mã 5.1: khung quanh loa hở |
+| L-26 | Vừa | Phòng an toàn không nói phải bấm Tab để chọn thẻ và bầu thẻ; chơi một mình thì chờ mãi | – | – | Có. Đã sửa trong mã 5.1: bảng tự mở, mục tiêu nêu tên phím, 45 s không bầu thì tự chốt |
+| L-27 | Thấp | Con đặc biệt đặt sẵn từ nhịp đầu đứng trong tầm nhìn hoặc gần hơn 18 m (vỡ AC-17) | – | – | Có: 14 lần vào chặng trong 10 chuyến, 2/12 trận nhanh. Đã sửa trong mã 5.1; ghế G đo 40 seed: 0 con gần hơn 18 m |
+| L-01, L-02 | Vừa | Thước ngắm súng trường che mục tiêu; shotgun khi ngắm có găng tay méo | Hết | Không thấy lại | – |
+| L-03 | Thấp | Bước chân của mình quá nhỏ | Hết: −33 dB, nền −37 dB | – | – |
+| L-04 | Thấp | Bot không chờ đủ máu trước khi gọi cứu hộ | Hết: 10/10 seed | Chưa chạy lại | Chưa chạy lại |
+| L-05 – L-10 | Thấp | Biển cổng 2, đèn công tắc, góc tối W02, chữ dính ở 1280×720, VSync và DLL thừa, công tắc đèn pin | Hết | Không thấy lại | – |
+
+Ghi chú nhỏ:
+- N1: khi người chơi đứng yên cả trận, 2 lần sinh để lộ 6–9 % dáng zombie ở 28,5 m (`b3/extra`). Phép thử năm tia của thiết kế vẫn đạt.
+- N2: cột ô cạnh bộ đàm cháy sáng nhẹ; khói xanh dày trong vùng cứu hộ.
+- N3: tay và súng bạc trắng trong đúng khung hình bắn ở sân bến xe (`b3c/walk-rifle-1/5-holdout.png`).
+- N4: đáy vỏ đạn bay là đĩa vàng phẳng; màn tải chưa có tranh.
+- N5: 63 góc nhìn có trung bình 9,7 % ảnh gần đen, nhiều nhất 54 % (W08 nhìn về tây). Xem ảnh thì vẫn đọc được đường đi.
+- N6 (bản 5, chữ): dòng nhắc "Giữ [E] Chưa đóng được, còn người ở ngoài" không nên có chữ "Giữ"; nhãn cầu dao bị cần gạt che; dòng "nghỉ lần chót" trên bản đồ chạm hình đầu lâu; biển "PHỞ BÒ TÁI" che dấu của "TẠP HÓA CÔ MẬN" ở `Stage_P04_P02`; ban công và chậu cây che biển "BẾN XE BẾN SƯƠNG".
+- N7 (bản 5, cảnh): hộp cầu dao nằm đè lên cửa chớp (`Stage_P02_P01`) và lên cửa ra vào (`Stage_P01_P02`); thùng xốp gần như trắng; vào chặng thì người chơi quay mặt vào tường.
+
+Hai điều cần nói thẳng về phép đo của QA:
+- Lượt quét chỗ đứng đầu tiên bỏ sót những chỗ đã biết. Bộ quét được viết lại rồi mới dùng số.
+- QA từng hạ ngưỡng của mục thanh độ sáng từ 1,2 xuống 1,1 và vì thế che mất L-15. Ngưỡng đã trả lại và siết thêm.
+
+## 5. Cân bằng so với CB (04 mục 11.2)
+
+Đây là việc chỉnh số, không phải lỗi. Số in đậm nằm ngoài mục tiêu. Mỗi cột đo trận 6 bot cùng một cách.
+
+| Mã | Mục tiêu | Bản 2, 30 seed | Bản 3c, 30 seed | Bản 4, 30 seed (giờ giữ 240 s / 210 s) |
+|---|---|---|---|---|
+| CB-02 Tỉ lệ thắng của bot | 40–60 % (lead chốt) | 47 % | 47 % (14/30) | 50 % / 53 % |
+| CB-03 Trận thắng dài | 480–720 s | **362 s** | 510 s | 511 / 504 s |
+| CB-05 Hạ mỗi phút, đi đường / cầm cự | 25–45 / 70–100 | 36 / 98 | 29 / 94 | 33 / **109** và **111** |
+| CB-06 Tổng hạ khi thắng | 330–460 | **473** | **494** (lead đã ghi nhận) | **570** / **567** (lead chấp nhận: roguelite thêm bầy) |
+| CB-08 Số lần gục khi thắng | 3–8 | 8 | 8 | 6 / 6 |
+| CB-09 Cứu được / số lần gục | 65–85 % | 66 % | **59 %** (trận thắng 86 %) | **63 %** / 65 % (trận thắng 90 / 92 %) |
+| CB-10 Đạn dự trữ lúc gọi bộ đàm | 30–60 % | **62 %** | **62 %** | 46 % |
+| CB-11 Chu kỳ trước cứu hộ | 2–4 | **1,0** | 2,0 | 2,0 |
+| CB-12 Bầy bị hoãn quá 10 s | < 15 % | 0 % | 0 % | 0 % |
+| CB-16 Đưa bot về | ≤ 2 mỗi trận | 0 | 0 | 0 |
+
+- Mọi trận thua đều xảy ra trong lúc cầm cự, khi cả đội gần hết đạn súng chính.
+- CB-04, người chơi đứng yên (`b3/extra`): bot trụ 6,5–10,6 phút, trung bình 9,3; mục tiêu 5–9 phút.
+- **Người chơi vội thua hết.** Mọi lượt kịch bản chạy thẳng tới bộ đàm mà đi trọn trận đều thua (3b seed 1, 2; 3c seed 1, 2, 4, 6). Gọi bộ đàm ở giây 113–118 thì phải cầm cự đủ 240 s, và cả đội không nhặt thùng đạn nào.
+
+## 6. Phần roguelite (ngoài 38 tiêu chí M1)
+
+### 6.1 Bản 4, trên exe: lát 1
+
+| Mã | Nội dung | Kết quả |
+|---|---|---|
+| RT-01 | Tắt roguelite thì giống hệt bản trước | Đạt: 10/10 trận trùng băm (`b4s/off`) |
+| RT-02 | Cùng seed chạy hai lần | Đạt: 6/6 (`b4s/twice`) |
+| RT-03 | Chia thẻ: không trùng, đúng độ hiếm | Đạt: 8/8 mục |
+| RT-04 | 10 thẻ: luật, giá, trần | Đạt: 75/75 mục |
+| RT-05 | Phiếu cả đội, tủ đồ | Đạt: 49 mục; 1 mục trượt là lỗi của bộ kiểm, lặp lại thì đạt |
+| RT-06 | Nón Bảo Hiểm, Kẹo Kéo, Ma-nơ-canh | Đạt: 26/26 mục |
+| RT-07, CR-08 | Bot khắc chế ba con | Đạt: 95–100 %; trung vị 6,2 s từ lúc vào tầm tới lúc chết |
+| RT-08 | Còi gọi | Đạt: 6/6 mục |
+| RT-10 | Ba bộ vật cản, vật phẩm, tủ | Đạt: 11/11 sau khi sửa bộ kiểm; chỗ hẹp nhất 1,65 m |
+| RT-11 | Bot thắng 45–60 %, trận 480–600 s | Đạt: 50 %, 511 s (giữ 240 s); 53 %, 504 s (giữ 210 s) |
+| Giao diện thẻ | Bảng thẻ, tủ, phiếu bằng phím và chuột | Đạt: 37/37 mục (`b4s/rogue-ui`) |
+| RT-09, PF-01, PF-02 | Mạng, ngân sách mô phỏng và hình | RT-09: test của lead. PF: chờ máy rảnh |
+
+- Con đặc biệt gần như không gây sát thương cho đội bot: điểm yếu thật của thiết kế, không phải lỗi (lead ghi nhận).
+
+### 6.2 Bản 5, chạy ngoài Unity: luật, trùm, chuyến đi
+
+Mô phỏng bằng mã thật của game trên hình học và sàn đi được đọc từ scene, không có hình, tiếng và khung hình thật. Kết quả trên exe ở mục 6.3.
+
+Bộ luật đầy đủ: 225/225 mục đạt trên hình học của scene thật (mã `run` 02:25, tệp `.tmp/qa/out/bench/rules-0236.txt`).
+
+| Mã | Phải đạt | Đo được |
+|---|---|---|
+| BT-01 | Tắt khóa thì trùng băm bản trước | Ghế T đo 20/20; QA chỉ đọc kết quả |
+| BT-02 | Cùng seed cùng trận, khác seed khác lịch gọi bầy | Đạt: hai lượt trùng tới bước cuối, ba seed ba trận khác nhau |
+| BT-03 | Hạ trùm 45–65 %; trung vị 150–240 s; không trận nào quá 420 s; mỗi loa 1–3 lần khựng | Đạt, trận nhanh: 57 % trên 500 seed (gộp số của ghế T và QA); 174 s, dài nhất 242 s; 100 % |
+| BT-04 | Khựng đầu ≤ 45 s ở ≥ 90 % trận; người dụ gục có người thay ≤ 5 s | Đạt: 100 %, trung vị 7 s; thay sau 0,3 s |
+| BT-05 | Trong vòng điện không trúng sóng; 10.000 lần hất không ai lọt sàn | Đạt: 0 lần trúng; 10.002 lần, 0 lỗi |
+| BT-06 | Người chơi bỏ máy sau khi gọi, 5 bot vẫn hạ trùm ≥ 35 % | Đạt: 52/100 |
+| GT-01 | Còi Ông Gác không xong ≥ 70 %; đẩy ngắt 100 %; không gọi lại trong 25 s | Đạt: 91 % (đội bot), 79 % (người cẩn thận); 20/20; 25,0 s |
+| GT-02 | Dấu có hô: bot đổi mục tiêu ≤ 0,5 s, không bỏ người đang cứu | Đạt |
+| GT-03 | C02–C06: luật, giá, trần; mỗi thẻ lệch tỉ lệ thắng ≤ 15 điểm | Đạt: 23/23 luật; lệch nhiều nhất 7 điểm trên 100 seed |
+| CT-01, CT-02 | Ghép chặng, bìa đường, mang đồ qua chặng, người chết trở lại | Đạt 39/39 luật. Trên exe: mục 6.3 |
+| CT-03 | Cả chuyến 20–40 % (lead: 30–38 %), 1.260–1.620 s, ≤ 2 lần đưa về mỗi chặng, không kẹt cửa | Đạt: 146/400 = 36,5 % (sai số 32–41; seed 1–200 của ghế T, 301–500 của QA, QA tự đọc cả hai tệp); lượt thắng 1.544 s; nhiều nhất 1 lần; 0 cửa kẹt. Trùm trong chuyến 147/381 = 38,6 %, trung vị 171 s, dài nhất 275 s. Số chốt của trùm: bầy 36/45/54, cuối chuyến ×1,11 |
+| NT-01, HT-01 | Gói mạng; ngân sách hình, nhận ra trùm ở 25 m | Xem mục 6.3 |
+
+Trận nhanh có trùm theo kiểu người chơi: cẩn thận 45 % (300 seed của ghế T; QA 42/100); vội 63 %, bỏ máy sau khi gọi 51 %, đứng yên từ đầu 0 % (100 seed mỗi kiểu). Số "cẩn thận" và "vội" trong bản nháp trước 03:15 bị bỏ: người giả lập của QA không nhìn thấy trùm, đã sửa và đo lại.
+- **Chuyến đi dồn hết sức ép vào trùm.** 238 trong 254 chuyến thua là ở chặng trùm; 384 trong 400 đội tới được chặng đó. Việc cho 5.1.
+- **Chạy thẳng một mạch thì xong chuyến trong 12 phút mà không mất gì.** Người giả lập dẫn 5 bot, 100 seed mỗi kiểu:
+
+  | Ai dẫn đội | Thắng cả chuyến | Rơi ở chặng 1 / 2 / 3 / trùm | Lượt thắng dài |
+  |---|---|---|---|
+  | 6 bot (400 seed) | 36,5 % (32–41) | 1 / 4 / 11 / 238 | 1.544 s |
+  | người cẩn thận | 23 % (16–32) | 3 / 2 / 12 / 60 | 1.575 s |
+  | người ngắm kém | 20 % (13–29) | 7 / 2 / 14 / 57 | 1.611 s |
+  | người vội | 29 % (21–39) | 0 / 0 / 0 / 71 | **714 s** |
+
+  Lời hứa 20–30 phút một lượt chỉ đúng với người đi chậm. Ghế T sửa ở 5.1.
+- AC-20 trong chuyến đi: 6 trong 400 chuyến có một con đứng ép góc tường 10–15 s (L-19).
+- AC-17 (L-18) tái hiện được ngoài Unity: con zombie lộ một dải dọc 12–24 cm bên phải trục thân qua đầu tường `Wall Z104 27.8`; năm điểm dò của `VisibilityCheck` nằm ở 0 và ±30 cm nên lọt khe. Đề nghị thêm hai điểm ±15 cm, ghế T làm ở 5.1.
+- **Người vội lợi hơn người cẩn thận.** Cùng một kiểu người, tới bộ đàm lúc 92 s thắng 63/100, tới lúc 288 s thắng 45/100. Hai tủ thẻ trên đường không giúp thắng (42/100 có mở, 98/200 không mở). Trùm không mạnh lên theo phút và cuộc gọi nạp đạn cho mọi người tới 70 %, nên đi đường không có lãi. Bản 4 thì ngược lại (17–47 %). Việc cho 5.1.
+- **Lệch so với AC-13, lead duyệt 27/12 (03:00):** trong trận trùm, thùng đạn cạnh người chơi đang thiếu chỉ được giữ 6 giây, rồi bot cần đạn được lấy (người chơi đang nhìn nó thì vẫn giữ). Thiết kế M1 ghi nhường không giới hạn thời gian. Túi cứu thương giữ luật cũ. Đã đo cả hai: 6,15 s và không ai lấy trong 25 s.
+- Đứng yên từ đầu trận thì đội không bao giờ tới bộ đàm, vì người thật còn sống thì bot không mở cổng (AC-32). Lead giao C cho 5.1: 20 giây không thao tác thì bot tạm cầm nhân vật.
+
+### 6.3 Bản 5, trên exe: trùm, Ông Gác, chuyến đi, mạng
+
+Tên lượt là tệp trong `.tmp/qa/out/<bản>/`.
+
+| Mã | Kết quả trên exe | Bằng chứng |
+|---|---|---|
+| BT-02 | Đạt: 3/3 trận trùng nhau tới bước cuối | `b5/bots-boss` so với `b5t/bots-again` |
+| BT-03 | Khớp với số ngoài Unity: bot thắng 8/12 trận nhanh, trận thắng 508 s. Mẫu nhỏ, kết luận vẫn dựa vào 500 seed ở mục 6.2 | `b5/bots-boss` |
+| BT-04, BT-05 và luật trùm | Đạt: 46/47 mục; mục trượt là một lần trùm đứng yên 5,9 s tại (6,52; 31,37) | `b5/cards`, `b5t/boss` 37/38 (mục trượt là lỗi bộ kiểm) |
+| BT-06 | Chưa kiểm trên exe; ngoài Unity đạt 52/100 | – |
+| GT-01, GT-02, GT-03 | Đạt: 52/52 mục | `b5/cards` |
+| CT-01, CT-02 | Đạt: ghép cửa 27 cách mỗi chặng, mang đồ qua chặng, lưu rồi tắt game rồi chơi tiếp | `b5t/stages` 52/54 (2 mục trượt là lỗi bộ kiểm), `b5/trip-r1` 68/69, `b5/trip-r1-again` 8/8 |
+| CT-03 | Đạt: thắng 4/10 chuyến, lượt thắng 1.533 s, 0 lần đưa bot về, không kẹt cửa; trùm chết sau 167 s | `b5t/trips` |
+| NT-01 | Đạt với hai máy (19 mục) và sáu máy: khách nhận 8,4 KB/s, giây nặng nhất 12,6; gói dài nhất 1.194 trên 1.200 byte; 0 gói bị bỏ; vị trí lệch trung bình 0,2 cm | `b5t/trip2`, `b5/net6` |
+| HT-01 | Đạt theo ảnh: nhận ra trùm ở 25 m; bốn trạng thái vòng đèn phân biệt được khi ảnh xám. Ông Gác ở 25 m và ngân sách hình: chưa kiểm | `b5t/boss/boss-25m.png`, `circle-*.png` |
+| Lời thoại | Đạt: 6/6 mục | `b5/barks` |
+| Quay phim | Đạt: 1.200 ảnh cho đúng 20,00 s | `b5/film` |
+| Giao diện thẻ và chuyến đi | Đạt: 67/67 mục và các lượt `trip` | `b5/rogue-ui`, `b5t/trip` |
+
+- **Gói 1.194 byte là do thiết kế.** Phần không tách được đi trước, zombie lấp phần còn lại tới trần 1.200, con nào chưa vừa thì đi ở gói sau. Kiểm ngoài Unity trên mã 5.1: 45/45 đạt; thế giới đầy nhất có phần không tách được là 616 byte (`.tmp/qa/out/bench/packets-0645.txt`).
+- **Vì sao `holdout` thiếu xác khi đo AC-29:** xác tan sau 7 s, bot hạ 5,3 con mỗi giây nên không bao giờ quá 37 xác. Mã 5.1 giữ xác trong lúc đo, như 03 mục 5 yêu cầu. Ngoài Unity: đủ 40 xác từ giây 11–15.
+
+## 7. Chưa kiểm được hoặc chỉ kiểm không có hình
+
+- Các lượt `bots` và `trips` (tỉ lệ thắng, AC-14, AC-17 đến AC-20) chạy không cửa sổ, mô phỏng nhanh hơn thật.
+- Số ở mục 6.2 và phép kiểm gói mạng đầy nhất chỉ chạy ngoài Unity: mã thật của game, không có hình và tiếng.
+- Hai máy và sáu máy ở đây là nhiều tiến trình trên cùng một máy tính. Chưa thử qua mạng thật.
+- Số khung hình và thời gian tải QA đo lúc máy bận chỉ để tham khảo, không dùng cho AC-25 và AC-29.
+- CB-01 và CB-07 cần người chơi thật, QA không đo được.
+- Cảm giác tay, mức thú vị và âm thanh qua loa thật chưa có người thử; QA chỉ đo bằng số và ảnh.
+
+## 8. Bản 5.3 trên exe (27/12/2026, exe dựng xong 16:15)
+
+**Trạng thái: dừng lúc 17:29 theo lệnh lead, để máy dựng 0.5.5.** Đã chạy 115 phép: 114 đạt, 1 trượt do bộ kiểm; không thấy lỗi chặn. Ca nhanh, không đo tốc độ khung hình. Năm phần chưa chạy trên 5.3 chuyển sang 0.5.5 (mục 9).
+
+5.3 thêm so với 5.1: nói chuyện theo khoảng cách, giao diện và phụ đề tiếng Anh, đổi 20 phím, tay cầm, sửa hình năm chặng. Bản 5.2 không có exe riêng.
+
+| Phần | Đạt / trượt | Ghi chú | Tệp trong `.tmp/qa/out/` |
+|---|---|---|---|
+| Cấu hình trong exe | 3 / 0 | 1.512 số, chỉ `Roguelite.foundGuns` khác mã, đúng ý định | `b53/config.json`, `.tmp/lead-check/config53.txt` |
+| Đổi phím và mở lại game | 43 / 0 | 20 phím, phím trùng thì đổi chỗ, phím cấm bị từ chối, về mặc định | `b53/rebind.json`, `rebind-again.json` |
+| Hai thứ tiếng trên mọi màn hình | 45 / 1 | Mục trượt do bộ kiểm: coi dòng giấy phép tiếng Anh ở Ghi công là chữ sai | `b53/tongue.json` |
+| Ngôn ngữ ở lần mở đầu, 6 kiểu tệp cài đặt | 12 / 0 | Máy mới, từ 5.1, tiếng Anh, tệp lạ, tệp hỏng, tham số dòng lệnh | `b53/start-*.json` |
+| Lần chơi đầu, mở lại, tệp cài đặt hỏng, tệp của bản 4 | 11 / 0 | Chơi một mình không mở cổng mạng nào (593 lần nhìn) | `b53/player*.json` |
+| Một chuyến: đêm, thẻ, chặng, lưu, tắt, chơi tiếp | chưa chạy | Chuyển sang 0.5.5 | `b53/trip.json` |
+| Hai máy nói với nhau; máy bản 5.1 bị từ chối | chưa chạy | Chuyển sang 0.5.5 | `b53/voice.txt` |
+| Gói tin lạ từ khách đã sửa game | chưa chạy | Chuyển sang 0.5.5 | `b53/mean2.txt` |
+| Sáu bot đi hết chuyến | chưa chạy | Chuyển sang 0.5.5 | `b53t/trips.json` |
+| Nâng cấp từ 5 và 5.1 | chưa chạy | Chuyển sang 0.5.5 | `b53/upgrade.txt` |
+
+Lỗi thấy ở 5.3:
+
+| Mã | Mức | Triệu chứng | Ở 5.5 |
+|---|---|---|---|
+| L-41 | Thấp | Bảng Chuyến Hôm Nay viết dính "27/12(hôm nay)" | Đã sửa trong mã |
+| L-42 | Thấp | Cài đặt: hàng có mô tả từ hai dòng trở lên thì chữ chạm đường kẻ (Trợ ngắm; Voices, Team chatter) | Đã sửa trong mã |
+| L-43 | Thấp | Ghi công bản tiếng Anh còn một câu tiếng Việt "Giọng nói trong game do máy tạo" | Đã sửa trong mã |
+| L-44 | Thấp | Tay zombie sát đầu nòng cháy trắng khi bắn (`b53/best/best-4-boss-12m-1.png`) | Đã sửa trong shader, chờ so ảnh trên exe |
+
+## 9. Bản 0.5.5 (bản cuối, 27/12/2026)
+
+**Trạng thái: chờ exe.** Phần dưới đây đã chạy ngoài Unity, trên mã cuối và trên tệp cảnh mà Unity ghi ra.
+
+### 9.1 Đã chạy ngoài Unity
+
+| Phần | Kết quả | Cách chạy |
+|---|---|---|
+| Sáu bot đi hết chuyến trên hình học cảnh thật, 160 hạt giống mỗi đêm | Dạo Đêm thắng 118/160 = 74 % (66–80); Đêm Thường 70/160 = 44 % (36–51); không chuyến nào kẹt | `.tmp/qa/t/walk/balance.sh`, số ở `trips160/` |
+| Đồ dày cảnh dưới 2,6 m có vật lơ lửng không | 0 trên 9 cảnh | `loose.py` |
+| Đồ có che chỗ phải dùng không (cần gạt, hộp đồ, tủ, cầu dao, cửa an toàn, thẻ đường) | 0 trên 252 chỗ | `hide.py` |
+| Bot và zombie có đi xuyên đồ không, 24 chuyến, 93 chặng | Thân bot nằm trong đồ 0,19 % thời gian, zombie đang đuổi 0,04 %; lối đi chính không ai xuyên | `summary.py` |
+
+### 9.2 Lỗi thấy trước khi có exe
+
+| Mã | Mức | Triệu chứng | Trạng thái |
+|---|---|---|---|
+| L-45 | Thấp | Bot đứng trong đồ ven tường ở đầu chặng (x ±3,7, z 0,5) | Đã sửa, đã kiểm trên cảnh thật |
+| L-46 | Thấp | Dây phơi lơ lửng cách lan can 0,41 m | Đã sửa, đã kiểm trên cảnh thật: 0,02 m |
+| L-47 | Thấp | 92/521 dây phơi và 146/645 tay đỡ dây điện treo trước tường không có ban công | Đang sửa trong lượt dựng cảnh lần chót |
+| L-48 | Thấp | 16 tấm chữ trên tường bị vỏ xe hoặc gương cắt tóc che | Đang sửa trong lượt dựng cảnh lần chót |
+| L-49 | Thấp | Mọi nhà mang số "7/12" (739 biển trên 9 cảnh); 182/245 nhà có hai số khác nhau, 44 nhà hai biển đè lên nhau | Đã đưa lead tệp ảnh sửa một ô: `.tmp/qa/t/sign/T_Env_Signs_BC.png` |

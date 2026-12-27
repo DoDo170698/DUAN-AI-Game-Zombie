@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/MainMenu.unity
+    guid: 283880ca2852a8843829f7a19b674e8b
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Level_M1.unity
+    guid: ed07833f49805f34dbf308d6f8c201eb
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/PerfHorde.unity
+    guid: ea168af123a8fc14382cefe0f2f70617
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P01_P02.unity
+    guid: 7ef5793de8e1810498103591255d0c9f
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P02_P01.unity
+    guid: 4f35b7624d13f134e99513463b22b027
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P04_P02.unity
+    guid: 6149af72f1b45b049adf830db3207b9b
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P01_P05.unity
+    guid: 2c789264d75961c4c9538cd399e3e910
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P03.unity
+    guid: 8f4e73d2c3a12e241a701a4bcea69ad3
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P06_P02.unity
+    guid: 77eae4a4d5927ee4f9031d465a2ccc25
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P04_P06.unity
+    guid: c875411dfcb55294d9670a1e6e92bd51
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P05_P04.unity
+    guid: bd19e54e612273447ad4ec8f4b3798a9
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P05_P01.unity
+    guid: b6130b0e2968bc64aa4c879cfbb4e48d
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

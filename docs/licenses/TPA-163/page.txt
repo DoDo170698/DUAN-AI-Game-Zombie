@@ -1,0 +1,23 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Metal_pole_hit_2_(Gravity_Sound).wav
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 914483476 ngày 2024-08-22T09:57:36Z)
+
+Tiêu đề: Metal pole hit 2 (Gravity Sound).wav
+Tác giả: Gravity Sound
+Giấy phép ghi trên trang: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/8/82/Metal_pole_hit_2_%28Gravity_Sound%29.wav
+SHA-1 do Commons công bố: 1951578c62d3aa8274223290cd4f67b8ff4b8fbe
+
+--- Nguyên văn trang mô tả ---
+=={{int:filedesc}}==
+{{Information
+ |description = "''metal pole hit 2''" by Gravity Sound
+ |date        = 
+ |source      = [https://drive.google.com/drive/u/0/folders/13bVEtdqLG8cwxCvZ1UEtRHWFwN3JbvQT]
+ |author      = [https://www.gravitysound.studio/ Gravity Sound]
+ |permission  = [https://www.reddit.com/r/Filmmakers/comments/efjmb1/ho_ho_ho_sharing_my_6gb_sound_library_for_free/], [https://web.archive.org/web/20191228085637/https://www.reddit.com/r/Filmmakers/comments/efjmb1/ho_ho_ho_sharing_my_6gb_sound_library_for_free/], [https://www.gravitysound.studio/free-music-sound-effects], [https://web.archive.org/web/20191228085806/https://www.gravitysound.studio/free-music-sound-effects]
+}}
+
+=={{int:license-header}}==
+{{Cc-by-4.0}}
+
+[[Category:Audio files by Gravity Sound]]

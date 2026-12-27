@@ -1,0 +1,3983 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c5d03e2f94f752db2ab98fc8e2b257b, type: 3}
+  m_Name: VoiceBank
+  m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.VoiceBank
+  _lines:
+  - Id: VO_S1_Reload_01
+    Speaker: 0
+    Bark: 1
+    To: 0
+    Text: "Thay \u0111\u1EA1n!"
+    English: Reloading!
+    Clip: {fileID: 8300000, guid: 2985904dd7f1a964e67a1ee219409384, type: 3}
+    Seconds: 1.047875
+  - Id: VO_S1_Reload_02
+    Speaker: 0
+    Bark: 1
+    To: 0
+    Text: "N\u1EA1p \u0111\u1EA1n! Tr\xE1m ch\u1ED7 tui!"
+    English: Reloading! Fill my spot!
+    Clip: {fileID: 8300000, guid: e60906531e4e64c24bd79508f57091bb, type: 3}
+    Seconds: 1.3435209
+  - Id: VO_S1_HordeComing_01
+    Speaker: 0
+    Bark: 2
+    To: 0
+    Text: "T\u0103ng ca r\u1ED3i b\xE0 con!"
+    English: Overtime, folks!
+    Clip: {fileID: 8300000, guid: 63ce751159c3f6903267ebdb0aac3fda, type: 3}
+    Seconds: 0.98233336
+  - Id: VO_S1_HordeComing_02
+    Speaker: 0
+    Bark: 2
+    To: 0
+    Text: "D\u1EF1a t\u01B0\u1EDDng! B\u1ECDn n\xF3 t\u1EDBi!"
+    English: Backs to the wall! Here they come!
+    Clip: {fileID: 8300000, guid: 26c28c7f404b448c057fd7e0d5407ceb, type: 3}
+    Seconds: 1.4
+  - Id: VO_S1_SeeHelmet_01
+    Speaker: 0
+    Bark: 3
+    To: 0
+    Text: "Th\u1EB1ng \u0111\u1ED9i m\u0169 t\xEA! X\xF4 h\u1EAFn!"
+    English: That one's got a helmet! Shove him!
+    Clip: {fileID: 8300000, guid: 025992634b93b3c44e212e6fd40028f2, type: 3}
+    Seconds: 1.4050208
+  - Id: VO_S1_SeeSpeaker_01
+    Speaker: 0
+    Bark: 4
+    To: 0
+    Text: "Loa k\u1EB9o k\xE9o t\xEA! B\u1EAFn loa!"
+    English: Taffy Man! Shoot the speaker!
+    Clip: {fileID: 8300000, guid: 6b464c2768d257b5269e05e2ca1958cf, type: 3}
+    Seconds: 1.4871666
+  - Id: VO_S1_SeeMannequin_01
+    Speaker: 0
+    Bark: 5
+    To: 0
+    Text: "Ng\xF3 h\u1EAFn! \u0110\u1EEBng ch\u1EDBp m\u1EAFt!"
+    English: Eyes on it! Don't blink!
+    Clip: {fileID: 8300000, guid: ab34bdb2d7d352047362353fd4dd9820, type: 3}
+    Seconds: 1.262
+  - Id: VO_S1_SeeGuard_01
+    Speaker: 0
+    Bark: 6
+    To: 0
+    Text: "Su\u1EF5t! \xD4ng g\xE1c k\xECa. \u0110i nh\u1EB9."
+    English: Shh! The Watchman. Step light.
+    Clip: {fileID: 8300000, guid: b55ea6b4dc3d983e0b4fc216db7c2dea, type: 3}
+    Seconds: 1.4538958
+  - Id: VO_S1_SeeShowman_01
+    Speaker: 0
+    Bark: 7
+    To: 0
+    Text: "C\xE1i xe loa chi to r\u1EE9a?"
+    English: Who builds a sound rig that big?
+    Clip: {fileID: 8300000, guid: 387033340dfac9c1e2392bce04c3fbf4, type: 3}
+    Seconds: 1.1942708
+  - Id: VO_S1_HelmetOff_01
+    Speaker: 0
+    Bark: 8
+    To: 0
+    Text: "R\u1EDBt m\u0169 r\u1ED3i! N\u1EC7n \u0111\u1EA7u!"
+    English: Helmet's off! Hammer the head!
+    Clip: {fileID: 8300000, guid: 331d83bcf86456eb8b437ff8f9a7efc6, type: 3}
+    Seconds: 1.3048333
+  - Id: VO_S1_SpeakerBroken_01
+    Speaker: 0
+    Bark: 9
+    To: 0
+    Text: "C\xE2m r\u1ED3i! D\u1ECDn cho g\u1ECDn!"
+    English: That shut it up! Mop up the rest!
+    Clip: {fileID: 8300000, guid: 83298775c06cd6b8f0047200a64d74e3, type: 3}
+    Seconds: 1.0783958
+  - Id: VO_S1_Downed_01
+    Speaker: 0
+    Bark: 10
+    To: 0
+    Text: "G\u1EE5c r\u1ED3i! Ph\u1EE5 m\u1ED9t tay!"
+    English: One down! Lend a hand!
+    Clip: {fileID: 8300000, guid: 0858990e331310039542daf03b2b50a2, type: 3}
+    Seconds: 1.1858125
+  - Id: VO_S1_Downed_02
+    Speaker: 0
+    Bark: 10
+    To: 0
+    Text: "Ng\xE3 r\u1ED3i! K\xE9o v\xF4 v\xE1ch!"
+    English: One down! Drag 'em to the wall!
+    Clip: {fileID: 8300000, guid: bcfc1c73d63cd407f7c9a141f89bf07a, type: 3}
+    Seconds: 1.219875
+  - Id: VO_S1_HelpMe_01
+    Speaker: 0
+    Bark: 11
+    To: 0
+    Text: "Phi\u1EC1n ai\u2026 k\xE9o tui v\u1EDBi!"
+    English: "Sorry to ask\u2026 pull me up!"
+    Clip: {fileID: 8300000, guid: 24144b7f58e701ee5b760e8361258bf9, type: 3}
+    Seconds: 1.1655
+  - Id: VO_S1_HelpMe_02
+    Speaker: 0
+    Bark: 11
+    To: 0
+    Text: "K\xE9o tui! Con tui \u0111ang ch\u1EDD!"
+    English: Pull me up! My kid's waiting!
+    Clip: {fileID: 8300000, guid: 394a3222491608820c99af0deaac61cd, type: 3}
+    Seconds: 1.4722291
+  - Id: VO_S1_Reviving_01
+    Speaker: 0
+    Bark: 12
+    To: 0
+    Text: "R\xE1ng nghe, tui \u0111\u1EE1 \u0111\xE2y!"
+    English: Hang in there, I've got you!
+    Clip: {fileID: 8300000, guid: 49c4d83ee65c77c7b1006b3ee38de972, type: 3}
+    Seconds: 1.2320833
+  - Id: VO_S1_Reviving_02
+    Speaker: 0
+    Bark: 12
+    To: 0
+    Text: "D\u1EADy! V\u1EC1 nh\xE0 r\u1ED3i ngh\u1EC9!"
+    English: Up! Rest when you get home!
+    Clip: {fileID: 8300000, guid: 1e369786cc0d7041dbe3e54de42d59c7, type: 3}
+    Seconds: 1.2561876
+  - Id: VO_S1_Revived_01
+    Speaker: 0
+    Bark: 13
+    To: 0
+    Text: "\u0110\u01B0\u1EE3c r\u1ED3i! M\u1EA7n ti\u1EBFp nghe!"
+    English: There you go! Back to work!
+    Clip: {fileID: 8300000, guid: f6615e5b9d6131375839469c418b431d, type: 3}
+    Seconds: 1.3685209
+  - Id: VO_S1_Thanks_01
+    Speaker: 0
+    Bark: 14
+    To: 0
+    Text: "C\u1EA3m \u01A1n nghe! \u0110i ti\u1EBFp!"
+    English: Thanks! Keep moving!
+    Clip: {fileID: 8300000, guid: 058eefddf604c10888a75b721cabcd9b, type: 3}
+    Seconds: 1.2307292
+  - Id: VO_S1_Thanks_02
+    Speaker: 0
+    Bark: 14
+    To: 0
+    Text: "\u01A0n ni tui ghi s\u1ED5."
+    English: I owe you. It's in the book.
+    Clip: {fileID: 8300000, guid: 6a6892ee67a17c310aa6e5e790e19fbb, type: 3}
+    Seconds: 1.0101666
+  - Id: VO_S1_FriendlyFire_01
+    Speaker: 0
+    Bark: 15
+    To: 0
+    Text: "Tui \u0111\xE2y! B\u1EAFn chi r\u1EE9a!"
+    English: It's me! What was that for?
+    Clip: {fileID: 8300000, guid: a1cf21a3ef2d4d5d387e027982b30826, type: 3}
+    Seconds: 1.4
+  - Id: VO_S1_FriendlyFire_02
+    Speaker: 0
+    Bark: 15
+    To: 0
+    Text: "Ng\xF3 k\u1EF9 r\u1ED3i h\xE3y b\u1EAFn nghe!"
+    English: Measure twice, shoot once!
+    Clip: {fileID: 8300000, guid: 6cae7c1b4dc07a01f59cc5eed41a6abc, type: 3}
+    Seconds: 1.2061875
+  - Id: VO_S1_LowHealth_01
+    Speaker: 0
+    Bark: 16
+    To: 0
+    Text: "Tui c\xF2n ch\u1ECBu \u0111\u01B0\u1EE3c\u2026 ch\u1EAFc r\u1EE9a."
+    English: "I'm holding up\u2026 I think."
+    Clip: {fileID: 8300000, guid: 1c9fdc88b45ad5c2e1d35adaee04db91, type: 3}
+    Seconds: 1.5391876
+  - Id: VO_S1_LowAmmo_01
+    Speaker: 0
+    Bark: 17
+    To: 0
+    Text: "G\u1EA7n c\u1EA1n v\u1EADt t\u01B0 r\u1ED3i!"
+    English: Running low on materials!
+    Clip: {fileID: 8300000, guid: 1cf5d51a8610db5cedc100129da8d68c, type: 3}
+    Seconds: 1.0415833
+  - Id: VO_S1_LowAmmo_02
+    Speaker: 0
+    Bark: 17
+    To: 0
+    Text: "\u0110\u1EA1n tui c\xF2n \xEDt l\u1EAFm!"
+    English: Not many rounds left!
+    Clip: {fileID: 8300000, guid: ab6b35de20b2ca77460ab7f9503342dd, type: 3}
+    Seconds: 1.0466875
+  - Id: VO_S1_OutOfAmmo_01
+    Speaker: 0
+    Bark: 18
+    To: 0
+    Text: "H\u1EBFt \u0111\u1EA1n r\u1ED3i! R\u0103ng ch\u1EEB?"
+    English: I'm out! Now what?
+    Clip: {fileID: 8300000, guid: 4d0abc52b500e1a17f105ea63dda4198, type: 3}
+    Seconds: 1.1611458
+  - Id: VO_S1_FoundAmmo_01
+    Speaker: 0
+    Bark: 19
+    To: 0
+    Text: "\u0110\u1EA1n \u0111\xE2y! V\xF4 l\xE3nh \u0111i!"
+    English: Ammo here! It's payday!
+    Clip: {fileID: 8300000, guid: 7deccb42bcaa0526d6296bcd66e5f1e2, type: 3}
+    Seconds: 1.1865625
+  - Id: VO_S1_FoundMedkit_01
+    Speaker: 0
+    Bark: 20
+    To: 0
+    Text: "T\xFAi thu\u1ED1c \u0111\xE2y! Ai \u0111au m\xF4?"
+    English: Medkit here! Who's hurt?
+    Clip: {fileID: 8300000, guid: 73b2bd850d987bd571df72bd392464ef, type: 3}
+    Seconds: 1.4532083
+  - Id: VO_S1_HealingYou_01
+    Speaker: 0
+    Bark: 21
+    To: 0
+    Text: "\u0110\u01B0a tay \u0111\xE2y, tui qu\u1EA5n!"
+    English: Give me that arm, I'll wrap it!
+    Clip: {fileID: 8300000, guid: 229baca64c19da71a1db3ec2c22f265c, type: 3}
+    Seconds: 1.1265625
+  - Id: VO_S1_GateOpening_01
+    Speaker: 0
+    Bark: 22
+    To: 0
+    Text: "C\u1ED5ng l\xEAn r\u1ED3i! Canh ph\xEDa t\xEA!"
+    English: Gate's going up! Watch that side!
+    Clip: {fileID: 8300000, guid: a43ef78ca0ccc300ef7705dcde17b8d9, type: 3}
+    Seconds: 1.40475
+  - Id: VO_S1_CardPicked_01
+    Speaker: 0
+    Bark: 24
+    To: 0
+    Text: "Tui nh\u1EADn vi\u1EC7c ni!"
+    English: I'll take this job!
+    Clip: {fileID: 8300000, guid: 33659fe639dd2d5656db50b90da026bf, type: 3}
+    Seconds: 0.83575
+  - Id: VO_S1_RadioFound_01
+    Speaker: 0
+    Bark: 25
+    To: 0
+    Text: "B\u1ED9 \u0111\xE0m t\xEA! G\u1ECDi xe \u0111i!"
+    English: There's the radio! Call the bus!
+    Clip: {fileID: 8300000, guid: 7aa48ce03d9c48822907e93612b4c727, type: 3}
+    Seconds: 1.3936875
+  - Id: VO_S1_HoldTheLine_01
+    Speaker: 0
+    Bark: 26
+    To: 0
+    Text: "\u0110\u1EE9ng v\u1EEFng! \u0110\u1EEBng b\u1ECF ch\u1ED7 nghe!"
+    English: Stand firm! Nobody leaves their spot!
+    Clip: {fileID: 8300000, guid: eade4e0234afb5acd81c4f76734bca2c, type: 3}
+    Seconds: 1.6
+  - Id: VO_S1_AlmostThere_01
+    Speaker: 0
+    Bark: 27
+    To: 0
+    Text: "R\xE1ng! S\u1EAFp xong c\xF4ng r\u1ED3i!"
+    English: Hang on! Job's nearly done!
+    Clip: {fileID: 8300000, guid: c0be08884965bc90a960f1fe7ba8a782, type: 3}
+    Seconds: 1.3076875
+  - Id: VO_S1_RescueHere_01
+    Speaker: 0
+    Bark: 28
+    To: 0
+    Text: "Xe t\xEA! Xe t\u1EDBi thi\u1EC7t r\u1ED3i!"
+    English: The bus! It really came!
+    Clip: {fileID: 8300000, guid: a130af41dd320e0ea7337386bf9367cd, type: 3}
+    Seconds: 1.5795417
+  - Id: VO_S1_RunToIt_01
+    Speaker: 0
+    Bark: 29
+    To: 0
+    Text: "B\u1ECF \u0111\u1ED3! Ch\u1EA1y ra xe t\xEA!"
+    English: Drop your stuff! Run for the bus!
+    Clip: {fileID: 8300000, guid: 841a6c1572eb886e7d79e4eb77fe55fd, type: 3}
+    Seconds: 1.2494375
+  - Id: VO_S1_MateDied_01
+    Speaker: 0
+    Bark: 30
+    To: 0
+    Text: "\u0110\u1EEBng\u2026 h\u1EB9n v\u1EC1 chung m\xE0."
+    English: "Don't\u2026 we go home together."
+    Clip: {fileID: 8300000, guid: c0560af3b989b21d5305ac4c85439d61, type: 3}
+    Seconds: 1.0385417
+  - Id: VO_S1_LastAlive_01
+    Speaker: 0
+    Bark: 31
+    To: 0
+    Text: "C\xF2n m\xECnh tui\u2026 m\u1EA7n cho h\u1EBFt."
+    English: "Just me\u2026 I'll finish the job."
+    Clip: {fileID: 8300000, guid: 46f81ea1b7b7d71ae04d265fcff8bd16, type: 3}
+    Seconds: 1.0531459
+  - Id: VO_S1_QuietNow_01
+    Speaker: 0
+    Bark: 32
+    To: 0
+    Text: "\xCAm r\u1ED3i. \u0110i nh\u1EB9 nghe."
+    English: All calm. Step light.
+    Clip: {fileID: 8300000, guid: 2c2487f116efacc267435fca5c2c04af, type: 3}
+    Seconds: 1.1166458
+  - Id: VO_S1_QuietNow_02
+    Speaker: 0
+    Bark: 32
+    To: 0
+    Text: "Im ri\u2026 tui kh\xF4ng \u01B0a m\xF4."
+    English: "Dead quiet\u2026 I don't like it."
+    Clip: {fileID: 8300000, guid: fb8a4bb373dc93e42a0bc35a21496b6b, type: 3}
+    Seconds: 1.3050417
+  - Id: VO_S1_Relief_01
+    Speaker: 0
+    Bark: 33
+    To: 0
+    Text: "Xong m\u1ED9t m\u1EBB! Ngh\u1EC9 tay h\u1EC9!"
+    English: One batch done! Take five!
+    Clip: {fileID: 8300000, guid: a9cd96369d0a581267bedfb64a7e3128, type: 3}
+    Seconds: 1.8411041
+  - Id: VO_S1_Relief_02_To6
+    Speaker: 0
+    Bark: 33
+    To: 6
+    Text: "Vinh, ch\u01B0a th\xE0nh ma h\u1EC9?"
+    English: Vinh, not a ghost yet?
+    Clip: {fileID: 8300000, guid: f98a3d733a8977b4d11f3bc70737a3dc, type: 3}
+    Seconds: 1.0689375
+  - Id: VO_S1_Joke_01
+    Speaker: 0
+    Bark: 34
+    To: 0
+    Text: "Mai tui xin ngh\u1EC9 ph\xE9p. M\xE0 ch\u1EEB xin ai h\u1EC9?"
+    English: I'm taking tomorrow off. Now, who do I ask?
+    Clip: {fileID: 8300000, guid: 62bf5f26cc6e7ca4f73b0233a96a6799, type: 3}
+    Seconds: 2.232396
+  - Id: VO_S1_Joke_02
+    Speaker: 0
+    Bark: 34
+    To: 0
+    Text: "Th\xE1ng ni ch\u01B0a l\xE3nh l\u01B0\u01A1ng. Ch\u1EBFt ch\u1EEB l\xE0 l\u1ED7 n\u1EB7ng."
+    English: Haven't been paid this month. Bad time to die.
+    Clip: {fileID: 8300000, guid: 143046f6a14fb29d4a7d9ad78353c593, type: 3}
+    Seconds: 2.8754375
+  - Id: VO_S1_SafeRoom_01
+    Speaker: 0
+    Bark: 35
+    To: 0
+    Text: "V\xF4 ti\u1EC7m! Ngh\u1EC9 gi\u1EA3i lao h\u1EC9!"
+    English: Into the shop! Break time!
+    Clip: {fileID: 8300000, guid: 7bcd2e38c9530bc6def50121f4ef83a2, type: 3}
+    Seconds: 1.5504583
+  - Id: VO_S1_CloseTheDoor_01
+    Speaker: 0
+    Bark: 36
+    To: 0
+    Text: "\u0110\xF3ng c\u1EEDa! C\xF2n ai ngo\xE0i n\u1EDB?"
+    English: Close the door! Anyone still out there?
+    Clip: {fileID: 8300000, guid: e14e9778e2b973e36651fc9173b9335f, type: 3}
+    Seconds: 1.4205
+  - Id: VO_S1_RouteChoice_01
+    Speaker: 0
+    Bark: 37
+    To: 0
+    Text: "\u0110\u01B0\u1EDDng m\xF4 g\u1EA7n b\u1EBFn xe h\u01A1n?"
+    English: Which one's closer to the station?
+    Clip: {fileID: 8300000, guid: 69ab31eae065e77fa2b16daa38a6fcd5, type: 3}
+    Seconds: 1.2263125
+  - Id: VO_S1_BossLure_01
+    Speaker: 0
+    Bark: 38
+    To: 0
+    Text: "\xCA! B\xEAn n\xE0y! L\u1EA1i \u0111\xE2y!"
+    English: Hey! Over here! Come on!
+    Clip: {fileID: 8300000, guid: d8c7d2369cc0c2da5364d920e56a9933, type: 3}
+    Seconds: 1.3456666
+  - Id: VO_S1_BossSwitch_01
+    Speaker: 0
+    Bark: 39
+    To: 0
+    Text: "K\xE9o c\u1EA7u dao! Ngay ch\u1EEB!"
+    English: Throw the breaker! Right now!
+    Clip: {fileID: 8300000, guid: 1334f95a84e1c6e9d6026ebd37daaeb8, type: 3}
+    Seconds: 1.3022083
+  - Id: VO_S1_BossShoot_01
+    Speaker: 0
+    Bark: 40
+    To: 0
+    Text: "H\u1EAFn kh\u1EF1ng r\u1ED3i! N\u1EC7n loa!"
+    English: He's stuck! Hammer that speaker!
+    Clip: {fileID: 8300000, guid: 1a736c7a43fe9b19c5450aae69031a10, type: 3}
+    Seconds: 1.3876667
+  - Id: VO_S1_BossLidded_01
+    Speaker: 0
+    Bark: 41
+    To: 0
+    Text: "Khoan b\u1EAFn! H\u1EAFn tr\u01A1 tr\u01A1!"
+    English: Hold your fire! He can't feel it!
+    Clip: {fileID: 8300000, guid: 13186242698ffc242e5d137f8a5ce3fc, type: 3}
+    Seconds: 1.4
+  - Id: VO_S1_BossEnraged_01
+    Speaker: 0
+    Bark: 42
+    To: 0
+    Text: "H\u1EAFn n\u1ED5i kh\xF9ng! D\u1EA1t ra!"
+    English: He's lost it! Spread out!
+    Clip: {fileID: 8300000, guid: d772199d3d26637088f4f46c3cacf0d3, type: 3}
+    Seconds: 1.35025
+  - Id: VO_S1_BossDead_01
+    Speaker: 0
+    Bark: 43
+    To: 0
+    Text: "Im r\u1ED3i\u2026 v\u1EC1 nh\xE0 th\xF4i h\u1EC9."
+    English: "It's quiet\u2026 let's go home."
+    Clip: {fileID: 8300000, guid: f939e2ca9c394615ccbe7f420fc055df, type: 3}
+    Seconds: 1.0113333
+  - Id: VO_S1_Answer_01
+    Speaker: 0
+    Bark: 44
+    To: 0
+    Text: "\u01A0i! Tui nghe \u0111\xE2y!"
+    English: Yeah! I hear you!
+    Clip: {fileID: 8300000, guid: 2177255d1777bd97106960e7b8124729, type: 3}
+    Seconds: 1.0408958
+  - Id: VO_S1_SeeCable_01
+    Speaker: 0
+    Bark: 45
+    To: 0
+    Text: "C\xE2u \u0110i\u1EC7n t\xEA! B\u1EAFn t\u1EEB xa!"
+    English: Live Wire! Shoot him from a distance!
+    Clip: {fileID: 8300000, guid: 044efaf72d751b6c8432c00223c17455, type: 3}
+    Seconds: 1.4028542
+  - Id: VO_S1_CableCharge_01
+    Speaker: 0
+    Bark: 46
+    To: 0
+    Text: "H\u1EAFn n\u1EA1p \u0111i\u1EC7n! T\u1EA3n ra!"
+    English: He's charging! Scatter!
+    Clip: {fileID: 8300000, guid: 26b2c120f41e59b6ae4e47d3e3cb7900, type: 3}
+    Seconds: 1.4
+  - Id: VO_S1_Shocked_01
+    Speaker: 0
+    Bark: 47
+    To: 0
+    Text: "Ui cha! Gi\u1EADt h\u01A1n m\xE1y h\xE0n!"
+    English: Ow! Worse than the welder!
+    Clip: {fileID: 8300000, guid: 497d514d068c9100c2439103a3886a01, type: 3}
+    Seconds: 1.4036666
+  - Id: VO_S1_CableDead_01
+    Speaker: 0
+    Bark: 48
+    To: 0
+    Text: "Xong! Coi ch\u1EEBng v\u1EA5p d\xE2y!"
+    English: Done! Mind the cables!
+    Clip: {fileID: 8300000, guid: 255811f3e64d5527bc7f01af973b1fb1, type: 3}
+    Seconds: 1.298875
+  - Id: VO_S1_SeePorter_01
+    Speaker: 0
+    Bark: 49
+    To: 0
+    Text: "G\xE1nh t\xEA! M\u1ED9t ng\u01B0\u1EDDi v\xF2ng sau!"
+    English: Shoulder Pole! Someone get behind her!
+    Clip: {fileID: 8300000, guid: 1c34a88e6199cf822fc81876a7dc2c3e, type: 3}
+    Seconds: 1.6
+  - Id: VO_S1_PorterWindup_01
+    Speaker: 0
+    Bark: 50
+    To: 0
+    Text: "L\xF9i! H\u1EAFn quay \u0111\xF2n!"
+    English: Back! She's swinging!
+    Clip: {fileID: 8300000, guid: a65d7e9714bcfea6f57e47f1db018647, type: 3}
+    Seconds: 1.0940417
+  - Id: VO_S1_BasketBroken_01
+    Speaker: 0
+    Bark: 51
+    To: 0
+    Text: "V\u1EE1 m\u1ED9t! C\xF2n th\xFAng b\xEAn t\xEA!"
+    English: One down! Get the one on the other side!
+    Clip: {fileID: 8300000, guid: c23ce8ee3b8221098362ae203e47a6f2, type: 3}
+    Seconds: 1.503125
+  - Id: VO_S1_BasketsGone_01
+    Speaker: 0
+    Bark: 52
+    To: 0
+    Text: "H\u1EBFt th\xFAng che! \u0110\u1EA9y h\u1EAFn!"
+    English: No more cover! Shove her!
+    Clip: {fileID: 8300000, guid: 6f5180b4b3b4cb7e9ddb732db8b978ce, type: 3}
+    Seconds: 1.0502708
+  - Id: VO_S1_Thrown_01
+    Speaker: 0
+    Bark: 53
+    To: 0
+    Text: "Qu\u0103ng tui nh\u01B0 bao xi m\u0103ng!"
+    English: Threw me like a bag of cement!
+    Clip: {fileID: 8300000, guid: 9b6306e59617f295e66a555abfb70d12, type: 3}
+    Seconds: 1.55
+  - Id: VO_S1_PorterDead_01
+    Speaker: 0
+    Bark: 54
+    To: 0
+    Text: "\u0110\u1EB7t g\xE1nh xu\u1ED1ng\u2026 ngh\u1EC9 \u0111i h\u1EC9."
+    English: "Put the load down\u2026 rest now."
+    Clip: {fileID: 8300000, guid: 497a70eb677734785be3ba3246d4e37b, type: 3}
+    Seconds: 1.4741875
+  - Id: VO_S1_QuickGo_01
+    Speaker: 0
+    Bark: 55
+    To: 0
+    Text: "\u0110i th\xF4i b\xE0 con."
+    English: Let's go, folks.
+    Clip: {fileID: 8300000, guid: 488c4be0fb47a258f64a440456f9fb79, type: 3}
+    Seconds: 0.73054165
+  - Id: VO_S1_QuickGo_02
+    Speaker: 0
+    Bark: 55
+    To: 0
+    Text: "\u0110i h\u1EC9. K\u1EBBo tr\u1EC5 xe."
+    English: Let's move. The bus won't wait.
+    Clip: {fileID: 8300000, guid: fb42c049a2a742cc2d804b44b8f9a7f6, type: 3}
+    Seconds: 1.1620417
+  - Id: VO_S1_QuickWait_01
+    Speaker: 0
+    Bark: 56
+    To: 0
+    Text: "Khoan. Ch\u1EDD tui ch\xFAt."
+    English: Hold on. Give me a second.
+    Clip: {fileID: 8300000, guid: 1835e72cc8a4be045f4d1afca70040d2, type: 3}
+    Seconds: 0.9970833
+  - Id: VO_S1_QuickWait_02
+    Speaker: 0
+    Bark: 56
+    To: 0
+    Text: "T\u1EEB t\u1EEB. Ch\u01B0a \u0111i m\xF4."
+    English: Easy. We're not leaving yet.
+    Clip: {fileID: 8300000, guid: d742896490f9c31a87539360562fd33d, type: 3}
+    Seconds: 1.1283542
+  - Id: VO_S1_QuickFollow_01
+    Speaker: 0
+    Bark: 57
+    To: 0
+    Text: "Theo tui. \u0110\u01B0\u1EDDng ni."
+    English: Follow me. This way.
+    Clip: {fileID: 8300000, guid: e63ef385c6da857e61795a044d1e98fd, type: 3}
+    Seconds: 1.2397709
+  - Id: VO_S1_QuickFollow_02
+    Speaker: 0
+    Bark: 57
+    To: 0
+    Text: "\u0110i sau tui nghe."
+    English: Stay behind me.
+    Clip: {fileID: 8300000, guid: 2f6b0a348fbf40b41ab3742628c28a9a, type: 3}
+    Seconds: 0.83304167
+  - Id: VO_S1_QuickCareful_01
+    Speaker: 0
+    Bark: 58
+    To: 0
+    Text: "C\u1EA9n th\u1EADn nghe."
+    English: Careful now.
+    Clip: {fileID: 8300000, guid: 5e0a278dec55bebaf9a5d21f4c37582e, type: 3}
+    Seconds: 0.66141665
+  - Id: VO_S1_QuickCareful_02
+    Speaker: 0
+    Bark: 58
+    To: 0
+    Text: "Ng\xF3 ch\xE2n cho k\u1EF9."
+    English: Mind your step.
+    Clip: {fileID: 8300000, guid: 5c11b9e826af048601143b93d8f934f6, type: 3}
+    Seconds: 0.9592083
+  - Id: VO_S1_QuickMedkit_01
+    Speaker: 0
+    Bark: 59
+    To: 0
+    Text: "Tui c\u1EA7n b\u0103ng g\u1EA1c."
+    English: I need a bandage.
+    Clip: {fileID: 8300000, guid: 7d9a3ac44ef59a0ea1cfbde9a878b8c8, type: 3}
+    Seconds: 0.6653542
+  - Id: VO_S1_QuickMedkit_02
+    Speaker: 0
+    Bark: 59
+    To: 0
+    Text: "Phi\u1EC1n ai cho mi\u1EBFng b\u0103ng."
+    English: Sorry to ask. Got a bandage?
+    Clip: {fileID: 8300000, guid: bd3485bb85e196d1a29893eefd92f36b, type: 3}
+    Seconds: 1.0159167
+  - Id: VO_S1_QuickThanks_01
+    Speaker: 0
+    Bark: 60
+    To: 0
+    Text: "C\u1EA3m \u01A1n nghe."
+    English: Thanks.
+    Clip: {fileID: 8300000, guid: cc40ef20021f5457d13a1a45c2d5867d, type: 3}
+    Seconds: 0.5725833
+  - Id: VO_S1_QuickThanks_02
+    Speaker: 0
+    Bark: 60
+    To: 0
+    Text: "R\u1EE9a l\xE0 qu\xFD l\u1EAFm."
+    English: That means a lot.
+    Clip: {fileID: 8300000, guid: 2ba82a2a21fabb5839cb19536ae506f1, type: 3}
+    Seconds: 0.7508542
+  - Id: VO_S1_QuickSorry_01
+    Speaker: 0
+    Bark: 61
+    To: 0
+    Text: "Xin l\u1ED7i nghe."
+    English: Sorry.
+    Clip: {fileID: 8300000, guid: e3f5e3edd43b67dffcfdf5231019abb3, type: 3}
+    Seconds: 0.6334792
+  - Id: VO_S1_QuickSorry_02
+    Speaker: 0
+    Bark: 61
+    To: 0
+    Text: "L\u1ED7i tui. \u0110\u1EEBng gi\u1EADn."
+    English: My fault. Don't be mad.
+    Clip: {fileID: 8300000, guid: 23275e3b0e17d7b235bcdc46214a4dc2, type: 3}
+    Seconds: 1.2045833
+  - Id: VO_S1_QuickQuiet_01
+    Speaker: 0
+    Bark: 62
+    To: 0
+    Text: "Su\u1EF5t. Im h\u1EBFt nghe."
+    English: Shh. Not a sound.
+    Clip: {fileID: 8300000, guid: 9735d527ac3d771389ed067ab4281a63, type: 3}
+    Seconds: 1.0563333
+  - Id: VO_S1_QuickQuiet_02
+    Speaker: 0
+    Bark: 62
+    To: 0
+    Text: "N\xF3i nh\u1ECF. H\u1EAFn nghe \u0111\xF3."
+    English: Keep it down. It can hear us.
+    Clip: {fileID: 8300000, guid: 0b04efe3aefb98502ed8c94ee7a0f6de, type: 3}
+    Seconds: 1.2006458
+  - Id: VO_S2_Reload_01
+    Speaker: 1
+    Bark: 1
+    To: 0
+    Text: "Thay b\u0103ng! \u0110\u1EE3i ch\u1ECB!"
+    English: Fresh clip! Wait for me!
+    Clip: {fileID: 8300000, guid: ed4fc3c55dd921b4a98f1ecd96c7ef18, type: 3}
+    Seconds: 1.2
+  - Id: VO_S2_Reload_02
+    Speaker: 1
+    Bark: 1
+    To: 0
+    Text: "N\u1EA1p \u0111\u1EA1n! C\u1EA5m ai g\u1EE5c!"
+    English: Reloading! Nobody goes down!
+    Clip: {fileID: 8300000, guid: e977bb04fc28c48bc7787234f080de30, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_HordeComing_01
+    Speaker: 1
+    Bark: 2
+    To: 0
+    Text: "H\u1EBFt gi\u1EDD th\u0103m! Ch\u1EB7n c\u1EEDa!"
+    English: Visiting hours are over! Block the door!
+    Clip: {fileID: 8300000, guid: 363c5edf952fa322f42f32fbfe48eb4c, type: 3}
+    Seconds: 1.3779583
+  - Id: VO_S2_HordeComing_02
+    Speaker: 1
+    Bark: 2
+    To: 0
+    Text: "\u0110\xF4ng \u0111\u1EA5y! \u0110\u1EE9ng s\xE1t ch\u1ECB!"
+    English: Full ward tonight! Stay close to me!
+    Clip: {fileID: 8300000, guid: dee80fb3f8bfa42bfee9da5a2456fe14, type: 3}
+    Seconds: 1.30425
+  - Id: VO_S2_SeeHelmet_01
+    Speaker: 1
+    Bark: 3
+    To: 0
+    Text: "N\xF3 \u0111\u1ED9i m\u0169! \u0110\u1EA9y tr\u01B0\u1EDBc \u0111\xE3!"
+    English: It's wearing a helmet! Shove it first!
+    Clip: {fileID: 8300000, guid: 30c8f4780582e518f238f1bcf1ce4580, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_SeeSpeaker_01
+    Speaker: 1
+    Bark: 4
+    To: 0
+    Text: "\u0110\xEAm h\xF4m c\xF2n m\u1EDF loa! B\u1EAFn!"
+    English: Music at this hour? Shoot it!
+    Clip: {fileID: 8300000, guid: f041e20f3f887978ffc2f568e5405caa, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_SeeMannequin_01
+    Speaker: 1
+    Bark: 5
+    To: 0
+    Text: "Ma-n\u01A1-canh! Ai canh \u0111\u1EA5y?"
+    English: A mannequin! Who's on watch?
+    Clip: {fileID: 8300000, guid: 8a9f6ff0043591c1d2dce08a497836ce, type: 3}
+    Seconds: 1.3324584
+  - Id: VO_S2_SeeShowman_01
+    Speaker: 1
+    Bark: 7
+    To: 0
+    Text: "Khuya r\u1ED3i, h\u1ED9i ch\u1EE3 c\xE1i g\xEC!"
+    English: A funfair? At this time of night?
+    Clip: {fileID: 8300000, guid: 7a1e37166cbff9596dd241c886bce427, type: 3}
+    Seconds: 1.4641458
+  - Id: VO_S2_HelmetOff_01
+    Speaker: 1
+    Bark: 8
+    To: 0
+    Text: "M\u0169 r\u01A1i! Ti\xEAm v\xE0o \u0111\u1EA7u!"
+    English: Helmet's off! One shot, in the head!
+    Clip: {fileID: 8300000, guid: 03f8ca756af9bcee49c097a98e3f3343, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_SpeakerBroken_01
+    Speaker: 1
+    Bark: 9
+    To: 0
+    Text: "Th\u1EBF ch\u1EE9! Y\xEAn r\u1ED3i, b\u1EAFn!"
+    English: That's better! Nice and quiet. Fire!
+    Clip: {fileID: 8300000, guid: 2e562518df6fa6a3352d283ce0aad4c1, type: 3}
+    Seconds: 1.3573124
+  - Id: VO_S2_Downed_01
+    Speaker: 1
+    Bark: 10
+    To: 0
+    Text: "C\xF3 ca! Qu\xE2y l\u1EA1i mau!"
+    English: We have a patient! On me, quick!
+    Clip: {fileID: 8300000, guid: efa1283755aee42f260e6d2981056fe1, type: 3}
+    Seconds: 1.2320833
+  - Id: VO_S2_Downed_02
+    Speaker: 1
+    Bark: 10
+    To: 0
+    Text: "Ng\xE3 r\u1ED3i! C\xE1ng \u0111\xE2u!"
+    English: One down! Where's my stretcher?
+    Clip: {fileID: 8300000, guid: 9675e456a27c6ed67e4422f76c3267a9, type: 3}
+    Seconds: 1.2
+  - Id: VO_S2_HelpMe_01
+    Speaker: 1
+    Bark: 11
+    To: 0
+    Text: "Ch\u1ECB \u0111\xE2y! \u1EA4n ch\u1EB7t v\u1EBFt th\u01B0\u01A1ng!"
+    English: Over here! Press hard on the wound!
+    Clip: {fileID: 8300000, guid: afc991e7ad1d190374eb4dea7f8f6915, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_HelpMe_02
+    Speaker: 1
+    Bark: 11
+    To: 0
+    Text: "\u0110\u1EEBng run! B\u0103ng t\u1EEB d\u01B0\u1EDBi l\xEAn!"
+    English: Steady hands! Wrap from below!
+    Clip: {fileID: 8300000, guid: daa0981d7a87d141ccd7391645fa956c, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_Reviving_01
+    Speaker: 1
+    Bark: 12
+    To: 0
+    Text: "N\u1EB1m im! K\xEAu c\xE1i g\xEC!"
+    English: Lie still! What's all this moaning?
+    Clip: {fileID: 8300000, guid: 8c1b144917a2f8cd5c1ab3f6c6c039d4, type: 3}
+    Seconds: 1.3512917
+  - Id: VO_S2_Reviving_02
+    Speaker: 1
+    Bark: 12
+    To: 0
+    Text: "K\xEAu \u0111\u01B0\u1EE3c l\xE0 c\xF2n s\u1ED1ng!"
+    English: If you can moan, you're alive!
+    Clip: {fileID: 8300000, guid: 912fd8696fd3a653cc8bd3a77cce59ff, type: 3}
+    Seconds: 1.1547084
+  - Id: VO_S2_Revived_01
+    Speaker: 1
+    Bark: 13
+    To: 0
+    Text: "Xong! C\u1EA5m g\u1EE5c l\u1EA7n n\u1EEFa!"
+    English: Done! Don't you dare go down again!
+    Clip: {fileID: 8300000, guid: ab2f924c0b362b1bdaf91f00ef1359b3, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_Thanks_01
+    Speaker: 1
+    Bark: 14
+    To: 0
+    Text: "Kh\xE1 \u0111\u1EA5y! L\u1EA7n sau r\u1EEDa tay!"
+    English: Not bad! Wash your hands next time!
+    Clip: {fileID: 8300000, guid: 86e5243cfb6b2851227c6170364721c0, type: 3}
+    Seconds: 1.5646042
+  - Id: VO_S2_Thanks_02
+    Speaker: 1
+    Bark: 14
+    To: 0
+    Text: "C\u1EA3m \u01A1n! Ch\u1ECB n\u1EE3 m\u1ED9t ca!"
+    English: Thanks! I owe you a shift!
+    Clip: {fileID: 8300000, guid: ae0f54ca8c639b96389d34bfcdf39e98, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_FriendlyFire_01
+    Speaker: 1
+    Bark: 15
+    To: 0
+    Text: "Nh\xECn cho k\u1EF9! Ch\u1ECB \u0111\xE2y!"
+    English: Look properly! It's me!
+    Clip: {fileID: 8300000, guid: 5de8dda0ccbe1755656cf2ae4a082f3b, type: 3}
+    Seconds: 1.3804166
+  - Id: VO_S2_FriendlyFire_02
+    Speaker: 1
+    Bark: 15
+    To: 0
+    Text: "Mu\u1ED1n ch\u1ECB ti\xEAm cho kh\xF4ng?"
+    English: Do you want an injection?
+    Clip: {fileID: 8300000, guid: b5d53de981989afc78bd6d37a053f112, type: 3}
+    Seconds: 1.154375
+  - Id: VO_S2_LowHealth_01
+    Speaker: 1
+    Bark: 16
+    To: 0
+    Text: "Ch\u1ECB m\u1EA5t m\xE1u. Ch\u01B0a sao \u0111\xE2u."
+    English: I'm losing blood. Nothing serious.
+    Clip: {fileID: 8300000, guid: 1612f95d6b0feb701fc47a05774bf6e7, type: 3}
+    Seconds: 1.5554583
+  - Id: VO_S2_LowAmmo_01
+    Speaker: 1
+    Bark: 17
+    To: 0
+    Text: "S\u1EAFp h\u1EBFt thu\u1ED1c r\u1ED3i \u0111\u1EA5y!"
+    English: Almost out of doses here!
+    Clip: {fileID: 8300000, guid: 8dbbc4db3d971f542e5471fb9ffe98c0, type: 3}
+    Seconds: 1.1015834
+  - Id: VO_S2_LowAmmo_02
+    Speaker: 1
+    Bark: 17
+    To: 0
+    Text: "C\xF2n v\xE0i vi\xEAn! \u0110\u1EBFm k\u1EF9 nh\xE9!"
+    English: A few pills left! Count them well!
+    Clip: {fileID: 8300000, guid: 05f8ac4962e3de839758a9b428e3a47e, type: 3}
+    Seconds: 1.4840208
+  - Id: VO_S2_OutOfAmmo_01
+    Speaker: 1
+    Bark: 18
+    To: 0
+    Text: "H\u1EBFt \u0111\u1EA1n! \u0110\u01B0a ch\u1ECB b\u0103ng m\u1EDBi!"
+    English: I'm out! Hand me a fresh clip!
+    Clip: {fileID: 8300000, guid: 942ced85920da9f8d8fdb90973015f1b, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_FoundAmmo_01
+    Speaker: 1
+    Bark: 19
+    To: 0
+    Text: "\u0110\u1EA1n \u0111\xE2y! X\u1EBFp h\xE0ng m\xE0 l\u1EA5y!"
+    English: Ammo here! Form a line!
+    Clip: {fileID: 8300000, guid: ccd8f5a5f4709db7ddcb92e5d6930b75, type: 3}
+    Seconds: 1.5987084
+  - Id: VO_S2_FoundMedkit_01
+    Speaker: 1
+    Bark: 20
+    To: 0
+    Text: "T\xFAi c\u1EE9u th\u01B0\u01A1ng! C\u1EE7a ch\u1ECB \u0111\u1EA5y!"
+    English: A medkit! That one's mine!
+    Clip: {fileID: 8300000, guid: 70a0bf374a8fc0b3155faf034abdbbf6, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_HealingYou_01
+    Speaker: 1
+    Bark: 21
+    To: 0
+    Text: "\u0110\u1EE9ng y\xEAn! Ch\u1ECB b\u0103ng cho!"
+    English: Stand still! Let me dress that!
+    Clip: {fileID: 8300000, guid: 583425969fddb1e22810fb5eac201fd3, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_CardPicked_01
+    Speaker: 1
+    Bark: 24
+    To: 0
+    Text: "K\xEA cho ch\u1ECB \u0111\u01A1n n\xE0y."
+    English: Prescribe me this one.
+    Clip: {fileID: 8300000, guid: 2435be92e8f5382bcdbcb5dea75accc4, type: 3}
+    Seconds: 0.924125
+  - Id: VO_S2_HoldTheLine_01
+    Speaker: 1
+    Bark: 26
+    To: 0
+    Text: "Gi\u1EEF ch\u1ED7! Ch\u1ECB c\u1EA5m ch\u1EA1y!"
+    English: Hold your places! No running!
+    Clip: {fileID: 8300000, guid: 9b813ed4148b8032835d82c9a0626601, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_AlmostThere_01
+    Speaker: 1
+    Bark: 27
+    To: 0
+    Text: "C\u1ED1 l\xEAn! S\u1EAFp h\u1EBFt ca r\u1ED3i!"
+    English: Keep going! Shift's almost over!
+    Clip: {fileID: 8300000, guid: e20494248551a0fa42599a41700d8a18, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_RescueHere_01
+    Speaker: 1
+    Bark: 28
+    To: 0
+    Text: "Ng\u01B0\u1EDDi \u0111au l\xEAn xe tr\u01B0\u1EDBc!"
+    English: The wounded get on first!
+    Clip: {fileID: 8300000, guid: b0d664bfbb5084b651c1db9b6db2eb9c, type: 3}
+    Seconds: 1.3875417
+  - Id: VO_S2_RunToIt_01
+    Speaker: 1
+    Bark: 29
+    To: 0
+    Text: "Ch\u1EA1y! C\u1EA5m ngo\xE1i l\u1EA1i!"
+    English: Run! And no looking back!
+    Clip: {fileID: 8300000, guid: 844ad8d9295b6da584fdaafb0e0ca7dd, type: 3}
+    Seconds: 1.2
+  - Id: VO_S2_MateDied_01
+    Speaker: 1
+    Bark: 30
+    To: 0
+    Text: "Ca c\u1EE7a ch\u1ECB\u2026 m\u1EA5t ng\u01B0\u1EDDi r\u1ED3i."
+    English: "On my shift\u2026 we lost someone."
+    Clip: {fileID: 8300000, guid: 3109c03f5fcf607e6c41cece6d0d431f, type: 3}
+    Seconds: 1.5002291
+  - Id: VO_S2_LastAlive_01
+    Speaker: 1
+    Bark: 31
+    To: 0
+    Text: "C\xF2n m\xECnh ch\u1ECB tr\u1EF1c\u2026 \u0111\u01B0\u1EE3c th\xF4i."
+    English: "Just me on duty\u2026 fine."
+    Clip: {fileID: 8300000, guid: 78eed4a32c0485f49945c1f25efcc13d, type: 3}
+    Seconds: 1.9413959
+  - Id: VO_S2_QuietNow_01
+    Speaker: 1
+    Bark: 32
+    To: 0
+    Text: "N\xF3i kh\u1EBD th\xF4i. H\u1ECD \u0111ang ng\u1EE7."
+    English: Keep your voice down. They're asleep.
+    Clip: {fileID: 8300000, guid: f23385959a874d695d4205498131aef2, type: 3}
+    Seconds: 1.6608958
+  - Id: VO_S2_QuietNow_02
+    Speaker: 1
+    Bark: 32
+    To: 0
+    Text: "Y\xEAn r\u1ED3i. Ai \u0111au n\xF3i ch\u1ECB."
+    English: All calm. If it hurts, tell me.
+    Clip: {fileID: 8300000, guid: 1ebc8a075bd9d536323ede8083e7e206, type: 3}
+    Seconds: 1.5925626
+  - Id: VO_S2_Relief_01
+    Speaker: 1
+    Bark: 33
+    To: 0
+    Text: "\u0110\u1EBFm l\u1EA1i xem \u0111\u1EE7 s\xE1u ch\u01B0a."
+    English: Head count. Are we still six?
+    Clip: {fileID: 8300000, guid: d87aeaeb9a1393fab55beb18b0019037, type: 3}
+    Seconds: 1.4525833
+  - Id: VO_S2_Relief_02_To1
+    Speaker: 1
+    Bark: 33
+    To: 1
+    Text: "T\xE2m, c\xF2n \u0111\u1EE9ng \u0111\u01B0\u1EE3c kh\xF4ng?"
+    English: "T\xE2m, can you still stand?"
+    Clip: {fileID: 8300000, guid: 9f95f36883e5e0906ba9314fb1e01348, type: 3}
+    Seconds: 1.4902291
+  - Id: VO_S2_Joke_01
+    Speaker: 1
+    Bark: 34
+    To: 0
+    Text: "Hai m\u01B0\u01A1i n\u0103m m\u1EDBi xin ngh\u1EC9 m\u1ED9t \u0111\xEAm. \u0110\xFAng \u0111\xEAm nay."
+    English: Twenty years, and I ask for one night off. This one.
+    Clip: {fileID: 8300000, guid: 216adeea60a3ab3723f4662a6589105f, type: 3}
+    Seconds: 3.594854
+  - Id: VO_S2_Joke_02_To3
+    Speaker: 1
+    Bark: 34
+    To: 3
+    Text: "B\xE1c s\u0129 Khoa, con kia n\u1ED5i m\u1EA9n k\xECa. Kh\xE1m \u0111i."
+    English: Doctor Khoa, that one has a rash. Take a look.
+    Clip: {fileID: 8300000, guid: 7a3cbe29fabc7b0599da5dc35f836b32, type: 3}
+    Seconds: 2.5064583
+  - Id: VO_S2_SafeRoom_01
+    Speaker: 1
+    Bark: 35
+    To: 0
+    Text: "V\xE0o h\u1EBFt \u0111\xE2y! \u0110\u1EC3 ch\u1ECB kh\xE1m."
+    English: Everyone in! Let me look you over.
+    Clip: {fileID: 8300000, guid: 31f1cea19d44a03026701fc75d30df37, type: 3}
+    Seconds: 1.6359167
+  - Id: VO_S2_CloseTheDoor_01
+    Speaker: 1
+    Bark: 36
+    To: 0
+    Text: "\u0110\u1EE7 s\xE1u ch\u01B0a? \u0110\xF3ng c\u1EEDa!"
+    English: All six? Then close the door!
+    Clip: {fileID: 8300000, guid: 01b2457714f4be465e829d18945492f4, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_RouteChoice_01
+    Speaker: 1
+    Bark: 37
+    To: 0
+    Text: "\u0110\u01B0\u1EDDng n\xE0o \xEDt m\xE1u, ch\u1ECB \u0111i."
+    English: Whichever road has less blood.
+    Clip: {fileID: 8300000, guid: 099fc4f8c1e9a90b8e1929e41d9739cf, type: 3}
+    Seconds: 1.5805625
+  - Id: VO_S2_BossLure_01
+    Speaker: 1
+    Bark: 38
+    To: 0
+    Text: "H\xE9t l\xEAn! D\u1EE5 v\xE0o v\xF2ng \u0111\xE8n!"
+    English: Shout! Lure him into the light!
+    Clip: {fileID: 8300000, guid: cd9cd9ab5e3e3f294080d8a7202292d1, type: 3}
+    Seconds: 1.4740417
+  - Id: VO_S2_BossSwitch_01
+    Speaker: 1
+    Bark: 39
+    To: 0
+    Text: "B\u1EADt \u0111i\u1EC7n! Nghe ch\u1ECB, b\u1EADt!"
+    English: "Power! On my word\u2026 now!"
+    Clip: {fileID: 8300000, guid: e9a3722165a368e9d19ab65ed639873c, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_BossShoot_01
+    Speaker: 1
+    Bark: 40
+    To: 0
+    Text: "N\xF3 li\u1EC7t r\u1ED3i! B\u1EAFn loa!"
+    English: He's paralyzed! Shoot the speaker!
+    Clip: {fileID: 8300000, guid: d051d5ca475b9f6da7e6c7cd0a54c881, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_BossLidded_01
+    Speaker: 1
+    Bark: 41
+    To: 0
+    Text: "Ng\u1EEBng b\u1EAFn! Ph\xED \u0111\u1EA1n \u0111\u1EA5y!"
+    English: Cease fire! You're wasting ammo!
+    Clip: {fileID: 8300000, guid: 190c43e58980b736bef7a4416dc843d2, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_BossDead_01
+    Speaker: 1
+    Bark: 43
+    To: 0
+    Text: "T\u1EAFt nh\u1EA1c! \u0110\u1EC3 ng\u01B0\u1EDDi ta ng\u1EE7!"
+    English: Music off! People are sleeping!
+    Clip: {fileID: 8300000, guid: a09348ed009d1e6f29eb7bed5dbe9c01, type: 3}
+    Seconds: 1.8626041
+  - Id: VO_S2_Answer_01
+    Speaker: 1
+    Bark: 44
+    To: 0
+    Text: "Ch\u1ECB nghe r\u1ED3i! \u0110\xE2y!"
+    English: I heard you! Here!
+    Clip: {fileID: 8300000, guid: d4602653f96d69d94149530ebc05906e, type: 3}
+    Seconds: 1.2
+  - Id: VO_S2_SeeCable_01
+    Speaker: 1
+    Bark: 45
+    To: 0
+    Text: "C\xE2u \u0110i\u1EC7n! M\u1ED7i ng\u01B0\u1EDDi m\u1ED9t g\xF3c!"
+    English: Live Wire! Everyone to your own corner!
+    Clip: {fileID: 8300000, guid: e7bba3c2ffaba89fa04a8e98dcaa2cdf, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_CableCharge_01
+    Speaker: 1
+    Bark: 46
+    To: 0
+    Text: "T\u1EA5t c\u1EA3 tr\xE1nh ra! S\u1ED1c \u0111i\u1EC7n!"
+    English: Everybody clear! Shocking!
+    Clip: {fileID: 8300000, guid: 281f3afde1d2a1fd508a0103b8aea934, type: 3}
+    Seconds: 1.5066458
+  - Id: VO_S2_Shocked_01
+    Speaker: 1
+    Bark: 47
+    To: 0
+    Text: "\xC1! Tim ch\u1ECB \u0111ang \u0111\u1EADp m\xE0!"
+    English: Ow! My heart was already beating!
+    Clip: {fileID: 8300000, guid: d529f92cf4d429e24e079c707d107b60, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_CableDead_01
+    Speaker: 1
+    Bark: 48
+    To: 0
+    Text: "R\xFAt ph\xEDch r\u1ED3i! Ca ti\u1EBFp!"
+    English: Unplugged! Next patient!
+    Clip: {fileID: 8300000, guid: 331df5c3a88372e39a3a09f5898b3bcd, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_SeePorter_01
+    Speaker: 1
+    Bark: 49
+    To: 0
+    Text: "G\xE1nh \u0111\u1EA5y! B\u1EAFn v\xE0o hai th\xFAng!"
+    English: Shoulder Pole! Aim for both baskets!
+    Clip: {fileID: 8300000, guid: c559989e0f80a2bf45f2ee3782c396af, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_PorterWindup_01
+    Speaker: 1
+    Bark: 50
+    To: 0
+    Text: "L\xF9i! C\u1EA5m \u0111\u1EE9ng s\xE1t n\xF3!"
+    English: Back! Nobody near her!
+    Clip: {fileID: 8300000, guid: f6c4f85cb31b23527ba301a7364c9537, type: 3}
+    Seconds: 1.4
+  - Id: VO_S2_BasketBroken_01
+    Speaker: 1
+    Bark: 51
+    To: 0
+    Text: "\u0110\u01B0\u1EE3c m\u1ED9t! \u0110\u1ED5i b\xEAn m\xE0 b\u1EAFn!"
+    English: That's one! Switch sides and shoot!
+    Clip: {fileID: 8300000, guid: 8e69d2ca64ccbe2b1952701e31948889, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_BasketsGone_01
+    Speaker: 1
+    Bark: 52
+    To: 0
+    Text: "Tay kh\xF4ng r\u1ED3i! B\u1EAFn v\xE0o ng\u01B0\u1EDDi!"
+    English: Empty-handed now! Aim for the body!
+    Clip: {fileID: 8300000, guid: 774f8eea256f5a86e1a29dd86661bb87, type: 3}
+    Seconds: 1.6
+  - Id: VO_S2_Thrown_01
+    Speaker: 1
+    Bark: 53
+    To: 0
+    Text: "D\xE1m n\xE9m c\u1EA3 ch\u1ECB h\u1EA3?"
+    English: You'd throw me? Me?
+    Clip: {fileID: 8300000, guid: 32385344c848678bd337f76432bb45f2, type: 3}
+    Seconds: 1.3499792
+  - Id: VO_S2_PorterDead_01
+    Speaker: 1
+    Bark: 54
+    To: 0
+    Text: "Lau s\xE0n \u0111i! Tr\u01A1n l\u1EAFm \u0111\u1EA5y!"
+    English: Mop this floor! It's slippery!
+    Clip: {fileID: 8300000, guid: 22647aa8636f9f5e8bd31d73367c4e62, type: 3}
+    Seconds: 1.9068542
+  - Id: VO_S2_QuickGo_01
+    Speaker: 1
+    Bark: 55
+    To: 0
+    Text: "\u0110i n\xE0o. \u0110\u1EEBng chen."
+    English: Let's go. No pushing.
+    Clip: {fileID: 8300000, guid: 43fdf982abbd56a4dab4f09760db616d, type: 3}
+    Seconds: 1.2830417
+  - Id: VO_S2_QuickGo_02
+    Speaker: 1
+    Bark: 55
+    To: 0
+    Text: "\u0110i ti\u1EBFp. Ch\u01B0a h\u1EBFt ca."
+    English: Keep moving. Shift's not over.
+    Clip: {fileID: 8300000, guid: 7d74c3f845568aa1dc17eef1d8e3bff2, type: 3}
+    Seconds: 1.2694583
+  - Id: VO_S2_QuickWait_01
+    Speaker: 1
+    Bark: 56
+    To: 0
+    Text: "\u0110\u1EE3i \u0111\xE3. Ch\u1EDD ch\u1ECB."
+    English: Wait. Hold on for me.
+    Clip: {fileID: 8300000, guid: f26116394f238f53e4038c86332cd8d9, type: 3}
+    Seconds: 1.2122709
+  - Id: VO_S2_QuickWait_02
+    Speaker: 1
+    Bark: 56
+    To: 0
+    Text: "D\u1EEBng. Ch\u01B0a cho xu\u1EA5t vi\u1EC7n."
+    English: Stop. You're not discharged yet.
+    Clip: {fileID: 8300000, guid: 43d2f4bc976ea087b435b06f8a144d8f, type: 3}
+    Seconds: 1.3294166
+  - Id: VO_S2_QuickFollow_01
+    Speaker: 1
+    Bark: 57
+    To: 0
+    Text: "Theo ch\u1ECB. \u0110i s\xE1t v\xE0o."
+    English: Follow me. Stay close.
+    Clip: {fileID: 8300000, guid: 85bc47a56af8ee0af61cbbf2e490ede7, type: 3}
+    Seconds: 1.3556875
+  - Id: VO_S2_QuickFollow_02
+    Speaker: 1
+    Bark: 57
+    To: 0
+    Text: "\u0110i v\u1EDBi ch\u1ECB. \u0110\u1EE7 s\xE1u nh\xE9."
+    English: With me. All six of you.
+    Clip: {fileID: 8300000, guid: 85f3866708d2348104e2c1022c3df9f6, type: 3}
+    Seconds: 1.36925
+  - Id: VO_S2_QuickCareful_01
+    Speaker: 1
+    Bark: 58
+    To: 0
+    Text: "C\u1EA9n th\u1EADn \u0111\u1EA5y."
+    English: Careful.
+    Clip: {fileID: 8300000, guid: d7abad857914ae4837eb59ece4e76729, type: 3}
+    Seconds: 0.6636875
+  - Id: VO_S2_QuickCareful_02
+    Speaker: 1
+    Bark: 58
+    To: 0
+    Text: "C\u1EA9n th\u1EADn. Ch\u1ECB kh\xF4ng \u0111\xF9a."
+    English: Careful. I'm not joking.
+    Clip: {fileID: 8300000, guid: 69873eebb8934fd68918c2f6bcfb0123, type: 3}
+    Seconds: 1.3423542
+  - Id: VO_S2_QuickMedkit_01
+    Speaker: 1
+    Bark: 59
+    To: 0
+    Text: "Ch\u1ECB c\u1EA7n b\u0103ng g\u1EA1c."
+    English: I need bandages.
+    Clip: {fileID: 8300000, guid: 53cd1290fdee2941d77748381f41c4f2, type: 3}
+    Seconds: 0.8545833
+  - Id: VO_S2_QuickMedkit_02
+    Speaker: 1
+    Bark: 59
+    To: 0
+    Text: "\u0110\u01B0a ch\u1ECB cu\u1ED9n b\u0103ng."
+    English: Pass me a roll of gauze.
+    Clip: {fileID: 8300000, guid: ed242cd6fad5dfeaa920700370c0dd71, type: 3}
+    Seconds: 0.998625
+  - Id: VO_S2_QuickThanks_01
+    Speaker: 1
+    Bark: 60
+    To: 0
+    Text: "C\u1EA3m \u01A1n nh\xE9."
+    English: Thank you.
+    Clip: {fileID: 8300000, guid: d8928e7e77a076aafbfaeb5006085c81, type: 3}
+    Seconds: 0.5824792
+  - Id: VO_S2_QuickThanks_02
+    Speaker: 1
+    Bark: 60
+    To: 0
+    Text: "T\u1ED1t l\u1EAFm. Ch\u1ECB c\u1EA3m \u01A1n."
+    English: Well done. Thank you.
+    Clip: {fileID: 8300000, guid: 5d7c386479c3adceb78e57b39aa0474a, type: 3}
+    Seconds: 1.3727292
+  - Id: VO_S2_QuickSorry_01
+    Speaker: 1
+    Bark: 61
+    To: 0
+    Text: "Ch\u1ECB xin l\u1ED7i."
+    English: I'm sorry.
+    Clip: {fileID: 8300000, guid: 041fac82242d6320d8bdf7ae96209370, type: 3}
+    Seconds: 0.72675
+  - Id: VO_S2_QuickSorry_02
+    Speaker: 1
+    Bark: 61
+    To: 0
+    Text: "L\u1ED7i c\u1EE7a ch\u1ECB. Ch\u1ECB ch\u1ECBu."
+    English: My mistake. I'll own it.
+    Clip: {fileID: 8300000, guid: d081e42a2f6ab484fa01082b86b8d80c, type: 3}
+    Seconds: 1.3176042
+  - Id: VO_S2_QuickQuiet_01
+    Speaker: 1
+    Bark: 62
+    To: 0
+    Text: "Tr\u1EADt t\u1EF1 n\xE0o."
+    English: Quiet, please.
+    Clip: {fileID: 8300000, guid: eb3c9988dec9783c2eb7dd33173ebb1d, type: 3}
+    Seconds: 0.7270625
+  - Id: VO_S2_QuickQuiet_02
+    Speaker: 1
+    Bark: 62
+    To: 0
+    Text: "Im l\u1EB7ng. Gi\u1EDD ngh\u1EC9 \u0111\u1EA5y."
+    English: Silence. It's rest hour.
+    Clip: {fileID: 8300000, guid: 1dca7253dbba9511863ffb58e64f5e40, type: 3}
+    Seconds: 1.3299167
+  - Id: VO_S3_Reload_01
+    Speaker: 2
+    Bark: 1
+    To: 0
+    Text: "T\xF4i n\u1EA1p \u0111\u1EA1n, xin che gi\xFAp!"
+    English: Reloading! Cover me, please!
+    Clip: {fileID: 8300000, guid: d87c6176ba6d5ee8766b682d7af6c483, type: 3}
+    Seconds: 1.2851042
+  - Id: VO_S3_Reload_02
+    Speaker: 2
+    Bark: 1
+    To: 0
+    Text: "Khoan, khoan! T\xF4i \u0111ang n\u1EA1p!"
+    English: Wait, wait! I'm reloading!
+    Clip: {fileID: 8300000, guid: ac4b5551d2d8696b7e08841346642a89, type: 3}
+    Seconds: 1.4
+  - Id: VO_S3_HordeComing_01
+    Speaker: 2
+    Bark: 2
+    To: 0
+    Text: "\u0110\xF4ng th\u1EBF? Ch\u01B0a ai \u0111\u1EB7t l\u1ECBch!"
+    English: So many? Without an appointment?
+    Clip: {fileID: 8300000, guid: 1f936bcda38b1386609e390717c610e6, type: 3}
+    Seconds: 1.5829792
+  - Id: VO_S3_HordeComing_02
+    Speaker: 2
+    Bark: 2
+    To: 0
+    Text: "\u0110\xF4ng qu\xE1! T\xF4i l\xF9i nh\xE9!"
+    English: Too many! I'll just step back!
+    Clip: {fileID: 8300000, guid: 5f032b4f8c087d16cb2e966255fe4413, type: 3}
+    Seconds: 1.3195833
+  - Id: VO_S3_SeeHelmet_01
+    Speaker: 2
+    Bark: 3
+    To: 0
+    Text: "\u0110\u1ED9i m\u0169 \xE0? \xDD th\u1EE9c th\u1EADt!"
+    English: A helmet? How responsible!
+    Clip: {fileID: 8300000, guid: aea3a3a36dfe0268331f1b113bf0921d, type: 3}
+    Seconds: 1.3953333
+  - Id: VO_S3_SeeMannequin_01
+    Speaker: 2
+    Bark: 5
+    To: 0
+    Text: "T\xF4i nh\xECn n\xF3! \u0110\u1EEBng ai \u0111i!"
+    English: I'm watching it! Nobody leave!
+    Clip: {fileID: 8300000, guid: ef9738b14ec8a32b9eee7b53b0ea095c, type: 3}
+    Seconds: 1.5330209
+  - Id: VO_S3_SeeGuard_01
+    Speaker: 2
+    Bark: 6
+    To: 0
+    Text: "Th\u1EDF kh\u1EBD. \xD4ng \u1EA5y nghe \u0111\u1EA5y."
+    English: Breathe softly. He can hear us.
+    Clip: {fileID: 8300000, guid: 47841329def2e7d410359370a4e11d7c, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_SeeShowman_01
+    Speaker: 2
+    Bark: 7
+    To: 0
+    Text: "\xD4ng ta m\xF9! \xD4ng ta nghe!"
+    English: He's blind! But he hears!
+    Clip: {fileID: 8300000, guid: f3c080cb87efc00daa8cdba9f3daf45f, type: 3}
+    Seconds: 1.4695
+  - Id: VO_S3_Downed_01
+    Speaker: 2
+    Bark: 10
+    To: 0
+    Text: "G\u1EE5c r\u1ED3i! G\u1ECDi b\xE1c s\u0129!"
+    English: Someone's down! Call a doctor!
+    Clip: {fileID: 8300000, guid: 8748ff141aa36e2ca8c4177bf574dac9, type: 3}
+    Seconds: 1.4
+  - Id: VO_S3_Downed_02
+    Speaker: 2
+    Bark: 10
+    To: 0
+    Text: "Nguy k\u1ECBch! C\u1EA7n ng\u01B0\u1EDDi che!"
+    English: It's critical! I need cover!
+    Clip: {fileID: 8300000, guid: fe57d344dffe1d05709fc594cd956e62, type: 3}
+    Seconds: 1.4
+  - Id: VO_S3_HelpMe_01
+    Speaker: 2
+    Bark: 11
+    To: 0
+    Text: "T\xF4i \u0111\xE2y! Ngo\xE0i da\u2026 ch\u1EAFc th\u1EBF!"
+    English: "Over here! Only skin-deep\u2026 I think!"
+    Clip: {fileID: 8300000, guid: b494c0129cedfa6b3a84379e7d0a7090, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_HelpMe_02_To2
+    Speaker: 2
+    Bark: 11
+    To: 2
+    Text: "Ch\u1ECB H\u1EA1nh! C\u1EE9u t\xF4i v\u1EDBi!"
+    English: "H\u1EA1nh! Please, help me!"
+    Clip: {fileID: 8300000, guid: 305d7733e3fced8d65b159db068bde46, type: 3}
+    Seconds: 1.4
+  - Id: VO_S3_Reviving_01
+    Speaker: 2
+    Bark: 12
+    To: 0
+    Text: "Ngo\xE0i da th\xF4i! D\u1EADy n\xE0o!"
+    English: Only skin-deep! Up you get!
+    Clip: {fileID: 8300000, guid: d287b4587d3552d2c817eadf7291a26b, type: 3}
+    Seconds: 1.3942916
+  - Id: VO_S3_Reviving_02
+    Speaker: 2
+    Bark: 12
+    To: 0
+    Text: "Nh\xECn t\xF4i n\xE0y! Th\u1EDF \u0111\u1EC1u!"
+    English: Look at me! Keep breathing!
+    Clip: {fileID: 8300000, guid: 90643641f2784aea36bd40127fc0a037, type: 3}
+    Seconds: 1.2855208
+  - Id: VO_S3_Revived_01
+    Speaker: 2
+    Bark: 13
+    To: 0
+    Text: "\u1ED4n r\u1ED3i! Mai t\xE1i kh\xE1m!"
+    English: All good! Checkup tomorrow!
+    Clip: {fileID: 8300000, guid: e38ca316b5647513022ca489552667fb, type: 3}
+    Seconds: 1.4
+  - Id: VO_S3_Thanks_01
+    Speaker: 2
+    Bark: 14
+    To: 0
+    Text: "C\u1EA3m \u01A1n! T\xF4i t\u01B0\u1EDFng xong r\u1ED3i!"
+    English: Thank you! I thought that was it!
+    Clip: {fileID: 8300000, guid: 4818e9a833f9de998eb6e3a812017c48, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_Thanks_02
+    Speaker: 2
+    Bark: 14
+    To: 0
+    Text: "V\xE2ng, t\xF4i s\u1ED1ng! \u0110a t\u1EA1!"
+    English: Yes, I'm alive! Much obliged!
+    Clip: {fileID: 8300000, guid: 6874e4b941316c1d27992c7da4ee8444, type: 3}
+    Seconds: 1.2944375
+  - Id: VO_S3_FriendlyFire_01
+    Speaker: 2
+    Bark: 15
+    To: 0
+    Text: "\u0110\u1EEBng b\u1EAFn! Da t\xF4i h\u1ED3ng m\xE0!"
+    English: Don't shoot! Look, healthy skin!
+    Clip: {fileID: 8300000, guid: a1835ebf009299b563b36cc2c09c611b, type: 3}
+    Seconds: 1.5765625
+  - Id: VO_S3_FriendlyFire_02
+    Speaker: 2
+    Bark: 15
+    To: 0
+    Text: "Khoan! T\xF4i v\u1EABn c\xF2n s\u1ED1ng!"
+    English: Wait! I'm still alive!
+    Clip: {fileID: 8300000, guid: 86ea0785a1b45ca3edc745c7c415a839, type: 3}
+    Seconds: 1.377
+  - Id: VO_S3_LowHealth_01
+    Speaker: 2
+    Bark: 16
+    To: 0
+    Text: "C\xE1i n\xE0y\u2026 h\u1EBFt ngo\xE0i da r\u1ED3i."
+    English: "This is\u2026 not just skin-deep."
+    Clip: {fileID: 8300000, guid: 66496d98286774a553fd8cff568e831f, type: 3}
+    Seconds: 1.18925
+  - Id: VO_S3_LowAmmo_01
+    Speaker: 2
+    Bark: 17
+    To: 0
+    Text: "\u0110\u1EA1n t\xF4i s\u1EAFp c\u1EA1n r\u1ED3i!"
+    English: I'm nearly out of ammo!
+    Clip: {fileID: 8300000, guid: 40516fc12535da36bb7c7cae9ae1ac13, type: 3}
+    Seconds: 1.1946042
+  - Id: VO_S3_LowAmmo_02
+    Speaker: 2
+    Bark: 17
+    To: 0
+    Text: "C\xF2n \xEDt! Li\u1EC1u th\u1EA5p th\xF4i!"
+    English: Running low! Small doses only!
+    Clip: {fileID: 8300000, guid: d8cde574ff79644179a1e4ce9e2446f6, type: 3}
+    Seconds: 1.2920417
+  - Id: VO_S3_FoundMedkit_01
+    Speaker: 2
+    Bark: 20
+    To: 0
+    Text: "C\xF3 b\xF4ng b\u0103ng! Thi\u1EBFu kem b\xF4i!"
+    English: Bandages! But no ointment!
+    Clip: {fileID: 8300000, guid: 87b12fe53e2b5dfbbe8210953042c2e2, type: 3}
+    Seconds: 1.5282917
+  - Id: VO_S3_HealingYou_01
+    Speaker: 2
+    Bark: 21
+    To: 0
+    Text: "T\xF4i chuy\xEAn tr\u1ECB m\u1EE5n. Y\xEAn t\xE2m!"
+    English: I mostly treat acne. Trust me!
+    Clip: {fileID: 8300000, guid: 32306d0446fdf55c39516c30e500ecc4, type: 3}
+    Seconds: 1.5206041
+  - Id: VO_S3_CabinetOpen_01
+    Speaker: 2
+    Bark: 23
+    To: 0
+    Text: "T\u1EE7 n\xE0y kh\u1EED tr\xF9ng ch\u01B0a nh\u1EC9?"
+    English: Has this locker been disinfected?
+    Clip: {fileID: 8300000, guid: 4bb3fcd312b6b2d8bad0191084dce2e2, type: 3}
+    Seconds: 1.2209584
+  - Id: VO_S3_CardPicked_01
+    Speaker: 2
+    Bark: 24
+    To: 0
+    Text: "C\xF3 t\xE1c d\u1EE5ng ph\u1EE5 kh\xF4ng nh\u1EC9?"
+    English: Any side effects, I wonder?
+    Clip: {fileID: 8300000, guid: 83112633039b05c68a796a5202d9535d, type: 3}
+    Seconds: 1.1235417
+  - Id: VO_S3_HoldTheLine_01
+    Speaker: 2
+    Bark: 26
+    To: 0
+    Text: "B\xECnh t\u0129nh! T\xF4i r\u1EA5t b\xECnh t\u0129nh!"
+    English: Stay calm! I'm perfectly calm!
+    Clip: {fileID: 8300000, guid: 69a396adc26b7f37f680480877d211cf, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_AlmostThere_01
+    Speaker: 2
+    Bark: 27
+    To: 0
+    Text: "S\u1EAFp qua c\u01A1n nguy k\u1ECBch r\u1ED3i!"
+    English: Almost out of critical condition!
+    Clip: {fileID: 8300000, guid: 7b5f570c452e69d489b7e3b590ca5911, type: 3}
+    Seconds: 1.3922083
+  - Id: VO_S3_RunToIt_01
+    Speaker: 2
+    Bark: 29
+    To: 0
+    Text: "Ch\u1EA1y \u0111i! T\xF4i xin ph\xE9p tr\u01B0\u1EDBc!"
+    English: Run! If you'll excuse me!
+    Clip: {fileID: 8300000, guid: b5918d6966798c32edf3f74e9dc15750, type: 3}
+    Seconds: 1.5401875
+  - Id: VO_S3_MateDied_01
+    Speaker: 2
+    Bark: 30
+    To: 0
+    Text: "T\xF4i\u2026 t\xF4i kh\xF4ng k\u1ECBp r\u1ED3i."
+    English: "I\u2026 I was too late."
+    Clip: {fileID: 8300000, guid: f53bd0bf29bbb9176049ca871468343a, type: 3}
+    Seconds: 1.1031667
+  - Id: VO_S3_LastAlive_01
+    Speaker: 2
+    Bark: 31
+    To: 0
+    Text: "Kh\xF4ng c\xF2n ai\u2026 th\u1EDF \u0111i, Khoa."
+    English: "No one left\u2026 breathe, Khoa."
+    Clip: {fileID: 8300000, guid: add6d2dfe5c604ed8eaaf17a4303704b, type: 3}
+    Seconds: 1.4680208
+  - Id: VO_S3_QuietNow_01
+    Speaker: 2
+    Bark: 32
+    To: 0
+    Text: "H\u1ED3i \u1EDF c\u1EA5p c\u1EE9u, t\xF4i s\u1EE3 nh\u1EA5t l\xFAc y\xEAn."
+    English: Back in the ER, the quiet scared me most.
+    Clip: {fileID: 8300000, guid: 2b210c31ee77612d4698f9da646ccc43, type: 3}
+    Seconds: 2.7935
+  - Id: VO_S3_QuietNow_02
+    Speaker: 2
+    Bark: 32
+    To: 0
+    Text: "Xin kh\u1EBD th\xF4i. Tim t\xF4i \u1ED3n qu\xE1."
+    English: Softly, please. My heart is so loud.
+    Clip: {fileID: 8300000, guid: 7495a97ea104a1ad0ff7b5c01d221f47, type: 3}
+    Seconds: 1.7409792
+  - Id: VO_S3_Relief_01
+    Speaker: 2
+    Bark: 33
+    To: 0
+    Text: "T\xF4i c\xF2n s\u1ED1ng? T\u1ED1t qu\xE1."
+    English: I'm alive? Oh, good.
+    Clip: {fileID: 8300000, guid: 439498f694a6f726f927432598bfcde9, type: 3}
+    Seconds: 1.3035208
+  - Id: VO_S3_Relief_02_To4
+    Speaker: 2
+    Bark: 33
+    To: 4
+    Text: "B\xE1c B\u1EA3y, huy\u1EBFt \xE1p \u1ED5n ch\u1EE9 \u1EA1?"
+    English: "Mr. B\u1EA3y, how's the blood pressure?"
+    Clip: {fileID: 8300000, guid: 5b24053ed2645e44ca8e52cdf25fbfab, type: 3}
+    Seconds: 1.5091875
+  - Id: VO_S3_Joke_01
+    Speaker: 2
+    Bark: 34
+    To: 0
+    Text: "Ch\u1EA9n \u0111o\xE1n: d\u1ECB \u1EE9ng \u0111\u1EA1n. Mi\u1EC5n t\xE1i kh\xE1m."
+    English: 'Diagnosis: allergic to bullets. No follow-up needed.'
+    Clip: {fileID: 8300000, guid: d996fb69f3c5ea5917d9c508a5061dba, type: 3}
+    Seconds: 2.9495625
+  - Id: VO_S3_Joke_02
+    Speaker: 2
+    Bark: 34
+    To: 0
+    Text: "Da ki\u1EC3u n\xE0y l\xE0 thi\u1EBFu ng\u1EE7, thi\u1EBFu n\u01B0\u1EDBc, v\xE0 thi\u1EBFu\u2026 th\u1EDF."
+    English: "Skin like that means no sleep, no water, and no\u2026 breathing."
+    Clip: {fileID: 8300000, guid: 72400f04fe5de31590bbe17ffbb2cac6, type: 3}
+    Seconds: 3.6386042
+  - Id: VO_S3_SafeRoom_01
+    Speaker: 2
+    Bark: 35
+    To: 0
+    Text: "C\xF3 gh\u1EBF ng\u1ED3i. T\xF4i xin \u1EDF l\u1EA1i."
+    English: There's a chair. May I stay here?
+    Clip: {fileID: 8300000, guid: df1eeac48db06fe320304ed87919df06, type: 3}
+    Seconds: 1.7458125
+  - Id: VO_S3_CloseTheDoor_01
+    Speaker: 2
+    Bark: 36
+    To: 0
+    Text: "\u0110\xF3ng \u0111i! Kh\xF3a hai l\u1EA7n nh\xE9!"
+    English: Close it! Lock it twice, please!
+    Clip: {fileID: 8300000, guid: 990c9e8693f6fe93d634ba396df1e87f, type: 3}
+    Seconds: 1.495
+  - Id: VO_S3_RouteChoice_01
+    Speaker: 2
+    Bark: 37
+    To: 0
+    Text: "\u0110\u01B0\u1EDDng n\xE0o c\u0169ng c\xF3 bi\u1EBFn ch\u1EE9ng c\u1EA3."
+    English: Every road has its complications.
+    Clip: {fileID: 8300000, guid: 9b674b5d79eb97f4152c721633103412, type: 3}
+    Seconds: 2.1361458
+  - Id: VO_S3_BossLure_01
+    Speaker: 2
+    Bark: 38
+    To: 0
+    Text: "\xD4ng \u01A1i! Kh\xE1m mi\u1EC5n ph\xED \u0111\xE2y!"
+    English: Sir! Free checkup over here!
+    Clip: {fileID: 8300000, guid: c7ac75b371461e1829d518108bf00627, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_BossSwitch_01
+    Speaker: 2
+    Bark: 39
+    To: 0
+    Text: "S\u1ED1c \u0111i\u1EC7n! B\u1EADt c\u1EA7u dao \u0111i!"
+    English: Shock him! Throw the breaker!
+    Clip: {fileID: 8300000, guid: cd6756d6910ee9db4eba4ebc023b3edb, type: 3}
+    Seconds: 1.49575
+  - Id: VO_S3_BossEnraged_01
+    Speaker: 2
+    Bark: 42
+    To: 0
+    Text: "N\xF3 t\u0103ng huy\u1EBFt \xE1p r\u1ED3i! L\xF9i!"
+    English: His blood pressure's up! Back!
+    Clip: {fileID: 8300000, guid: a6f0bf60922f6e31ff54440cb7465f7e, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_BossDead_01
+    Speaker: 2
+    Bark: 43
+    To: 0
+    Text: "Gi\u1EDD t\u1EED vong\u2026 g\u1EA7n s\xE1ng."
+    English: "Time of death\u2026 nearly dawn."
+    Clip: {fileID: 8300000, guid: 1388a954dec514433d52e0431e870ea9, type: 3}
+    Seconds: 1.3335209
+  - Id: VO_S3_Answer_01
+    Speaker: 2
+    Bark: 44
+    To: 0
+    Text: "V\xE2ng! T\xF4i nghe r\u1ED3i!"
+    English: Yes! I heard you!
+    Clip: {fileID: 8300000, guid: 7eafa92d5b4b4ccb9bca6eec8d192a9d, type: 3}
+    Seconds: 1.1248958
+  - Id: VO_S3_SeeCable_01
+    Speaker: 2
+    Bark: 45
+    To: 0
+    Text: "C\xE2u \u0110i\u1EC7n! Ch\u1EBFt r\u1ED3i v\u1EABn gi\u1EADt!"
+    English: Live Wire! Even dead, he'll zap you!
+    Clip: {fileID: 8300000, guid: b039b1c97b95c8da90ad9850aaccd6b9, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_CableCharge_01
+    Speaker: 2
+    Bark: 46
+    To: 0
+    Text: "T\xF3c t\xF4i d\u1EF1ng l\xEAn! T\u1EA3n ra!"
+    English: My hair's standing up! Spread out!
+    Clip: {fileID: 8300000, guid: 0f9d3721acf79e51c301a58e50269c43, type: 3}
+    Seconds: 1.5741875
+  - Id: VO_S3_Shocked_01
+    Speaker: 2
+    Bark: 47
+    To: 0
+    Text: "M\xF9i kh\xE9t n\xE0y\u2026 c\u1EE7a t\xF4i \xE0?"
+    English: "That burning smell\u2026 is it me?"
+    Clip: {fileID: 8300000, guid: a0c3054c2e8ed8bbfb293d2a2895b812, type: 3}
+    Seconds: 1.1898541
+  - Id: VO_S3_CableDead_01
+    Speaker: 2
+    Bark: 48
+    To: 0
+    Text: "\u0110i\u1EC7n tim ph\u1EB3ng! L\u1EA7n n\xE0y th\u1EADt!"
+    English: Flatline! For real this time!
+    Clip: {fileID: 8300000, guid: d9dd0094aee36f5805cebce240c8015b, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_SeePorter_01
+    Speaker: 2
+    Bark: 49
+    To: 0
+    Text: "G\xE1nh n\u1EB7ng th\u1EBF! V\u1EB9o l\u01B0ng m\u1EA5t!"
+    English: Carrying all that? Think of your spine!
+    Clip: {fileID: 8300000, guid: 692f6dd77e15e430aac60531acc44aa3, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_PorterWindup_01
+    Speaker: 2
+    Bark: 50
+    To: 0
+    Text: "L\xF9i! Xin l\u1ED7i, l\xF9i mau!"
+    English: Back! Sorry! Back, quickly!
+    Clip: {fileID: 8300000, guid: ba49c05d2d0cd49422122cbea0abe644, type: 3}
+    Seconds: 1.4
+  - Id: VO_S3_BasketBroken_01
+    Speaker: 2
+    Bark: 51
+    To: 0
+    Text: "\u0110\u1ED5 h\u1EBFt rau! H\u1EA1i da l\u1EAFm!"
+    English: There go the greens! Terrible for the skin!
+    Clip: {fileID: 8300000, guid: 1039e2f50dca690a8efeeda240b64519, type: 3}
+    Seconds: 1.5734583
+  - Id: VO_S3_BasketsGone_01
+    Speaker: 2
+    Bark: 52
+    To: 0
+    Text: "Nh\u1EB9 g\xE1nh r\u1ED3i! \u0110\u1EA9y \u0111\u01B0\u1EE3c \u0111\u1EA5y!"
+    English: Load's off her shoulders! You can shove her!
+    Clip: {fileID: 8300000, guid: 0c9a8d6f917746a3a8f904b49077a11a, type: 3}
+    Seconds: 1.6
+  - Id: VO_S3_Thrown_01
+    Speaker: 2
+    Bark: 53
+    To: 0
+    Text: "T\xF4i bay! T\xF4i \u0111ang bay!"
+    English: I'm flying! I'm actually flying!
+    Clip: {fileID: 8300000, guid: fecf0f70dfdb72fe641d6d41e86703c5, type: 3}
+    Seconds: 1.3120208
+  - Id: VO_S3_QuickGo_01
+    Speaker: 2
+    Bark: 55
+    To: 0
+    Text: "Ta \u0111i th\xF4i \u1EA1."
+    English: Shall we go?
+    Clip: {fileID: 8300000, guid: d4f7b9a9754893d2b2c100ee28397ec3, type: 3}
+    Seconds: 0.5936875
+  - Id: VO_S3_QuickGo_02
+    Speaker: 2
+    Bark: 55
+    To: 0
+    Text: "\u0110i nh\xE9. T\xF4i \u1ED5n m\xE0."
+    English: Let's go. I'm fine, really.
+    Clip: {fileID: 8300000, guid: fd7b652b13ea08c80be99e6fa4c31c49, type: 3}
+    Seconds: 1.2558541
+  - Id: VO_S3_QuickWait_01
+    Speaker: 2
+    Bark: 56
+    To: 0
+    Text: "Khoan \u0111\xE3. M\u1ED9t ph\xFAt th\xF4i."
+    English: Wait. Just one minute.
+    Clip: {fileID: 8300000, guid: 9e431469c17d4a1fdb00340840af89d3, type: 3}
+    Seconds: 1.311375
+  - Id: VO_S3_QuickWait_02
+    Speaker: 2
+    Bark: 56
+    To: 0
+    Text: "\u0110\u1EE3i t\xF4i th\u1EDF v\u1EDBi."
+    English: Let me catch my breath.
+    Clip: {fileID: 8300000, guid: 66b654767f9684ee2711ce63c7e29ece, type: 3}
+    Seconds: 1.3499792
+  - Id: VO_S3_QuickFollow_01
+    Speaker: 2
+    Bark: 57
+    To: 0
+    Text: "M\u1EDDi \u0111i l\u1ED1i n\xE0y."
+    English: This way, please.
+    Clip: {fileID: 8300000, guid: 4555d37b0df2f8f23cba1aef0f31c6df, type: 3}
+    Seconds: 0.7820208
+  - Id: VO_S3_QuickFollow_02
+    Speaker: 2
+    Bark: 57
+    To: 0
+    Text: "Xin theo t\xF4i. \u0110\u1EEBng xa qu\xE1."
+    English: Follow me, please. Not too far.
+    Clip: {fileID: 8300000, guid: 6d21e8a60c3d7c5ea3351d5402a3d185, type: 3}
+    Seconds: 1.35725
+  - Id: VO_S3_QuickCareful_01
+    Speaker: 2
+    Bark: 58
+    To: 0
+    Text: "Xin h\xE3y c\u1EA9n th\u1EADn."
+    English: Please be careful.
+    Clip: {fileID: 8300000, guid: 716c465826edfa2bbb5d6c8c0127de06, type: 3}
+    Seconds: 0.8392083
+  - Id: VO_S3_QuickCareful_02
+    Speaker: 2
+    Bark: 58
+    To: 0
+    Text: "C\u1EA9n th\u1EADn. T\xF4i th\u1EA5y b\u1EA5t an."
+    English: Careful. I have a bad feeling.
+    Clip: {fileID: 8300000, guid: 10ee6b0477477b0e2d1c9d8868e26a50, type: 3}
+    Seconds: 1.382875
+  - Id: VO_S3_QuickMedkit_01
+    Speaker: 2
+    Bark: 59
+    To: 0
+    Text: "Cho t\xF4i xin b\u0103ng g\u1EA1c."
+    English: Some bandages, please.
+    Clip: {fileID: 8300000, guid: 1c22f38f39b2cb9b5682ee798a78f403, type: 3}
+    Seconds: 0.8591875
+  - Id: VO_S3_QuickMedkit_02
+    Speaker: 2
+    Bark: 59
+    To: 0
+    Text: "B\xE1c s\u0129 c\u0169ng c\u1EA7n b\u0103ng \u1EA1."
+    English: Doctors need bandages too.
+    Clip: {fileID: 8300000, guid: 1b6e5218b59705f004a5b1110c4f5568, type: 3}
+    Seconds: 1.1594791
+  - Id: VO_S3_QuickThanks_01
+    Speaker: 2
+    Bark: 60
+    To: 0
+    Text: "C\u1EA3m \u01A1n nhi\u1EC1u \u1EA1."
+    English: Thank you so much.
+    Clip: {fileID: 8300000, guid: d8dc0c63ed57f856ad33a1dd4e3900cc, type: 3}
+    Seconds: 0.66260415
+  - Id: VO_S3_QuickThanks_02
+    Speaker: 2
+    Bark: 60
+    To: 0
+    Text: "Th\u1EADt qu\xFD h\xF3a qu\xE1."
+    English: That's very kind of you.
+    Clip: {fileID: 8300000, guid: 5afab648f5d98b7b7af959c4a8ee3ccb, type: 3}
+    Seconds: 0.81083333
+  - Id: VO_S3_QuickSorry_01
+    Speaker: 2
+    Bark: 61
+    To: 0
+    Text: "T\xF4i xin l\u1ED7i \u1EA1."
+    English: I'm so sorry.
+    Clip: {fileID: 8300000, guid: 513a2f4a31ae6d5fa5ec31f368fa88aa, type: 3}
+    Seconds: 0.699625
+  - Id: VO_S3_QuickSorry_02
+    Speaker: 2
+    Bark: 61
+    To: 0
+    Text: "Xin l\u1ED7i, tay t\xF4i run."
+    English: Sorry, my hands are shaking.
+    Clip: {fileID: 8300000, guid: a079afd898b77fb696bd037caf79e004, type: 3}
+    Seconds: 1.1858542
+  - Id: VO_S3_QuickQuiet_01
+    Speaker: 2
+    Bark: 62
+    To: 0
+    Text: "Su\u1EF5t. L\xE0m \u01A1n im n\xE0o."
+    English: Shh. Please, hush.
+    Clip: {fileID: 8300000, guid: 636c139f4b4c7c8fcb38e1c7b8ec63ca, type: 3}
+    Seconds: 1.2636875
+  - Id: VO_S3_QuickQuiet_02
+    Speaker: 2
+    Bark: 62
+    To: 0
+    Text: "\u0110\u1EEBng n\xF3i. \u0110\u1EEBng th\u1EDF."
+    English: Don't talk. Don't even breathe.
+    Clip: {fileID: 8300000, guid: 807f3e4d55a6c914abb83b9edc666c98, type: 3}
+    Seconds: 1.1987083
+  - Id: VO_S4_Reload_01
+    Speaker: 3
+    Bark: 1
+    To: 0
+    Text: "L\xEAn \u0111\u1EA1n! B\xE2y che ch\xFA!"
+    English: Loading up! Cover me, kids!
+    Clip: {fileID: 8300000, guid: bd2a69c4ec8de2e7440bbcffaa7d4a98, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_Reload_02
+    Speaker: 3
+    Bark: 1
+    To: 0
+    Text: "Khoan! M\u1EAFt m\u1EDD, n\u1EA1p ch\u1EADm!"
+    English: Hold on! Bad eyes, slow hands!
+    Clip: {fileID: 8300000, guid: cb08c79d1a7f3391e08cc42e207dc844, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_HordeComing_01
+    Speaker: 3
+    Bark: 2
+    To: 0
+    Text: "Ch\u1EE3 ngh\u1EC9 r\u1ED3i! \u0110i v\u1EC1!"
+    English: Market's closed! Go home!
+    Clip: {fileID: 8300000, guid: 2af1452a498a74e2d4ce38e478d7ea03, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_HordeComing_02
+    Speaker: 3
+    Bark: 2
+    To: 0
+    Text: "Ch\u1ED1t c\u1ED5ng! T\u1EE5i n\xF3 tr\xE0n v\xF4!"
+    English: Bar the gate! They're pouring in!
+    Clip: {fileID: 8300000, guid: d372b76c974365cf2c519a8b9a538df2, type: 3}
+    Seconds: 1.5775
+  - Id: VO_S4_SeeHelmet_01
+    Speaker: 3
+    Bark: 3
+    To: 0
+    Text: "\u0110\u1ED9i n\xF3n h\u1EA3? X\xF4 v\u0103ng n\xF3n!"
+    English: Helmet, huh? Knock it off him!
+    Clip: {fileID: 8300000, guid: 03b7bad8c3a7ecfcf48a05c97afe97bb, type: 3}
+    Seconds: 1.5300833
+  - Id: VO_S4_SeeSpeaker_01
+    Speaker: 3
+    Bark: 4
+    To: 0
+    Text: "K\u1EB9o K\xE9o \u0111\xF3 b\xE2y! B\u1EAFn loa!"
+    English: It's the Taffy Man! Get his speaker!
+    Clip: {fileID: 8300000, guid: a0e07ecee2ccbdf2198a14a35af20536, type: 3}
+    Seconds: 1.5940833
+  - Id: VO_S4_SeeMannequin_01
+    Speaker: 3
+    Bark: 5
+    To: 0
+    Text: "H\u1ED3i n\xE3y n\xF3 \u0111\u1EE9ng \u0111\u1EB1ng kia!"
+    English: It was standing over there before!
+    Clip: {fileID: 8300000, guid: 5574e03e1e2c2b9518ce0b70183704c2, type: 3}
+    Seconds: 1.5409167
+  - Id: VO_S4_SeeGuard_01
+    Speaker: 3
+    Bark: 6
+    To: 0
+    Text: "Su\u1EF5t\u2026 \u0111\u1ED3ng nghi\u1EC7p ch\xFA \u0111\xF3."
+    English: "Shh\u2026 he's a colleague of mine."
+    Clip: {fileID: 8300000, guid: 7d54df1df651553618a31fda7f1cc746, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_SeeShowman_01
+    Speaker: 3
+    Bark: 7
+    To: 0
+    Text: "B\u1EA7u S\xF4! G\xE1nh l\xF4 t\xF4 \u0111\xF3!"
+    English: "B\u1EA7u S\xF4! Him and his lottery show!"
+    Clip: {fileID: 8300000, guid: 0521eb4714325c6aaf25f27e40df2d49, type: 3}
+    Seconds: 1.5826666
+  - Id: VO_S4_HelmetOff_01
+    Speaker: 3
+    Bark: 8
+    To: 0
+    Text: "V\u0103ng n\xF3n r\u1ED3i! \u0110\u1EA7u k\xECa b\xE2y!"
+    English: There goes the lid! Get the head!
+    Clip: {fileID: 8300000, guid: 8a85e2899b4524dea92d4557d6576792, type: 3}
+    Seconds: 1.6
+  - Id: VO_S4_Downed_01
+    Speaker: 3
+    Bark: 10
+    To: 0
+    Text: "T\xE9 r\u1ED3i! \u0110\u1EE9a n\xE0o r\u1EA3nh?"
+    English: One down! Which of you is free?
+    Clip: {fileID: 8300000, guid: d9bda7b4bb9fd570d3488d8a5b147c98, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_Downed_02
+    Speaker: 3
+    Bark: 10
+    To: 0
+    Text: "Qu\u1EF7 th\u1EA7n \u01A1i, t\xE9 r\u1ED3i!"
+    English: Good grief, one's down!
+    Clip: {fileID: 8300000, guid: 40393c5fb97c60306953cbdb9570e9b8, type: 3}
+    Seconds: 1.2723334
+  - Id: VO_S4_HelpMe_01
+    Speaker: 3
+    Bark: 11
+    To: 0
+    Text: "\u0110\u1EE1 ch\xFA! L\u01B0ng s\u1EE5m r\u1ED3i!"
+    English: Give me a hand! My back's gone!
+    Clip: {fileID: 8300000, guid: 6b6c1b938e94e670fbdd2340a821b4cb, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_HelpMe_02
+    Speaker: 3
+    Bark: 11
+    To: 0
+    Text: "T\u1EE5i b\xE2y b\u1ECF ch\xFA h\u1EA3?"
+    English: You kids leaving me here?
+    Clip: {fileID: 8300000, guid: 9cfda78c2343fc1835ef3dbd8370c236, type: 3}
+    Seconds: 1.35
+  - Id: VO_S4_Reviving_01
+    Speaker: 3
+    Bark: 12
+    To: 0
+    Text: "D\u1EADy! Ch\u01B0a h\u1EBFt ca nghen!"
+    English: Up! Your shift's not over!
+    Clip: {fileID: 8300000, guid: cdb251418d86602a12235ae384de3838, type: 3}
+    Seconds: 1.144
+  - Id: VO_S4_Reviving_02
+    Speaker: 3
+    Bark: 12
+    To: 0
+    Text: "Ch\xFA k\xE9o! R\xE1ng \u0111\u1EE9ng coi!"
+    English: I'll pull! You try and stand!
+    Clip: {fileID: 8300000, guid: 4ad03e372a1964b0300a6d15b703e6bf, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_Revived_01
+    Speaker: 3
+    Bark: 13
+    To: 0
+    Text: "\u0110\xF3! \u0110\u1EE9ng \u0111\u01B0\u1EE3c r\u1ED3i \u0111\xF3!"
+    English: There! Back on your feet!
+    Clip: {fileID: 8300000, guid: 1fe4ac80bda88e36c9bbb715e4f664ff, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_Thanks_01
+    Speaker: 3
+    Bark: 14
+    To: 0
+    Text: "N\u1EE3 b\xE2y ly tr\xE0 \u0111\xE1!"
+    English: I owe you an iced tea!
+    Clip: {fileID: 8300000, guid: b6bca70c1bfdd075ae2532f1446ccc6c, type: 3}
+    Seconds: 1.1715626
+  - Id: VO_S4_Thanks_02
+    Speaker: 3
+    Bark: 14
+    To: 0
+    Text: "C\xF2n l\xEC l\u1EAFm! C\u1EA3m \u01A1n nghen!"
+    English: Too stubborn to die! Thanks!
+    Clip: {fileID: 8300000, guid: 8106953e1048af2688e1c94cb21e0c0d, type: 3}
+    Seconds: 1.6
+  - Id: VO_S4_FriendlyFire_01
+    Speaker: 3
+    Bark: 15
+    To: 0
+    Text: "\xCA! M\u1EAFt \u0111\u1EC3 \u0111\xE2u \u0111\xF3!"
+    English: Hey! Where are your eyes?
+    Clip: {fileID: 8300000, guid: 405e7859e62f1a9eaedd711a8f66c9f7, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_FriendlyFire_02
+    Speaker: 3
+    Bark: 15
+    To: 0
+    Text: "Ch\xFA gi\xE0 ch\u1EDB ch\u01B0a ch\u1EBFt!"
+    English: I'm old, not dead!
+    Clip: {fileID: 8300000, guid: 573605e4a2a92e008d878fa966535e2a, type: 3}
+    Seconds: 1.312
+  - Id: VO_S4_LowAmmo_01
+    Speaker: 3
+    Bark: 17
+    To: 0
+    Text: "\u0110\u1EA1n ch\xFA c\xF2n ch\xFAt x\xEDu!"
+    English: I'm down to a pinch of ammo!
+    Clip: {fileID: 8300000, guid: 9dd80e3c5ea10254ce82823ee4ad3ce6, type: 3}
+    Seconds: 1.3185208
+  - Id: VO_S4_LowAmmo_02
+    Speaker: 3
+    Bark: 17
+    To: 0
+    Text: "B\u1EAFn d\xE8 nghen t\u1EE5i b\xE2y!"
+    English: Make them count, kids!
+    Clip: {fileID: 8300000, guid: 54891beda8ffbce8aa612aaca5f13c08, type: 3}
+    Seconds: 1.1232916
+  - Id: VO_S4_OutOfAmmo_01
+    Speaker: 3
+    Bark: 18
+    To: 0
+    Text: "H\u1EBFt tr\u01A1n! Ai d\u01B0 cho ch\xFA!"
+    English: All gone! Who's got spare?
+    Clip: {fileID: 8300000, guid: 9469d74a2cba04f704dbf8ab4d6a315c, type: 3}
+    Seconds: 1.6
+  - Id: VO_S4_HealingYou_01
+    Speaker: 3
+    Bark: 21
+    To: 0
+    Text: "\u0110\u1EC3 ch\xFA r\u1ECBt thu\u1ED1c cho!"
+    English: Let me put something on that!
+    Clip: {fileID: 8300000, guid: ce38d4938bffaaf6e23e0c0eb4de9c49, type: 3}
+    Seconds: 1.1785417
+  - Id: VO_S4_GateOpening_01
+    Speaker: 3
+    Bark: 22
+    To: 0
+    Text: "C\u1ED5ng n\xE0y k\xEAu d\u1EEF l\u1EAFm nghen!"
+    English: Mind you, this gate screams!
+    Clip: {fileID: 8300000, guid: d04bcfa3031d8c0ebda47f65014fc517, type: 3}
+    Seconds: 1.4314166
+  - Id: VO_S4_CabinetOpen_01
+    Speaker: 3
+    Bark: 23
+    To: 0
+    Text: "Ch\xECa n\xE0y ch\xFA c\xF2n gi\u1EEF n\xE8."
+    English: I've still got the key to this.
+    Clip: {fileID: 8300000, guid: 238fc72156f53f60c9110babcd7db9d6, type: 3}
+    Seconds: 1.3899584
+  - Id: VO_S4_CardPicked_01
+    Speaker: 3
+    Bark: 24
+    To: 0
+    Text: "Gi\u1EA5y n\xE0y ch\xFA x\xE9 ho\xE0i n\xE8!"
+    English: Tickets! I've torn thousands!
+    Clip: {fileID: 8300000, guid: 63c90293ac2a0607d7857b4058ae037c, type: 3}
+    Seconds: 1.4341875
+  - Id: VO_S4_HoldTheLine_01
+    Speaker: 3
+    Bark: 26
+    To: 0
+    Text: "Ch\u1ED1t n\xE0y ch\xFA gi\u1EEF! B\u1EAFn!"
+    English: This post is mine! Shoot!
+    Clip: {fileID: 8300000, guid: 0f24d8b53c217d0c231c3011ae539aa7, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_RunToIt_01
+    Speaker: 3
+    Bark: 29
+    To: 0
+    Text: "Ch\u1EA1y! Kh\u1ECFi so\xE1t v\xE9!"
+    English: Run! Never mind the tickets!
+    Clip: {fileID: 8300000, guid: e62906d2d069d62113390f39f3229e9c, type: 3}
+    Seconds: 1.157375
+  - Id: VO_S4_MateDied_01
+    Speaker: 3
+    Bark: 30
+    To: 0
+    Text: "Tr\u1EDDi \u0111\u1EA5t\u2026 \u0111i tr\u01B0\u1EDBc ch\xFA v\u1EADy?"
+    English: "Lord\u2026 you went before me?"
+    Clip: {fileID: 8300000, guid: e47cc4837625e16a8cc3c164117cdca7, type: 3}
+    Seconds: 2.0026042
+  - Id: VO_S4_LastAlive_01
+    Speaker: 3
+    Bark: 31
+    To: 0
+    Text: "M\u1ED9t m\xECnh ch\xFA c\u0169ng g\xE1c!"
+    English: Then I'll stand guard alone!
+    Clip: {fileID: 8300000, guid: b41fa191f84d50ec6881338b70e9f931, type: 3}
+    Seconds: 1.1202708
+  - Id: VO_S4_QuietNow_01
+    Speaker: 3
+    Bark: 32
+    To: 0
+    Text: "Su\u1EF5t\u2026 c\xF3 ti\u1EBFng d\xE9p k\xECa."
+    English: "Shh\u2026 I hear flip-flops."
+    Clip: {fileID: 8300000, guid: ebce009506c6eb864607764d32b0d359, type: 3}
+    Seconds: 1.7861667
+  - Id: VO_S4_QuietNow_02
+    Speaker: 3
+    Bark: 32
+    To: 0
+    Text: "Ch\u1EE3 khuya ph\u1EA3i im v\u1EADy ch\u1EDB."
+    English: Now that's how quiet a market should be.
+    Clip: {fileID: 8300000, guid: bae37dd0b518c00c78c87fdeb6ad40bd, type: 3}
+    Seconds: 1.6969374
+  - Id: VO_S4_Relief_01
+    Speaker: 3
+    Bark: 33
+    To: 0
+    Text: "Gi\xE0 v\u1EA7y c\xF2n b\u1ECB r\u01B0\u1EE3t ho\xE0i."
+    English: My age, and still getting chased.
+    Clip: {fileID: 8300000, guid: 34c9fe79ee77e4a13e60f31da7f73c62, type: 3}
+    Seconds: 2.2817292
+  - Id: VO_S4_Relief_02_To3
+    Speaker: 3
+    Bark: 33
+    To: 3
+    Text: "B\xE1c s\u0129, c\xF2n run h\xF4ng?"
+    English: Still shaking, Doctor?
+    Clip: {fileID: 8300000, guid: 3a67784e1d4a672feb7a0dd06c5121fd, type: 3}
+    Seconds: 1.2087709
+  - Id: VO_S4_Joke_01
+    Speaker: 3
+    Bark: 34
+    To: 0
+    Text: "Gi\u1EEF ch\u1EE3 hai ch\u1EE5c n\u0103m, m\u1EA5t c\xF3 c\xE1i n\xF3n. \u0110\xEAm nay m\u1EA5t nguy\xEAn c\xE1i ch\u1EE3."
+    English: Twenty years on guard, lost one hat. Tonight I lost the whole market.
+    Clip: {fileID: 8300000, guid: 567146981178c77cd85dbe7af4e5ffb9, type: 3}
+    Seconds: 4.906542
+  - Id: VO_S4_Joke_02_To6
+    Speaker: 3
+    Bark: 34
+    To: 6
+    Text: "Vinh, xe con g\u1EEDi ch\xFA h\u1ED3i chi\u1EC1u\u2026 ch\xFA m\u1EA5t v\xE9 r\u1ED3i."
+    English: "Vinh, that bike you left with me\u2026 I lost the ticket."
+    Clip: {fileID: 8300000, guid: 2c61da90c566239f991b4f98e944024e, type: 3}
+    Seconds: 3.0747917
+  - Id: VO_S4_CloseTheDoor_01
+    Speaker: 3
+    Bark: 36
+    To: 0
+    Text: "V\xF4 h\u1EBFt ch\u01B0a? Ch\xFA k\xE9o c\u1EEDa!"
+    English: Everybody in? I'm shutting it!
+    Clip: {fileID: 8300000, guid: c51a579d9ec17f2be43dd09637cd7e4c, type: 3}
+    Seconds: 1.5797292
+  - Id: VO_S4_RouteChoice_01
+    Speaker: 3
+    Bark: 37
+    To: 0
+    Text: "H\u1EBBm n\xE0o ch\xFA c\u0169ng r\xE0nh. Ch\u1ECDn \u0111i."
+    English: I know every alley. You pick.
+    Clip: {fileID: 8300000, guid: 76a588546d1cedfc7b217ede1e9b175d, type: 3}
+    Seconds: 2.10975
+  - Id: VO_S4_BossLure_01
+    Speaker: 3
+    Bark: 38
+    To: 0
+    Text: "B\u1EA7u! Ti\u1EC1n gi\u1EEF xe \u0111\xE2u!"
+    English: "Hey, B\u1EA7u! You owe me for parking!"
+    Clip: {fileID: 8300000, guid: 256618566fd0ddc7968c8f154feecd48, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_BossShoot_01
+    Speaker: 3
+    Bark: 40
+    To: 0
+    Text: "B\u1EAFn loa nghen b\xE2y! B\u1EAFn!"
+    English: The speaker, kids! Shoot it!
+    Clip: {fileID: 8300000, guid: aca90434b1cc94c27ac45cb12022266d, type: 3}
+    Seconds: 1.2417083
+  - Id: VO_S4_BossLidded_01
+    Speaker: 3
+    Bark: 41
+    To: 0
+    Text: "\u0110\u1EA1n d\u1ED9i ra h\u1EBFt b\xE2y \u01A1i!"
+    English: It's all bouncing off him, kids!
+    Clip: {fileID: 8300000, guid: 45619820f042e009779d119f0c84bb6c, type: 3}
+    Seconds: 1.273875
+  - Id: VO_S4_BossDead_01
+    Speaker: 3
+    Bark: 43
+    To: 0
+    Text: "H\u1ED9i ch\u1EE3 gi\u1EA3i t\xE1n! V\u1EC1 h\u1EBFt!"
+    English: Fair's over! Everybody go home!
+    Clip: {fileID: 8300000, guid: bb4707cb470bb2facddd1d2bfab4567b, type: 3}
+    Seconds: 2.0353124
+  - Id: VO_S4_Answer_01
+    Speaker: 3
+    Bark: 44
+    To: 0
+    Text: "\u1EDC, ch\xFA nghe r\u1ED3i!"
+    English: Yeah, yeah, I heard you!
+    Clip: {fileID: 8300000, guid: ef594cf604d7697379ce4078477c5ae0, type: 3}
+    Seconds: 1.1948333
+  - Id: VO_S4_SeeCable_01
+    Speaker: 3
+    Bark: 45
+    To: 0
+    Text: "C\xE2u \u0110i\u1EC7n! \u0110\xE8n ch\u1EDBp l\xE0 n\xF3!"
+    English: Live Wire! Flickering lights mean him!
+    Clip: {fileID: 8300000, guid: 16e5a389c8d3afc9cba2f4562edd3891, type: 3}
+    Seconds: 1.5919583
+  - Id: VO_S4_CableCharge_01
+    Speaker: 3
+    Bark: 46
+    To: 0
+    Text: "\u0110i\u1EC7n l\xEAn r\u1ED3i! Tr\xE1nh xa ra!"
+    English: Power's on! Stay well back, kids!
+    Clip: {fileID: 8300000, guid: d68bd02635eb73496a6adf556ec9d328, type: 3}
+    Seconds: 1.5449375
+  - Id: VO_S4_Shocked_01
+    Speaker: 3
+    Bark: 47
+    To: 0
+    Text: "Ui da! Ch\xFA t\u1EC9nh ng\u1EE7 r\u1ED3i!"
+    English: Ow! All right, I'm awake!
+    Clip: {fileID: 8300000, guid: 5bce9c9d62d0e5b855949bba8f67122e, type: 3}
+    Seconds: 1.567
+  - Id: VO_S4_CableDead_01
+    Speaker: 3
+    Bark: 48
+    To: 0
+    Text: "Kh\u1ECFi c\xE2u tr\u1ED9m \u0111i\u1EC7n ch\u1EE3 n\u1EEFa!"
+    English: No more stealing the market's power!
+    Clip: {fileID: 8300000, guid: 263413a79b9427035764e2052d921744, type: 3}
+    Seconds: 1.5603958
+  - Id: VO_S4_SeePorter_01
+    Speaker: 3
+    Bark: 49
+    To: 0
+    Text: "G\xE1nh! Ai cho b\xE1n \u0111\xE2y?"
+    English: Shoulder Pole! Who said you could sell here?
+    Clip: {fileID: 8300000, guid: bc012c7b860dac24aed3d3b7bffd4baf, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_PorterWindup_01
+    Speaker: 3
+    Bark: 50
+    To: 0
+    Text: "N\xE9! Coi ch\u1EEBng g\xE3y gi\xF2!"
+    English: Look out! She'll break your legs!
+    Clip: {fileID: 8300000, guid: d729f6907279d4e98d2234e107dbb5b2, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_BasketBroken_01
+    Speaker: 3
+    Bark: 51
+    To: 0
+    Text: "B\u1EC3 m\u1ED9t! T\u1ECBch thu th\xFAng kia!"
+    English: One busted! Confiscate the other!
+    Clip: {fileID: 8300000, guid: f77d8552b1f5801d93c586ac3d0889be, type: 3}
+    Seconds: 1.6
+  - Id: VO_S4_BasketsGone_01
+    Speaker: 3
+    Bark: 52
+    To: 0
+    Text: "D\u1EB9p g\xE1nh r\u1ED3i! \u0110\xE1nh n\xF3 \u0111i!"
+    English: Stall's closed! Let her have it!
+    Clip: {fileID: 8300000, guid: c9cc2551cf463eaa2b180288f9a436f4, type: 3}
+    Seconds: 1.6
+  - Id: VO_S4_Thrown_01
+    Speaker: 3
+    Bark: 53
+    To: 0
+    Text: "Qu\u1EF7 th\u1EA7n \u01A1i! V\u0103ng d\xE9p r\u1ED3i!"
+    English: Good heavens! There go my flip-flops!
+    Clip: {fileID: 8300000, guid: 1a4f72345b9b2ead569a61f8f6a267b9, type: 3}
+    Seconds: 1.5844375
+  - Id: VO_S4_PorterDead_01
+    Speaker: 3
+    Bark: 54
+    To: 0
+    Text: "H\u1ED3i tr\u01B0\u1EDBc hay b\xE1n ch\u1ECBu cho ch\xFA."
+    English: She used to sell to me on credit.
+    Clip: {fileID: 8300000, guid: 0a57fb161bf9b04e5d1bb2e8b62c7283, type: 3}
+    Seconds: 2.0857291
+  - Id: VO_S4_QuickGo_01
+    Speaker: 3
+    Bark: 55
+    To: 0
+    Text: "\u0110i, b\xE2y. Ch\u1EE3 ngh\u1EC9 r\u1ED3i."
+    English: Come on, kids. Market's closed.
+    Clip: {fileID: 8300000, guid: 56c7747749d4ca3cab39b9476d19f757, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_QuickGo_02
+    Speaker: 3
+    Bark: 55
+    To: 0
+    Text: "Th\xF4i, \u0111\u1ED5i ch\u1ED1t. \u0110i."
+    English: All right, new post. Let's go.
+    Clip: {fileID: 8300000, guid: dabfc7b3886ed46190431dfc145946bf, type: 3}
+    Seconds: 1.3939167
+  - Id: VO_S4_QuickWait_01
+    Speaker: 3
+    Bark: 56
+    To: 0
+    Text: "Khoan, b\xE2y. \u0110\u1EE9ng \u0111\xF3."
+    English: Hold up, kids. Stay put.
+    Clip: {fileID: 8300000, guid: 57c3ce4609a437a5908430cc0870a1bd, type: 3}
+    Seconds: 1.3944583
+  - Id: VO_S4_QuickWait_02
+    Speaker: 3
+    Bark: 56
+    To: 0
+    Text: "\u0110\u1EE3i ch\xFA. \u0110au l\u01B0ng qu\xE1."
+    English: Wait up. My back hurts.
+    Clip: {fileID: 8300000, guid: f7b204752d3f6e3f4d1d9fe2a9ea131b, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_QuickFollow_01
+    Speaker: 3
+    Bark: 57
+    To: 0
+    Text: "Theo ch\xFA. Ch\xFA r\xE0nh."
+    English: Follow me. I know the way.
+    Clip: {fileID: 8300000, guid: 658eeaedde69373681b6f8bc6850938d, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_QuickFollow_02
+    Speaker: 3
+    Bark: 57
+    To: 0
+    Text: "L\u1EA1i \u0111\xE2y v\u1EDBi ch\xFA."
+    English: Come here. Stick with me.
+    Clip: {fileID: 8300000, guid: 5c56c592f0ee2897a142b4dddd64ac8f, type: 3}
+    Seconds: 1.0885209
+  - Id: VO_S4_QuickCareful_01
+    Speaker: 3
+    Bark: 58
+    To: 0
+    Text: "Coi ch\u1EEBng nghen."
+    English: Watch yourself.
+    Clip: {fileID: 8300000, guid: a24e1d5a294cdd8201107c7162afd005, type: 3}
+    Seconds: 0.90947914
+  - Id: VO_S4_QuickCareful_02
+    Speaker: 3
+    Bark: 58
+    To: 0
+    Text: "D\xF2m ch\u1EEBng sau l\u01B0ng."
+    English: Mind your backs.
+    Clip: {fileID: 8300000, guid: a37ab025101a54919edcce285e424f42, type: 3}
+    Seconds: 1.1698333
+  - Id: VO_S4_QuickMedkit_01
+    Speaker: 3
+    Bark: 59
+    To: 0
+    Text: "C\xF2n b\u0103ng h\xF4ng b\xE2y?"
+    English: Any bandages left, kids?
+    Clip: {fileID: 8300000, guid: 00722e19e92984a173b401d59fcef671, type: 3}
+    Seconds: 0.932875
+  - Id: VO_S4_QuickMedkit_02
+    Speaker: 3
+    Bark: 59
+    To: 0
+    Text: "Ch\xFA c\u1EA7n b\u0103ng. Gi\xE0 r\u1ED3i."
+    English: I need a bandage. I'm old.
+    Clip: {fileID: 8300000, guid: 2a6a6cafb7dc75eeac9e4d5b5af66182, type: 3}
+    Seconds: 1.3953542
+  - Id: VO_S4_QuickThanks_01
+    Speaker: 3
+    Bark: 60
+    To: 0
+    Text: "C\u1EA3m \u01A1n nghen."
+    English: Thanks.
+    Clip: {fileID: 8300000, guid: cc6eb417eb45251993b45b9301417f1b, type: 3}
+    Seconds: 0.752125
+  - Id: VO_S4_QuickThanks_02
+    Speaker: 3
+    Bark: 60
+    To: 0
+    Text: "\u0110\u01B0\u1EE3c l\u1EAFm. Ch\xFA ghi c\xF4ng."
+    English: Good one. That's on your record.
+    Clip: {fileID: 8300000, guid: c5837e6f413885b68a77f90e4c5667dd, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_QuickSorry_01
+    Speaker: 3
+    Bark: 61
+    To: 0
+    Text: "Ch\xFA l\u1EE1. B\u1ECF qua nghen."
+    English: My slip. Let it go.
+    Clip: {fileID: 8300000, guid: 6d78a2b31d7f1e5a4c8c6174306bfded, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_QuickSorry_02
+    Speaker: 3
+    Bark: 61
+    To: 0
+    Text: "Xin l\u1ED7i. M\u1EAFt ch\xFA k\xE9m."
+    English: Sorry. My eyes are bad.
+    Clip: {fileID: 8300000, guid: cc97fe40a1d18fa4788ae7b917473e96, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_QuickQuiet_01
+    Speaker: 3
+    Bark: 62
+    To: 0
+    Text: "Im h\u1EBFt. \u0110\u1EC3 ch\xFA nghe."
+    English: Not a word. Let me listen.
+    Clip: {fileID: 8300000, guid: 20bc1f96c4c12a15d7b4b860a864b7ac, type: 3}
+    Seconds: 1.4
+  - Id: VO_S4_QuickQuiet_02
+    Speaker: 3
+    Bark: 62
+    To: 0
+    Text: "Su\u1EF5t. N\xEDn khe h\u1EBFt."
+    English: Shh. Dead silent, all of you.
+    Clip: {fileID: 8300000, guid: 9885e85e7d27556951f6dc8bcfff4e1f, type: 3}
+    Seconds: 1.4
+  - Id: VO_S5_Reload_01
+    Speaker: 4
+    Bark: 1
+    To: 0
+    Text: "Nh\u1EADp h\xE0ng! \u0110\u1EE3i em x\xEDu!"
+    English: Restocking! Just a sec!
+    Clip: {fileID: 8300000, guid: 944e91f4d968646a20766f5b2d69348a, type: 3}
+    Seconds: 1.3972708
+  - Id: VO_S5_Reload_02
+    Speaker: 4
+    Bark: 1
+    To: 0
+    Text: "Canh s\u1EA1p gi\xF9m! Em n\u1EA1p!"
+    English: Mind the stall! I'm reloading!
+    Clip: {fileID: 8300000, guid: ee629381e9afb9e8eff5af71d316e2c6, type: 3}
+    Seconds: 1.3270833
+  - Id: VO_S5_HordeComing_01
+    Speaker: 4
+    Bark: 2
+    To: 0
+    Text: "Kh\xE1ch \u0111\xF4ng! M\xE0 kh\xE1ch d\u1EEF qu\xE1!"
+    English: Big crowd! Rough customers!
+    Clip: {fileID: 8300000, guid: df1a42444ad704e4dc2ed6cb51078927, type: 3}
+    Seconds: 1.4140416
+  - Id: VO_S5_HordeComing_02
+    Speaker: 4
+    Bark: 2
+    To: 0
+    Text: "L\u1EA1i th\xEAm kh\xE1ch! D\u1EA1t v\xF4!"
+    English: More customers! Squeeze in!
+    Clip: {fileID: 8300000, guid: cdc3c7e254aa7c73dc0a5af46f676f09, type: 3}
+    Seconds: 1.2000417
+  - Id: VO_S5_SeeHelmet_01
+    Speaker: 4
+    Bark: 3
+    To: 0
+    Text: "N\xF3n x\u1ECBn \u0111\xF3! \u0110\u1EA9y cho r\u1EDBt!"
+    English: Nice helmet! Knock it off him!
+    Clip: {fileID: 8300000, guid: f9c509639078cc0d06456c111ed1e15c, type: 3}
+    Seconds: 1.6
+  - Id: VO_S5_SeeSpeaker_01
+    Speaker: 4
+    Bark: 4
+    To: 0
+    Text: "B\u1EAFn loa! \u1ED2n v\u1EADy ai mua!"
+    English: Kill that speaker! Bad for business!
+    Clip: {fileID: 8300000, guid: b91c0a7b0aaea63f9bb9f6d95315b579, type: 3}
+    Seconds: 1.3553333
+  - Id: VO_S5_SeeMannequin_01
+    Speaker: 4
+    Bark: 5
+    To: 0
+    Text: "Con \u0111\xF3\u2026 c\u1EE7a ti\u1EC7m em m\xE0!"
+    English: "Hey\u2026 that one's from my shop!"
+    Clip: {fileID: 8300000, guid: 19068e21463d1d6a138d7b5461c52d46, type: 3}
+    Seconds: 1.2344583
+  - Id: VO_S5_SeeGuard_01
+    Speaker: 4
+    Bark: 6
+    To: 0
+    Text: "Nh\u1ECF ti\u1EBFng! B\u1EA3o v\u1EC7 t\u1EDBi k\xECa."
+    English: Keep it down! Here comes security.
+    Clip: {fileID: 8300000, guid: 84c407cb869c8ed8a936dee6172ca0a2, type: 3}
+    Seconds: 1.6
+  - Id: VO_S5_SeeShowman_01
+    Speaker: 4
+    Bark: 7
+    To: 0
+    Text: "\xC1o kim tuy\u1EBFn \u0111\xF3 c\u1EE7a em!"
+    English: That sequin jacket is mine!
+    Clip: {fileID: 8300000, guid: 9db3f3ea8303d8f4735c5661a3f60153, type: 3}
+    Seconds: 1.1106042
+  - Id: VO_S5_SpeakerBroken_01
+    Speaker: 4
+    Bark: 9
+    To: 0
+    Text: "B\u1EC3 loa! Kh\xE1ch \u0111\u1EE9ng h\xECnh k\xECa!"
+    English: Speaker's bust! They all froze!
+    Clip: {fileID: 8300000, guid: 8eaa87e546b376f5b35e477437f317fb, type: 3}
+    Seconds: 1.588375
+  - Id: VO_S5_Downed_01
+    Speaker: 4
+    Bark: 10
+    To: 0
+    Text: "Tr\u1EDDi \u01A1i, g\u1EE5c r\u1ED3i n\xE8!"
+    English: Oh no, we've got one down!
+    Clip: {fileID: 8300000, guid: badc024957f57578e19c5487ea8b8635, type: 3}
+    Seconds: 1.0443125
+  - Id: VO_S5_Downed_02
+    Speaker: 4
+    Bark: 10
+    To: 0
+    Text: "G\u1EE5c r\u1ED3i! D\u1EB9p h\xE0ng, l\u1EA1i \u0111\xE2y!"
+    English: One down! Close up shop, get here!
+    Clip: {fileID: 8300000, guid: 169524e7d83755a4b4a4b5db1cb48243, type: 3}
+    Seconds: 1.5194376
+  - Id: VO_S5_HelpMe_01
+    Speaker: 4
+    Bark: 11
+    To: 0
+    Text: "C\u1EE9u em! Em gi\u1EA3m n\u1EEDa gi\xE1!"
+    English: Help me! I'll give you half off!
+    Clip: {fileID: 8300000, guid: ba1901ffdb9ea15b2352d221c0162b2c, type: 3}
+    Seconds: 1.5141875
+  - Id: VO_S5_HelpMe_02_To1
+    Speaker: 4
+    Bark: 11
+    To: 1
+    Text: "Anh T\xE2m! K\xE9o em v\u1EDBi!"
+    English: "T\xE2m! Help me up!"
+    Clip: {fileID: 8300000, guid: 13d9b2e43b2fc6d796b085bc33d1649a, type: 3}
+    Seconds: 1.2804375
+  - Id: VO_S5_Reviving_01
+    Speaker: 4
+    Bark: 12
+    To: 0
+    Text: "D\u1EADy nha! Em t\xEDnh r\u1EBB th\xF4i!"
+    English: Get up! I'll make it cheap!
+    Clip: {fileID: 8300000, guid: eaf6fc827326b91add6d0e57c04f38ce, type: 3}
+    Seconds: 1.2722917
+  - Id: VO_S5_Reviving_02
+    Speaker: 4
+    Bark: 12
+    To: 0
+    Text: "Ng\u1ED3i d\u1EADy! \u0110\u1EEBng s\u1EADp ti\u1EC7m!"
+    English: Sit up! Don't close up shop on me!
+    Clip: {fileID: 8300000, guid: 416bb2aa5063cf103678bdaf44b2c86e, type: 3}
+    Seconds: 1.4
+  - Id: VO_S5_Revived_01
+    Speaker: 4
+    Bark: 13
+    To: 0
+    Text: "R\u1ED3i! Y nh\u01B0 m\u1EDBi b\xF3c tem!"
+    English: There! Like new, tags still on!
+    Clip: {fileID: 8300000, guid: a2ecff404f9e5061ecc68e85953ea8e7, type: 3}
+    Seconds: 1.327625
+  - Id: VO_S5_Thanks_01
+    Speaker: 4
+    Bark: 14
+    To: 0
+    Text: "Th\u01B0\u01A1ng qu\xE1! Kh\xE1ch ru\u1ED9t lu\xF4n!"
+    English: Love you! My best customer!
+    Clip: {fileID: 8300000, guid: 01f1778b8a03ad7830bf4cc636996659, type: 3}
+    Seconds: 1.4
+  - Id: VO_S5_Thanks_02
+    Speaker: 4
+    Bark: 14
+    To: 0
+    Text: "C\u1EA3m \u01A1n nha! T\u1EB7ng c\xE1i \xE1o!"
+    English: Thanks! You get a free shirt!
+    Clip: {fileID: 8300000, guid: b30b2375d405ef6072aa81433aca758f, type: 3}
+    Seconds: 1.6
+  - Id: VO_S5_FriendlyFire_01
+    Speaker: 4
+    Bark: 15
+    To: 0
+    Text: "\xC1! R\xE1ch \xE1o b\u1EAFt \u0111\u1EC1n nha!"
+    English: Ow! You rip it, you buy it!
+    Clip: {fileID: 8300000, guid: 836ccd5d6b1de592cf8c7ee1d4d3cb00, type: 3}
+    Seconds: 1.5514166
+  - Id: VO_S5_FriendlyFire_02
+    Speaker: 4
+    Bark: 15
+    To: 0
+    Text: "Tr\u1EDDi \u01A1i, ng\u01B0\u1EDDi nh\xE0 m\xE0!"
+    English: Hey! I'm family!
+    Clip: {fileID: 8300000, guid: 86dbece676f2c65a04a2f57400ed5d30, type: 3}
+    Seconds: 1.2471042
+  - Id: VO_S5_LowHealth_01
+    Speaker: 4
+    Bark: 16
+    To: 0
+    Text: "Em s\u1EAFp s\u1EADp ti\u1EC7m r\u1ED3i!"
+    English: I'm about to go out of business!
+    Clip: {fileID: 8300000, guid: c7dd4d7bda81cbab738309fc74522c0c, type: 3}
+    Seconds: 1.07125
+  - Id: VO_S5_LowAmmo_01
+    Speaker: 4
+    Bark: 17
+    To: 0
+    Text: "S\u1EAFp ch\xE1y h\xE0ng r\u1ED3i nha!"
+    English: Almost sold out over here!
+    Clip: {fileID: 8300000, guid: 942fab52ef7b2bf46a6429fd52fd9ff5, type: 3}
+    Seconds: 0.99810416
+  - Id: VO_S5_LowAmmo_02
+    Speaker: 4
+    Bark: 17
+    To: 0
+    Text: "C\xF2n m\u1EA5y vi\xEAn ch\xF3t n\xE8!"
+    English: Last few in stock!
+    Clip: {fileID: 8300000, guid: b5530ea00cf362531c3cb0a21d87b760, type: 3}
+    Seconds: 0.9341458
+  - Id: VO_S5_OutOfAmmo_01
+    Speaker: 4
+    Bark: 18
+    To: 0
+    Text: "H\u1EBFt h\xE0ng! H\u1EBFt s\u1EA1ch kho!"
+    English: Sold out! Nothing in the back!
+    Clip: {fileID: 8300000, guid: 59cdab2b8458173071dc1f038f1a9856, type: 3}
+    Seconds: 1.3854584
+  - Id: VO_S5_FoundAmmo_01
+    Speaker: 4
+    Bark: 19
+    To: 0
+    Text: "H\xE0ng v\u1EC1! \u0110\u1EA1n v\u1EC1 n\xE8!"
+    English: New arrivals! Fresh ammo!
+    Clip: {fileID: 8300000, guid: 9b7336a8d843c0fd9db11a157279a21b, type: 3}
+    Seconds: 1.2057084
+  - Id: VO_S5_FoundMedkit_01
+    Speaker: 4
+    Bark: 20
+    To: 0
+    Text: "T\xFAi thu\u1ED1c n\xE8! Ai ch\u1ED1t?"
+    English: One medkit! Any takers?
+    Clip: {fileID: 8300000, guid: f949c1c4de485bbcbc8c1238574c0a7c, type: 3}
+    Seconds: 1.1935
+  - Id: VO_S5_GateOpening_01
+    Speaker: 4
+    Bark: 22
+    To: 0
+    Text: "M\u1EDF c\u1EEDa r\u1ED3i! Kh\xE1ch \xF9a v\xF4!"
+    English: Doors open! Here comes the rush!
+    Clip: {fileID: 8300000, guid: 0086e72201abb75559a721fd0976320e, type: 3}
+    Seconds: 1.5400417
+  - Id: VO_S5_CabinetOpen_01
+    Speaker: 4
+    Bark: 23
+    To: 0
+    Text: "M\u1EDF t\u1EE7! \u0110\u1EC3 em l\u1EF1a tr\u01B0\u1EDBc!"
+    English: It's open! I get first pick!
+    Clip: {fileID: 8300000, guid: 8418dae848462d098ab6b25cc7a188ce, type: 3}
+    Seconds: 2.0186667
+  - Id: VO_S5_CardPicked_01
+    Speaker: 4
+    Bark: 24
+    To: 0
+    Text: "Ch\u1ED1t \u0111\u01A1n! C\xE1i n\xE0y c\u1EE7a em!"
+    English: Sold! This one's mine!
+    Clip: {fileID: 8300000, guid: 4bfb9dfc2a9bd18a7e59cdf24a6dc66a, type: 3}
+    Seconds: 1.3720833
+  - Id: VO_S5_RadioFound_01
+    Speaker: 4
+    Bark: 25
+    To: 0
+    Text: "G\u1ECDi xe \u0111i! Em bao h\u1EBFt!"
+    English: Call us a ride! It's on me!
+    Clip: {fileID: 8300000, guid: 9aefd67599cd7f57a954a1db27eb4e6c, type: 3}
+    Seconds: 1.2711667
+  - Id: VO_S5_HoldTheLine_01
+    Speaker: 4
+    Bark: 26
+    To: 0
+    Text: "Gi\u1EEF s\u1EA1p! \u0110\u1EEBng cho n\xF3 v\xF4!"
+    English: Guard the stall! Keep them out!
+    Clip: {fileID: 8300000, guid: 64ac525d0ae5093b0a3bdd05ab20ead4, type: 3}
+    Seconds: 1.5210416
+  - Id: VO_S5_RescueHere_01
+    Speaker: 4
+    Bark: 28
+    To: 0
+    Text: "Chuy\u1EBFn ch\xF3t t\u1EDBi! L\xEAn l\u1EB9 nha!"
+    English: Last bus is here! Hop on, quick!
+    Clip: {fileID: 8300000, guid: b88a292ed84c7aba9a6d982edd9930e8, type: 3}
+    Seconds: 1.5601667
+  - Id: VO_S5_MateDied_01
+    Speaker: 4
+    Bark: 30
+    To: 0
+    Text: "\u0110\u1EEBng gi\u1EE1n\u2026 em h\u1ED5ng vui \u0111\xE2u."
+    English: "Stop kidding\u2026 it's not funny."
+    Clip: {fileID: 8300000, guid: 72e3c61064deefa86ed8fcaef1c77daa, type: 3}
+    Seconds: 1.6680624
+  - Id: VO_S5_LastAlive_01
+    Speaker: 4
+    Bark: 31
+    To: 0
+    Text: "H\u1EBFt kh\xE1ch\u2026 c\xF2n m\xECnh em h\u1EA3?"
+    English: "No customers left\u2026 just me?"
+    Clip: {fileID: 8300000, guid: 27a90e99c1773feea44ad19c392aac4a, type: 3}
+    Seconds: 1.0753958
+  - Id: VO_S5_QuietNow_01
+    Speaker: 4
+    Bark: 32
+    To: 0
+    Text: "Im v\u1EA7y l\xE0 \u1EBF l\u1EAFm nha."
+    English: This quiet? Terrible for sales.
+    Clip: {fileID: 8300000, guid: 638ba9959d548d80b1938d6385fc5e45, type: 3}
+    Seconds: 1.0849167
+  - Id: VO_S5_QuietNow_02
+    Speaker: 4
+    Bark: 32
+    To: 0
+    Text: "Ai m\u1EDF nh\u1EA1c \u0111i\u2026 th\xF4i, kh\u1ECFi."
+    English: "Someone put on music\u2026 no, don't."
+    Clip: {fileID: 8300000, guid: 01e1707cbdec9d83cab7817bc90fa599, type: 3}
+    Seconds: 1.5751458
+  - Id: VO_S5_Relief_01
+    Speaker: 4
+    Bark: 33
+    To: 0
+    Text: "Ph\xF9! \u0110\u1EAFt kh\xE1ch mu\u1ED1n x\u1EC9u!"
+    English: Phew! What a rush!
+    Clip: {fileID: 8300000, guid: 4c34e83b52820e3d75e0ed42c6ddef22, type: 3}
+    Seconds: 1.7846875
+  - Id: VO_S5_Relief_02_To2
+    Speaker: 4
+    Bark: 33
+    To: 2
+    Text: "Ch\u1ECB H\u1EA1nh, coi gi\xF9m tay em!"
+    English: "H\u1EA1nh, take a look at my arm!"
+    Clip: {fileID: 8300000, guid: 3d2c783b2c6e3417fe8599ae80d839ee, type: 3}
+    Seconds: 1.2664584
+  - Id: VO_S5_Joke_01
+    Speaker: 4
+    Bark: 34
+    To: 0
+    Text: "Con h\u1ED3i n\xE3y m\u1EB7c \xE1o ti\u1EC7m em. Ch\u01B0a tr\u1EA3 ti\u1EC1n nha!"
+    English: That last one was wearing my stock. Never paid, either!
+    Clip: {fileID: 8300000, guid: eab4b2161bb099e545ea0b22126a56aa, type: 3}
+    Seconds: 2.5875833
+  - Id: VO_S5_Joke_02
+    Speaker: 4
+    Bark: 34
+    To: 0
+    Text: "Qua \u0111\xEAm nay, c\u1EA3 nh\xE0 gh\xE9 em, em b\xE1n gi\xE1 v\u1ED1n."
+    English: If we make it, come by my shop. Everything at cost.
+    Clip: {fileID: 8300000, guid: a0923bcea4a07cc2f51c55d47d43adfc, type: 3}
+    Seconds: 2.108271
+  - Id: VO_S5_SafeRoom_01
+    Speaker: 4
+    Bark: 35
+    To: 0
+    Text: "T\u1EA1p h\xF3a n\xE8! L\u1EA5y g\xEC ghi s\u1ED5 nha!"
+    English: A corner store! Put it on the tab!
+    Clip: {fileID: 8300000, guid: aea2532d3e50d549d9dc430a6e46232c, type: 3}
+    Seconds: 1.6581666
+  - Id: VO_S5_CloseTheDoor_01
+    Speaker: 4
+    Bark: 36
+    To: 0
+    Text: "S\u1EADp c\u1EEDa l\u1EB9! H\u1EBFt gi\u1EDD b\xE1n!"
+    English: Shutters down! We're closed!
+    Clip: {fileID: 8300000, guid: f68b4bfc083bff0e51797dd014bba31c, type: 3}
+    Seconds: 1.4650625
+  - Id: VO_S5_RouteChoice_01
+    Speaker: 4
+    Bark: 37
+    To: 0
+    Text: "\u0110\u01B0\u1EDDng c\xF3 qu\xE0 k\xECa! Ch\u1ED1t lu\xF4n!"
+    English: That road comes with a gift! Sold!
+    Clip: {fileID: 8300000, guid: e6b76d00d626fc62454cfcfc030ccab5, type: 3}
+    Seconds: 1.6610209
+  - Id: VO_S5_BossLure_01
+    Speaker: 4
+    Bark: 38
+    To: 0
+    Text: "B\u1EA7u \u01A1i! Tr\u1EA3 ti\u1EC1n \xE1o em!"
+    English: "Hey, B\u1EA7u! Pay me for that jacket!"
+    Clip: {fileID: 8300000, guid: a6375de9bc662835dbbde7656d9ea3c1, type: 3}
+    Seconds: 1.3848542
+  - Id: VO_S5_BossShoot_01
+    Speaker: 4
+    Bark: 40
+    To: 0
+    Text: "Loa h\u1EDF k\xECa! X\u1EA3 h\xE0ng!"
+    English: Speaker's open! Everything must go!
+    Clip: {fileID: 8300000, guid: 7c11aa06cd3bbd1596df2feeb7b31600, type: 3}
+    Seconds: 1.4
+  - Id: VO_S5_BossEnraged_01
+    Speaker: 4
+    Bark: 42
+    To: 0
+    Text: "Kh\xE1ch qu\u1EADy r\u1ED3i! N\xE9 mau!"
+    English: Angry customer! Look out!
+    Clip: {fileID: 8300000, guid: 0bf587f8e79dfba59334bcc36055c9b8, type: 3}
+    Seconds: 1.3105416
+  - Id: VO_S5_BossDead_01
+    Speaker: 4
+    Bark: 43
+    To: 0
+    Text: "Kh\u1ECFi x\u1ED5 s\u1ED1 n\u1EEFa nha B\u1EA7u!"
+    English: "No more lottery for you, B\u1EA7u!"
+    Clip: {fileID: 8300000, guid: cb0707c0cda19b71f0668056e6322006, type: 3}
+    Seconds: 1.1799166
+  - Id: VO_S5_Answer_01
+    Speaker: 4
+    Bark: 44
+    To: 0
+    Text: "D\u1EA1! Em nghe n\xE8!"
+    English: Coming! I hear you!
+    Clip: {fileID: 8300000, guid: 8047a65fd87e340ac83848294c6984ca, type: 3}
+    Seconds: 0.9868125
+  - Id: VO_S5_SeeCable_01
+    Speaker: 4
+    Bark: 45
+    To: 0
+    Text: "C\xE2u \u0110i\u1EC7n! Ai n\u1EE3 ti\u1EC1n \u0111i\u1EC7n?"
+    English: Live Wire! Who didn't pay the power bill?
+    Clip: {fileID: 8300000, guid: fad445551d5299d6bec3a64db1fe1aad, type: 3}
+    Seconds: 1.425125
+  - Id: VO_S5_CableCharge_01
+    Speaker: 4
+    Bark: 46
+    To: 0
+    Text: "\u0110\u1EEBng \u0111\u1EE9ng g\u1EA7n em! C\xF3 \u0111i\u1EC7n!"
+    English: Don't stand near me! It's live!
+    Clip: {fileID: 8300000, guid: d40670c20648c903b5cbce564c59b9c0, type: 3}
+    Seconds: 1.4662083
+  - Id: VO_S5_Shocked_01
+    Speaker: 4
+    Bark: 47
+    To: 0
+    Text: "\xC1! T\xF3c em m\u1EDBi u\u1ED1n m\xE0!"
+    English: Ow! I just had my hair done!
+    Clip: {fileID: 8300000, guid: 196d9e68b4eb856392330667150dde18, type: 3}
+    Seconds: 1.4999375
+  - Id: VO_S5_CableDead_01
+    Speaker: 4
+    Bark: 48
+    To: 0
+    Text: "C\u1EAFt \u0111i\u1EC7n! N\u1EE3 ba th\xE1ng r\u1ED3i!"
+    English: Power's cut! Three months overdue!
+    Clip: {fileID: 8300000, guid: 47d0710f86dc335cd9e956eb1d26f854, type: 3}
+    Seconds: 1.5946667
+  - Id: VO_S5_SeePorter_01
+    Speaker: 4
+    Bark: 49
+    To: 0
+    Text: "G\xE1nh k\xECa! Gi\xE0nh kh\xE1ch c\u1EE7a em!"
+    English: Shoulder Pole! She's stealing my customers!
+    Clip: {fileID: 8300000, guid: 65d76d6ba9686c440b51cd947032c2ff, type: 3}
+    Seconds: 1.5790417
+  - Id: VO_S5_PorterWindup_01
+    Speaker: 4
+    Bark: 50
+    To: 0
+    Text: "N\u01B0\u1EDBc s\xF4i \u0111\xE2y! Tr\xE1nh ra!"
+    English: Hot water! Coming through!
+    Clip: {fileID: 8300000, guid: 2884bec2e6c4a79fefd5335b45db5881, type: 3}
+    Seconds: 1.3795208
+  - Id: VO_S5_BasketBroken_01
+    Speaker: 4
+    Bark: 51
+    To: 0
+    Text: "B\u1EC3 m\u1ED9t th\xFAng! L\u1ED7 n\u1EEDa v\u1ED1n!"
+    English: One basket gone! Half her stock lost!
+    Clip: {fileID: 8300000, guid: 527ede24ae77463fba025a06f987801b, type: 3}
+    Seconds: 1.6
+  - Id: VO_S5_BasketsGone_01
+    Speaker: 4
+    Bark: 52
+    To: 0
+    Text: "Ph\xE1 s\u1EA3n r\u1ED3i! B\u1EAFn ti\u1EBFp \u0111i!"
+    English: She's bankrupt! Keep shooting!
+    Clip: {fileID: 8300000, guid: 2dc23033508fa30828ebc746e0b17a36, type: 3}
+    Seconds: 1.4113958
+  - Id: VO_S5_Thrown_01
+    Speaker: 4
+    Bark: 53
+    To: 0
+    Text: "\xC1! H\xE0ng d\u1EC5 v\u1EE1 m\xE0!"
+    English: Hey! I'm fragile goods!
+    Clip: {fileID: 8300000, guid: f23859895a780d0a1fbcff42b835ec08, type: 3}
+    Seconds: 1.2883542
+  - Id: VO_S5_PorterDead_01
+    Speaker: 4
+    Bark: 54
+    To: 0
+    Text: "Rau c\xF2n t\u01B0\u01A1i m\xE0! Ti\u1EBFc gh\xEA!"
+    English: These greens are still fresh! What a shame!
+    Clip: {fileID: 8300000, guid: c0d60b769f7d2c9527a0536f8ee88913, type: 3}
+    Seconds: 1.6187084
+  - Id: VO_S5_QuickGo_01
+    Speaker: 4
+    Bark: 55
+    To: 0
+    Text: "\u0110i nha. H\u1EBFt kh\xE1ch r\u1ED3i."
+    English: Let's go. No customers left.
+    Clip: {fileID: 8300000, guid: edd9b8e07707e60dd728f009d96e9858, type: 3}
+    Seconds: 1.2262708
+  - Id: VO_S5_QuickGo_02
+    Speaker: 4
+    Bark: 55
+    To: 0
+    Text: "D\u1ECDn h\xE0ng. \u0110i th\xF4i."
+    English: Pack it up. Let's go.
+    Clip: {fileID: 8300000, guid: 6ae472a9cf98e438ee623393624d0579, type: 3}
+    Seconds: 1.0374792
+  - Id: VO_S5_QuickWait_01
+    Speaker: 4
+    Bark: 56
+    To: 0
+    Text: "Khoan. \u0110\u1EE3i em x\xEDu."
+    English: Wait. One second.
+    Clip: {fileID: 8300000, guid: 6d22dd105cdc196aa61a49cf8856ca53, type: 3}
+    Seconds: 1.2075833
+  - Id: VO_S5_QuickWait_02
+    Speaker: 4
+    Bark: 56
+    To: 0
+    Text: "T\u1EEB t\u1EEB. Ch\u01B0a ch\u1ED1t m\xE0."
+    English: Slow down. No deal yet.
+    Clip: {fileID: 8300000, guid: 0142077b8e6ba0db2c2bc2c10ef7dcf1, type: 3}
+    Seconds: 1.4
+  - Id: VO_S5_QuickFollow_01
+    Speaker: 4
+    Bark: 57
+    To: 0
+    Text: "Theo em. L\u1ED1i t\u1EAFt n\xE8."
+    English: Follow me. Shortcut.
+    Clip: {fileID: 8300000, guid: 30718c1f6aef34ad28c00f0c2eff35b8, type: 3}
+    Seconds: 1.1704583
+  - Id: VO_S5_QuickFollow_02
+    Speaker: 4
+    Bark: 57
+    To: 0
+    Text: "\u0110i v\u1EDBi em. Kh\u1ECFi l\u1EA1c."
+    English: Stick with me. You won't get lost.
+    Clip: {fileID: 8300000, guid: c95bdab1a53cd5b1a80ca3a0db2603a1, type: 3}
+    Seconds: 1.2441875
+  - Id: VO_S5_QuickCareful_01
+    Speaker: 4
+    Bark: 58
+    To: 0
+    Text: "C\u1EA9n th\u1EADn nha."
+    English: Be careful, okay?
+    Clip: {fileID: 8300000, guid: 7f651a344dfb08541960ddfbbd97d6a4, type: 3}
+    Seconds: 0.7009375
+  - Id: VO_S5_QuickCareful_02
+    Speaker: 4
+    Bark: 58
+    To: 0
+    Text: "Coi ch\u1EEBng c\xF3 h\xE0ng gi\u1EA3."
+    English: Watch out for fakes.
+    Clip: {fileID: 8300000, guid: 61069dc6a6b27f1d8ecefb4692dc45c0, type: 3}
+    Seconds: 0.97964585
+  - Id: VO_S5_QuickMedkit_01
+    Speaker: 4
+    Bark: 59
+    To: 0
+    Text: "Cho em xin mi\u1EBFng b\u0103ng."
+    English: Could I get a bandage?
+    Clip: {fileID: 8300000, guid: 48f60e01416377647c436c40ec12d9fa, type: 3}
+    Seconds: 1.01575
+  - Id: VO_S5_QuickMedkit_02
+    Speaker: 4
+    Bark: 59
+    To: 0
+    Text: "Ai c\xF3 b\u0103ng g\u1EA1c? Em mua."
+    English: Anyone got bandages? I'm buying.
+    Clip: {fileID: 8300000, guid: 9571f41e2fa244f60dd92c292edf94ce, type: 3}
+    Seconds: 1.3677917
+  - Id: VO_S5_QuickThanks_01
+    Speaker: 4
+    Bark: 60
+    To: 0
+    Text: "C\u1EA3m \u01A1n nha."
+    English: Thanks!
+    Clip: {fileID: 8300000, guid: 9726192722b25333abe2fe74f29c2a20, type: 3}
+    Seconds: 0.641
+  - Id: VO_S5_QuickThanks_02
+    Speaker: 4
+    Bark: 60
+    To: 0
+    Text: "D\u1EC5 th\u01B0\u01A1ng gh\xEA. C\u1EA3m \u01A1n."
+    English: You're sweet. Thanks.
+    Clip: {fileID: 8300000, guid: b9957f8f087088253eaa788aa210746c, type: 3}
+    Seconds: 1.2472708
+  - Id: VO_S5_QuickSorry_01
+    Speaker: 4
+    Bark: 61
+    To: 0
+    Text: "Em xin l\u1ED7i nha."
+    English: I'm sorry, okay?
+    Clip: {fileID: 8300000, guid: 08c9a657a741baf8591eb77bb7e20f09, type: 3}
+    Seconds: 0.811875
+  - Id: VO_S5_QuickSorry_02
+    Speaker: 4
+    Bark: 61
+    To: 0
+    Text: "L\u1ED7i em. Em \u0111\u1EC1n cho."
+    English: My bad. I'll make it up to you.
+    Clip: {fileID: 8300000, guid: 9cebc12cfff40197d64d0c12d053adb6, type: 3}
+    Seconds: 1.272875
+  - Id: VO_S5_QuickQuiet_01
+    Speaker: 4
+    Bark: 62
+    To: 0
+    Text: "Nh\u1ECF nh\u1ECF th\xF4i nha."
+    English: Nice and quiet, okay?
+    Clip: {fileID: 8300000, guid: d213e9274b1588d472dfcdaf2e5b998d, type: 3}
+    Seconds: 0.9784375
+  - Id: VO_S5_QuickQuiet_02
+    Speaker: 4
+    Bark: 62
+    To: 0
+    Text: "Su\u1EF5t. \u0110\u1EEBng m\u1EDDi kh\xE1ch."
+    English: Shh. Don't invite customers.
+    Clip: {fileID: 8300000, guid: 9cf86ef5ea215b5e494321b6d213a907, type: 3}
+    Seconds: 1.1800208
+  - Id: VO_S6_Reload_01
+    Speaker: 5
+    Bark: 1
+    To: 0
+    Text: "N\u1EA1p c\xE1i r\u1EB9t, che em!"
+    English: Quick reload, cover me!
+    Clip: {fileID: 8300000, guid: 93eae8c54ac6f670d771c8207c513396, type: 3}
+    Seconds: 1.178125
+  - Id: VO_S6_Reload_02
+    Speaker: 5
+    Bark: 1
+    To: 0
+    Text: "\u0110\u1ED5 x\u0103ng! \u0110\u1EEBng b\u1ECF em!"
+    English: Filling up! Don't leave me!
+    Clip: {fileID: 8300000, guid: c5acf8acea53b78413420b68f629182e, type: 3}
+    Seconds: 1.3886666
+  - Id: VO_S6_HordeComing_01
+    Speaker: 5
+    Bark: 2
+    To: 0
+    Text: "T\u1EE5i n\xF3 r\u1ED3 ga t\u1EDBi!"
+    English: They're coming full throttle!
+    Clip: {fileID: 8300000, guid: 94620cc23f42b5e311919b4851a41c7c, type: 3}
+    Seconds: 1.0559167
+  - Id: VO_S6_HordeComing_02
+    Speaker: 5
+    Bark: 2
+    To: 0
+    Text: "Nguy\xEAn \u0111\xE0n! G\u1ED3ng m\xE1y l\xEAn!"
+    English: A whole pack! Rev it up!
+    Clip: {fileID: 8300000, guid: 102e9de857b312ed6311cfe91205a2c6, type: 3}
+    Seconds: 1.3316041
+  - Id: VO_S6_SeeHelmet_01
+    Speaker: 5
+    Bark: 3
+    To: 0
+    Text: "N\xF3n b\u1EA3o hi\u1EC3m! \u0110\u1EA9y c\xE1i r\u1EA7m!"
+    English: Crash helmet! Ram him!
+    Clip: {fileID: 8300000, guid: 1bcd2b0be4063f39f8bafba227ee591b, type: 3}
+    Seconds: 1.5709375
+  - Id: VO_S6_SeeSpeaker_01
+    Speaker: 5
+    Bark: 4
+    To: 0
+    Text: "Loa r\xE8 v\u1EADy c\u0169ng m\u1EDF! B\u1EAFn!"
+    English: That speaker's shot! So shoot it!
+    Clip: {fileID: 8300000, guid: 6b8021c0eaa6ec3674c1169b3c648b57, type: 3}
+    Seconds: 1.6
+  - Id: VO_S6_SeeMannequin_01
+    Speaker: 5
+    Bark: 5
+    To: 0
+    Text: "Tr\u1EDDi, ma-n\u01A1-canh! Nh\xECn n\xF3!"
+    English: Oh man, a mannequin! Watch it!
+    Clip: {fileID: 8300000, guid: d3302179b2604924afaefadc3b0e7207, type: 3}
+    Seconds: 1.6
+  - Id: VO_S6_SeeGuard_01
+    Speaker: 5
+    Bark: 6
+    To: 0
+    Text: "Ti\u1EBFng ch\xECa kh\xF3a\u2026 \u0111\u1EEBng l\xE0 ma."
+    English: "Jingling keys\u2026 don't be a ghost."
+    Clip: {fileID: 8300000, guid: 2747b191f1cf7ec49422f100c7e2bc41, type: 3}
+    Seconds: 1.5606458
+  - Id: VO_S6_SeeShowman_01
+    Speaker: 5
+    Bark: 7
+    To: 0
+    Text: "D\xE0n loa \u0111\xF3\u2026 em r\xE1p m\xE0!"
+    English: "Those speakers\u2026 I built those!"
+    Clip: {fileID: 8300000, guid: df8cdb9811bc861f445b0567260aafb8, type: 3}
+    Seconds: 1.4270416
+  - Id: VO_S6_HelmetOff_01
+    Speaker: 5
+    Bark: 8
+    To: 0
+    Text: "Bung n\xF3n! \u0110\u1EA7u tr\u1EA7n k\xECa!"
+    English: Lid popped! Bare head!
+    Clip: {fileID: 8300000, guid: 74e8dcfd499b80993773d3a7bc85456e, type: 3}
+    Seconds: 1.2658541
+  - Id: VO_S6_SpeakerBroken_01
+    Speaker: 5
+    Bark: 9
+    To: 0
+    Text: "Banh loa! D\u1EE9t \u0111i\u1EC3m l\u1EB9!"
+    English: Speaker's blown! Finish them!
+    Clip: {fileID: 8300000, guid: 4926e52c18a6b4a8c7ebcdeaa04c65e4, type: 3}
+    Seconds: 1.3499376
+  - Id: VO_S6_Downed_01
+    Speaker: 5
+    Bark: 10
+    To: 0
+    Text: "Ch\u1EBFt m\xE1y r\u1ED3i! C\u1EE9u!"
+    English: One stalled out! Help!
+    Clip: {fileID: 8300000, guid: de8684abf8c7b0f9b41302ce95939a0a, type: 3}
+    Seconds: 1.1366458
+  - Id: VO_S6_Downed_02
+    Speaker: 5
+    Bark: 10
+    To: 0
+    Text: "N\u1EB1m \u0111\u01B0\u1EDDng r\u1ED3i! K\xE9o v\u1EDBi!"
+    English: Breakdown! Need a tow here!
+    Clip: {fileID: 8300000, guid: ef47e3089d96a20e9c5e3806766cf4ef, type: 3}
+    Seconds: 1.3787708
+  - Id: VO_S6_HelpMe_01
+    Speaker: 5
+    Bark: 11
+    To: 0
+    Text: "C\u1EE9u em! Em th\u1EA5y ma r\u1ED3i!"
+    English: Help! I'm seeing ghosts!
+    Clip: {fileID: 8300000, guid: d705affcd0563605bb7a64964f1a0268, type: 3}
+    Seconds: 1.5012292
+  - Id: VO_S6_HelpMe_02_To4
+    Speaker: 5
+    Bark: 11
+    To: 4
+    Text: "Ch\xFA B\u1EA3y! K\xE9o con v\u1EDBi!"
+    English: "Uncle B\u1EA3y! Pull me up!"
+    Clip: {fileID: 8300000, guid: 9c2f864b6abcf1b4548fbedd569a0126, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_Reviving_01
+    Speaker: 5
+    Bark: 12
+    To: 0
+    Text: "Khoan ng\u1EE7m! Em \u0111\u1EC1 l\u1EA1i!"
+    English: Don't die! I'll kick-start you!
+    Clip: {fileID: 8300000, guid: c706c322f918161f82c312daca1e54ae, type: 3}
+    Seconds: 1.3586458
+  - Id: VO_S6_Reviving_02
+    Speaker: 5
+    Bark: 12
+    To: 0
+    Text: "M\u1ED9t, hai\u2026 n\u1ED5 m\xE1y n\xE8!"
+    English: "One, two\u2026 and start!"
+    Clip: {fileID: 8300000, guid: 505af152abc1c7da6c51f265b819e406, type: 3}
+    Seconds: 1.2106042
+  - Id: VO_S6_Revived_01
+    Speaker: 5
+    Bark: 13
+    To: 0
+    Text: "N\u1ED5 r\u1ED3i! Ch\u1EA1y ngon \u01A1!"
+    English: It runs! Listen to that purr!
+    Clip: {fileID: 8300000, guid: f6aad47104734a07935d133e77dbe4d7, type: 3}
+    Seconds: 1.3836666
+  - Id: VO_S6_Thanks_01
+    Speaker: 5
+    Bark: 14
+    To: 0
+    Text: "Ngon! Em n\u1EE3 ch\u1EA7u nh\u1EADu!"
+    English: Sweet! Beers are on me!
+    Clip: {fileID: 8300000, guid: 8d8a7d1d868ed4e4a2c9120a5bc5785b, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_Thanks_02
+    Speaker: 5
+    Bark: 14
+    To: 0
+    Text: "Ph\xF9! T\u01B0\u1EDFng th\xE0nh ma r\u1ED3i!"
+    English: Phew! Nearly became a ghost!
+    Clip: {fileID: 8300000, guid: c6d6df8b5014df5bbb295e356faa1fac, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_FriendlyFire_01
+    Speaker: 5
+    Bark: 15
+    To: 0
+    Text: "Tr\u1EA7y s\u01A1n em r\u1ED3i n\xE8!"
+    English: You scratched my paint!
+    Clip: {fileID: 8300000, guid: ad559dc0a6b5d5e5a29684f21bd01d26, type: 3}
+    Seconds: 0.971625
+  - Id: VO_S6_FriendlyFire_02
+    Speaker: 5
+    Bark: 15
+    To: 0
+    Text: "Em c\xF2n n\u1ED5 m\xE1y n\xE8!"
+    English: My engine's still running!
+    Clip: {fileID: 8300000, guid: b89167a27663aedfec330821f100bd65, type: 3}
+    Seconds: 0.9987917
+  - Id: VO_S6_LowHealth_01
+    Speaker: 5
+    Bark: 16
+    To: 0
+    Text: "M\xE1y em b\u1ED1c kh\xF3i r\u1ED3i!"
+    English: My engine's smoking!
+    Clip: {fileID: 8300000, guid: f1bfdcee2916d1dff99c5cc54ebcda0a, type: 3}
+    Seconds: 1.1041666
+  - Id: VO_S6_LowAmmo_01
+    Speaker: 5
+    Bark: 17
+    To: 0
+    Text: "\u0110\xE8n x\u0103ng b\xE1o \u0111\u1ECF r\u1ED3i!"
+    English: My fuel light's on!
+    Clip: {fileID: 8300000, guid: 11beb6bfa64ab0d2ba06568e609523ef, type: 3}
+    Seconds: 1.2130208
+  - Id: VO_S6_LowAmmo_02
+    Speaker: 5
+    Bark: 17
+    To: 0
+    Text: "Em g\u1EA7n h\u1EBFt \u0111\u1EA1n r\u1ED3i!"
+    English: I'm almost out of ammo!
+    Clip: {fileID: 8300000, guid: 520b7cd55172bb70f6c707726eba7a9c, type: 3}
+    Seconds: 1.0678333
+  - Id: VO_S6_OutOfAmmo_01
+    Speaker: 5
+    Bark: 18
+    To: 0
+    Text: "C\u1EA1n b\xECnh! Em h\u1EBFt \u0111\u1EA1n!"
+    English: Tank's empty! I'm out!
+    Clip: {fileID: 8300000, guid: 53fcfe5adbec68b3401d14bf1588f83b, type: 3}
+    Seconds: 1.3018334
+  - Id: VO_S6_FoundAmmo_01
+    Speaker: 5
+    Bark: 19
+    To: 0
+    Text: "\u0110\u1EA1n n\xE8! \u0110\u1ED5 \u0111\u1EA7y b\xECnh!"
+    English: Ammo! Fill 'er up!
+    Clip: {fileID: 8300000, guid: 579c984385e4f462af0b94b053cfff3a, type: 3}
+    Seconds: 1.29675
+  - Id: VO_S6_HealingYou_01
+    Speaker: 5
+    Bark: 21
+    To: 0
+    Text: "\u0110\u1EC3 em v\xE1! Nh\u01B0 v\xE1 xe!"
+    English: Let me patch you, like a tire!
+    Clip: {fileID: 8300000, guid: 09f8e4050d280c522ba37e67e682bc39, type: 3}
+    Seconds: 1.5066458
+  - Id: VO_S6_GateOpening_01
+    Speaker: 5
+    Bark: 22
+    To: 0
+    Text: "M\xF4 t\u01A1 y\u1EBFu x\xECu! R\xE1ng ch\u1EDD!"
+    English: Weak little motor! Hang on!
+    Clip: {fileID: 8300000, guid: 9fc5f764c7c12f3e7e9cacadc02650b4, type: 3}
+    Seconds: 1.6
+  - Id: VO_S6_CabinetOpen_01
+    Speaker: 5
+    Bark: 23
+    To: 0
+    Text: "\u1ED4 n\xE0y em m\u1EDF c\xE1i r\u1EB9t!"
+    English: This lock? Two seconds!
+    Clip: {fileID: 8300000, guid: 0c1d7c1548d92c13774f104346a0a74f, type: 3}
+    Seconds: 1.2440208
+  - Id: VO_S6_CardPicked_01
+    Speaker: 5
+    Bark: 24
+    To: 0
+    Text: "\u0110\u1ED3 ch\u01A1i x\u1ECBn! G\u1EAFn li\u1EC1n!"
+    English: Sick mod! Bolting it on!
+    Clip: {fileID: 8300000, guid: 8ba595b0c8395b66525064c055154ed1, type: 3}
+    Seconds: 1.4943334
+  - Id: VO_S6_RadioFound_01
+    Speaker: 5
+    Bark: 25
+    To: 0
+    Text: "B\u1ED9 \u0111\xE0m c\xF2n pin! Ngon!"
+    English: Radio's still got juice! Nice!
+    Clip: {fileID: 8300000, guid: c203fddd571a64f89e3c4e5d817e869a, type: 3}
+    Seconds: 1.3212084
+  - Id: VO_S6_AlmostThere_01
+    Speaker: 5
+    Bark: 27
+    To: 0
+    Text: "Kh\xFAc ch\xF3t r\u1ED3i! Ga l\xEAn!"
+    English: Last stretch! Floor it!
+    Clip: {fileID: 8300000, guid: 9629b9e928471ee7f9d5b3cab012460b, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_RescueHere_01
+    Speaker: 5
+    Bark: 28
+    To: 0
+    Text: "Ti\u1EBFng m\xE1y d\u1EA7u! Xe t\u1EDBi!"
+    English: I hear a diesel! It's the bus!
+    Clip: {fileID: 8300000, guid: f87b5a2e6add8ed3262fc659b6ddbf1a, type: 3}
+    Seconds: 1.26875
+  - Id: VO_S6_MateDied_01
+    Speaker: 5
+    Bark: 30
+    To: 0
+    Text: "D\u1EADy \u0111i\u2026 \u0111\u1EEBng t\u1EAFt m\xE1y."
+    English: "Get up\u2026 don't cut the engine."
+    Clip: {fileID: 8300000, guid: 8fbf7c7af3c41c134d495ffb2367e855, type: 3}
+    Seconds: 1.2545208
+  - Id: VO_S6_LastAlive_01
+    Speaker: 5
+    Bark: 31
+    To: 0
+    Text: "Im qu\xE1\u2026 \u0111\u1EEBng c\xF3 ma nha."
+    English: "So quiet\u2026 no ghosts, please."
+    Clip: {fileID: 8300000, guid: 0ded1db29b51db6b80747bfc21c78d92, type: 3}
+    Seconds: 1.33125
+  - Id: VO_S6_QuietNow_01
+    Speaker: 5
+    Bark: 32
+    To: 0
+    Text: "V\u1EAFng tanh\u2026 n\u1ED5i da g\xE0 lu\xF4n."
+    English: "Dead empty\u2026 I've got goosebumps."
+    Clip: {fileID: 8300000, guid: 6dfd2b8b041dfe271e6883cfff94f3aa, type: 3}
+    Seconds: 1.4534167
+  - Id: VO_S6_QuietNow_02
+    Speaker: 5
+    Bark: 32
+    To: 0
+    Text: "Nh\u1ECF th\xF4i\u2026 ma n\xF3 nghe \u0111\xF3."
+    English: "Keep it down\u2026 ghosts listen."
+    Clip: {fileID: 8300000, guid: b89b0049dfa889bf121d1f6499d291b2, type: 3}
+    Seconds: 1.4265417
+  - Id: VO_S6_Relief_01
+    Speaker: 5
+    Bark: 33
+    To: 0
+    Text: "\u0110\xFAng h\xE0ng ngh\u0129a \u0111\u1ECBa, l\xEC gh\xEA."
+    English: Graveyard parts. Built to last.
+    Clip: {fileID: 8300000, guid: 81fae470e5162c8d829addc553341fff, type: 3}
+    Seconds: 1.3311459
+  - Id: VO_S6_Relief_02_To5
+    Speaker: 5
+    Bark: 33
+    To: 5
+    Text: "Ch\u1ECB Linh, c\xF2n s\u1ED1ng h\xF4ng \u0111\xF3?"
+    English: Linh, you still alive over there?
+    Clip: {fileID: 8300000, guid: 41948fc9e4a4f633aa312d46e096f4b3, type: 3}
+    Seconds: 1.217625
+  - Id: VO_S6_Joke_01
+    Speaker: 5
+    Bark: 34
+    To: 0
+    Text: "Zombie th\xEC em b\u1EAFn. Ma th\xEC em ch\u1EA1y."
+    English: Zombies, I shoot. Ghosts, I run.
+    Clip: {fileID: 8300000, guid: f52fc8b7b57d2dfa6aa08c8bf56a60ed, type: 3}
+    Seconds: 1.6689167
+  - Id: VO_S6_Joke_02_To1
+    Speaker: 5
+    Bark: 34
+    To: 1
+    Text: "Anh T\xE2m, ch\u1ED7 anh c\xF3 tuy\u1EC3n th\u1EE3 h\xF4ng? Ti\u1EC7m em ch\xE1y r\u1ED3i."
+    English: "T\xE2m, is your crew hiring? My shop burned down."
+    Clip: {fileID: 8300000, guid: 90ea5efc8bfd79d83e72d8a39049b9cf, type: 3}
+    Seconds: 3.1447916
+  - Id: VO_S6_SafeRoom_01
+    Speaker: 5
+    Bark: 35
+    To: 0
+    Text: "Ti\u1EC7m n\xE0o c\u0169ng y chang\u2026 gh\xEA gh\xEA."
+    English: "Every shop looks the same\u2026 creepy."
+    Clip: {fileID: 8300000, guid: 2fcf0ec59c762ad9aed2d7960a5b8f67, type: 3}
+    Seconds: 1.6364167
+  - Id: VO_S6_RouteChoice_01
+    Speaker: 5
+    Bark: 37
+    To: 0
+    Text: "Ch\u1ECDn \u0111\u01B0\u1EDDng s\xE1ng \u0111\xE8n nha, n\u0103n n\u1EC9!"
+    English: The one with street lights, please!
+    Clip: {fileID: 8300000, guid: e9e95f1a3f6293777af613e24e489949, type: 3}
+    Seconds: 1.8674375
+  - Id: VO_S6_BossLure_01
+    Speaker: 5
+    Bark: 38
+    To: 0
+    Text: "\xD4ng B\u1EA7u! Tr\u1EA3 ti\u1EC1n s\u1EEDa loa!"
+    English: "Hey, B\u1EA7u! Pay for the speakers!"
+    Clip: {fileID: 8300000, guid: 69651af4e9083c18b4ed8b8c11cf0ed4, type: 3}
+    Seconds: 1.5349792
+  - Id: VO_S6_BossSwitch_01
+    Speaker: 5
+    Bark: 39
+    To: 0
+    Text: "Cho ch\u1EADp \u0111i! G\u1EA1t c\u1EA7u dao!"
+    English: Short him out! Throw the breaker!
+    Clip: {fileID: 8300000, guid: 983b06054c5c10e861c269bf4b60f04b, type: 3}
+    Seconds: 1.4929792
+  - Id: VO_S6_BossShoot_01
+    Speaker: 5
+    Bark: 40
+    To: 0
+    Text: "Ch\u1EADp r\u1ED3i! B\u1EAFn v\xF4 c\xE1i loa!"
+    English: He's shorted! Hit the speaker!
+    Clip: {fileID: 8300000, guid: b4ec8dcf2ca2cff8e7cecd78e95b7ac3, type: 3}
+    Seconds: 1.4379375
+  - Id: VO_S6_BossLidded_01
+    Speaker: 5
+    Bark: 41
+    To: 0
+    Text: "Th\xF9ng d\xE0y l\u1EAFm! Ch\u1EDD ch\u1EADp!"
+    English: Thick casing! Wait for the short!
+    Clip: {fileID: 8300000, guid: eb4e3029394e75a1b137276b3b02d370, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_BossEnraged_01
+    Speaker: 5
+    Bark: 42
+    To: 0
+    Text: "N\xF3 v\u1EB7n h\u1EBFt c\u1EE1 r\u1ED3i!"
+    English: He's cranked it to eleven!
+    Clip: {fileID: 8300000, guid: 9a85a8eda62ad0ab561bca006e930419, type: 3}
+    Seconds: 1.1070417
+  - Id: VO_S6_BossDead_01
+    Speaker: 5
+    Bark: 43
+    To: 0
+    Text: "H\u1EBFt b\u1EA3o h\xE0nh nha \xF4ng B\u1EA7u!"
+    English: "Warranty's up, B\u1EA7u!"
+    Clip: {fileID: 8300000, guid: d286486506a710aaf11925f91069a47b, type: 3}
+    Seconds: 1.1574792
+  - Id: VO_S6_Answer_01
+    Speaker: 5
+    Bark: 44
+    To: 0
+    Text: "C\xF3 m\u1EB7t! C\xF3 em \u0111\xE2y!"
+    English: Present! I'm right here!
+    Clip: {fileID: 8300000, guid: dfc7463672dfaa30977175d2f88a11b7, type: 3}
+    Seconds: 1.2016459
+  - Id: VO_S6_SeeCable_01
+    Speaker: 5
+    Bark: 45
+    To: 0
+    Text: "C\xE2u \u0110i\u1EC7n! N\xF3 n\u1EA1p th\xEC x\xF4!"
+    English: Live Wire! Shove him when he charges!
+    Clip: {fileID: 8300000, guid: 2e4e7cf545335966c8552ea0e3bf2216, type: 3}
+    Seconds: 1.5072917
+  - Id: VO_S6_CableCharge_01
+    Speaker: 5
+    Bark: 46
+    To: 0
+    Text: "\u0110\u1EA7y b\xECnh k\xECa! N\xE9 l\u1EB9!"
+    English: Battery's full! Get clear!
+    Clip: {fileID: 8300000, guid: 70d20c3bc42fc5ee421d55896cbfdd17, type: 3}
+    Seconds: 1.3449374
+  - Id: VO_S6_Shocked_01
+    Speaker: 5
+    Bark: 47
+    To: 0
+    Text: "Ch\u1EA1m m\xE1t! Ch\u1EA1m m\xE1t r\u1ED3i!"
+    English: Short circuit! I've shorted out!
+    Clip: {fileID: 8300000, guid: 63aab7ad5f649582a664f405ce89f659, type: 3}
+    Seconds: 1.2424583
+  - Id: VO_S6_CableDead_01
+    Speaker: 5
+    Bark: 48
+    To: 0
+    Text: "\u0110\u1EE9t c\u1EA7u ch\xEC! Kh\u1ECFi s\u1EEDa!"
+    English: Blown fuse! Beyond repair!
+    Clip: {fileID: 8300000, guid: 52139a44b712182cae9be6376ccc2c1d, type: 3}
+    Seconds: 1.2330625
+  - Id: VO_S6_SeePorter_01
+    Speaker: 5
+    Bark: 49
+    To: 0
+    Text: "G\xE1nh! \u0110\u1EE9ng g\u1EA7n l\xE0 n\xF3 qu\xE9t!"
+    English: Shoulder Pole! Get close and she'll sweep you!
+    Clip: {fileID: 8300000, guid: b75119911143bbbfbb098f5da4860332, type: 3}
+    Seconds: 1.6
+  - Id: VO_S6_PorterWindup_01
+    Speaker: 5
+    Bark: 50
+    To: 0
+    Text: "L\xF9i! N\xF3 quay nh\u01B0 qu\u1EA1t!"
+    English: Back! She spins like a fan!
+    Clip: {fileID: 8300000, guid: 463a1b0ab5e0aaae6ad7485f92207657, type: 3}
+    Seconds: 1.21325
+  - Id: VO_S6_BasketBroken_01
+    Speaker: 5
+    Bark: 51
+    To: 0
+    Text: "X\u1EB9p m\u1ED9t b\xE1nh! C\xF2n b\xE1nh kia!"
+    English: One flat tire! One to go!
+    Clip: {fileID: 8300000, guid: 7bcbb0d7ba1fa1b6bc235013f7d65603, type: 3}
+    Seconds: 1.4970624
+  - Id: VO_S6_BasketsGone_01
+    Speaker: 5
+    Bark: 52
+    To: 0
+    Text: "X\u1EB9p lu\xF4n hai b\xE1nh! Kh\u1ECFi quay!"
+    English: Both tires flat! No more spinning!
+    Clip: {fileID: 8300000, guid: 425ee9cba4056a77cc3d3c2c7fb6facd, type: 3}
+    Seconds: 1.504625
+  - Id: VO_S6_Thrown_01
+    Speaker: 5
+    Bark: 53
+    To: 0
+    Text: "Ui da! Em \u0111o \u0111\u01B0\u1EDDng r\u1ED3i!"
+    English: Ow! I just kissed the road!
+    Clip: {fileID: 8300000, guid: 2ea77ec7c342ec12b7e55b5372752eec, type: 3}
+    Seconds: 1.39425
+  - Id: VO_S6_PorterDead_01
+    Speaker: 5
+    Bark: 54
+    To: 0
+    Text: "Nh\u01B0 xe t\u1EA3i l\u1EADt v\u1EADy tr\u1EDDi!"
+    English: Went over like a truck!
+    Clip: {fileID: 8300000, guid: 629459089330becd3ae313bcf5e960b5, type: 3}
+    Seconds: 1.5081667
+  - Id: VO_S6_QuickGo_01
+    Speaker: 5
+    Bark: 55
+    To: 0
+    Text: "\u0110\u1EC1 m\xE1y. \u0110i th\xF4i."
+    English: Engine's on. Let's go.
+    Clip: {fileID: 8300000, guid: 8150e21fa853a5556f20eec6ada9833b, type: 3}
+    Seconds: 1.1268333
+  - Id: VO_S6_QuickGo_02
+    Speaker: 5
+    Bark: 55
+    To: 0
+    Text: "\u0110i l\u1EB9. Ch\u1ED7 n\xE0y gh\xEA."
+    English: Go quick. This place is creepy.
+    Clip: {fileID: 8300000, guid: bdfae0cc5a32665f015f28044dbb04a7, type: 3}
+    Seconds: 1.3218125
+  - Id: VO_S6_QuickWait_01
+    Speaker: 5
+    Bark: 56
+    To: 0
+    Text: "Th\u1EAFng l\u1EA1i. \u0110\u1EE3i x\xEDu."
+    English: Hit the brakes. One sec.
+    Clip: {fileID: 8300000, guid: 67b196648f8059f3d7121e6066b85849, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_QuickWait_02
+    Speaker: 5
+    Bark: 56
+    To: 0
+    Text: "Khoan. C\xF3 g\xEC k\u1EF3 k\u1EF3."
+    English: Wait. Something's off.
+    Clip: {fileID: 8300000, guid: 208ec2f586dff05dbb5774486f70853c, type: 3}
+    Seconds: 1.1412709
+  - Id: VO_S6_QuickFollow_01
+    Speaker: 5
+    Bark: 57
+    To: 0
+    Text: "B\xE1m \u0111u\xF4i em nha."
+    English: Stay on my tail.
+    Clip: {fileID: 8300000, guid: 2eb297882d583b2c1ae71aa7af2c1838, type: 3}
+    Seconds: 0.8928958
+  - Id: VO_S6_QuickFollow_02
+    Speaker: 5
+    Bark: 57
+    To: 0
+    Text: "Theo em. \u0110\xF4ng \u0111\u1EE1 s\u1EE3."
+    English: Follow me. Less scary together.
+    Clip: {fileID: 8300000, guid: 40e3bb40a6de438db88821112c47633e, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_QuickCareful_01
+    Speaker: 5
+    Bark: 58
+    To: 0
+    Text: "T\u1EEB t\u1EEB. Coi ch\u1EEBng \u0111\xF3."
+    English: Easy. Watch out.
+    Clip: {fileID: 8300000, guid: 4d3493180c054b173cb70a6d60a69f60, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_QuickCareful_02
+    Speaker: 5
+    Bark: 58
+    To: 0
+    Text: "C\u1EA9n th\u1EADn. C\xF3 ma \u0111\xF3."
+    English: Careful. Ghosts around.
+    Clip: {fileID: 8300000, guid: 0e7cf8e421311b53119db90d0fa7e160, type: 3}
+    Seconds: 1.397
+  - Id: VO_S6_QuickMedkit_01
+    Speaker: 5
+    Bark: 59
+    To: 0
+    Text: "C\xF3 b\u0103ng g\u1EA1c h\xF4ng? Cho em."
+    English: Got a bandage? Toss me one.
+    Clip: {fileID: 8300000, guid: 58a7dbec7243451b4aeab108a78291e4, type: 3}
+    Seconds: 1.3425417
+  - Id: VO_S6_QuickMedkit_02
+    Speaker: 5
+    Bark: 59
+    To: 0
+    Text: "Em x\xEC nh\u1EDBt r\u1ED3i. C\u1EA7n b\u0103ng."
+    English: I'm leaking oil. Need a bandage.
+    Clip: {fileID: 8300000, guid: 021f868a3a2c266e70cddd5a1c211124, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_QuickThanks_01
+    Speaker: 5
+    Bark: 60
+    To: 0
+    Text: "Em c\u1EA3m \u01A1n nhi\u1EC1u nha."
+    English: Thanks a bunch.
+    Clip: {fileID: 8300000, guid: 5ba548e26e1f5b93a91907d5b6d8ab0f, type: 3}
+    Seconds: 1.0942708
+  - Id: VO_S6_QuickThanks_02
+    Speaker: 5
+    Bark: 60
+    To: 0
+    Text: "Qu\xE1 \u0111\xE3. C\u1EA3m \u01A1n nha."
+    English: Awesome. Thanks.
+    Clip: {fileID: 8300000, guid: ee6c664f98e8110cb1e3382452f8b3c8, type: 3}
+    Seconds: 1.217375
+  - Id: VO_S6_QuickSorry_01
+    Speaker: 5
+    Bark: 61
+    To: 0
+    Text: "Em l\u1EE1 tay. Xin l\u1ED7i."
+    English: My hand slipped. Sorry.
+    Clip: {fileID: 8300000, guid: fff3a597775e49bc4a4cd238d9d0b296, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_QuickSorry_02
+    Speaker: 5
+    Bark: 61
+    To: 0
+    Text: "L\u1ED7i k\u1EF9 thu\u1EADt. Xin l\u1ED7i nha."
+    English: Technical error. Sorry.
+    Clip: {fileID: 8300000, guid: 3b23a4c04351a323046082e83903911d, type: 3}
+    Seconds: 1.4
+  - Id: VO_S6_QuickQuiet_01
+    Speaker: 5
+    Bark: 62
+    To: 0
+    Text: "T\u1EAFt m\xE1y. Im re."
+    English: Engine off. Dead quiet.
+    Clip: {fileID: 8300000, guid: 7f12fa23f271a1ce636e007ef01c2219, type: 3}
+    Seconds: 0.92279166
+  - Id: VO_S6_QuickQuiet_02
+    Speaker: 5
+    Bark: 62
+    To: 0
+    Text: "Im nha. Ma gh\xE9t \u1ED3n."
+    English: Quiet. Ghosts hate noise.
+    Clip: {fileID: 8300000, guid: 83de31e92cb28fceecc457102a48ef59, type: 3}
+    Seconds: 1.1451458
+  - Id: VO_Ward_Announce_01
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "A l\xF4, loa khu Ch\u1EE3 Khuya, M\u1EADn \u0111\xE2y. Ai th\u1EA5y con m\xE8o m\u01B0\u1EDBp, cho t\xF4i xin l\u1EA1i."
+    English: "Hello, Ch\u1EE3 Khuya, this is M\u1EADn. If you've seen a tabby cat, please bring it back."
+    Clip: {fileID: 8300000, guid: 86a7e118e9d4aba06a54aa9ea1d7deb2, type: 3}
+    Seconds: 7.655958
+  - Id: VO_Ward_Announce_02
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "Nh\xE0 n\xE0o m\u1EDF nh\u1EA1c th\xEC v\u1EB7n nh\u1ECF gi\xFAp. C\xF3 ng\u01B0\u1EDDi \u0111i theo ti\u1EBFng nh\u1EA1c \u0111\u1EA5y."
+    English: Whoever is playing music, please turn it down. There are people following it.
+    Clip: {fileID: 8300000, guid: c5c6ba432f4dbafea566db2f3f7f7c69, type: 3}
+    Seconds: 6.6014166
+  - Id: VO_Ward_Announce_03
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "B\xE0 con c\xE0i then l\u1EA1i. Ngo\xE0i h\u1EBBm \u0111\xF4ng l\u1EAFm, m\xE0 ch\u1EB3ng ai n\xF3i c\xE2u n\xE0o."
+    English: Bolt your doors, neighbors. The alley is full, and nobody is saying a word.
+    Clip: {fileID: 8300000, guid: a2a2dcff34812e7fc14e0fd089299926, type: 3}
+    Seconds: 4.9515624
+  - Id: VO_Ward_Announce_04
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "G\xE1nh l\xF4 t\xF4 Kh\xF4ng Ng\u1EE7 xin di\u1EC5n \u0111\xEAm nay. T\xF4i \u0111\xE3 b\u1EA3o l\xE0 kh\xF4ng."
+    English: The Sleepless Lottery Show asked to perform tonight. I told them no.
+    Clip: {fileID: 8300000, guid: 10262091b17ac10c73e932bc8717e1be, type: 3}
+    Seconds: 4.9092083
+  - Id: VO_Ward_Announce_05
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "Con m\u01B0\u1EDBp v\u1EC1 r\u1ED3i, b\xE0 con \u01A1i. N\xF3 \u0111\u1EE9ng ngo\xE0i c\u1EEDa. N\xF3 g\u1ECDi t\xEAn t\xF4i."
+    English: The tabby came back, neighbors. It's at my door. It's calling my name.
+    Clip: {fileID: 8300000, guid: 425dc6c539d2d5cba13cb32c49632294, type: 3}
+    Seconds: 6.89175
+  - Id: VO_Ward_Announce_06
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "\u0110\u1EEBng m\u1EDF c\u1EEDa. Nghe ti\u1EBFng ng\u01B0\u1EDDi nh\xE0 g\u1ECDi, c\u0169ng \u0111\u1EEBng m\u1EDF c\u1EEDa."
+    English: Don't open the door. If you hear your family calling, still don't open the door.
+    Clip: {fileID: 8300000, guid: 2bfd9c79f4724d1a37e5b0725a67b6ee, type: 3}
+    Seconds: 6.3353124
+  - Id: VO_Ward_Announce_07
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "Loa khu Ch\u1EE3 Khuya \u0111\xE2y. T\xF4i m\u1EDF c\u1EEDa r\u1ED3i. Kh\xF4ng sao c\u1EA3."
+    English: "This is the Ch\u1EE3 Khuya speaker. I opened the door. Everything is fine."
+    Clip: {fileID: 8300000, guid: c5d1d5a8e2c5c04307bbb2f31aa77674, type: 3}
+    Seconds: 5.5004168
+  - Id: VO_Ward_Announce_08
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "Con m\u01B0\u1EDBp ng\u1ED3i c\u1EA1nh t\xF4i. N\xF3 \u0111ang c\u1EA7m micro."
+    English: The tabby is sitting next to me. It's holding the microphone.
+    Clip: {fileID: 8300000, guid: 43d428ca816cd3df8ff77286d2d7c8a0, type: 3}
+    Seconds: 4.225875
+  - Id: VO_Ward_Announce_09
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "M\u1EDDi b\xE0 con ra \u0111\u01B0\u1EDDng. Ra h\u1EBFt \u0111i. \u0110\xF4ng m\u1EDBi vui."
+    English: Come out into the street, neighbors. All of you. The more, the merrier.
+    Clip: {fileID: 8300000, guid: 8e288eeea3b59dac5a5e457dd60d7013, type: 3}
+    Seconds: 4.87625
+  - Id: VO_Ward_Announce_10
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "Chuy\u1EBFn xe cu\u1ED1i h\u1EE7y r\u1ED3i. \u1EDE l\u1EA1i coi h\xE1t nghen, m\u1EA5y c\u01B0ng."
+    English: The last bus is canceled. Stay for the show, my darlings.
+    Clip: {fileID: 8300000, guid: 37754e683b98e527bf4eecfb245fc4be, type: 3}
+    Seconds: 4.6754375
+  - Id: VO_Ward_Announce_11
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "C\xF4 M\u1EADn \u0111i coi h\xE1t r\u1ED3i. C\xE1i loa n\xE0y, \u0111\u1EC3 B\u1EA7u gi\u1EEF."
+    English: "Miss M\u1EADn has gone to see the show. B\u1EA7u will look after this speaker."
+    Clip: {fileID: 8300000, guid: d1d2366c0fa26eec84745c0aee443a63, type: 3}
+    Seconds: 3.8945
+  - Id: VO_Ward_Announce_12
+    Speaker: 6
+    Bark: 64
+    To: 0
+    Text: "A l\xF4\u2026 M\u1EADn \u0111\xE2y. Con m\u01B0\u1EDBp v\u1EC1 r\u1ED3i. L\u1EA7n n\xE0y v\u1EC1 th\u1EADt."
+    English: "Hello\u2026 this is M\u1EADn. The tabby is back. Really back, this time."
+    Clip: {fileID: 8300000, guid: 84ce105f81bb4d2bb2685a0f40e8e9dc, type: 3}
+    Seconds: 4.481583
+  - Id: VO_Radio_RadioAnswer_01
+    Speaker: 7
+    Bark: 72
+    To: 0
+    Text: "T\u1ED5 xe \u0111\xEAm nghe. B\xEAn \u0111\xF3 c\xF2n m\u1EA5y ng\u01B0\u1EDDi?"
+    English: Night bus dispatch. How many of you are left?
+    Clip: {fileID: 8300000, guid: 429285b88fb57c25fa0bf18b1e25bcc9, type: 3}
+    Seconds: 2.2873125
+  - Id: VO_Radio_RadioAnswer_02
+    Speaker: 7
+    Bark: 72
+    To: 0
+    Text: "Tr\u1EDDi, c\xF2n ng\u01B0\u1EDDi thi\u1EC7t h\u1EA3? Gi\u1EEF m\xE1y, ch\u1ECB cho xe v\xF2ng l\u1EA1i!"
+    English: Lord, real people? Stay on the line, I'm turning a bus around!
+    Clip: {fileID: 8300000, guid: 1c3a7e0c1ca3781fdd2fda9174cefe21, type: 3}
+    Seconds: 4.2925
+  - Id: VO_Radio_RadioWait_01
+    Speaker: 7
+    Bark: 73
+    To: 0
+    Text: "Xe \u0111ang t\u1EDBi. Khoan\u2026 sao ch\u1ECB nghe c\xF3 nh\u1EA1c h\u1ED9i ch\u1EE3?"
+    English: "The bus is on its way. Hold on\u2026 is that fairground music?"
+    Clip: {fileID: 8300000, guid: b7bb54f4f4ee5753c660360dc67ee987, type: 3}
+    Seconds: 3.6607084
+  - Id: VO_Radio_RadioWait_02
+    Speaker: 7
+    Bark: 73
+    To: 0
+    Text: "\u0110\u1EEBng t\u1EAFt m\xE1y nha. Ch\u1ECB ng\u1ED3i \u0111\xE2y v\u1EDBi m\u1EA5y em."
+    English: Don't hang up, okay? I'm right here with you.
+    Clip: {fileID: 8300000, guid: 505cefde3906364d6361eba46426f364, type: 3}
+    Seconds: 2.7555208
+  - Id: VO_Radio_RadioHalf_01
+    Speaker: 7
+    Bark: 74
+    To: 0
+    Text: "Xe qua c\u1EA7u r\u1ED3i. R\xE1ng th\xEAm n\u1EEDa \u0111\u01B0\u1EDDng n\u1EEFa!"
+    English: They're over the bridge. Halfway there, hang on!
+    Clip: {fileID: 8300000, guid: 79556af87f4fb8fcbb21ed55001a6c06, type: 3}
+    Seconds: 2.7562292
+  - Id: VO_Radio_RadioHalf_02
+    Speaker: 7
+    Bark: 74
+    To: 0
+    Text: "T\xE0i x\u1EBF n\xF3i, \u1ED3n v\u1EADy kh\u1ECFi c\u1EA7n ch\u1EC9 \u0111\u01B0\u1EDDng."
+    English: Driver says with that racket, he won't need directions.
+    Clip: {fileID: 8300000, guid: 9a71c31ad194906f64c606e0bb551aee, type: 3}
+    Seconds: 2.5411668
+  - Id: VO_Radio_RadioNear_01
+    Speaker: 7
+    Bark: 75
+    To: 0
+    Text: "Th\u1EA5y \u0111\xE8n pha ch\u01B0a? Nh\xE1y ba c\xE1i l\xE0 xe m\xECnh!"
+    English: See the headlights? Three flashes, that's us!
+    Clip: {fileID: 8300000, guid: 606d04c831407ca344e0cc318be4c67e, type: 3}
+    Seconds: 2.5256042
+  - Id: VO_Radio_RadioNear_02
+    Speaker: 7
+    Bark: 75
+    To: 0
+    Text: "C\xF2n m\u1ED9t kh\xFAc cua. D\u1ECDn ch\u1ED7 cho xe v\xF4!"
+    English: One more turn. Clear some room for the bus!
+    Clip: {fileID: 8300000, guid: 4281849f53b9c74d595f463d02718f41, type: 3}
+    Seconds: 1.744875
+  - Id: VO_Radio_RadioArrive_01
+    Speaker: 7
+    Bark: 76
+    To: 0
+    Text: "Xe t\u1EDBi r\u1ED3i \u0111\xF3! C\xF2n \u0111\xFAng s\xE1u ch\u1ED7, l\xEAn h\u1EBFt \u0111i!"
+    English: There's your bus! Exactly six seats left. All aboard!
+    Clip: {fileID: 8300000, guid: 87b12da39f16aba0ad2301d029abb6cd, type: 3}
+    Seconds: 3.1338542
+  - Id: VO_Radio_RadioLost_01
+    Speaker: 7
+    Bark: 77
+    To: 0
+    Text: "A l\xF4? Nghe ch\u1ECB h\xF4ng? S\xE1u ch\u1ED7, ch\u1ECB v\u1EABn ch\u1EEBa nha."
+    English: Hello? Can you hear me? I'm still holding those six seats.
+    Clip: {fileID: 8300000, guid: 70618cbaf80bf355a46324bec9ca53f2, type: 3}
+    Seconds: 3.3009374
+  - Id: VO_Showman_Greeting_01
+    Speaker: 8
+    Bark: 80
+    To: 0
+    Text: "D\u1EA1, B\u1EA7u S\xF4 ch\xE0o c\u1EA3 nh\xE0! \u0110\u1EEBng ai v\u1EC1 s\u1EDBm nghen!"
+    English: "Good evening from B\u1EA7u S\xF4! Now, nobody leaves early!"
+    Clip: {fileID: 8300000, guid: e4fc93656068b793a089f1c45034feae, type: 3}
+    Seconds: 4.2648335
+  - Id: VO_Showman_Greeting_02
+    Speaker: 8
+    Bark: 80
+    To: 0
+    Text: "C\xF3 nhi\xEAu \u0111\xE2y kh\xE1n gi\u1EA3 th\xF4i h\u1EA3? \u0110\u1EC3 B\u1EA7u m\u1EDDi th\xEAm."
+    English: "Is this the whole audience? B\u1EA7u will invite some more."
+    Clip: {fileID: 8300000, guid: c5918cbfa135092b8d617be156efc4be, type: 3}
+    Seconds: 4.028646
+  - Id: VO_Showman_Taunt_01
+    Speaker: 8
+    Bark: 81
+    To: 0
+    Text: "Th\u1EDF nh\u1EB9 v\u1EADy, B\u1EA7u c\u0169ng nghe m\xE0 c\u01B0ng."
+    English: "Breathe as softly as you like, darling. B\u1EA7u still hears."
+    Clip: {fileID: 8300000, guid: 95dee0d6bd71b929c13173c9ccf5cfaf, type: 3}
+    Seconds: 3.004875
+  - Id: VO_Showman_Taunt_02
+    Speaker: 8
+    Bark: 81
+    To: 0
+    Text: "M\u1EAFt B\u1EA7u h\u01B0 l\xE2u r\u1ED3i. Tai th\xEC c\xF2n th\xEDnh l\u1EAFm."
+    English: "B\u1EA7u's eyes went years ago. But oh, these ears."
+    Clip: {fileID: 8300000, guid: f3fbee96c15f0ea776f56df33b5ee138, type: 3}
+    Seconds: 3.6009376
+  - Id: VO_Showman_Taunt_03
+    Speaker: 8
+    Bark: 81
+    To: 0
+    Text: "\u0110\xF2i n\u1EE3 h\u1EA3? L\u1EA1i g\u1EA7n \u0111\xE2y, B\u1EA7u tr\u1EA3."
+    English: "Here about a debt? Come closer. B\u1EA7u will pay."
+    Clip: {fileID: 8300000, guid: f5be519f0ae2c699a805aef15bce7687, type: 3}
+    Seconds: 3.2429166
+  - Id: VO_Showman_Taunt_04
+    Speaker: 8
+    Bark: 81
+    To: 0
+    Text: "V\xE9 v\xF4 c\u1EEDa l\xE0 m\u1ED9t ti\u1EBFng la. Ai la tr\u01B0\u1EDBc n\xE8?"
+    English: Admission is one scream. Who wants to go first?
+    Clip: {fileID: 8300000, guid: b739ce8bc148e708a433b4a6b744fb7d, type: 3}
+    Seconds: 4.1085625
+  - Id: VO_Showman_Taunt_05
+    Speaker: 8
+    Bark: 81
+    To: 0
+    Text: "\u0110\xE8n n\xE0y C\xE2u \u0110i\u1EC7n c\xE2u cho B\u1EA7u. C\xF3 t\u1ED1n \u0111\u1ED3ng n\xE0o \u0111\xE2u c\u01B0ng."
+    English: "The Live Wire hooks up B\u1EA7u's lights. Never cost a cent, darling."
+    Clip: {fileID: 8300000, guid: c0e61b425ab0e9e64c537df9b7001a7f, type: 3}
+    Seconds: 4.1789374
+  - Id: VO_Showman_Lottery_01
+    Speaker: 8
+    Bark: 82
+    To: 0
+    Text: "Ch\xEDn ng\u01B0\u1EDDi ng\u1ED3i \u0111\u1EE3i chuy\u1EBFn xe, \u0111\u1EBFm \u0111i \u0111\u1EBFm l\u1EA1i, ai d\xE8 ra m\u01B0\u1EDDi. S\u1ED1 m\u01B0\u1EDDi!"
+    English: 'Nine at the bus stop, waiting. And then? Count them again: there''s ten. Number ten!'
+    Clip: {fileID: 8300000, guid: 1c82b744195eb54d335164a9c1523a68, type: 3}
+    Seconds: 7.632
+  - Id: VO_Showman_Lottery_02
+    Speaker: 8
+    Bark: 82
+    To: 0
+    Text: "\u0110\xE8n khuya soi b\xF3ng tr\xEAn t\u01B0\u1EDDng, m\u1ED9t m\xECnh c\u01B0ng \u0111\u1EE9ng, b\xF3ng d\u01B0\u1EDDng nh\u01B0 hai. S\u1ED1 hai!"
+    English: The lamp burns low. There's only you. So why, dear, are the shadows two? Number two!
+    Clip: {fileID: 8300000, guid: a1585c6c8ad7852ffd703f27d577cc51, type: 3}
+    Seconds: 7.6763334
+  - Id: VO_Showman_Lottery_03
+    Speaker: 8
+    Bark: 82
+    To: 0
+    Text: "Hai ng\u01B0\u1EDDi canh c\u1EEDa ng\u1EE7 qu\xEAn, s\xE1ng ra th\u1EE9c d\u1EADy, k\u1EC1 b\xEAn th\xE0nh ba. S\u1ED1 ba!"
+    English: "Two guards nodded off, carefree. They woke up side by side\u2026 all three. Number three!"
+    Clip: {fileID: 8300000, guid: 561dd891bcb96f26a307d52aed353b93, type: 3}
+    Seconds: 6.6122293
+  - Id: VO_Showman_Lottery_04
+    Speaker: 8
+    Bark: 82
+    To: 0
+    Text: "S\xE1u ng\u01B0\u1EDDi d\u1EAFt d\xEDu \u0111i \u0111\xEAm, \u0111i\u1EC3m danh l\u1EA7n n\u1EEFa, \xEAm \u0111\u1EC1m c\xF2n n\u0103m. S\u1ED1 n\u0103m!"
+    English: 'Six walked the night, hand in hand, alive. Call the roll again: five. Number five!'
+    Clip: {fileID: 8300000, guid: 05150da72fd092b9f07dbce73bff159e, type: 3}
+    Seconds: 7.1297708
+  - Id: VO_Showman_Lottery_05
+    Speaker: 8
+    Bark: 82
+    To: 0
+    Text: "Th\xF2 tay xu\u1ED1ng t\u1EADn \u0111\xE1y l\u1ED3ng, \u0111\u1EE5ng b\xE0n tay kh\xE1c, l\u1EA1nh kh\xF4ng h\u1EA3 c\u01B0ng? S\u1ED1 kh\xF4ng!"
+    English: Reach deep in the cage, my hero. A hand takes yours. Cold? It's zero. Number zero!
+    Clip: {fileID: 8300000, guid: 579ce7b5d71744fe67325dd5edf9fa6f, type: 3}
+    Seconds: 6.3538127
+  - Id: VO_Showman_LureVoice_01
+    Speaker: 8
+    Bark: 83
+    To: 0
+    Text: "Ba \u01A1i\u2026 ba v\u1EC1 t\u1EDBi \u0111\xE2u r\u1ED3i?"
+    English: "Daddy\u2026 are you almost home?"
+    Clip: {fileID: 8300000, guid: 6e853ac830d822623ac555f55a3f7a78, type: 3}
+    Seconds: 2.1787918
+  - Id: VO_Showman_LureVoice_02
+    Speaker: 8
+    Bark: 83
+    To: 0
+    Text: "B\xE1c s\u0129 \u01A1i\u2026 sao h\xF4m \u0111\xF3 b\u1ECF em?"
+    English: "Doctor\u2026 why did you leave me that day?"
+    Clip: {fileID: 8300000, guid: 908dab593533c6051aa9feeaabcb2a96, type: 3}
+    Seconds: 2.4419167
+  - Id: VO_Showman_LureVoice_03
+    Speaker: 8
+    Bark: 83
+    To: 0
+    Text: "\u0110\u1ED5i ca n\xE8, B\u1EA3y \u01A1i\u2026 ra \u0111\xE2y."
+    English: "Shift change, B\u1EA3y\u2026 come on out."
+    Clip: {fileID: 8300000, guid: 8c0cfce1c4ed7f14f6083223fa1c0c4d, type: 3}
+    Seconds: 2.5254166
+  - Id: VO_Showman_LureVoice_04
+    Speaker: 8
+    Bark: 83
+    To: 0
+    Text: "Meo\u2026 meo\u2026 m\u1EDF c\u1EEDa cho m\xE8o \u0111i c\u01B0ng."
+    English: "Meow\u2026 meow\u2026 let the kitty in, darling."
+    Clip: {fileID: 8300000, guid: 6c25aec648c389bd44ed497fbe6bdd48, type: 3}
+    Seconds: 3.5318542
+  - Id: VO_Showman_Hurt_01
+    Speaker: 8
+    Bark: 84
+    To: 0
+    Text: "\xC1! Ai\u2026 ai gi\u1EF1t c\u1EA7u dao \u0111\xF3?"
+    English: "Ow! Who\u2026 who threw that breaker?"
+    Clip: {fileID: 8300000, guid: f5bf0d0105d26a64af1dada4bd5addce, type: 3}
+    Seconds: 2.686979
+  - Id: VO_Showman_Hurt_02
+    Speaker: 8
+    Bark: 84
+    To: 0
+    Text: "T\xEA! T\xEA tay B\u1EA7u r\u1ED3i, \xE1c qu\xE1 c\u01B0ng!"
+    English: "Numb! B\u1EA7u's hands are numb! So cruel, darling!"
+    Clip: {fileID: 8300000, guid: dfa3f05546e4fc0ccf9ae9e105337761, type: 3}
+    Seconds: 2.6930833
+  - Id: VO_Showman_SpeakerDown_01
+    Speaker: 8
+    Bark: 85
+    To: 0
+    Text: "Loa m\u1EDBi s\u1EEDa m\xE0! Ti\u1EC1n c\xF4ng c\xF2n ch\u01B0a tr\u1EA3!"
+    English: I just had that fixed! I haven't even paid for it!
+    Clip: {fileID: 8300000, guid: 474d5e01905fdcd669d83559a8d46b9b, type: 3}
+    Seconds: 4.0558543
+  - Id: VO_Showman_SpeakerDown_02
+    Speaker: 8
+    Bark: 85
+    To: 0
+    Text: "H\u1ED5ng sao\u2026 h\u1ED5ng sao\u2026 B\u1EA7u c\xF2n loa kh\xE1c."
+    English: "It's fine\u2026 it's fine\u2026 B\u1EA7u has more speakers."
+    Clip: {fileID: 8300000, guid: 41004d3d173fd16c179760a417f48074, type: 3}
+    Seconds: 2.6270416
+  - Id: VO_Showman_Chorus_01
+    Speaker: 8
+    Bark: 86
+    To: 0
+    Text: "Kh\xE1n gi\u1EA3 \u0111\xE2u? D\u1EADy h\u1EBFt, h\xE1t v\u1EDBi B\u1EA7u coi!"
+    English: "Where's my audience? Up, all of you! Sing with B\u1EA7u!"
+    Clip: {fileID: 8300000, guid: 08ea9725c7540b7596a3597197e7bacd, type: 3}
+    Seconds: 3.2531874
+  - Id: VO_Showman_Chorus_02
+    Speaker: 8
+    Bark: 86
+    To: 0
+    Text: "V\u1ED7 tay l\xEAn! R\u1EDBt tay th\xEC gi\u1EADm ch\xE2n!"
+    English: Clap your hands! If they fall off, stomp your feet!
+    Clip: {fileID: 8300000, guid: c060a553349431475b1c08229f06e389, type: 3}
+    Seconds: 3.0453334
+  - Id: VO_Showman_Rage_01
+    Speaker: 8
+    Bark: 87
+    To: 0
+    Text: "Ai cho t\u1EAFt nh\u1EA1c? Ai cho t\u1EAFt nh\u1EA1c c\u1EE7a B\u1EA7u?"
+    English: "Who turned off the music? Who turned off B\u1EA7u's music?"
+    Clip: {fileID: 8300000, guid: 20b2afe5b47e1158caa72b5487a5b3a5, type: 3}
+    Seconds: 3.260229
+  - Id: VO_Showman_Rage_02
+    Speaker: 8
+    Bark: 87
+    To: 0
+    Text: "H\u1ED5ng ai v\u1EC1 h\u1EBFt! H\xE1t t\u1EDBi s\xE1ng lu\xF4n!"
+    English: Nobody goes home! We sing till morning!
+    Clip: {fileID: 8300000, guid: b0e80abe917493b22680b4050470dd67, type: 3}
+    Seconds: 2.8878126
+  - Id: VO_Showman_Death_01
+    Speaker: 8
+    Bark: 88
+    To: 0
+    Text: "Im qu\xE1\u2026 ai\u2026 v\u1ED7 tay gi\xF9m B\u1EA7u \u0111i\u2026"
+    English: "So quiet\u2026 someone\u2026 please clap for B\u1EA7u\u2026"
+    Clip: {fileID: 8300000, guid: 4849dc44b7ae0b7e62417c0b7ee67e8a, type: 3}
+    Seconds: 2.4811666

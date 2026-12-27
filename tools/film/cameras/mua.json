@@ -1,0 +1,20 @@
+{
+ "from": "22",
+ "lights": [{"camera": true, "pos": [-1.6, 1.2, 0], "strength": 0.3, "angle": 80}],
+ "shots": [
+  {"name": "mua-chan", "at": "team<8", "now": true, "aim": "team", "shake": 0.4, "stop": 2.8, "lights": [
+    {"pos": [2.6, 3.4, 11], "look": [0, 1.0, 17], "strength": 1.0, "angle": 80, "colour": "FFC68A"},
+    {"camera": true, "pos": [-0.8, 0.8, 0], "strength": 0.25, "angle": 80}], "keys": [
+   {"t": 0, "pos": [-2.7, 0.2, 22], "look": [0, 0.95, 0], "fov": 34},
+   {"t": 6, "pos": [-2.7, 0.24, 22.4]}]},
+  {"name": "mua-tren", "at": "team<13", "aim": "team", "shake": 0.4, "keys": [
+   {"t": 0, "pos": [1.2, 6.2, 41], "look": [0, 0.6, 1.5], "fov": 40},
+   {"t": 5, "pos": [0.4, 5.6, 40.4]}]},
+  {"name": "mua-truoc", "loop": true, "on": "team", "turn": "face", "lag": 0.4, "shake": 1, "stop": 2.8, "keys": [
+   {"t": 0, "pos": [1.5, 1.25, 8.8], "look": [0, 1.25, 0], "fov": 30},
+   {"t": 7, "pos": [0.7, 1.2, 7.4]}]},
+  {"name": "mua-lung", "loop": true, "on": "team", "turn": "face", "lag": 0.5, "shake": 1, "keys": [
+   {"t": 0, "pos": [-0.9, 1.9, -4.0], "look": [0.2, 1.4, 8], "fov": 42},
+   {"t": 6, "pos": [0.3, 1.75, -3.2]}]}
+ ]
+}

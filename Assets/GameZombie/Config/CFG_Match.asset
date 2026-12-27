@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7183a17669e8dd46834a54ebbc90ac6, type: 3}
+  m_Name: CFG_Match
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.MatchConfigAsset
+  _survivor: {fileID: 11400000, guid: 278dfec51ecd7da4f8ae12c9e6ae60e6, type: 2}
+  _pistol: {fileID: 11400000, guid: d1a3dfb7533fa7246bb14efadd85e7db, type: 2}
+  _rifle: {fileID: 11400000, guid: c8aabc9aee57bbd4b8c8dfa4ea5a97fa, type: 2}
+  _shotgun: {fileID: 11400000, guid: cb359e4e48e754842bf5a7f83c6c9c7f, type: 2}
+  _smg: {fileID: 11400000, guid: f5d44141af6766e448e2768232b8804e, type: 2}
+  _machete: {fileID: 11400000, guid: ca8ded4c405252d41925edd8bd6f2f7d, type: 2}
+  _zombie: {fileID: 11400000, guid: a5f151e0f7697214980bdbf5d48dd98b, type: 2}
+  _director: {fileID: 11400000, guid: 66ef186fb663b7d4984ce59caf2fcf44, type: 2}
+  _holdout: {fileID: 11400000, guid: 85d85dc247ebe364ab1266c89b1aba01, type: 2}
+  _bot: {fileID: 11400000, guid: 3c0e0ea09a3eff64db3de83d77b4e069, type: 2}
+  _rescue: {fileID: 11400000, guid: c25feb7fb4268ae429ae0c46991db5a1, type: 2}
+  _tech: {fileID: 11400000, guid: 70345265c518117468c19afcce23d84d, type: 2}
+  _roguelite: {fileID: 11400000, guid: 5e592968b5d89954d94de20b2e91e5d1, type: 2}
+  _cards: {fileID: 11400000, guid: 383c133af890c724591afc4a8ae13eed, type: 2}
+  _specials: {fileID: 11400000, guid: ed436b051f7affd45ad4987ef4c0ae83, type: 2}
+  _boss: {fileID: 11400000, guid: 68431d188a92e984b8d8d9bc27faa212, type: 2}
+  _run: {fileID: 11400000, guid: ef2bec75109f37c43a6220442f3b6b30, type: 2}

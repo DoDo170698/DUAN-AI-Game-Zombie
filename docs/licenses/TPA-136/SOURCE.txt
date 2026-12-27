@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ vietnam-electric-pole/vietnam_electric_pole.zip (SHA-256 41e01eb44df2accf2ffe54bd5af8339ee354343a49226158451300995c1ad458).
+Trang nguồn: https://sketchfab.com/3d-models/vietnam-electric-pole-838358343f2a4a7e82cff10326207902
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:38:55

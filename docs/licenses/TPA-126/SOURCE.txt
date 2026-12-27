@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ m4-fps-animations/m4_-_fps_weapon_animations_pack_v.1.zip (SHA-256 26e23da93d2d201c2ec2ea99a5ea72849ca143a9142dc698121660114a795ff6).
+Trang nguồn: https://sketchfab.com/3d-models/m4-fps-weapon-animations-pack-v1-662fc74dda2646cfb48fc610705768ef
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:34:42

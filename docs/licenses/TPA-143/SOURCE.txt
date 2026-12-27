@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ outdoor-umbrella/outdoor_umbrella.zip (SHA-256 a88d4119159f4a10abd540bc1fa4f5c247cf05a0acc575520a599cd8c2c9533b).
+Trang nguồn: https://sketchfab.com/3d-models/outdoor-umbrella-258d0f6f96274a06b806e6f0ca399a8c
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:40:06

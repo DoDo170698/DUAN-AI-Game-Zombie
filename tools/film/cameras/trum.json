@@ -1,0 +1,29 @@
+{
+ "from": "RescueCalled",
+ "lights": [{"camera": true, "pos": [-1.4, 1.4, 0], "strength": 0.3, "angle": 80}],
+ "shots": [
+  {"name": "trum-dai", "at": "0", "shake": 0.5, "keys": [
+   {"t": 0, "pos": [-9.4, 1.7, 65.2], "look": [-12, 1.2, 61.8], "fov": 40},
+   {"t": 4, "pos": [-8.8, 1.9, 64.8]}]},
+  {"name": "trum-vao", "at": "BossArrived+0.3", "now": true, "aim": "boss", "shake": 0.8, "lights": [
+    {"pos": [22.5, 3.4, 52.5], "look": [17, 1.6, 51], "strength": 1.6, "angle": 70, "colour": "FF7AC8"},
+    {"camera": true, "pos": [-1.4, 1.0, 0], "strength": 0.4, "angle": 70}], "keys": [
+   {"t": 0, "pos": [10.6, 0.4, 50.4], "look": [0, 1.55, 0], "fov": 32},
+   {"t": 5, "pos": [9.8, 0.5, 50.6], "look": [0, 1.7, 0]}]},
+  {"name": "trum-mat", "at": "BossArrived+5", "on": "boss", "turn": "team", "lag": 0.25, "swing": 60, "shake": 1, "stop": 2, "keys": [
+   {"t": 0, "pos": [0.7, 1.8, 2.7], "look": [0, 1.75, 0], "fov": 30},
+   {"t": 3.5, "pos": [0.4, 1.78, 2.2]}]},
+  {"name": "trum-song", "at": "BossWaveWindup", "now": true, "again": true, "on": "boss", "turn": "team", "lag": 0.5, "swing": 60, "shake": 0.8, "keys": [
+   {"t": 0, "pos": [4.5, 3.8, -4.5], "look": [0, 0.8, 4.5], "fov": 50},
+   {"t": 3.2, "pos": [4.2, 3.5, -4.0]}]},
+  {"name": "trum-vong", "loop": true, "on": "boss", "turn": "team", "lag": 0.6, "shake": 0.9, "keys": [
+   {"t": 0, "pos": [4.5, 1.4, 4], "look": [0, 1.5, 0], "fov": 40},
+   {"t": 6, "pos": [1.2, 1.2, 6.2]}]},
+  {"name": "trum-doi", "loop": true, "on": "team", "aim": "boss", "lag": 0.8, "shake": 1, "keys": [
+   {"t": 0, "pos": [-3.2, 2.0, 3.4], "look": [0, 1.4, 0], "fov": 42},
+   {"t": 5, "pos": [-2.6, 1.9, 3.0]}]},
+  {"name": "trum-san", "loop": true, "shake": 0.4, "aim": "boss", "keys": [
+   {"t": 0, "pos": [-14, 6.5, 74], "look": [0, 0.8, 0], "fov": 44},
+   {"t": 6, "pos": [-11, 5.5, 73]}]}
+ ]
+}

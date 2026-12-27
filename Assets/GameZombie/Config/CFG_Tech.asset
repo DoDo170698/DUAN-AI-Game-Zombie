@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f0dbb6e7d42b71468f8321c0a93fbe7, type: 3}
+  m_Name: CFG_Tech
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.TechConfigAsset
+  _values:
+    <zombieAcceleration>k__BackingField: 12
+    <zombieTurnSpeedDeg>k__BackingField: 360
+    <zombieBodyHeight>k__BackingField: 1.8
+    <zombieSeparationRadius>k__BackingField: 0.35
+    <loseSightSeconds>k__BackingField: 0.5
+    <wanderRadius>k__BackingField: 6
+    <attackMaxHeightDelta>k__BackingField: 2.6
+    <perceptionHz>k__BackingField: 5
+    <pathsPerTick>k__BackingField: 6
+    <spawnPointsPerTick>k__BackingField: 8
+    <spawnViewAspect>k__BackingField: 2.4
+    <maxTicksPerFrame>k__BackingField: 4

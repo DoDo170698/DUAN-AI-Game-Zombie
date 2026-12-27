@@ -1,0 +1,468 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76c1c9c5736678ad83f49fe67e675e1, type: 3}
+  m_Name: CFG_Barks
+  m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.BarkConfigAsset
+  _values:
+    _rules:
+    - bark: 2
+      priority: 3
+      restSeconds: 20
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 1
+      priority: 1
+      restSeconds: 5
+      ownRestSeconds: 16
+      chance: 0.5
+      waitSeconds: 1.2
+      oncePerRun: 0
+    - bark: 17
+      priority: 1
+      restSeconds: 0
+      ownRestSeconds: 45
+      chance: 0.8
+      waitSeconds: 1.2
+      oncePerRun: 0
+    - bark: 18
+      priority: 2
+      restSeconds: 0
+      ownRestSeconds: 45
+      chance: 1
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 16
+      priority: 2
+      restSeconds: 0
+      ownRestSeconds: 40
+      chance: 0.6
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 15
+      priority: 1
+      restSeconds: 25
+      ownRestSeconds: 0
+      chance: 0.5
+      waitSeconds: 1.2
+      oncePerRun: 0
+    - bark: 3
+      priority: 3
+      restSeconds: 20
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 4
+      priority: 3
+      restSeconds: 20
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 5
+      priority: 3
+      restSeconds: 20
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 6
+      priority: 3
+      restSeconds: 20
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 8
+      priority: 2
+      restSeconds: 6
+      ownRestSeconds: 0
+      chance: 0.9
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 9
+      priority: 2
+      restSeconds: 6
+      ownRestSeconds: 0
+      chance: 0.9
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 10
+      priority: 3
+      restSeconds: 3
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 11
+      priority: 2
+      restSeconds: 0
+      ownRestSeconds: 8
+      chance: 1
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 12
+      priority: 2
+      restSeconds: 6
+      ownRestSeconds: 0
+      chance: 0.8
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 13
+      priority: 1
+      restSeconds: 10
+      ownRestSeconds: 0
+      chance: 0.5
+      waitSeconds: 1.2
+      oncePerRun: 0
+    - bark: 14
+      priority: 1
+      restSeconds: 10
+      ownRestSeconds: 0
+      chance: 0.7
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 21
+      priority: 1
+      restSeconds: 15
+      ownRestSeconds: 0
+      chance: 0.8
+      waitSeconds: 1.2
+      oncePerRun: 0
+    - bark: 30
+      priority: 3
+      restSeconds: 5
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 31
+      priority: 3
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 44
+      priority: 1
+      restSeconds: 10
+      ownRestSeconds: 0
+      chance: 0.8
+      waitSeconds: 1
+      oncePerRun: 0
+    - bark: 19
+      priority: 1
+      restSeconds: 8
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 20
+      priority: 1
+      restSeconds: 8
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 22
+      priority: 2
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 3
+      oncePerRun: 0
+    - bark: 23
+      priority: 1
+      restSeconds: 20
+      ownRestSeconds: 0
+      chance: 0.8
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 24
+      priority: 0
+      restSeconds: 8
+      ownRestSeconds: 0
+      chance: 0.7
+      waitSeconds: 6
+      oncePerRun: 0
+    - bark: 26
+      priority: 2
+      restSeconds: 30
+      ownRestSeconds: 0
+      chance: 0.8
+      waitSeconds: 3
+      oncePerRun: 0
+    - bark: 27
+      priority: 2
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 4
+      oncePerRun: 0
+    - bark: 35
+      priority: 1
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 3
+      oncePerRun: 0
+    - bark: 36
+      priority: 2
+      restSeconds: 8
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 37
+      priority: 0
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 10
+      oncePerRun: 0
+    - bark: 25
+      priority: 1
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 3
+      oncePerRun: 0
+    - bark: 28
+      priority: 3
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 4
+      oncePerRun: 0
+    - bark: 29
+      priority: 3
+      restSeconds: 8
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 33
+      priority: 1
+      restSeconds: 5
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 3
+      oncePerRun: 1
+    - bark: 32
+      priority: 0
+      restSeconds: 25
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 0
+      oncePerRun: 1
+    - bark: 34
+      priority: 0
+      restSeconds: 30
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 0
+      oncePerRun: 1
+    - bark: 7
+      priority: 3
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 6
+      oncePerRun: 0
+    - bark: 38
+      priority: 2
+      restSeconds: 12
+      ownRestSeconds: 30
+      chance: 0.7
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 39
+      priority: 3
+      restSeconds: 6
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 40
+      priority: 3
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 41
+      priority: 2
+      restSeconds: 20
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 42
+      priority: 2
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 4
+      oncePerRun: 0
+    - bark: 43
+      priority: 3
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 4
+      oncePerRun: 0
+    - bark: 64
+      priority: 2
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 10
+      oncePerRun: 0
+    - bark: 72
+      priority: 3
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 5
+      oncePerRun: 0
+    - bark: 73
+      priority: 2
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 4
+      oncePerRun: 0
+    - bark: 74
+      priority: 1
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 6
+      oncePerRun: 0
+    - bark: 75
+      priority: 2
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 6
+      oncePerRun: 0
+    - bark: 76
+      priority: 3
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 4
+      oncePerRun: 0
+    - bark: 77
+      priority: 3
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 80
+      priority: 3
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 6
+      oncePerRun: 0
+    - bark: 81
+      priority: 1
+      restSeconds: 14
+      ownRestSeconds: 0
+      chance: 0.6
+      waitSeconds: 1.2
+      oncePerRun: 0
+    - bark: 82
+      priority: 1
+      restSeconds: 28
+      ownRestSeconds: 0
+      chance: 0.7
+      waitSeconds: 1.2
+      oncePerRun: 0
+    - bark: 83
+      priority: 1
+      restSeconds: 25
+      ownRestSeconds: 0
+      chance: 0.8
+      waitSeconds: 1.2
+      oncePerRun: 0
+    - bark: 84
+      priority: 3
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 85
+      priority: 3
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    - bark: 87
+      priority: 3
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 6
+      oncePerRun: 0
+    - bark: 86
+      priority: 2
+      restSeconds: 0
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 1.5
+      oncePerRun: 0
+    - bark: 88
+      priority: 3
+      restSeconds: 3600
+      ownRestSeconds: 0
+      chance: 1
+      waitSeconds: 2.5
+      oncePerRun: 0
+    <gapSeconds>k__BackingField: 0.6
+    <breathSeconds>k__BackingField: 2
+    <silenceSeconds>k__BackingField: 2
+    <personRestSeconds>k__BackingField: 6
+    <lineRestSeconds>k__BackingField: 180
+    <cutsFrom>k__BackingField: 2
+    <nearBand>k__BackingField: 8
+    <companyRange>k__BackingField: 15
+    <playerShare>k__BackingField: 0.5
+    <reloadRange>k__BackingField: 15
+    <lowHealth>k__BackingField: 30
+    <lowAmmoShare>k__BackingField: 0.15
+    <seeRange>k__BackingField: 25
+    <hushRange>k__BackingField: 30
+    <quietCrowd>k__BackingField: 3
+    <quietRange>k__BackingField: 20
+    <quietAfterSeconds>k__BackingField: 6
+    <jokeAfterSeconds>k__BackingField: 25
+    <helpFirstSeconds>k__BackingField: 2.5
+    <helpEverySeconds>k__BackingField: 9
+    <answerShare>k__BackingField: 0.5
+    <seenBeforeShare>k__BackingField: 0.6
+    <wardStartSeconds>k__BackingField: 6
+    <wardGateSeconds>k__BackingField: 5
+    <wardBreakerRange>k__BackingField: 25
+    <wardRadioRange>k__BackingField: 30
+    <clearRange>k__BackingField: 30
+    <ownVolume>k__BackingField: 0.5
+    <mateVolume>k__BackingField: 1
+    <radioVolume>k__BackingField: 0.42
+    <speakerVolume>k__BackingField: 0.9
+    <talkedOverDb>k__BackingField: -9

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a201c3dd710a7db43a674f3ab9c84051, type: 3}
+  m_Name: CFG_Survivor
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.SurvivorConfigAsset
+  _values:
+    <maxHealth>k__BackingField: 100
+    <walkSpeed>k__BackingField: 4
+    <sprintSpeed>k__BackingField: 6
+    <adsMoveSpeed>k__BackingField: 2.4
+    <crouchSpeed>k__BackingField: 2
+    <backpedalMultiplier>k__BackingField: 0.8
+    <moveAcceleration>k__BackingField: 40
+    <airControlMultiplier>k__BackingField: 0.4
+    <jumpHeight>k__BackingField: 0.8
+    <gravity>k__BackingField: 20
+    <capsuleHeight>k__BackingField: 1.8
+    <capsuleRadius>k__BackingField: 0.35
+    <crouchCapsuleHeight>k__BackingField: 1.2
+    <eyeHeight>k__BackingField: 1.65
+    <crouchEyeHeight>k__BackingField: 1
+    <stepOffset>k__BackingField: 0.3
+    <interactRange>k__BackingField: 1.8
+    <interactCancelRange>k__BackingField: 2.5
+    <footstepNoiseRadius>k__BackingField: 6
+    <sprintNoiseRadius>k__BackingField: 12
+    <footstepNoiseInterval>k__BackingField: 0.5
+    <voiceWhisperLevel>k__BackingField: 1
+    <voiceTalkLevel>k__BackingField: 80
+    <voiceShoutLevel>k__BackingField: 200
+    <voiceWhisperRadius>k__BackingField: 8
+    <voiceTalkRadius>k__BackingField: 16
+    <voiceShoutRadius>k__BackingField: 28
+    <voiceNoiseInterval>k__BackingField: 0.5
+    <shoveRange>k__BackingField: 1.8
+    <shoveArc>k__BackingField: 90
+    <shoveMaxTargets>k__BackingField: 4
+    <shoveKnockback>k__BackingField: 1.5
+    <shoveStunSeconds>k__BackingField: 0.8
+    <shoveCooldown>k__BackingField: 1
+    <downedBleedOutSeconds>k__BackingField: 40
+    <downedRepeatPenaltySeconds>k__BackingField: 8
+    <downedMinBleedOutSeconds>k__BackingField: 20
+    <downedHitTimePenalty>k__BackingField: 3
+    <downedSpreadMultiplier>k__BackingField: 1.5
+    <downedEyeHeight>k__BackingField: 0.6
+    <reviveSeconds>k__BackingField: 4
+    <revivedHealth>k__BackingField: 35
+    <reviveInvulnerableSeconds>k__BackingField: 1.5
+    <medkitCarryMax>k__BackingField: 1
+    <startMedkits>k__BackingField: 1
+    <medkitHealAmount>k__BackingField: 60
+    <medkitUseSeconds>k__BackingField: 3
+    <medkitMoveMultiplier>k__BackingField: 0.5
+    <medkitMinMissingHealth>k__BackingField: 10
+    <ammoBoxRifleRounds>k__BackingField: 90
+    <ammoBoxShotgunShells>k__BackingField: 24
+    <fireInputBufferSeconds>k__BackingField: 0.1
+    <autoReloadOnEmpty>k__BackingField: 1
+    <baseFieldOfView>k__BackingField: 60

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1769c0b2a9631f94cb4e0536417e8cfa, type: 3}
+  m_Name: CFG_Weapon_Rifle
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.WeaponConfigAsset
+  _values:
+    <id>k__BackingField: 1
+    <fireMode>k__BackingField: 1
+    <damage>k__BackingField: 34
+    <pelletsPerShot>k__BackingField: 1
+    <headMultiplier>k__BackingField: 3
+    <roundsPerMinute>k__BackingField: 600
+    <magazineSize>k__BackingField: 30
+    <reserveStart>k__BackingField: 180
+    <reserveMax>k__BackingField: 180
+    <reloadSeconds>k__BackingField: 2.2
+    <reloadStartSeconds>k__BackingField: 0
+    <reloadPerShellSeconds>k__BackingField: 0
+    <equipSeconds>k__BackingField: 0.5
+    <adsSeconds>k__BackingField: 0.2
+    <spreadStand>k__BackingField: 1.5
+    <spreadMove>k__BackingField: 2.8
+    <spreadAds>k__BackingField: 0.25
+    <spreadAir>k__BackingField: 5
+    <spreadCrouchMultiplier>k__BackingField: 0.8
+    <spreadBloomPerShot>k__BackingField: 0.35
+    <spreadBloomMax>k__BackingField: 1.5
+    <spreadBloomRecovery>k__BackingField: 2
+    <recoilPitch>k__BackingField: 1
+    <recoilYawRange>k__BackingField: 0.25
+    <recoilRecoverySpeed>k__BackingField: 5
+    <recoilMaxPitch>k__BackingField: 6
+    <recoilAdsMultiplier>k__BackingField: 0.7
+    <falloffStart>k__BackingField: 25
+    <falloffEnd>k__BackingField: 60
+    <maxRange>k__BackingField: 120
+    <falloffMinMultiplier>k__BackingField: 0.7
+    <penetrationCount>k__BackingField: 1
+    <penetrationDamageMultiplier>k__BackingField: 0.5
+    <noiseRadius>k__BackingField: 45

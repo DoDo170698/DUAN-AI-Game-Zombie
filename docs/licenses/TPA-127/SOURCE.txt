@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ fp-arms/fp_arms.zip (SHA-256 aeb801c2c83ba8d7a2d278783d7173957b446ac9b63159eae8f6b91273f42b54).
+Trang nguồn: https://sketchfab.com/3d-models/fp-arms-06ee1407117d4e5ab343becb4ee44bb6
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:34:47

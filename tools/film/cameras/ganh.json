@@ -1,0 +1,20 @@
+{
+ "from": "SpecialSpawned:Porter",
+ "lights": [
+  {"pos": [1.8, 3.4, -3.0], "look": [0, 1.3, 0], "strength": 1.1, "angle": 65, "colour": "FFC68A"},
+  {"camera": true, "pos": [-1.0, 0.8, 0], "strength": 0.4, "angle": 75}],
+ "shots": [
+  {"name": "ganh-truoc", "loop": true, "on": "special:Porter", "turn": "team", "lag": 0.25, "swing": 45, "shake": 1, "stop": 2.8, "keys": [
+   {"t": 0, "pos": [1.4, 0.9, 6.4], "look": [0, 1.1, 0], "fov": 36},
+   {"t": 6, "pos": [0.9, 1.15, 4.4], "look": [0, 1.25, 0]}]},
+  {"name": "ganh-ngang", "loop": true, "on": "special:Porter", "turn": "team", "lag": 0.25, "swing": 45, "shake": 0.8, "keys": [
+   {"t": 0, "pos": [4.4, 1.2, 1.6], "look": [0, 1.0, 0.2], "fov": 38},
+   {"t": 5, "pos": [3.8, 1.3, 2.6]}]},
+  {"name": "ganh-quet", "at": "SpecialWindup:Porter", "now": true, "again": true, "on": "special:Porter", "turn": "team", "lag": 0.3, "swing": 60, "shake": 1.2, "slow": 0.6, "keys": [
+   {"t": 0, "pos": [3.4, 3.6, 4.0], "look": [0, 0.9, 0.3], "fov": 44},
+   {"t": 3.4, "pos": [3.0, 3.2, 3.6]}]},
+  {"name": "ganh-vo", "at": "SpecialPartBroken:Porter", "on": "special:Porter", "turn": "team", "lag": 0.25, "swing": 45, "shake": 1.4, "slow": 0.6, "keys": [
+   {"t": 0, "pos": [2.6, 1.3, 3.4], "look": [0, 0.9, 0.2], "fov": 40},
+   {"t": 3, "pos": [2.3, 1.3, 3.0]}]}
+ ]
+}

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Shotgun Remington Model 31 in 3 types (Rigged)
+* source:	https://sketchfab.com/3d-models/shotgun-remington-model-31-in-3-types-rigged-d95413fcdc9844aa9a09c413dfa4b293
+* author:	Black vizual (https://sketchfab.com/Black_vizual)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Shotgun Remington Model 31 in 3 types (Rigged)" (https://sketchfab.com/3d-models/shotgun-remington-model-31-in-3-types-rigged-d95413fcdc9844aa9a09c413dfa4b293) by Black vizual (https://sketchfab.com/Black_vizual) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

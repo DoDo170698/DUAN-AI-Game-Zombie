@@ -1,0 +1,210 @@
+Nguồn: https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks
+Ngày đọc: 2026-12-25
+
+Free VFX image sequences and flipbooks
+Games
+Industry
+Resources
+Community
+Learning
+Support
+Pricing
+Develop
+Unity Engine Build 2D and 3D games for any platform
+Unity Spark Prompt your AI and start creating
+Unity Pipeline APIs Open your project to your whole team
+Download Unity
+Plans and pricing
+Deploy
+Multiplatform Discover 25+ platforms Unity supports
+LiveOps Post-launch insights and live game ops
+Grow
+User acquisition Get discovered and acquire mobile users
+In-App Purchase Manage IAP across stores and D2C
+Monetization Connect players with the right games
+Advertise with Unity Monetize with Unity
+Use cases
+Mobile Games Build & grow mobile hits with Unity
+Indie Games Ship big games with small teams
+XR Games Launch XR games across platforms
+Multiplayer Games Simplify multiplayer game development
+Use cases
+3D collaboration Build and review 3D projects in real time
+Immersive training Train in immersive environments
+Robotics Deploy robotics systems faster
+Human Machine Interfaces (HMI) Develop interactive 3D embedded systems
+Industries
+Manufacturing Achieve operational excellence
+Retail Transform in-store experiences into online ones
+Automotive Boost innovation and in-car experiences
+See all industries
+Technical library
+Documentation Official user manuals and API references
+Developer tools Release versions and issue tracker
+Roadmap Review upcoming features
+Glossary Library of technical terms
+Insights
+Case studies Real-world success stories
+Best practice guides Expert tips and tricks
+Demos Demos, samples, and building blocks
+All resources
+What's new
+Blog Updates, information, and technical tips
+News News, stories, and press center
+Community Hub
+Discussions Discuss, problem-solve, and connect
+Events Global and local events
+Community stories
+Made with Unity Showcasing Unity creators
+Livestreams Join devs, creators, and insiders
+For every level
+Unity Learn Master Unity skills for free
+Professional training Level up your team with Unity trainers
+New to Unity
+Getting started Kickstart your learning
+Unity Essential Pathways New to Unity? Start your journey
+How-to Guides Actionable tips and best practices
+Education
+For students Kickstart your career
+For educators Supercharge your teaching
+Education Grant License Bring Unity’s power to your institution
+Certifications Prove your Unity mastery
+Support options
+Get help Helping you succeed with Unity
+Success plans Reach your goals faster with expert support
+FAQ Answers to common questions
+Contact us Connect with our team
+Build with Unity Get started
+Blog
+Free VFX image sequences and flipbooks
+Nov 28, 2016 | 2:00 Min
+Thomas ICHÉ - Unity Technologies
+Contributor
+Programming and DevOps Visual effects
+Programming and DevOps Visual effects
+It is not so common to have either resources or budget to author smoke, fire and explosion flipbooks in video game industry. Here are some image sequences we want to share with you under CC0 license. Feel free to use them in your projects!
+At Unity Labs Paris, we are working on Real Time VFX R&D tools and as such we authored over the time some sequences using Houdini to try out our tools.
+Today, we release some of these sequences under CC0 license so you can use them in your projects.
+These sequences comes in various flavors: either as raw frames sequences you can import and assemble into flipbooks using our experimental VFX Toolbox Image Sequencer *, or already assembled flipbook texture sheets (done by us using this same tool).
+Image sequences are available in zip packages of two flavors, either as HDR Linear EXR* or as Uncompressed TGA
+*Please note that EXR support and the Image Sequencer are compatible with Unity 5.5 and newer
+Downloads
+CandleSmoke01
+Flipbooks EXR Sequence TGA Sequence
+Cloud01
+Flipbooks EXR Sequence TGA Sequence
+Cloud02
+Flipbooks EXR Sequence TGA Sequence
+Cloud03
+Flipbooks EXR Sequence TGA Sequence
+Cloud04
+Flipbooks EXR Sequence TGA Sequence
+DiscSmoke01
+Flipbooks EXR Sequence TGA Sequence
+Explosion00
+Flipbooks EXR Sequence TGA Sequence
+Explosion01
+Flipbooks EXR Sequence TGA Sequence
+Explosion01-light
+Flipbooks EXR Sequence TGA Sequence
+Explosion01-light-nofire
+Flipbooks EXR Sequence TGA Sequence
+Explosion01-nofire
+Flipbooks EXR Sequence TGA Sequence
+Explosion02
+Flipbooks EXR Sequence TGA Sequence
+Explosion02HD
+Flipbooks EXR Sequence TGA Sequence
+FireBall01
+Flipbooks EXR Sequence TGA Sequence
+FireBall02
+Flipbooks EXR Sequence TGA Sequence
+FireBall03
+Flipbooks EXR Sequence TGA Sequence
+FireBall04
+Flipbooks EXR Sequence TGA Sequence
+Flame02
+Flipbooks EXR Sequence TGA Sequence
+Flame02-temperature
+Flipbooks EXR Sequence TGA Sequence
+Flame03
+Flipbooks EXR Sequence TGA Sequence
+Flame03-hollow
+Flipbooks EXR Sequence TGA Sequence
+SmallFlame01-mini-temperature
+Flipbooks EXR Sequence TGA Sequence
+SmallFlame01-smaller-temperature
+Flipbooks EXR Sequence TGA Sequence
+SmallFlame01-temperature
+Flipbooks EXR Sequence TGA Sequence
+WispySmoke01
+Flipbooks EXR Sequence TGA Sequence
+WispySmoke02
+Flipbooks EXR Sequence TGA Sequence
+WispySmoke03
+Flipbooks EXR Sequence TGA Sequence
+WispySmoke03b
+Flipbooks EXR Sequence TGA Sequence
+Language
+English
+日本語
+Français
+Português
+中文
+Español
+Русский
+한국어
+Tiếng Việt
+Social
+Currency
+USD
+Purchase
+Products
+Unity Ads
+Unity Asset Store
+Resellers
+Education
+Students
+Educators
+Institutions
+Certification
+Learn
+Skills Development Program
+Download
+Unity Hub
+Download Archive
+Beta Program
+Unity Labs
+Labs
+Publications
+Resources
+Learn platform
+Community
+Documentation
+Unity QA
+FAQ
+Services Status
+Case Studies
+Made with Unity
+Unity
+Our Company
+Newsletter
+Blog
+Events
+Careers
+Help
+Press
+Partners
+Investors
+Affiliates
+Security
+Impact
+Social Impact
+Inclusion & Diversity
+Contact us
+Copyright © 2026 Unity Technologies
+Legal
+Privacy Policy
+Cookies
+Do Not Sell or Share My Personal Information
+"Unity", Unity logos, and other Unity trademarks are trademarks or registered trademarks of Unity Technologies or its affiliates in the U.S. and elsewhere ( more info here ). Other names or brands are trademarks of their respective owners.

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ laundry-clothesline/laundry_clothesline.zip (SHA-256 411233bf23f045e22a7a5df18ae685fde8236aeb619fd0eaac841382cb3d6055).
+Trang nguồn: https://sketchfab.com/3d-models/laundry-clothesline-6f13cc3c463f43888fb5db634cc603aa
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:39:02

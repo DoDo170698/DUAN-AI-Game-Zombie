@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ zombie-aidenstudios/zombie_rigged__animated.zip (SHA-256 24ea84a21f98f91d38930333e61e0d1baf0affe195ee60ac225f4290a3a18c91).
+Trang nguồn: https://sketchfab.com/3d-models/zombie-rigged-animated-131688807ad444609ed9b2ed572dc4aa
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:33:45

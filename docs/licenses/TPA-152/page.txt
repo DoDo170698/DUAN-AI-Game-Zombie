@@ -1,0 +1,32 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Garage_door_closing.ogg
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 1267315730 ngày 2026-08-25T18:43:00Z)
+
+Tiêu đề: Garage door closing.ogg
+Tác giả: ezwa
+Giấy phép ghi trên trang: Public domain (không có liên kết)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/c/c2/Garage_door_closing.ogg
+SHA-1 do Commons công bố: 810346f6f3c11f2243ff9bcaec2c84dd4d5cf5e9
+
+--- Nguyên văn trang mô tả ---
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|<br>
+:'''Title''' Garage door closing
+:'''Artist''' ezwa
+:'''Original mp3 data''' Length:0:09 minutes (151.47 KB) Format:MP3 Mono 44kHz 128Kbps (CBR)
+:'''User tags''' Closing, Door, garage, painful, shrill, squeaking, unbearable, unpleasant
+:'''Type''' Single Subject
+:'''PDSounds record number''' 122
+}}
+|Date =2007-04-18
+|Author = ezwa
+|Source = http://www.pdsounds.org/audio/download/122/garage_door_closing.mp3
+* PDSounds description: http://www.pdsounds.org/sounds/garage_door_closing
+*Transferred by [[User:Fæ|Fæ]]
+|Permission={{PD-pdsounds.org}}
+}}
+== {{int:license-header}} ==
+{{PD-author|ezwa}}
+[[Category:PDsounds.org]]
+[[Category:Sound files uploaded by Fæ]]
+[[Category:Sounds of doors]]

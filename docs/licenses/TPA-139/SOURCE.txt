@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ vietnamese-house-2000s/vietnamese_house_in_2000s.zip (SHA-256 3cfbfe7f848e351c0b714a7bda357354af962198be8432716beae0ec2d934a75).
+Trang nguồn: https://sketchfab.com/3d-models/vietnamese-house-in-2000s-582936c8eac641a885343e91766e71b1
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:39:07

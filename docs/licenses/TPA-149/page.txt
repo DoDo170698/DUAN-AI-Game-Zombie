@@ -1,0 +1,23 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Distant_storm_in_the_city_(5).flac
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 1206531627 ngày 2026-05-01T12:19:59Z)
+
+Tiêu đề: Distant storm in the city (5).flac
+Tác giả: Matucha
+Giấy phép ghi trên trang: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/3/30/Distant_storm_in_the_city_%285%29.flac
+SHA-1 do Commons công bố: bda24ca82be3f1a1755ff8aa8920df03fc77efab
+
+--- Nguyên văn trang mô tả ---
+== {{int:filedesc}} ==
+{{Information
+|description   ={{en|1=Distant lighting storm recorded with pair of Neumann KM76 through Manley Dual Mono Mic Pre and Lavry Blue AD.}}
+|source        =https://freesound.org/people/matucha/sounds/115250/
+|author        =Matucha
+|date          =2011-02-23
+}}
+
+[[Category:Media used on Nasqueron Rain]]
+[[Category:Sounds of rain]]
+[[Category:Soundscape]]
+== {{int:license-header}} ==
+{{cc-by-3.0}}

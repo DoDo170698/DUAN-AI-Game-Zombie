@@ -1,0 +1,14 @@
+{
+    "name": "GameZombie.Net",
+    "rootNamespace": "GameZombie.Net",
+    "references": ["GameZombie.Sim"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

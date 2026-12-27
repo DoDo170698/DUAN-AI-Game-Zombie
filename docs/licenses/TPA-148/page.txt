@@ -1,0 +1,23 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Cicada_20200619.wav
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 860809815 ngày 2024-03-16T03:17:05Z)
+
+Tiêu đề: Cicada 20200619.wav
+Tác giả: Shyamal
+Giấy phép ghi trên trang: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/3/3d/Cicada_20200619.wav
+SHA-1 do Commons công bố: bcad5245d74e81bb33637eaa5bbf623324ee570c
+
+--- Nguyên văn trang mô tả ---
+== {{int:filedesc}} ==
+{{Information
+|Description=Recording of Cicada, western Ghats, Karnataka, Magundi
+|Source={{own}}
+|Date=2020-06-20
+|Author= [[User:Shyamal|Shyamal]]
+|Permission=
+|other_versions=
+}}
+== {{int:license-header}} ==
+{{self|Cc-zero}}
+
+[[Category:Cicada]]

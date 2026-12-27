@@ -1,0 +1,22 @@
+using System;
+using System.Linq;
+using GameZombie.Client;
+using GameZombie.Sim;
+using NUnit.Framework;
+
+namespace GameZombie.Tests
+{
+    public class GunSoundTests
+    {
+        [Test]
+        public void EveryGunHasASoundOfItsOwn()
+        {
+            WeaponId[] guns = Enum.GetValues(typeof(WeaponId)).Cast<WeaponId>().Where(w => w != WeaponId.Machete).ToArray();
+            AudioCue[] cues = guns.SelectMany(g => new[] { CombatAudio.Fire(g).Near, CombatAudio.Fire(g).Away, CombatAudio.Reload(g) }).ToArray();
+            CollectionAssert.AllItemsAreUnique(cues);
+            // As it was before there were more than three.
+            Assert.AreEqual((AudioCue.PistolFire, AudioCue.PistolFireFar), CombatAudio.Fire(WeaponId.Pistol));
+            Assert.AreEqual((AudioCue.ShotgunFire, AudioCue.ShotgunFireFar), CombatAudio.Fire(WeaponId.Shotgun));
+        }
+    }
+}

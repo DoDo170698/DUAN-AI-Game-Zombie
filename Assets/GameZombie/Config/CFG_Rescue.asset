@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5807e6ef77aa532469b906737d35529c, type: 3}
+  m_Name: CFG_Rescue
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.RescueConfigAsset
+  _values:
+    <radioHoldSeconds>k__BackingField: 2
+    <rescueEarliestArrival>k__BackingField: 500
+    <holdoutMin>k__BackingField: 150
+    <holdoutMax>k__BackingField: 210
+    <rescueZoneRadius>k__BackingField: 6
+    <boardingSeconds>k__BackingField: 30
+    <boardingEarlyCloseSeconds>k__BackingField: 3
+    <gateHoldSeconds>k__BackingField: 1.5
+    <gate1OpenSeconds>k__BackingField: 20
+    <gate2OpenSeconds>k__BackingField: 30
+    <gateNoiseRadius>k__BackingField: 40
+    <mapMedkits>k__BackingField: 6
+    <mapAmmoBoxes>k__BackingField: 10
+    <gateNoiseInterval>k__BackingField: 5
+    <rescueZoneHeight>k__BackingField: 3

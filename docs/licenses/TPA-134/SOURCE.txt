@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ air-conditioner-pack/air_conditioner_pack.zip (SHA-256 4b114f8909a4f3823924d7e63bf20c9e754a1b2a6ece9a25f6fd7ccbcd85daa2).
+Trang nguồn: https://sketchfab.com/3d-models/air-conditioner-pack-3b930497c77f47269847e75b9ee85b20
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:38:50

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ shotgun-model31/shotgun_remington_model_31_in_3_types_rigged.zip (SHA-256 931ac5eec2ff3cb59c1ec272463b6430c763bdf4395f217e1d31715232c7c025).
+Trang nguồn: https://sketchfab.com/3d-models/shotgun-remington-model-31-in-3-types-rigged-d95413fcdc9844aa9a09c413dfa4b293
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:38:01

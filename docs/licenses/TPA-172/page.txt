@@ -1,0 +1,33 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Putting_down_thin_metal_object.ogg
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 1255433004 ngày 2026-08-02T07:52:50Z)
+
+Tiêu đề: Putting down thin metal object.ogg
+Tác giả: stephan
+Giấy phép ghi trên trang: Public domain (không có liên kết)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/7/74/Putting_down_thin_metal_object.ogg
+SHA-1 do Commons công bố: 024706457c40ddef5dcb0a1d917d6d50ba18cb4b
+
+--- Nguyên văn trang mô tả ---
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|<br>
+:'''Title''' putting down thin metal object
+:'''Artist''' stephan
+:'''Original mp3 data''' Length:0:01 minutes (25.55 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR)
+:'''User tags''' Lid, Metal, putting down, Tin
+:'''Type''' Single Subject
+:'''PDSounds record number''' 165
+:'''Comment''' laying down a light thin metal object onto the hard kitchen table - a tin lid.
+}}
+|Date =2007-04-20
+|Author = stephan
+|Source = http://www.pdsounds.org/audio/download/165/laying+down+a+metal+thing.mp3
+* PDSounds description: http://www.pdsounds.org/sounds/putting_down_thin_metal_object
+*Transferred by [[User:Fæ|Fæ]]
+|Permission={{PD-pdsounds.org}}
+}}
+== {{int:license-header}} ==
+{{PD-author|stephan}}
+[[Category:PDsounds.org]]
+[[Category:Sound files uploaded by Fæ]]
+[[Category:Sounds of metals]]

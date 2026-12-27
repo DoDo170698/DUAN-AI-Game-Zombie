@@ -1,0 +1,38 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:WWS_FiretruckFordF600-19588211sirens.ogg
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 565048047 ngày 2021-05-26T19:00:13Z)
+
+Tiêu đề: WWS FiretruckFordF600-19588211sirens.ogg
+Tác giả: Work With Sounds / Torsten Nilsson
+Giấy phép ghi trên trang: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/3/30/WWS_FiretruckFordF600-19588211sirens.ogg
+SHA-1 do Commons công bố: dd50f34f07c294139be4dadb7242f9e67e658c8c
+
+--- Nguyên văn trang mô tả ---
+
+{{Information
+|Description={{en|Fire truck<br />
+<br />
+F600<br />
+Gas engine <br />
+V8 - 133 kW<br />
+<br />
+Model: 1958<br />
+<br />
+This fire truck is owned by the Firebrigade museum in Simonstorp (Brandkårsmuseet i Simonstorp)  <br />
+http://www.brandkarsmuseet.se/index.php/sv/ <br />
+<br />
+Sound recordist: Torsten Nilsson
+}}
+
+''Tags:'' Fire Truck/Ford/sirens/V8
+|Source=[http://www.workwithsounds.eu/sound/fire-truck-ford-f600-1958-sirens/ Original at workwithsounds.eu]
+{{WWS cooperation project}}
+|Date=2014-06-05
+|Author=[[Commons:Work With Sounds|Work With Sounds]] / Torsten Nilsson
+|Permission={{CC-BY 4.0}}
+{{PermissionTicket|id=2014082510012677}}
+|other_versions=
+}}
+
+[[Category:Sounds of road transport]]
+[[Category:Audio files from Work With Sounds]]

@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fda5a1b155fc804bb00199e96567388, type: 3}
+  m_Name: CFG_Bot
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.BotConfigAsset
+  _values:
+    <botRifleCount>k__BackingField: 3
+    <botShotgunCount>k__BackingField: 2
+    <botThinkInterval>k__BackingField: 0.2
+    <botFollowMin>k__BackingField: 3
+    <botFollowMax>k__BackingField: 8
+    _botSlotAngles:
+    - 60
+    - -60
+    - 120
+    - -120
+    - 180
+    <botSlotRadius>k__BackingField: 5
+    <botSlotRefreshDegrees>k__BackingField: 45
+    <botSprintDistance>k__BackingField: 12
+    <botLeashDistance>k__BackingField: 25
+    <botWarpAfterSeconds>k__BackingField: 12
+    <botWarpMinDistance>k__BackingField: 8
+    <botWarpMaxDistance>k__BackingField: 15
+    <botStuckMoveThreshold>k__BackingField: 0.5
+    <botStuckSeconds>k__BackingField: 2
+    <botPersonalSpace>k__BackingField: 1.2
+    <botLineOfFireClearance>k__BackingField: 1
+    <botLineOfFireLength>k__BackingField: 15
+    <botLineOfFireGrace>k__BackingField: 0.3
+    <botSidestepDistance>k__BackingField: 1.5
+    <botWarpClearRadius>k__BackingField: 6
+    <distanceWeight>k__BackingField: 50
+    <attackingMeBonus>k__BackingField: 40
+    <attackingHumanBonus>k__BackingField: 35
+    <attackingDownedBonus>k__BackingField: 30
+    <crowdPenalty>k__BackingField: 12
+    <botTargetSwitchMargin>k__BackingField: 10
+    <botSelfDefenseRange>k__BackingField: 2.5
+    <botReactionMin>k__BackingField: 0.35
+    <botReactionMax>k__BackingField: 0.6
+    <botTurnSpeed>k__BackingField: 300
+    <botViewRange>k__BackingField: 40
+    <botViewAngle>k__BackingField: 120
+    <botFireRangeRifle>k__BackingField: 35
+    <botFireRangeShotgun>k__BackingField: 12
+    <botFireRangePistol>k__BackingField: 25
+    <botAimSigma>k__BackingField: 1.6
+    <botFirstShotSigmaMultiplier>k__BackingField: 1.8
+    <botAimSettleSeconds>k__BackingField: 0.6
+    <botMovingSigmaMultiplier>k__BackingField: 1.5
+    <botHeadAimChance>k__BackingField: 10
+    <botBurstMin>k__BackingField: 3
+    <botBurstMax>k__BackingField: 5
+    <botBurstPauseMin>k__BackingField: 0.25
+    <botBurstPauseMax>k__BackingField: 0.45
+    <botPistolInterval>k__BackingField: 0.35
+    <botThreatNearDistance>k__BackingField: 3
+    <botHearingRange>k__BackingField: 6
+    <botTacticalReloadPercent>k__BackingField: 40
+    <botTacticalReloadSafeRange>k__BackingField: 10
+    <botSaveAmmoPercent>k__BackingField: 15
+    <botSeekAmmoPercent>k__BackingField: 40
+    <botPickupRange>k__BackingField: 12
+    <botYieldRange>k__BackingField: 15
+    <humanNeedsAmmoPercent>k__BackingField: 60
+    <botPickupDelay>k__BackingField: 4
+    <botHealSelfHealth>k__BackingField: 40
+    <botHealSafeRange>k__BackingField: 8
+    <botHealHumanHealth>k__BackingField: 35
+    <botHealHumanRange>k__BackingField: 10
+    <botHealSelfFirstHealth>k__BackingField: 25
+    <botHealBotHealth>k__BackingField: 25
+    <botReviveMaxPath>k__BackingField: 40
+    <botReviveGuards>k__BackingField: 2
+    <botReviveAbortHealth>k__BackingField: 20
+    <botHealBotOwnHealth>k__BackingField: 60
+    <botDangerRadius>k__BackingField: 10
+    <botSaveAmmoMaxZombies>k__BackingField: 3
+    <botItemGazeRange>k__BackingField: 3
+    <botHoldoutHumanRadius>k__BackingField: 20
+    <botBoardAtRemaining>k__BackingField: 20
+    <botStopReviveRemaining>k__BackingField: 8
+    <botLeaderClearRadius>k__BackingField: 4
+    <botLeaderMaxWaitSeconds>k__BackingField: 12
+    <botLeaderReadyHealth>k__BackingField: 50

@@ -1,0 +1,32 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Rusty_metal_door_clasp.ogg
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 722700178 ngày 2023-01-04T11:14:17Z)
+
+Tiêu đề: Rusty metal door clasp.ogg
+Tác giả: stephan
+Giấy phép ghi trên trang: Public domain (không có liên kết)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/0/04/Rusty_metal_door_clasp.ogg
+SHA-1 do Commons công bố: 97f23aec878c7058afaa7658219cbaadad068fef
+
+--- Nguyên văn trang mô tả ---
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|1 =<br>
+:'''Title''' rusty metal door clasp
+:'''Artist''' stephan
+:'''Original mp3 data''' Length:0:22 minutes (440.35 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR)
+:'''User tags''' abgeleitet derjenigen normal lancieren., Basement, clattering, creaking, Door, Improvisieren einunddrei?ig erholen &lt;a href=http://www.geld-verdienen.net&gt;schnell Geld verdienen&lt;/a&gt; fungieren tun tschetschenisch, jarring, Metal, opening, rusty, squeaking, turning
+:'''Type''' Single Subject, Natural
+:'''PDSounds record number''' 113
+}}
+|Date =2007-04-18
+|Author = stephan
+|Source = http://www.pdsounds.org/audio/download/113/rusty_clasp.mp3
+* PDSounds description: http://www.pdsounds.org/sounds/rusty_metal_door_clasp
+*Transferred by [[User:Fæ|Fæ]]
+|Permission={{PD-pdsounds.org}}
+}}
+== {{int:license-header}} ==
+{{PD-author|stephan}}
+[[Category:PDsounds.org]]
+[[Category:Sound files uploaded by Fæ]]
+[[Category:Sounds of doors]]

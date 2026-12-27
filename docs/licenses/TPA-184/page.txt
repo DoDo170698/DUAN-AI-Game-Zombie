@@ -1,0 +1,38 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:WWS_CityBusMANSG220engine.ogg
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 1183008642 ngày 2026-03-18T10:49:50Z)
+
+Tiêu đề: WWS CityBusMANSG220engine.ogg
+Tác giả: Work With Sounds / Technical Museum of Slovenia
+Giấy phép ghi trên trang: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/6/69/WWS_CityBusMANSG220engine.ogg
+SHA-1 do Commons công bố: b7f59663a10c3c50f7f88aa1fc7b81796ac2c087
+
+--- Nguyên văn trang mô tả ---
+
+{{Information
+|Description={{en|MAN/Avtomontaža City Bus, 1991. The body was manufactured by Avtomontaža, Ljubljana, whilst the chassis and engine were produced by MAN, Germany. <br />
+This is one of the oldest buses in the Ljubljana public transport operator LPP (Ljubljanski Potniški Promet) vehicle fleet, but despite its advanced age, it still carries passengers in the capital of Slovenia.<br />
+Engine: Diesel horizontal straight-six <br />
+Volume:  11413cm<br />
+Output:  176kW<br />
+Type: D2566MUM<br />
+<br />
+Sound recordist: Dušan Oblak<br />
+Video recordist: Barbara Grilc<br />
+Photographer: Neža Renko}}
+
+''Tags:'' Bus/Engine/LPP/MAN
+|Source=[http://www.workwithsounds.eu/sound/1350/ Original at workwithsounds.eu]
+{{WWS cooperation project}}
+|Date=2015-03-26
+|Author=[[Commons:Work With Sounds|Work With Sounds]] / Technical Museum of Slovenia
+|Permission={{CC-BY 4.0}}
+{{PermissionTicket|id=2014082510012677}}
+|other_versions=
+}}
+
+[[Category:Sounds of road transport]]
+[[Category:MAN SG 220 Avtomontaža]]
+[[Category:Audio files of 2015]]
+[[Category:Audio files of Slovenia]]
+[[Category:Audio files from Work With Sounds]]

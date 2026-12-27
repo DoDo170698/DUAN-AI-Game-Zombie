@@ -1,0 +1,4 @@
+License.txt lấy nguyên văn từ Universal Animation Library[Standard].zip (SHA-256 cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724).
+Trang nguồn: https://quaternius.itch.io/universal-animation-library
+Giấy phép hiện trên trang lúc tải: Creative Commons Zero v1.0 Universal
+Ngày: 2026-12-25

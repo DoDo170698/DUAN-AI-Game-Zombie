@@ -1,0 +1,496 @@
+VO_S1_Reload_01|Reloading!
+VO_S1_Reload_02|Reloading! Fill my spot!
+VO_S1_HordeComing_01|Overtime, folks!
+VO_S1_HordeComing_02|Backs to the wall! Here they come!
+VO_S1_SeeHelmet_01|That one's got a helmet! Shove him!
+VO_S1_SeeSpeaker_01|Taffy Man! Shoot the speaker!
+VO_S1_SeeMannequin_01|Eyes on it! Don't blink!
+VO_S1_SeeGuard_01|Shh! The Watchman. Step light.
+VO_S1_SeeShowman_01|Who builds a sound rig that big?
+VO_S1_HelmetOff_01|Helmet's off! Hammer the head!
+VO_S1_SpeakerBroken_01|That shut it up! Mop up the rest!
+VO_S1_Downed_01|One down! Lend a hand!
+VO_S1_Downed_02|One down! Drag 'em to the wall!
+VO_S1_HelpMe_01|Sorry to ask… pull me up!
+VO_S1_HelpMe_02|Pull me up! My kid's waiting!
+VO_S1_Reviving_01|Hang in there, I've got you!
+VO_S1_Reviving_02|Up! Rest when you get home!
+VO_S1_Revived_01|There you go! Back to work!
+VO_S1_Thanks_01|Thanks! Keep moving!
+VO_S1_Thanks_02|I owe you. It's in the book.
+VO_S1_FriendlyFire_01|It's me! What was that for?
+VO_S1_FriendlyFire_02|Measure twice, shoot once!
+VO_S1_LowHealth_01|I'm holding up… I think.
+VO_S1_LowAmmo_01|Running low on materials!
+VO_S1_LowAmmo_02|Not many rounds left!
+VO_S1_OutOfAmmo_01|I'm out! Now what?
+VO_S1_FoundAmmo_01|Ammo here! It's payday!
+VO_S1_FoundMedkit_01|Medkit here! Who's hurt?
+VO_S1_HealingYou_01|Give me that arm, I'll wrap it!
+VO_S1_GateOpening_01|Gate's going up! Watch that side!
+VO_S1_CardPicked_01|I'll take this job!
+VO_S1_RadioFound_01|There's the radio! Call the bus!
+VO_S1_HoldTheLine_01|Stand firm! Nobody leaves their spot!
+VO_S1_AlmostThere_01|Hang on! Job's nearly done!
+VO_S1_RescueHere_01|The bus! It really came!
+VO_S1_RunToIt_01|Drop your stuff! Run for the bus!
+VO_S1_MateDied_01|Don't… we go home together.
+VO_S1_LastAlive_01|Just me… I'll finish the job.
+VO_S1_QuietNow_01|All calm. Step light.
+VO_S1_QuietNow_02|Dead quiet… I don't like it.
+VO_S1_Relief_01|One batch done! Take five!
+VO_S1_Relief_02_To6|Vinh, not a ghost yet?
+VO_S1_Joke_01|I'm taking tomorrow off. Now, who do I ask?
+VO_S1_Joke_02|Haven't been paid this month. Bad time to die.
+VO_S1_SafeRoom_01|Into the shop! Break time!
+VO_S1_CloseTheDoor_01|Close the door! Anyone still out there?
+VO_S1_RouteChoice_01|Which one's closer to the station?
+VO_S1_BossLure_01|Hey! Over here! Come on!
+VO_S1_BossSwitch_01|Throw the breaker! Right now!
+VO_S1_BossShoot_01|He's stuck! Hammer that speaker!
+VO_S1_BossLidded_01|Hold your fire! He can't feel it!
+VO_S1_BossEnraged_01|He's lost it! Spread out!
+VO_S1_BossDead_01|It's quiet… let's go home.
+VO_S1_Answer_01|Yeah! I hear you!
+VO_S1_SeeCable_01|Live Wire! Shoot him from a distance!
+VO_S1_CableCharge_01|He's charging! Scatter!
+VO_S1_Shocked_01|Ow! Worse than the welder!
+VO_S1_CableDead_01|Done! Mind the cables!
+VO_S1_SeePorter_01|Shoulder Pole! Someone get behind her!
+VO_S1_PorterWindup_01|Back! She's swinging!
+VO_S1_BasketBroken_01|One down! Get the one on the other side!
+VO_S1_BasketsGone_01|No more cover! Shove her!
+VO_S1_Thrown_01|Threw me like a bag of cement!
+VO_S1_PorterDead_01|Put the load down… rest now.
+VO_S1_QuickGo_01|Let's go, folks.
+VO_S1_QuickGo_02|Let's move. The bus won't wait.
+VO_S1_QuickWait_01|Hold on. Give me a second.
+VO_S1_QuickWait_02|Easy. We're not leaving yet.
+VO_S1_QuickFollow_01|Follow me. This way.
+VO_S1_QuickFollow_02|Stay behind me.
+VO_S1_QuickCareful_01|Careful now.
+VO_S1_QuickCareful_02|Mind your step.
+VO_S1_QuickMedkit_01|I need a bandage.
+VO_S1_QuickMedkit_02|Sorry to ask. Got a bandage?
+VO_S1_QuickThanks_01|Thanks.
+VO_S1_QuickThanks_02|That means a lot.
+VO_S1_QuickSorry_01|Sorry.
+VO_S1_QuickSorry_02|My fault. Don't be mad.
+VO_S1_QuickQuiet_01|Shh. Not a sound.
+VO_S1_QuickQuiet_02|Keep it down. It can hear us.
+VO_S2_Reload_01|Fresh clip! Wait for me!
+VO_S2_Reload_02|Reloading! Nobody goes down!
+VO_S2_HordeComing_01|Visiting hours are over! Block the door!
+VO_S2_HordeComing_02|Full ward tonight! Stay close to me!
+VO_S2_SeeHelmet_01|It's wearing a helmet! Shove it first!
+VO_S2_SeeSpeaker_01|Music at this hour? Shoot it!
+VO_S2_SeeMannequin_01|A mannequin! Who's on watch?
+VO_S2_SeeShowman_01|A funfair? At this time of night?
+VO_S2_HelmetOff_01|Helmet's off! One shot, in the head!
+VO_S2_SpeakerBroken_01|That's better! Nice and quiet. Fire!
+VO_S2_Downed_01|We have a patient! On me, quick!
+VO_S2_Downed_02|One down! Where's my stretcher?
+VO_S2_HelpMe_01|Over here! Press hard on the wound!
+VO_S2_HelpMe_02|Steady hands! Wrap from below!
+VO_S2_Reviving_01|Lie still! What's all this moaning?
+VO_S2_Reviving_02|If you can moan, you're alive!
+VO_S2_Revived_01|Done! Don't you dare go down again!
+VO_S2_Thanks_01|Not bad! Wash your hands next time!
+VO_S2_Thanks_02|Thanks! I owe you a shift!
+VO_S2_FriendlyFire_01|Look properly! It's me!
+VO_S2_FriendlyFire_02|Do you want an injection?
+VO_S2_LowHealth_01|I'm losing blood. Nothing serious.
+VO_S2_LowAmmo_01|Almost out of doses here!
+VO_S2_LowAmmo_02|A few pills left! Count them well!
+VO_S2_OutOfAmmo_01|I'm out! Hand me a fresh clip!
+VO_S2_FoundAmmo_01|Ammo here! Form a line!
+VO_S2_FoundMedkit_01|A medkit! That one's mine!
+VO_S2_HealingYou_01|Stand still! Let me dress that!
+VO_S2_CardPicked_01|Prescribe me this one.
+VO_S2_HoldTheLine_01|Hold your places! No running!
+VO_S2_AlmostThere_01|Keep going! Shift's almost over!
+VO_S2_RescueHere_01|The wounded get on first!
+VO_S2_RunToIt_01|Run! And no looking back!
+VO_S2_MateDied_01|On my shift… we lost someone.
+VO_S2_LastAlive_01|Just me on duty… fine.
+VO_S2_QuietNow_01|Keep your voice down. They're asleep.
+VO_S2_QuietNow_02|All calm. If it hurts, tell me.
+VO_S2_Relief_01|Head count. Are we still six?
+VO_S2_Relief_02_To1|Tâm, can you still stand?
+VO_S2_Joke_01|Twenty years, and I ask for one night off. This one.
+VO_S2_Joke_02_To3|Doctor Khoa, that one has a rash. Take a look.
+VO_S2_SafeRoom_01|Everyone in! Let me look you over.
+VO_S2_CloseTheDoor_01|All six? Then close the door!
+VO_S2_RouteChoice_01|Whichever road has less blood.
+VO_S2_BossLure_01|Shout! Lure him into the light!
+VO_S2_BossSwitch_01|Power! On my word… now!
+VO_S2_BossShoot_01|He's paralyzed! Shoot the speaker!
+VO_S2_BossLidded_01|Cease fire! You're wasting ammo!
+VO_S2_BossDead_01|Music off! People are sleeping!
+VO_S2_Answer_01|I heard you! Here!
+VO_S2_SeeCable_01|Live Wire! Everyone to your own corner!
+VO_S2_CableCharge_01|Everybody clear! Shocking!
+VO_S2_Shocked_01|Ow! My heart was already beating!
+VO_S2_CableDead_01|Unplugged! Next patient!
+VO_S2_SeePorter_01|Shoulder Pole! Aim for both baskets!
+VO_S2_PorterWindup_01|Back! Nobody near her!
+VO_S2_BasketBroken_01|That's one! Switch sides and shoot!
+VO_S2_BasketsGone_01|Empty-handed now! Aim for the body!
+VO_S2_Thrown_01|You'd throw me? Me?
+VO_S2_PorterDead_01|Mop this floor! It's slippery!
+VO_S2_QuickGo_01|Let's go. No pushing.
+VO_S2_QuickGo_02|Keep moving. Shift's not over.
+VO_S2_QuickWait_01|Wait. Hold on for me.
+VO_S2_QuickWait_02|Stop. You're not discharged yet.
+VO_S2_QuickFollow_01|Follow me. Stay close.
+VO_S2_QuickFollow_02|With me. All six of you.
+VO_S2_QuickCareful_01|Careful.
+VO_S2_QuickCareful_02|Careful. I'm not joking.
+VO_S2_QuickMedkit_01|I need bandages.
+VO_S2_QuickMedkit_02|Pass me a roll of gauze.
+VO_S2_QuickThanks_01|Thank you.
+VO_S2_QuickThanks_02|Well done. Thank you.
+VO_S2_QuickSorry_01|I'm sorry.
+VO_S2_QuickSorry_02|My mistake. I'll own it.
+VO_S2_QuickQuiet_01|Quiet, please.
+VO_S2_QuickQuiet_02|Silence. It's rest hour.
+VO_S3_Reload_01|Reloading! Cover me, please!
+VO_S3_Reload_02|Wait, wait! I'm reloading!
+VO_S3_HordeComing_01|So many? Without an appointment?
+VO_S3_HordeComing_02|Too many! I'll just step back!
+VO_S3_SeeHelmet_01|A helmet? How responsible!
+VO_S3_SeeMannequin_01|I'm watching it! Nobody leave!
+VO_S3_SeeGuard_01|Breathe softly. He can hear us.
+VO_S3_SeeShowman_01|He's blind! But he hears!
+VO_S3_Downed_01|Someone's down! Call a doctor!
+VO_S3_Downed_02|It's critical! I need cover!
+VO_S3_HelpMe_01|Over here! Only skin-deep… I think!
+VO_S3_HelpMe_02_To2|Hạnh! Please, help me!
+VO_S3_Reviving_01|Only skin-deep! Up you get!
+VO_S3_Reviving_02|Look at me! Keep breathing!
+VO_S3_Revived_01|All good! Checkup tomorrow!
+VO_S3_Thanks_01|Thank you! I thought that was it!
+VO_S3_Thanks_02|Yes, I'm alive! Much obliged!
+VO_S3_FriendlyFire_01|Don't shoot! Look, healthy skin!
+VO_S3_FriendlyFire_02|Wait! I'm still alive!
+VO_S3_LowHealth_01|This is… not just skin-deep.
+VO_S3_LowAmmo_01|I'm nearly out of ammo!
+VO_S3_LowAmmo_02|Running low! Small doses only!
+VO_S3_FoundMedkit_01|Bandages! But no ointment!
+VO_S3_HealingYou_01|I mostly treat acne. Trust me!
+VO_S3_CabinetOpen_01|Has this locker been disinfected?
+VO_S3_CardPicked_01|Any side effects, I wonder?
+VO_S3_HoldTheLine_01|Stay calm! I'm perfectly calm!
+VO_S3_AlmostThere_01|Almost out of critical condition!
+VO_S3_RunToIt_01|Run! If you'll excuse me!
+VO_S3_MateDied_01|I… I was too late.
+VO_S3_LastAlive_01|No one left… breathe, Khoa.
+VO_S3_QuietNow_01|Back in the ER, the quiet scared me most.
+VO_S3_QuietNow_02|Softly, please. My heart is so loud.
+VO_S3_Relief_01|I'm alive? Oh, good.
+VO_S3_Relief_02_To4|Mr. Bảy, how's the blood pressure?
+VO_S3_Joke_01|Diagnosis: allergic to bullets. No follow-up needed.
+VO_S3_Joke_02|Skin like that means no sleep, no water, and no… breathing.
+VO_S3_SafeRoom_01|There's a chair. May I stay here?
+VO_S3_CloseTheDoor_01|Close it! Lock it twice, please!
+VO_S3_RouteChoice_01|Every road has its complications.
+VO_S3_BossLure_01|Sir! Free checkup over here!
+VO_S3_BossSwitch_01|Shock him! Throw the breaker!
+VO_S3_BossEnraged_01|His blood pressure's up! Back!
+VO_S3_BossDead_01|Time of death… nearly dawn.
+VO_S3_Answer_01|Yes! I heard you!
+VO_S3_SeeCable_01|Live Wire! Even dead, he'll zap you!
+VO_S3_CableCharge_01|My hair's standing up! Spread out!
+VO_S3_Shocked_01|That burning smell… is it me?
+VO_S3_CableDead_01|Flatline! For real this time!
+VO_S3_SeePorter_01|Carrying all that? Think of your spine!
+VO_S3_PorterWindup_01|Back! Sorry! Back, quickly!
+VO_S3_BasketBroken_01|There go the greens! Terrible for the skin!
+VO_S3_BasketsGone_01|Load's off her shoulders! You can shove her!
+VO_S3_Thrown_01|I'm flying! I'm actually flying!
+VO_S3_QuickGo_01|Shall we go?
+VO_S3_QuickGo_02|Let's go. I'm fine, really.
+VO_S3_QuickWait_01|Wait. Just one minute.
+VO_S3_QuickWait_02|Let me catch my breath.
+VO_S3_QuickFollow_01|This way, please.
+VO_S3_QuickFollow_02|Follow me, please. Not too far.
+VO_S3_QuickCareful_01|Please be careful.
+VO_S3_QuickCareful_02|Careful. I have a bad feeling.
+VO_S3_QuickMedkit_01|Some bandages, please.
+VO_S3_QuickMedkit_02|Doctors need bandages too.
+VO_S3_QuickThanks_01|Thank you so much.
+VO_S3_QuickThanks_02|That's very kind of you.
+VO_S3_QuickSorry_01|I'm so sorry.
+VO_S3_QuickSorry_02|Sorry, my hands are shaking.
+VO_S3_QuickQuiet_01|Shh. Please, hush.
+VO_S3_QuickQuiet_02|Don't talk. Don't even breathe.
+VO_S4_Reload_01|Loading up! Cover me, kids!
+VO_S4_Reload_02|Hold on! Bad eyes, slow hands!
+VO_S4_HordeComing_01|Market's closed! Go home!
+VO_S4_HordeComing_02|Bar the gate! They're pouring in!
+VO_S4_SeeHelmet_01|Helmet, huh? Knock it off him!
+VO_S4_SeeSpeaker_01|It's the Taffy Man! Get his speaker!
+VO_S4_SeeMannequin_01|It was standing over there before!
+VO_S4_SeeGuard_01|Shh… he's a colleague of mine.
+VO_S4_SeeShowman_01|Bầu Sô! Him and his lottery show!
+VO_S4_HelmetOff_01|There goes the lid! Get the head!
+VO_S4_Downed_01|One down! Which of you is free?
+VO_S4_Downed_02|Good grief, one's down!
+VO_S4_HelpMe_01|Give me a hand! My back's gone!
+VO_S4_HelpMe_02|You kids leaving me here?
+VO_S4_Reviving_01|Up! Your shift's not over!
+VO_S4_Reviving_02|I'll pull! You try and stand!
+VO_S4_Revived_01|There! Back on your feet!
+VO_S4_Thanks_01|I owe you an iced tea!
+VO_S4_Thanks_02|Too stubborn to die! Thanks!
+VO_S4_FriendlyFire_01|Hey! Where are your eyes?
+VO_S4_FriendlyFire_02|I'm old, not dead!
+VO_S4_LowAmmo_01|I'm down to a pinch of ammo!
+VO_S4_LowAmmo_02|Make them count, kids!
+VO_S4_OutOfAmmo_01|All gone! Who's got spare?
+VO_S4_HealingYou_01|Let me put something on that!
+VO_S4_GateOpening_01|Mind you, this gate screams!
+VO_S4_CabinetOpen_01|I've still got the key to this.
+VO_S4_CardPicked_01|Tickets! I've torn thousands!
+VO_S4_HoldTheLine_01|This post is mine! Shoot!
+VO_S4_RunToIt_01|Run! Never mind the tickets!
+VO_S4_MateDied_01|Lord… you went before me?
+VO_S4_LastAlive_01|Then I'll stand guard alone!
+VO_S4_QuietNow_01|Shh… I hear flip-flops.
+VO_S4_QuietNow_02|Now that's how quiet a market should be.
+VO_S4_Relief_01|My age, and still getting chased.
+VO_S4_Relief_02_To3|Still shaking, Doctor?
+VO_S4_Joke_01|Twenty years on guard, lost one hat. Tonight I lost the whole market.
+VO_S4_Joke_02_To6|Vinh, that bike you left with me… I lost the ticket.
+VO_S4_CloseTheDoor_01|Everybody in? I'm shutting it!
+VO_S4_RouteChoice_01|I know every alley. You pick.
+VO_S4_BossLure_01|Hey, Bầu! You owe me for parking!
+VO_S4_BossShoot_01|The speaker, kids! Shoot it!
+VO_S4_BossLidded_01|It's all bouncing off him, kids!
+VO_S4_BossDead_01|Fair's over! Everybody go home!
+VO_S4_Answer_01|Yeah, yeah, I heard you!
+VO_S4_SeeCable_01|Live Wire! Flickering lights mean him!
+VO_S4_CableCharge_01|Power's on! Stay well back, kids!
+VO_S4_Shocked_01|Ow! All right, I'm awake!
+VO_S4_CableDead_01|No more stealing the market's power!
+VO_S4_SeePorter_01|Shoulder Pole! Who said you could sell here?
+VO_S4_PorterWindup_01|Look out! She'll break your legs!
+VO_S4_BasketBroken_01|One busted! Confiscate the other!
+VO_S4_BasketsGone_01|Stall's closed! Let her have it!
+VO_S4_Thrown_01|Good heavens! There go my flip-flops!
+VO_S4_PorterDead_01|She used to sell to me on credit.
+VO_S4_QuickGo_01|Come on, kids. Market's closed.
+VO_S4_QuickGo_02|All right, new post. Let's go.
+VO_S4_QuickWait_01|Hold up, kids. Stay put.
+VO_S4_QuickWait_02|Wait up. My back hurts.
+VO_S4_QuickFollow_01|Follow me. I know the way.
+VO_S4_QuickFollow_02|Come here. Stick with me.
+VO_S4_QuickCareful_01|Watch yourself.
+VO_S4_QuickCareful_02|Mind your backs.
+VO_S4_QuickMedkit_01|Any bandages left, kids?
+VO_S4_QuickMedkit_02|I need a bandage. I'm old.
+VO_S4_QuickThanks_01|Thanks.
+VO_S4_QuickThanks_02|Good one. That's on your record.
+VO_S4_QuickSorry_01|My slip. Let it go.
+VO_S4_QuickSorry_02|Sorry. My eyes are bad.
+VO_S4_QuickQuiet_01|Not a word. Let me listen.
+VO_S4_QuickQuiet_02|Shh. Dead silent, all of you.
+VO_S5_Reload_01|Restocking! Just a sec!
+VO_S5_Reload_02|Mind the stall! I'm reloading!
+VO_S5_HordeComing_01|Big crowd! Rough customers!
+VO_S5_HordeComing_02|More customers! Squeeze in!
+VO_S5_SeeHelmet_01|Nice helmet! Knock it off him!
+VO_S5_SeeSpeaker_01|Kill that speaker! Bad for business!
+VO_S5_SeeMannequin_01|Hey… that one's from my shop!
+VO_S5_SeeGuard_01|Keep it down! Here comes security.
+VO_S5_SeeShowman_01|That sequin jacket is mine!
+VO_S5_SpeakerBroken_01|Speaker's bust! They all froze!
+VO_S5_Downed_01|Oh no, we've got one down!
+VO_S5_Downed_02|One down! Close up shop, get here!
+VO_S5_HelpMe_01|Help me! I'll give you half off!
+VO_S5_HelpMe_02_To1|Tâm! Help me up!
+VO_S5_Reviving_01|Get up! I'll make it cheap!
+VO_S5_Reviving_02|Sit up! Don't close up shop on me!
+VO_S5_Revived_01|There! Like new, tags still on!
+VO_S5_Thanks_01|Love you! My best customer!
+VO_S5_Thanks_02|Thanks! You get a free shirt!
+VO_S5_FriendlyFire_01|Ow! You rip it, you buy it!
+VO_S5_FriendlyFire_02|Hey! I'm family!
+VO_S5_LowHealth_01|I'm about to go out of business!
+VO_S5_LowAmmo_01|Almost sold out over here!
+VO_S5_LowAmmo_02|Last few in stock!
+VO_S5_OutOfAmmo_01|Sold out! Nothing in the back!
+VO_S5_FoundAmmo_01|New arrivals! Fresh ammo!
+VO_S5_FoundMedkit_01|One medkit! Any takers?
+VO_S5_GateOpening_01|Doors open! Here comes the rush!
+VO_S5_CabinetOpen_01|It's open! I get first pick!
+VO_S5_CardPicked_01|Sold! This one's mine!
+VO_S5_RadioFound_01|Call us a ride! It's on me!
+VO_S5_HoldTheLine_01|Guard the stall! Keep them out!
+VO_S5_RescueHere_01|Last bus is here! Hop on, quick!
+VO_S5_MateDied_01|Stop kidding… it's not funny.
+VO_S5_LastAlive_01|No customers left… just me?
+VO_S5_QuietNow_01|This quiet? Terrible for sales.
+VO_S5_QuietNow_02|Someone put on music… no, don't.
+VO_S5_Relief_01|Phew! What a rush!
+VO_S5_Relief_02_To2|Hạnh, take a look at my arm!
+VO_S5_Joke_01|That last one was wearing my stock. Never paid, either!
+VO_S5_Joke_02|If we make it, come by my shop. Everything at cost.
+VO_S5_SafeRoom_01|A corner store! Put it on the tab!
+VO_S5_CloseTheDoor_01|Shutters down! We're closed!
+VO_S5_RouteChoice_01|That road comes with a gift! Sold!
+VO_S5_BossLure_01|Hey, Bầu! Pay me for that jacket!
+VO_S5_BossShoot_01|Speaker's open! Everything must go!
+VO_S5_BossEnraged_01|Angry customer! Look out!
+VO_S5_BossDead_01|No more lottery for you, Bầu!
+VO_S5_Answer_01|Coming! I hear you!
+VO_S5_SeeCable_01|Live Wire! Who didn't pay the power bill?
+VO_S5_CableCharge_01|Don't stand near me! It's live!
+VO_S5_Shocked_01|Ow! I just had my hair done!
+VO_S5_CableDead_01|Power's cut! Three months overdue!
+VO_S5_SeePorter_01|Shoulder Pole! She's stealing my customers!
+VO_S5_PorterWindup_01|Hot water! Coming through!
+VO_S5_BasketBroken_01|One basket gone! Half her stock lost!
+VO_S5_BasketsGone_01|She's bankrupt! Keep shooting!
+VO_S5_Thrown_01|Hey! I'm fragile goods!
+VO_S5_PorterDead_01|These greens are still fresh! What a shame!
+VO_S5_QuickGo_01|Let's go. No customers left.
+VO_S5_QuickGo_02|Pack it up. Let's go.
+VO_S5_QuickWait_01|Wait. One second.
+VO_S5_QuickWait_02|Slow down. No deal yet.
+VO_S5_QuickFollow_01|Follow me. Shortcut.
+VO_S5_QuickFollow_02|Stick with me. You won't get lost.
+VO_S5_QuickCareful_01|Be careful, okay?
+VO_S5_QuickCareful_02|Watch out for fakes.
+VO_S5_QuickMedkit_01|Could I get a bandage?
+VO_S5_QuickMedkit_02|Anyone got bandages? I'm buying.
+VO_S5_QuickThanks_01|Thanks!
+VO_S5_QuickThanks_02|You're sweet. Thanks.
+VO_S5_QuickSorry_01|I'm sorry, okay?
+VO_S5_QuickSorry_02|My bad. I'll make it up to you.
+VO_S5_QuickQuiet_01|Nice and quiet, okay?
+VO_S5_QuickQuiet_02|Shh. Don't invite customers.
+VO_S6_Reload_01|Quick reload, cover me!
+VO_S6_Reload_02|Filling up! Don't leave me!
+VO_S6_HordeComing_01|They're coming full throttle!
+VO_S6_HordeComing_02|A whole pack! Rev it up!
+VO_S6_SeeHelmet_01|Crash helmet! Ram him!
+VO_S6_SeeSpeaker_01|That speaker's shot! So shoot it!
+VO_S6_SeeMannequin_01|Oh man, a mannequin! Watch it!
+VO_S6_SeeGuard_01|Jingling keys… don't be a ghost.
+VO_S6_SeeShowman_01|Those speakers… I built those!
+VO_S6_HelmetOff_01|Lid popped! Bare head!
+VO_S6_SpeakerBroken_01|Speaker's blown! Finish them!
+VO_S6_Downed_01|One stalled out! Help!
+VO_S6_Downed_02|Breakdown! Need a tow here!
+VO_S6_HelpMe_01|Help! I'm seeing ghosts!
+VO_S6_HelpMe_02_To4|Uncle Bảy! Pull me up!
+VO_S6_Reviving_01|Don't die! I'll kick-start you!
+VO_S6_Reviving_02|One, two… and start!
+VO_S6_Revived_01|It runs! Listen to that purr!
+VO_S6_Thanks_01|Sweet! Beers are on me!
+VO_S6_Thanks_02|Phew! Nearly became a ghost!
+VO_S6_FriendlyFire_01|You scratched my paint!
+VO_S6_FriendlyFire_02|My engine's still running!
+VO_S6_LowHealth_01|My engine's smoking!
+VO_S6_LowAmmo_01|My fuel light's on!
+VO_S6_LowAmmo_02|I'm almost out of ammo!
+VO_S6_OutOfAmmo_01|Tank's empty! I'm out!
+VO_S6_FoundAmmo_01|Ammo! Fill 'er up!
+VO_S6_HealingYou_01|Let me patch you, like a tire!
+VO_S6_GateOpening_01|Weak little motor! Hang on!
+VO_S6_CabinetOpen_01|This lock? Two seconds!
+VO_S6_CardPicked_01|Sick mod! Bolting it on!
+VO_S6_RadioFound_01|Radio's still got juice! Nice!
+VO_S6_AlmostThere_01|Last stretch! Floor it!
+VO_S6_RescueHere_01|I hear a diesel! It's the bus!
+VO_S6_MateDied_01|Get up… don't cut the engine.
+VO_S6_LastAlive_01|So quiet… no ghosts, please.
+VO_S6_QuietNow_01|Dead empty… I've got goosebumps.
+VO_S6_QuietNow_02|Keep it down… ghosts listen.
+VO_S6_Relief_01|Graveyard parts. Built to last.
+VO_S6_Relief_02_To5|Linh, you still alive over there?
+VO_S6_Joke_01|Zombies, I shoot. Ghosts, I run.
+VO_S6_Joke_02_To1|Tâm, is your crew hiring? My shop burned down.
+VO_S6_SafeRoom_01|Every shop looks the same… creepy.
+VO_S6_RouteChoice_01|The one with street lights, please!
+VO_S6_BossLure_01|Hey, Bầu! Pay for the speakers!
+VO_S6_BossSwitch_01|Short him out! Throw the breaker!
+VO_S6_BossShoot_01|He's shorted! Hit the speaker!
+VO_S6_BossLidded_01|Thick casing! Wait for the short!
+VO_S6_BossEnraged_01|He's cranked it to eleven!
+VO_S6_BossDead_01|Warranty's up, Bầu!
+VO_S6_Answer_01|Present! I'm right here!
+VO_S6_SeeCable_01|Live Wire! Shove him when he charges!
+VO_S6_CableCharge_01|Battery's full! Get clear!
+VO_S6_Shocked_01|Short circuit! I've shorted out!
+VO_S6_CableDead_01|Blown fuse! Beyond repair!
+VO_S6_SeePorter_01|Shoulder Pole! Get close and she'll sweep you!
+VO_S6_PorterWindup_01|Back! She spins like a fan!
+VO_S6_BasketBroken_01|One flat tire! One to go!
+VO_S6_BasketsGone_01|Both tires flat! No more spinning!
+VO_S6_Thrown_01|Ow! I just kissed the road!
+VO_S6_PorterDead_01|Went over like a truck!
+VO_S6_QuickGo_01|Engine's on. Let's go.
+VO_S6_QuickGo_02|Go quick. This place is creepy.
+VO_S6_QuickWait_01|Hit the brakes. One sec.
+VO_S6_QuickWait_02|Wait. Something's off.
+VO_S6_QuickFollow_01|Stay on my tail.
+VO_S6_QuickFollow_02|Follow me. Less scary together.
+VO_S6_QuickCareful_01|Easy. Watch out.
+VO_S6_QuickCareful_02|Careful. Ghosts around.
+VO_S6_QuickMedkit_01|Got a bandage? Toss me one.
+VO_S6_QuickMedkit_02|I'm leaking oil. Need a bandage.
+VO_S6_QuickThanks_01|Thanks a bunch.
+VO_S6_QuickThanks_02|Awesome. Thanks.
+VO_S6_QuickSorry_01|My hand slipped. Sorry.
+VO_S6_QuickSorry_02|Technical error. Sorry.
+VO_S6_QuickQuiet_01|Engine off. Dead quiet.
+VO_S6_QuickQuiet_02|Quiet. Ghosts hate noise.
+VO_Ward_Announce_01|Hello, Chợ Khuya, this is Mận. If you've seen a tabby cat, please bring it back.
+VO_Ward_Announce_02|Whoever is playing music, please turn it down. There are people following it.
+VO_Ward_Announce_03|Bolt your doors, neighbors. The alley is full, and nobody is saying a word.
+VO_Ward_Announce_04|The Sleepless Lottery Show asked to perform tonight. I told them no.
+VO_Ward_Announce_05|The tabby came back, neighbors. It's at my door. It's calling my name.
+VO_Ward_Announce_06|Don't open the door. If you hear your family calling, still don't open the door.
+VO_Ward_Announce_07|This is the Chợ Khuya speaker. I opened the door. Everything is fine.
+VO_Ward_Announce_08|The tabby is sitting next to me. It's holding the microphone.
+VO_Ward_Announce_09|Come out into the street, neighbors. All of you. The more, the merrier.
+VO_Ward_Announce_10|The last bus is canceled. Stay for the show, my darlings.
+VO_Ward_Announce_11|Miss Mận has gone to see the show. Bầu will look after this speaker.
+VO_Ward_Announce_12|Hello… this is Mận. The tabby is back. Really back, this time.
+VO_Radio_RadioAnswer_01|Night bus dispatch. How many of you are left?
+VO_Radio_RadioAnswer_02|Lord, real people? Stay on the line, I'm turning a bus around!
+VO_Radio_RadioWait_01|The bus is on its way. Hold on… is that fairground music?
+VO_Radio_RadioWait_02|Don't hang up, okay? I'm right here with you.
+VO_Radio_RadioHalf_01|They're over the bridge. Halfway there, hang on!
+VO_Radio_RadioHalf_02|Driver says with that racket, he won't need directions.
+VO_Radio_RadioNear_01|See the headlights? Three flashes, that's us!
+VO_Radio_RadioNear_02|One more turn. Clear some room for the bus!
+VO_Radio_RadioArrive_01|There's your bus! Exactly six seats left. All aboard!
+VO_Radio_RadioLost_01|Hello? Can you hear me? I'm still holding those six seats.
+VO_Showman_Greeting_01|Good evening from Bầu Sô! Now, nobody leaves early!
+VO_Showman_Greeting_02|Is this the whole audience? Bầu will invite some more.
+VO_Showman_Taunt_01|Breathe as softly as you like, darling. Bầu still hears.
+VO_Showman_Taunt_02|Bầu's eyes went years ago. But oh, these ears.
+VO_Showman_Taunt_03|Here about a debt? Come closer. Bầu will pay.
+VO_Showman_Taunt_04|Admission is one scream. Who wants to go first?
+VO_Showman_Taunt_05|The Live Wire hooks up Bầu's lights. Never cost a cent, darling.
+VO_Showman_Lottery_01|Nine at the bus stop, waiting. And then? Count them again: there's ten. Number ten!
+VO_Showman_Lottery_02|The lamp burns low. There's only you. So why, dear, are the shadows two? Number two!
+VO_Showman_Lottery_03|Two guards nodded off, carefree. They woke up side by side… all three. Number three!
+VO_Showman_Lottery_04|Six walked the night, hand in hand, alive. Call the roll again: five. Number five!
+VO_Showman_Lottery_05|Reach deep in the cage, my hero. A hand takes yours. Cold? It's zero. Number zero!
+VO_Showman_LureVoice_01|Daddy… are you almost home?
+VO_Showman_LureVoice_02|Doctor… why did you leave me that day?
+VO_Showman_LureVoice_03|Shift change, Bảy… come on out.
+VO_Showman_LureVoice_04|Meow… meow… let the kitty in, darling.
+VO_Showman_Hurt_01|Ow! Who… who threw that breaker?
+VO_Showman_Hurt_02|Numb! Bầu's hands are numb! So cruel, darling!
+VO_Showman_SpeakerDown_01|I just had that fixed! I haven't even paid for it!
+VO_Showman_SpeakerDown_02|It's fine… it's fine… Bầu has more speakers.
+VO_Showman_Chorus_01|Where's my audience? Up, all of you! Sing with Bầu!
+VO_Showman_Chorus_02|Clap your hands! If they fall off, stomp your feet!
+VO_Showman_Rage_01|Who turned off the music? Who turned off Bầu's music?
+VO_Showman_Rage_02|Nobody goes home! We sing till morning!
+VO_Showman_Death_01|So quiet… someone… please clap for Bầu…

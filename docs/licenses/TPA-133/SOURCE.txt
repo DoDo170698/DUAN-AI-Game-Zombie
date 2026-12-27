@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ vegetable-market/vietnamese_vegetable_market.zip (SHA-256 4ccbdb1704c865ccb523d6b876dbb4408ef4b799acf21efb023d875d35a7e92c).
+Trang nguồn: https://sketchfab.com/3d-models/vietnamese-vegetable-market-a3c935d758624c8f866bc27776f86712
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:38:47

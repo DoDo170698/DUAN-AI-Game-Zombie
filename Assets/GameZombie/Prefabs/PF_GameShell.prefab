@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2737498578774328913
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6893438422895844349}
+  - component: {fileID: 3813412070777599824}
+  - component: {fileID: 8649699499598751890}
+  m_Layer: 0
+  m_Name: PF_GameShell
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6893438422895844349
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2737498578774328913}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3813412070777599824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2737498578774328913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: a200247eb69642842a694d94f28c1149, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 0}
+  m_SortingOrder: 10
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &8649699499598751890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2737498578774328913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d819d929a7852b24daa747475a900edd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.GameShell
+  _document: {fileID: 3813412070777599824}
+  _actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _matchConfig: {fileID: 11400000, guid: 06231a812ce19ce418f46cd0d62b81ed, type: 2}
+  _audio: {fileID: 11400000, guid: 35eb23c96df4fa84e8ea7c516a835034, type: 2}
+  _credits: {fileID: 4900000, guid: 6cf72d8d33a948c4a99622aa9217826b, type: 3}
+  _voiceBank: {fileID: 11400000, guid: c04f84fe31c5b754baf11060373d91fe, type: 2}
+  _barks: {fileID: 11400000, guid: 588a6c838ddeda946b7ebe6371449d16, type: 2}
+  _portraits:
+  - {fileID: 2800000, guid: 48f0c89f1772ce342d7b7af77622dfcb, type: 3}
+  - {fileID: 2800000, guid: 6e8c5da5ac8407cd1c43f46a7e77994a, type: 3}
+  - {fileID: 2800000, guid: 136a7da1a3072072e473266947349114, type: 3}
+  - {fileID: 2800000, guid: 1de33adc7bade65354bab01b99ebc256, type: 3}
+  - {fileID: 2800000, guid: 3ed9c01afa84ca608038c3ce11fecc11, type: 3}
+  - {fileID: 2800000, guid: f3b4e99e8d36efb3c4644178731fcdbe, type: 3}
+  - {fileID: 2800000, guid: a8e2fd4c17f8323bf6f59d1f4d68b8a0, type: 3}
+  - {fileID: 2800000, guid: e66c285766e2339e51d96300cd4455ce, type: 3}
+  - {fileID: 2800000, guid: 376f04731ea1fcc329b554e6b9aedd62, type: 3}
+  _menuBackdrop: {fileID: 2800000, guid: 6cae0f40c7e29b340b6a56182a9c4991, type: 3}
+  _loadingBackdrop: {fileID: 2800000, guid: 2e994da07601b634883db6a8c0da9cdf, type: 3}
+  _placePictures:
+  - {fileID: 0}
+  - {fileID: 2800000, guid: 4078284f302d180419a393df87cb7e45, type: 3}
+  - {fileID: 2800000, guid: 5d0579c989ca28c488f07b486d7fed69, type: 3}
+  - {fileID: 2800000, guid: eb80f952efa37d54e888fca50a9bc9ad, type: 3}
+  - {fileID: 2800000, guid: 5c30f7d89fe173e4d828cfd4a34a0356, type: 3}
+  - {fileID: 2800000, guid: b5f95eace96290c4b92664c5e4be112a, type: 3}
+  - {fileID: 2800000, guid: 0fd95405eb5c95648a55e68db7378d15, type: 3}

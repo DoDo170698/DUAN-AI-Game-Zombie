@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ red-plastic-stool/vietnamese_red_plastic_stool__game-ready_pbr.zip (SHA-256 4eccf8bb52dcee9191bd99f4356fab63934be0c6614f444522e6e75cfbab1b31).
+Trang nguồn: https://sketchfab.com/3d-models/vietnamese-red-plastic-stool-game-ready-pbr-f07bfecbffa648c3b61227760901942b
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:39:05

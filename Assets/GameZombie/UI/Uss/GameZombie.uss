@@ -1,0 +1,475 @@
+/* 04-ui-spec.md section 2. Colours used by code are repeated in Palette.cs. */
+:root {
+    --c-ink: #0E1418;
+    --c-scrim: rgba(14, 20, 24, 0.88);
+    --c-surface: #1C262B;
+    --c-surface-hover: #2A373D;
+    --c-text: #F4F1EA;
+    --c-text-2: #B9C2C4;
+    --c-line: #8A9599;
+    --c-action: #7CFF9B;
+    --c-warn: #FFD23F;
+    --c-danger: #FF3B30;
+    --c-danger-text: #FF7A70;
+    --c-danger-fill: #B3261E;
+    --c-plate: #17405F;
+    --card-common: #D9CBA3;
+    --card-common-ink: #1D2A3A;
+    --card-rare: #E3A08F;
+    --card-rare-ink: #3A0F22;
+    --card-rare-ink2: #17405F;
+    --card-unique: #16181A;
+    --card-unique-ink: #F2E6B8;
+    --f-regular: url("../Fonts/BeVietnamPro-Regular.ttf");
+    --f-bold: url("../Fonts/BeVietnamPro-Bold.ttf");
+    --f-number: url("../Fonts/BarlowCondensed-SemiBold.ttf");
+}
+
+.gz-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: var(--c-text); -unity-font-definition: var(--f-regular); font-size: 22px; }
+.gz-root Label { margin: 0; padding: 0; color: var(--c-text); overflow: visible; white-space: nowrap; }
+
+/* Type */
+.gz-root .t-display { font-size: 88px; -unity-font-definition: var(--f-number); }
+.gz-root .t-ammo { font-size: 72px; -unity-font-definition: var(--f-number); -unity-text-align: middle-right; }
+.gz-root .t-title { font-size: 48px; -unity-font-definition: var(--f-number); }
+.gz-root .t-number { font-size: 36px; -unity-font-definition: var(--f-number); }
+.gz-root .t-label { font-size: 28px; -unity-font-definition: var(--f-number); }
+.gz-root .t-button { font-size: 26px; -unity-font-definition: var(--f-bold); }
+.gz-root .t-body { font-size: 22px; -unity-font-definition: var(--f-regular); }
+.gz-root .t-small { font-size: 20px; -unity-font-definition: var(--f-regular); }
+.gz-compact .t-label { font-size: 30px; }
+.gz-compact .t-button { font-size: 28px; }
+.gz-compact .t-body { font-size: 26px; }
+.gz-compact .t-small { font-size: 24px; }
+.gz-root .is-bold { -unity-font-definition: var(--f-bold); }
+/* Labels over the 3D picture. A text outline eats into thin letters, so they get a dark plate. */
+.gz-root .is-plated { background-color: var(--c-scrim); border-radius: 4px; padding: 0 8px; }
+.gz-root .is-second { color: var(--c-text-2); }
+.gz-root .is-warn { color: var(--c-warn); }
+.gz-root .is-danger-text { color: var(--c-danger-text); }
+.gz-root .is-ink { color: var(--c-ink); }
+.gz-root .is-right { -unity-text-align: middle-right; }
+.gz-root .is-center { -unity-text-align: middle-center; }
+
+/* Blocks */
+.gz-row { flex-direction: row; align-items: center; }
+.gz-panel { background-color: var(--c-scrim); border-radius: 4px; }
+/* The bars in the middle at the top hang in front of lit signs. The game blends in linear light, where 0.88 covers only as much as 0.63 seems to; this looks like 0.88. */
+.gz-panel.is-solid { background-color: rgba(14, 20, 24, 0.98); }
+.gz-plate { background-color: var(--c-plate); border-radius: 8px; padding: 4px; align-self: flex-start; }
+.gz-plate__inner { border-width: 2px; border-color: var(--c-text); border-radius: 5px; padding: 2px 22px; flex-direction: row; align-items: center; }
+.gz-key { height: 36px; min-width: 36px; padding: 0 8px; border-width: 2px; border-color: var(--c-text); border-radius: 4px; align-items: center; justify-content: center; flex-shrink: 0; }
+.gz-root .gz-key Label { font-size: 22px; -unity-font-definition: var(--f-bold); }
+.gz-key.is-held { background-color: var(--c-action); border-color: var(--c-action); }
+.gz-root .gz-key.is-held Label { color: var(--c-ink); }
+.gz-key.is-locked { border-color: var(--c-line); }
+.gz-root .gz-key.is-locked Label { color: var(--c-line); }
+
+/* Controls. The focus border is always there and transparent, so nothing moves when it shows. */
+.gz-control { border-width: 3px; border-color: rgba(0, 0, 0, 0); border-radius: 6px; }
+.gz-control:focus { border-color: var(--c-warn); }
+.gz-button { height: 60px; min-width: 280px; margin: 0 0 16px 0; padding: 0; flex-direction: row; flex-shrink: 0; background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: rgba(0, 0, 0, 0); }
+.gz-button__face { flex-grow: 1; flex-direction: row; align-items: center; justify-content: center; background-color: var(--c-surface); border-width: 2px; border-color: var(--c-line); border-radius: 4px; padding: 0 20px; }
+.gz-button:hover .gz-button__face { background-color: var(--c-surface-hover); }
+.gz-button:active .gz-button__face { background-color: var(--c-ink); }
+.gz-button.is-primary { height: 72px; }
+.gz-button.is-primary .gz-button__face { background-color: var(--c-text); border-color: var(--c-text); }
+.gz-root .gz-button.is-primary Label { color: var(--c-ink); }
+.gz-button.is-primary:hover .gz-button__face { background-color: #FFFFFF; }
+.gz-button.is-primary:active .gz-button__face { background-color: var(--c-text-2); }
+.gz-button__mark { position: absolute; left: 20px; visibility: hidden; }
+.gz-button.is-primary:focus .gz-button__mark { visibility: visible; }
+.gz-button.is-danger .gz-button__face { background-color: var(--c-danger-fill); border-color: var(--c-danger-fill); }
+.gz-button.is-danger:hover .gz-button__face { background-color: #C5382F; }
+.gz-button.is-danger:active .gz-button__face { background-color: #93201A; }
+.gz-button:disabled { opacity: 1; }
+.gz-button:disabled .gz-button__face { background-color: var(--c-surface); border-color: var(--c-line); }
+.gz-root .gz-button:disabled Label { color: var(--c-line); }
+
+.gz-segment { flex-direction: row; }
+.gz-segment__cell { flex-grow: 1; flex-basis: 0; min-height: 56px; border-width: 2px; border-color: var(--c-line); border-radius: 4px; padding: 0 16px; justify-content: center; background-color: var(--c-surface); }
+.gz-segment__cell:hover { background-color: var(--c-surface-hover); }
+.gz-segment__cell.is-on, .gz-segment__cell.is-on:hover { background-color: var(--c-text); border-color: var(--c-text); }
+.gz-root .gz-segment__cell.is-on Label { color: var(--c-ink); }
+.gz-root .gz-segment__cell .t-small { white-space: normal; }
+.gz-segment.is-narrow { width: 556px; }
+.gz-segment.is-narrow .gz-segment__cell { padding: 0 6px; }
+.gz-tick { width: 22px; height: 22px; margin-right: 10px; flex-shrink: 0; }
+.gz-segment.is-short { width: 480px; }
+.gz-segment.is-short .gz-segment__cell { padding: 0 6px; }
+
+.gz-choice { width: 480px; height: 60px; }
+.gz-choice__face { flex-grow: 1; flex-direction: row; align-items: stretch; border-width: 2px; border-color: var(--c-line); border-radius: 4px; background-color: var(--c-surface); }
+.gz-choice__side { width: 48px; flex-shrink: 0; align-items: center; justify-content: center; }
+.gz-choice__side:hover { background-color: var(--c-surface-hover); }
+.gz-root .gz-choice__text { flex-grow: 1; flex-shrink: 1; flex-basis: 0; overflow: hidden; text-overflow: ellipsis; -unity-text-align: middle-center; }
+
+.gz-toggle { width: 126px; height: 54px; }
+.gz-toggle__face { flex-grow: 1; flex-direction: row; align-items: center; justify-content: space-between; border-width: 2px; border-color: var(--c-line); border-radius: 4px; padding: 0 8px; background-color: var(--c-surface); }
+.gz-toggle:hover .gz-toggle__face { background-color: var(--c-surface-hover); }
+.gz-toggle__knob { width: 28px; height: 28px; border-radius: 4px; background-color: var(--c-line); }
+.gz-toggle.is-on .gz-toggle__face { flex-direction: row-reverse; background-color: var(--c-text); border-color: var(--c-text); }
+.gz-toggle.is-on .gz-toggle__knob { background-color: var(--c-ink); }
+.gz-root .gz-toggle.is-on Label { color: var(--c-ink); }
+
+.gz-slider { width: 480px; height: 56px; flex-direction: row; align-items: center; padding: 0 8px; }
+.gz-slider__track { width: 360px; height: 28px; justify-content: center; }
+.gz-slider__rail { height: 8px; border-radius: 4px; background-color: var(--c-line); }
+.gz-slider__fill { position: absolute; left: 0; top: 10px; height: 8px; border-radius: 4px; background-color: var(--c-text); }
+.gz-slider__knob { position: absolute; top: 0; width: 28px; height: 28px; border-radius: 14px; background-color: var(--c-text-2); }
+.gz-slider:hover .gz-slider__knob { background-color: #FFFFFF; }
+.gz-root .gz-slider__value { width: 80px; -unity-text-align: middle-right; }
+
+/* A sentence that may take several lines. */
+.gz-root .gz-note { white-space: normal; }
+.gz-setting { min-height: 84px; padding: 8px 0; flex-direction: row; align-items: center; justify-content: space-between; border-bottom-width: 1px; border-color: rgba(138, 149, 153, 0.35); }
+
+/* Credits */
+.gz-root .gz-credits Label { white-space: normal; margin: 0 32px 20px 0; }
+.gz-root .gz-scroll .unity-scroller--vertical { width: 16px; min-width: 16px; max-width: 16px; border-width: 0; background-color: rgba(0, 0, 0, 0); }
+.gz-root .gz-scroll .unity-scroller__low-button, .gz-root .gz-scroll .unity-scroller__high-button { display: none; }
+.gz-root .gz-scroll .unity-scroller__slider { margin: 0; min-width: 16px; width: 16px; }
+.gz-root .gz-scroll .unity-base-slider__tracker { background-color: var(--c-surface); border-width: 0; width: 16px; }
+.gz-root .gz-scroll .unity-base-slider__dragger { background-color: var(--c-line); border-width: 0; border-radius: 4px; width: 16px; left: 0; }
+.gz-root .gz-scroll .unity-base-slider__dragger:hover { background-color: var(--c-text-2); }
+.gz-setting > * { flex-shrink: 0; }
+.gz-setting > .gz-setting__texts { flex-shrink: 1; flex-grow: 1; margin-right: 12px; }
+.gz-root .gz-setting__texts Label { white-space: normal; }
+.gz-screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+/* Rooms (coop-network/04-ui-spec.md) */
+.gz-root .is-wrapped { white-space: normal; }
+.gz-root .is-line { color: var(--c-line); }
+.gz-root .gz-name { overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
+.gz-root .gz-tag { border-width: 1px; border-color: var(--c-line); border-radius: 4px; padding: 0 6px; color: var(--c-text-2); }
+.gz-field { height: 60px; margin: 0; padding: 0; }
+.gz-field > .unity-text-field__input, .gz-field > .unity-base-text-field__input { flex-grow: 1; margin: 0; padding: 0 16px; border-width: 2px; border-color: var(--c-line); border-radius: 4px; background-color: var(--c-surface); color: var(--c-text); font-size: 26px; -unity-font-definition: var(--f-bold); -unity-text-align: middle-left; --unity-cursor-color: var(--c-text); --unity-selection-color: rgba(64, 140, 196, 0.45); }
+.gz-field:hover > .unity-base-text-field__input { background-color: var(--c-surface-hover); }
+.gz-field:focus > .unity-base-text-field__input { border-color: var(--c-text); }
+.gz-list { background-color: var(--c-scrim); }
+.gz-list__row { height: 84px; padding: 0 20px; border-bottom-width: 1px; border-color: rgba(138, 149, 153, 0.35); }
+.gz-list__row:hover { background-color: var(--c-surface); }
+.gz-list__row.is-on { background-color: var(--c-surface-hover); }
+.gz-seat { height: 88px; padding: 0 20px; border-left-width: 4px; border-bottom-width: 1px; border-bottom-color: rgba(138, 149, 153, 0.35); }
+
+/* Cards (roguelite-run/04-ui-spec.md section 1): paper, one or two inks, and an inverted strip with the price */
+.gz-card { flex-shrink: 0; }
+.gz-card.is-tall { width: 360px; height: 540px; }
+.gz-card.is-small { width: 330px; height: 304px; }
+.gz-card__sheet, .gz-card__paper { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+/* The lower edge of the paper once more, in ink. It is taller than the strip shows, for low windows. */
+.gz-card__strip { position: absolute; left: 0; right: 0; bottom: 0; background-repeat: no-repeat; background-position: bottom; }
+.is-tall .gz-card__strip { height: 84px; background-size: 360px 96px; }
+.is-small .gz-card__strip { height: 77px; background-size: 330px 88px; }
+.gz-compact .is-tall .gz-card__strip { height: 96px; }
+.gz-compact .is-small .gz-card__strip { height: 88px; }
+.gz-card__price { position: absolute; left: 0; right: 0; }
+.is-tall .gz-card__price { bottom: 28px; height: 56px; padding: 0 24px; }
+.is-small .gz-card__price { bottom: 25px; height: 52px; padding: 0 16px; }
+.gz-compact .is-tall .gz-card__price { height: 66px; }
+.gz-compact .is-small .gz-card__price { height: 62px; }
+.gz-root .gz-card__cost { white-space: normal; flex-shrink: 1; flex-grow: 1; }
+.gz-root .is-tall .gz-card__cost { font-size: 22px; }
+.gz-root .is-small .gz-card__cost { font-size: 20px; }
+.gz-compact .is-tall .gz-card__cost, .gz-compact .is-small .gz-card__cost { font-size: 24px; }
+
+.gz-root .gz-card__name { -unity-font-definition: var(--f-number); }
+.gz-root .gz-card__effect { position: absolute; font-size: 22px; white-space: normal; }
+.gz-compact .gz-card .gz-card__effect { font-size: 24px; }
+.is-tall .gz-card__head { position: absolute; left: 24px; right: 24px; top: 24px; height: 40px; }
+.is-tall .gz-card__picture { position: absolute; left: 24px; top: 72px; width: 312px; height: 234px; }
+.gz-root .is-tall .gz-card__name { position: absolute; left: 24px; top: 312px; font-size: 44px; }
+.is-tall .gz-card__effect { left: 24px; right: 24px; top: 368px; }
+.gz-compact .is-tall .gz-card__picture { height: 190px; }
+.gz-compact .is-tall .gz-card__name { top: 268px; }
+.gz-compact .is-tall .gz-card__effect { top: 322px; }
+.is-small .gz-card__head { position: absolute; left: 16px; right: 16px; top: 16px; height: 72px; }
+.is-small .gz-card__picture { width: 72px; height: 72px; margin-right: 12px; }
+.gz-root .is-small .gz-card__name { font-size: 32px; }
+.is-small .gz-card__effect { left: 16px; right: 16px; top: 92px; }
+
+.gz-dot { width: 8px; height: 8px; border-radius: 4px; margin-right: 4px; }
+.gz-card__border { position: absolute; border-width: 2px; }
+.is-tall .gz-card__border { left: 10px; top: 10px; right: 10px; bottom: 92px; }
+.gz-compact .is-tall .gz-card__border { bottom: 104px; }
+.is-small .gz-card__border { left: 5px; top: 5px; right: 5px; bottom: 83px; }
+.gz-compact .is-small .gz-card__border { bottom: 94px; }
+.gz-card__border .gz-card__border.is-inner { left: 2px; top: 2px; right: 2px; bottom: 2px; border-width: 1px; }
+.gz-compact .gz-card__border .gz-card__border.is-inner { bottom: 2px; }
+.gz-card__stamp { position: absolute; right: 14px; top: 64px; padding: 0 12px; border-width: 3px; border-radius: 4px; rotate: -6deg; }
+
+.gz-print { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.gz-picture-c01 { background-image: url("../Cards/T_Card_C01.png"); }
+.gz-picture-c07 { background-image: url("../Cards/T_Card_C07.png"); }
+.gz-picture-c08 { background-image: url("../Cards/T_Card_C08.png"); }
+.gz-picture-c12 { background-image: url("../Cards/T_Card_C12.png"); }
+.gz-picture-c13 { background-image: url("../Cards/T_Card_C13.png"); }
+.gz-picture-c14 { background-image: url("../Cards/T_Card_C14.png"); }
+.gz-picture-c15 { background-image: url("../Cards/T_Card_C15.png"); }
+.gz-picture-d1 { background-image: url("../Cards/T_Card_D1.png"); }
+.gz-picture-d2 { background-image: url("../Cards/T_Card_D2.png"); }
+.gz-picture-d5 { background-image: url("../Cards/T_Card_D5.png"); }
+.gz-picture-c02 { background-image: url("../Cards/T_Card_C02.png"); }
+.gz-picture-c03 { background-image: url("../Cards/T_Card_C03.png"); }
+.gz-picture-c04 { background-image: url("../Cards/T_Card_C04.png"); }
+.gz-picture-c05 { background-image: url("../Cards/T_Card_C05.png"); }
+.gz-picture-c06 { background-image: url("../Cards/T_Card_C06.png"); }
+.gz-picture-c09 { background-image: url("../Cards/T_Card_C09.png"); }
+.gz-picture-c10 { background-image: url("../Cards/T_Card_C10.png"); }
+.gz-picture-c11 { background-image: url("../Cards/T_Card_C11.png"); }
+.gz-picture-c16 { background-image: url("../Cards/T_Card_C16.png"); }
+.gz-picture-d3 { background-image: url("../Cards/T_Card_D3.png"); }
+.gz-picture-d4 { background-image: url("../Cards/T_Card_D4.png"); }
+.gz-picture-d6 { background-image: url("../Cards/T_Card_D6.png"); }
+.gz-picture-d7 { background-image: url("../Cards/T_Card_D7.png"); }
+.gz-picture-d8 { background-image: url("../Cards/T_Card_D8.png"); }
+
+.is-common .gz-card__paper { background-image: url("../Cards/T_Card_Paper_Common.png"); }
+.is-rare .gz-card__paper { background-image: url("../Cards/T_Card_Paper_Rare.png"); }
+.is-unique .gz-card__paper { background-image: url("../Cards/T_Card_Paper_Unique.png"); }
+.is-common .gz-card__strip { background-image: url("../Cards/T_Card_Strip_Common.png"); -unity-background-image-tint-color: var(--card-common-ink); }
+.is-rare .gz-card__strip { background-image: url("../Cards/T_Card_Strip_Rare.png"); -unity-background-image-tint-color: var(--card-rare-ink); }
+.is-unique .gz-card__strip { background-image: url("../Cards/T_Card_Strip_Unique.png"); -unity-background-image-tint-color: var(--card-unique-ink); }
+.is-common .gz-print { -unity-background-image-tint-color: var(--card-common-ink); }
+.is-rare .gz-print { -unity-background-image-tint-color: var(--card-rare-ink); }
+.is-rare .gz-print.is-second-ink { -unity-background-image-tint-color: var(--card-rare-ink2); }
+.is-unique .gz-print { -unity-background-image-tint-color: var(--card-unique-ink); }
+.is-common .gz-dot { background-color: var(--card-common-ink); }
+.is-rare .gz-dot { background-color: var(--card-rare-ink); }
+.is-unique .gz-dot { background-color: var(--card-unique-ink); }
+.is-common .gz-card__border { border-color: var(--card-common-ink); }
+.is-rare .gz-card__border { border-color: var(--card-rare-ink); }
+.is-unique .gz-card__border { border-color: var(--card-unique-ink); }
+.is-common .gz-card__stamp, .gz-card.is-common .gz-key { border-color: var(--card-common-ink); background-color: var(--card-common); }
+.is-rare .gz-card__stamp, .gz-card.is-rare .gz-key { border-color: var(--card-rare-ink); background-color: var(--card-rare); }
+.is-unique .gz-card__stamp, .gz-card.is-unique .gz-key { border-color: var(--card-unique-ink); background-color: var(--card-unique); }
+.gz-root .gz-card.is-common Label { color: var(--card-common-ink); }
+.gz-root .gz-card.is-rare Label { color: var(--card-rare-ink); }
+.gz-root .gz-card.is-unique Label { color: var(--card-unique-ink); }
+.gz-root .gz-card.is-common .gz-card__price Label { color: var(--card-common); }
+.gz-root .gz-card.is-rare .gz-card__price Label { color: var(--card-rare); }
+.gz-root .gz-card.is-unique .gz-card__price Label { color: var(--card-unique); }
+
+.gz-card__frame { position: absolute; left: -5px; top: -5px; right: -5px; bottom: -5px; border-width: 5px; border-radius: 4px; border-color: var(--c-warn); }
+.gz-root .gz-card__short { font-size: 24px; -unity-font-definition: var(--f-number); }
+
+/* A card as a square, in the HUD and in the results */
+.gz-cell { border-width: 3px; border-color: rgba(0, 0, 0, 0); border-radius: 4px; flex-shrink: 0; }
+.gz-cell.is-common { background-color: var(--card-common); }
+.gz-cell.is-rare { background-color: var(--card-rare); }
+.gz-cell.is-unique { background-color: var(--card-unique); }
+.gz-cell__picture { position: absolute; left: 2px; top: 2px; right: 2px; bottom: 2px; }
+.gz-cell > .gz-card__border { left: 0; top: 0; right: 0; bottom: 0; }
+.gz-cell > .gz-cell__dots { position: absolute; right: 0; bottom: 0; padding: 2px 0 2px 3px; }
+.gz-cell.is-common > .gz-cell__dots { background-color: var(--card-common); }
+.gz-cell.is-rare > .gz-cell__dots { background-color: var(--card-rare); }
+.gz-cell.is-unique > .gz-cell__dots { background-color: var(--card-unique); }
+.gz-cell .gz-dot { width: 5px; height: 5px; margin-right: 2px; }
+.gz-cell__inside { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
+.gz-cell__active { position: absolute; left: -3px; right: -3px; top: -10px; height: 6px; border-width: 1px; border-color: var(--c-ink); background-color: var(--c-text); }
+.gz-root .gz-cell__seconds { font-size: 28px; -unity-font-definition: var(--f-number); padding: 0 6px; }
+.gz-key.is-small-key { height: 26px; min-width: 26px; padding: 0 5px; background-color: var(--c-scrim); }
+.gz-root .gz-key.is-small-key Label { font-size: 18px; }
+.gz-compact .gz-key.is-small-key Label { font-size: 20px; }
+
+/* The card before a match: the one with the focus steps forward */
+.gz-card-button { transition-property: translate; transition-duration: 100ms; }
+.gz-card-button:focus { translate: 0 -8px; }
+.gz-card-button:hover { border-color: var(--c-line); }
+.gz-card-button:focus:hover { border-color: var(--c-warn); }
+
+/* The jobs, who does them, and the cards they start with */
+.gz-job { padding: 0 16px 0 0; }
+.gz-job:hover { background-color: var(--c-surface); }
+.gz-job.is-on, .gz-job.is-on:hover { background-color: var(--c-text); }
+.gz-root .gz-job.is-on Label { color: var(--c-ink); }
+/* Cut off at the belt, where the panel with the name begins. The pictures look to the left, the cards are on the right. */
+.gz-job__figure { position: absolute; left: 0; right: 0; bottom: 106px; height: 540px; background-size: contain; background-position: bottom; background-repeat: no-repeat; scale: -1 1; transition-property: opacity, translate; transition-duration: 140ms; transition-timing-function: ease-out; }
+.gz-job__figure.is-coming { opacity: 0; translate: -28px 0; transition-duration: 0s; }
+.gz-job__words { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; padding: 0 24px; justify-content: center; }
+.gz-figure-0 { background-image: url("../Portraits/T_Portrait_Tam_Half.png"); }
+.gz-figure-1 { background-image: url("../Portraits/T_Portrait_Hanh_Half.png"); }
+.gz-figure-2 { background-image: url("../Portraits/T_Portrait_Khoa_Half.png"); }
+.gz-figure-3 { background-image: url("../Portraits/T_Portrait_Bay_Half.png"); }
+.gz-figure-4 { background-image: url("../Portraits/T_Portrait_Linh_Half.png"); }
+.gz-figure-5 { background-image: url("../Portraits/T_Portrait_Vinh_Half.png"); }
+/* Over the picture of the card; its name and sentence stay readable. */
+.gz-job__lock { position: absolute; left: 30px; right: 30px; top: 92px; height: 190px; padding: 0 6px; align-items: center; justify-content: center; border-width: 2px; border-color: var(--c-line); border-radius: 4px; background-color: rgba(14, 20, 24, 0.98); }
+.gz-compact .gz-job__lock { top: 76px; height: 182px; }
+.gz-job__lock.is-loud { border-color: var(--c-warn); }
+.gz-root .gz-job__lock.is-loud Label { color: var(--c-warn); }
+.gz-root .gz-job__new { position: absolute; right: 8px; top: -14px; padding: 0 14px; border-radius: 4px; background-color: var(--c-warn); color: var(--c-ink); rotate: 4deg; }
+.is-shaded .gz-card__paper { -unity-background-image-tint-color: #B4B4B4; }
+
+/* The map of a run (.tmp/handoff/run-ui.md). RunMap.cs has the places. */
+.gz-run-map { background-image: url("../Run/T_Run_Map.png"); background-size: 100% 100%; }
+.gz-run-window { overflow: hidden; }
+.gz-run-road-0 { background-image: url("../Run/T_Run_Path_1.png"); background-size: 100% 100%; }
+.gz-run-road-1 { background-image: url("../Run/T_Run_Path_2.png"); background-size: 100% 100%; }
+.gz-run-road-2 { background-image: url("../Run/T_Run_Path_3.png"); background-size: 100% 100%; }
+.gz-run-road-3 { background-image: url("../Run/T_Run_Path_4.png"); background-size: 100% 100%; }
+.gz-run-mark { background-size: contain; background-repeat: no-repeat; background-position: center; }
+/* By the number of the RoutePiece. */
+.gz-run-place-1 { background-image: url("../Run/T_Run_Place_P01.png"); }
+.gz-run-place-2 { background-image: url("../Run/T_Run_Place_P02.png"); }
+.gz-run-place-4 { background-image: url("../Run/T_Run_Place_P04.png"); }
+.gz-run-place-5 { background-image: url("../Run/T_Run_Place_P05.png"); }
+.gz-run-place-6 { background-image: url("../Run/T_Run_Place_P06.png"); }
+.gz-run-place-unknown { background-image: url("../Run/T_Run_Place_Unknown.png"); }
+.gz-run-done { background-image: url("../Run/T_Run_Done.png"); }
+.gz-run-here { background-image: url("../Run/T_Run_Here.png"); }
+.gz-run-boss { background-image: url("../Run/T_Run_Boss.png"); }
+
+/* The roads out of a safe room, on cardboard. The words keep clear of the fold at the bottom. */
+/* In front of lit shelves: nothing shines through, and the ink is darker than on the boards of the menus, so the words reach 4.5:1 on the stains as well. */
+.gz-route { width: 600px; height: 450px; margin: 0 16px; border-width: 3px; border-color: rgba(0, 0, 0, 0); border-radius: 6px; }
+.gz-route.is-aimed { border-color: var(--c-warn); translate: 0 -8px; }
+.gz-route__paper { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-image: url("../Run/T_Route_Board.png"); background-size: 100% 100%; }
+.gz-route__words { position: absolute; left: 41px; top: 63px; width: 512px; height: 330px; }
+.gz-root .gz-route__ink { color: #2A211B; }
+.gz-root .gz-route .gz-route__ink { color: #100C08; }
+.gz-route__mark { width: 104px; height: 104px; margin-right: 18px; flex-shrink: 0; background-size: contain; -unity-background-image-tint-color: #100C08; }
+.gz-route__reward { width: 60px; height: 60px; margin-right: 14px; flex-shrink: 0; background-size: contain; -unity-background-image-tint-color: #100C08; }
+.gz-root .gz-route__votes { position: absolute; right: 33px; top: 21px; }
+.gz-route-familiar { background-image: url("../Run/T_Route_Mark_Familiar.png"); }
+.gz-route-crowded { background-image: url("../Run/T_Route_Mark_Crowded.png"); }
+.gz-route-quiet { background-image: url("../Run/T_Route_Mark_Quiet.png"); }
+.gz-route-rain { background-image: url("../Run/T_Route_Mark_Rain.png"); }
+.gz-route-jam { background-image: url("../Run/T_Route_Mark_Jam.png"); }
+.gz-route-ammo { background-image: url("../Run/T_Route_Reward_Ammo.png"); }
+.gz-route-cards { background-image: url("../Run/T_Route_Reward_Cards.png"); }
+.gz-route-medkits { background-image: url("../Run/T_Route_Reward_Medkits.png"); }
+.gz-route-hush { background-image: url("../Run/T_Route_Reward_Quiet.png"); }
+
+/* Bầu Sô: his sign and the lamps of his circles. BossPanel.cs has the places. */
+.gz-boss-name { background-image: url("../Boss/T_Boss_Name.png"); background-size: 100% 100%; }
+.gz-lamp { background-image: url("../Boss/T_Circle_Ready.png"); background-size: 100% 100%; }
+.gz-lamp.is-lit { background-image: url("../Boss/T_Circle_Powered.png"); }
+.gz-lamp.is-burnt { background-image: url("../Boss/T_Circle_Burnt.png"); }
+
+/* Reasons to come back (roguelite-run/04-ui-spec.md section 7). A narrow window, such as 4:3, has the smaller margins. */
+.gz-edge { position: absolute; left: 120px; }
+.gz-narrow .gz-edge { left: 48px; }
+.gz-edge-right { position: absolute; right: 120px; }
+.gz-narrow .gz-edge-right { right: 48px; }
+.gz-narrow .gz-wide-only { display: none; }
+.gz-badge { height: 30px; min-width: 30px; margin-left: 12px; padding: 0 8px; border-radius: 15px; align-items: center; justify-content: center; background-color: var(--c-warn); }
+
+/* Cardboard to choose from. The words keep clear of the torn edges. */
+.gz-board__words { position: absolute; left: 7.5%; right: 7.5%; top: 14.6%; bottom: 14%; }
+.gz-root .gz-board__name { font-size: 44px; -unity-font-definition: var(--f-number); }
+.gz-daily-sheet { width: 510px; height: 383px; }
+.gz-night { width: 440px; height: 330px; }
+/* In the shade: white words can be read on it, whatever is behind. */
+.gz-night.is-locked .gz-route__paper { opacity: 0.8; -unity-background-image-tint-color: #73665A; }
+/* The same three in the lobby: the longest name and its tick in a third of the column. */
+.gz-segment.is-nights .gz-segment__cell { padding: 0 6px; }
+.gz-segment.is-nights .gz-tick { width: 16px; height: 16px; margin-right: 4px; }
+.gz-root .gz-segment.is-nights .t-label { font-size: 26px; }
+
+/* The run of the day */
+.gz-daily__board { width: 640px; height: 480px; }
+.gz-daily__go { top: 680px; width: 640px; }
+.gz-daily__give-up { top: 784px; width: 640px; }
+.gz-root .gz-daily__under { position: absolute; left: 840px; top: 832px; max-width: 960px; }
+.gz-scores { position: absolute; left: 840px; top: 176px; width: 960px; height: 646px; border-width: 3px; border-color: rgba(0, 0, 0, 0); }
+.gz-root .gz-scores__title { height: 40px; padding-left: 16px; -unity-text-align: middle-left; }
+.gz-scores__head { height: 40px; padding-left: 16px; }
+.gz-scores__rows { height: 560px; }
+.gz-scores__row { height: 56px; padding-left: 12px; border-left-width: 4px; border-left-color: rgba(0, 0, 0, 0); border-top-width: 1px; border-top-color: rgba(138, 149, 153, 0.35); }
+.gz-scores__row.is-today { border-left-color: var(--c-text); background-color: var(--c-surface); }
+.gz-scores__day, .gz-scores__score, .gz-scores__stages, .gz-scores__result, .gz-scores__time, .gz-scores__downs { flex-shrink: 0; }
+.gz-scores__day { width: 240px; }
+.gz-scores__score { width: 260px; }
+.gz-scores__stages { width: 100px; }
+.gz-scores__result { width: 140px; }
+.gz-scores__time { width: 120px; }
+.gz-scores__downs { width: 60px; }
+.gz-root .gz-scores__none { position: absolute; left: 60px; right: 60px; top: 320px; }
+.gz-narrow .gz-daily__board { width: 560px; height: 420px; }
+.gz-narrow .gz-daily__go { top: 620px; width: 560px; }
+.gz-narrow .gz-daily__give-up { top: 724px; width: 560px; }
+.gz-narrow .gz-daily__under { left: 640px; max-width: 752px; }
+.gz-narrow .gz-scores { left: 640px; width: 752px; }
+.gz-narrow .gz-scores__day { width: 220px; }
+.gz-narrow .gz-scores__score { width: 230px; }
+.gz-narrow .gz-scores__stages { width: 100px; }
+.gz-narrow .gz-scores__result { width: 110px; }
+.gz-narrow .gz-scores__downs { width: 50px; }
+
+/* All cards */
+.gz-cards { top: 170px; height: 664px; width: 1098px; }
+.gz-cards__tiles { flex-direction: row; flex-wrap: wrap; width: 1092px; }
+.gz-tile { width: 124px; height: 180px; margin: 0 12px 12px 0; border-width: 3px; border-color: rgba(0, 0, 0, 0); border-radius: 4px; }
+.gz-tile:hover { border-color: var(--c-line); }
+.gz-tile.is-on { border-color: var(--c-text); }
+.gz-cards:focus { border-color: rgba(0, 0, 0, 0); }
+.gz-cards:focus .gz-tile.is-on { border-color: var(--c-warn); }
+.gz-tile__frame { height: 82px; overflow: hidden; }
+.gz-tile__name { flex-grow: 1; justify-content: center; padding: 0 4px; }
+.gz-tile__lock { position: absolute; right: 6px; top: 6px; }
+.gz-tile__stamp { position: absolute; right: -8px; top: -6px; padding: 0 8px; border-radius: 4px; background-color: var(--c-warn); rotate: 6deg; }
+.gz-tile > .gz-card__border { left: 0; top: 0; right: 0; bottom: 0; }
+.gz-tile.is-common { background-color: var(--card-common); }
+.gz-tile.is-rare { background-color: var(--card-rare); }
+.gz-tile.is-unique { background-color: var(--card-unique); }
+.gz-root .gz-tile.is-common .gz-tile__name Label { color: var(--card-common-ink); }
+.gz-root .gz-tile.is-rare .gz-tile__name Label { color: var(--card-rare-ink); }
+.gz-root .gz-tile.is-unique .gz-tile__name Label { color: var(--card-unique-ink); }
+/* The back of the paper, for whoever has not won the card yet. */
+.gz-tile.is-common.is-locked, .gz-tile.is-rare.is-locked, .gz-tile.is-unique.is-locked { background-color: #8C8578; }
+.gz-root .gz-tile.is-locked .gz-tile__name Label { color: var(--c-ink); }
+.gz-tile.is-locked .gz-print, .gz-tile.is-rare.is-locked .gz-print.is-second-ink { -unity-background-image-tint-color: var(--c-ink); }
+.gz-cards__side { position: absolute; left: 1290px; width: 510px; }
+.gz-cards__words { margin-top: 16px; padding: 10px 16px; }
+.gz-cards__bar { flex-grow: 1; flex-shrink: 1; max-width: 360px; margin-right: 16px; }
+.gz-narrow .gz-cards { width: 906px; }
+.gz-narrow .gz-cards__tiles { width: 900px; }
+.gz-narrow .gz-tile { width: 102px; margin-right: 10px; }
+.gz-narrow .gz-tile__frame { height: 74px; }
+.gz-narrow .gz-cards__side { left: 968px; width: 424px; }
+
+/* The theme of the engine has rules for a button under the mouse or with the focus that count more than .gz-control. */
+.gz-root .gz-control.gz-button:hover, .gz-root .gz-control.gz-button:active { border-color: rgba(0, 0, 0, 0); background-color: rgba(0, 0, 0, 0); }
+.gz-root .gz-control.gz-button:focus { border-color: var(--c-warn); }
+
+/* The end of a run: its points in one line, what has been unlocked, and its picture, which is always 1920 x 1080 */
+.gz-compact .gz-score-line { font-size: 24px; }
+.gz-heard { padding: 0 14px 0 10px; }
+.gz-root .gz-heard .t-body { margin-left: 10px; }
+.gz-moment { height: 30px; }
+.gz-root .gz-moment__time { width: 84px; flex-shrink: 0; }
+.gz-root .gz-moment__words { flex-shrink: 1; }
+.gz-trip__moment { align-items: flex-start; margin-top: 8px; }
+.gz-unlocked { width: 1200px; height: 64px; flex-direction: row; align-items: center; padding: 0 16px; border-radius: 6px; background-color: var(--c-surface); }
+.gz-unlocked:disabled { opacity: 1; }
+.gz-unlocked:hover { background-color: var(--c-surface-hover); }
+.gz-unlocked > .gz-cell { margin-right: 8px; }
+.gz-root .gz-unlocked__names { flex-grow: 1; margin-left: 8px; margin-right: 16px; }
+.gz-root .gz-unlocked__when { margin-right: 24px; flex-shrink: 0; }
+.gz-root .gz-unlocked .t-button { flex-shrink: 0; }
+/* The larger words of a low window: room for three names. */
+.gz-compact .gz-unlocked { width: 1320px; margin-left: -60px; }
+.gz-trip-preview { width: 1440px; height: 810px; }
+.gz-narrow .gz-trip-preview { width: 1344px; height: 756px; }
+.gz-trip { background-color: var(--c-ink); }
+.gz-trip__shade { background-color: rgba(14, 20, 24, 0.55); }
+.gz-root .gz-trip__clock { margin-top: -10px; margin-bottom: -4px; }
+.gz-trip__person { width: 288px; height: 264px; padding: 12px; }
+.gz-trip__face { width: 120px; height: 120px; flex-shrink: 0; border-radius: 4px; background-size: cover; background-color: var(--c-surface); scale: -1 1; }
+.gz-root .gz-trip__name { margin-top: 6px; }
+.gz-trip__hand { height: 44px; margin-top: 8px; }
+.gz-face-0 { background-image: url("../Portraits/T_Portrait_Tam.png"); }
+.gz-face-1 { background-image: url("../Portraits/T_Portrait_Hanh.png"); }
+.gz-face-2 { background-image: url("../Portraits/T_Portrait_Khoa.png"); }
+.gz-face-3 { background-image: url("../Portraits/T_Portrait_Bay.png"); }
+.gz-face-4 { background-image: url("../Portraits/T_Portrait_Linh.png"); }
+.gz-face-5 { background-image: url("../Portraits/T_Portrait_Vinh.png"); }
+
+/* The wheel of words (QuickWheel.cs has the places): the plate of the house numbers, and the chosen one in the yellow of the focus. */
+.gz-word { flex-shrink: 0; transition-property: scale; transition-duration: 80ms; }
+.gz-word .gz-plate__inner { flex-grow: 1; justify-content: center; padding: 0 8px; }
+.gz-word.is-on { background-color: var(--c-warn); scale: 1.08 1.08; }
+.gz-word.is-on .gz-plate__inner { border-color: var(--c-ink); }
+.gz-root .gz-word.is-on Label { color: var(--c-ink); }
+.gz-word.is-resting { opacity: 0.55; }

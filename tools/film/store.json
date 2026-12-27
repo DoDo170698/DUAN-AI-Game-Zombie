@@ -1,0 +1,117 @@
+{
+ "out": ".tmp/store",
+ "pictures": [
+  {
+   "name": "1-hem",
+   "hud": true,
+   "take": "hud-hem",
+   "at": 7.0,
+   "shows": "Hẻm Gấp qua mắt người chơi: đèn súng rọi dọc hẻm, bầy đang tới, đủ HUD"
+  },
+  {
+   "name": "2-dien",
+   "hud": false,
+   "take": "dien",
+   "at": "ShockArc+0.05",
+   "shows": "Mưa đêm, Câu Điện: dòng điện nhảy qua cả đội",
+   "or": [
+    {
+     "at": "shot:dien-giat+1.2"
+    },
+    {
+     "at": "shot:dien-truoc+2.4"
+    }
+   ]
+  },
+  {
+   "name": "3-bauso",
+   "hud": true,
+   "take": "hud-trum",
+   "at": 3.0,
+   "shows": "Bầu Sô ở Bến Xe, thanh máu trùm và đồng hồ chờ xe",
+   "or": [
+    {
+     "take": "trum",
+     "at": "shot:trum-vao+1.4"
+    }
+   ]
+  },
+  {
+   "name": "4-giu-cong",
+   "hud": false,
+   "take": "bay",
+   "at": "shot:bay-giu#2+2",
+   "shows": "Cả đội dàn hàng giữ cổng, bầy tràn tới trong hẻm",
+   "or": [
+    {
+     "at": "shot:bay-giu+3"
+    },
+    {
+     "at": "shot:bay-mat+1.4"
+    }
+   ]
+  },
+  {
+   "name": "5-mic",
+   "hud": true,
+   "take": "giong",
+   "at": 7.0,
+   "shows": "Thanh mic sáng lên, zombie quay lại chỗ vừa nói"
+  },
+  {
+   "name": "6-the",
+   "hud": true,
+   "take": "the",
+   "at": 3.4,
+   "shows": "Các thẻ để chọn, thẻ nào cũng ghi cái giá phải trả"
+  },
+  {
+   "name": "7-duong",
+   "hud": true,
+   "take": "duong",
+   "at": 5.0,
+   "shows": "Hai con đường cho màn sau: Mưa Lớn hay Kẹt Xe, cả đội bầu"
+  },
+  {
+   "name": "8-xe-toi",
+   "hud": false,
+   "take": "xe55",
+   "at": "shot:xe-vao+1.8",
+   "shows": "Xe cứu hộ húc cổng vào Bến Xe",
+   "or": [
+    {
+     "at": "shot:xe-doi+1.0"
+    }
+   ]
+  },
+  {
+   "name": "9-bai-giu-xe",
+   "hud": false,
+   "take": "baixe",
+   "at": "shot:bx-bien+3.0",
+   "shows": "Dự bị: Bãi Giữ Xe với biển hiệu và dãy xe máy"
+  },
+  {
+   "name": "10-ganh",
+   "hud": false,
+   "take": "ganh",
+   "at": "SurvivorThrown+0.15",
+   "shows": "Dự bị: Gánh quét đòn gánh, người bay lên",
+   "or": [
+    {
+     "at": "shot:ganh-quet+1.2"
+    },
+    {
+     "at": "shot:ganh-ngang#2+1.0"
+    }
+   ]
+  },
+  {
+   "name": "11-chan-dung",
+   "hud": false,
+   "take": "hem",
+   "at": "shot:chan-dung+1.8",
+   "shows": "Dự bị: chân dung cả đội dưới đèn đường"
+  }
+ ]
+}

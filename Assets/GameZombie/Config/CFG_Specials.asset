@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57721046ce0e882cf934da965daa8efd, type: 3}
+  m_Name: CFG_Specials
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.SpecialConfigAsset
+  _values:
+    <Helmet>k__BackingField:
+      <health>k__BackingField: 200
+      <partHealth>k__BackingField: 0
+      <chaseSpeed>k__BackingField: 4.4
+      <damage>k__BackingField: 10
+      <windupSeconds>k__BackingField: 0.45
+      <attackInterval>k__BackingField: 1.5
+      <cost>k__BackingField: 1
+      <maxAlive>k__BackingField: 6
+    <Speaker>k__BackingField:
+      <health>k__BackingField: 350
+      <partHealth>k__BackingField: 120
+      <chaseSpeed>k__BackingField: 3.2
+      <damage>k__BackingField: 0
+      <windupSeconds>k__BackingField: 0
+      <attackInterval>k__BackingField: 0
+      <cost>k__BackingField: 3
+      <maxAlive>k__BackingField: 1
+    <Mannequin>k__BackingField:
+      <health>k__BackingField: 260
+      <partHealth>k__BackingField: 0
+      <chaseSpeed>k__BackingField: 5.2
+      <damage>k__BackingField: 25
+      <windupSeconds>k__BackingField: 0.5
+      <attackInterval>k__BackingField: 2
+      <cost>k__BackingField: 3
+      <maxAlive>k__BackingField: 2
+    <Guard>k__BackingField:
+      <health>k__BackingField: 220
+      <partHealth>k__BackingField: 0
+      <chaseSpeed>k__BackingField: 4.8
+      <damage>k__BackingField: 10
+      <windupSeconds>k__BackingField: 1.5
+      <attackInterval>k__BackingField: 25
+      <cost>k__BackingField: 3
+      <maxAlive>k__BackingField: 1
+    <budget>k__BackingField: 10
+    _nights:
+    - <helmets>k__BackingField: 4
+      <speakers>k__BackingField: 1
+      <mannequins>k__BackingField: 1
+      <guards>k__BackingField: 1
+      <cables>k__BackingField: 1
+      <porters>k__BackingField: 0
+    - <helmets>k__BackingField: 4
+      <speakers>k__BackingField: 0
+      <mannequins>k__BackingField: 2
+      <guards>k__BackingField: 1
+      <cables>k__BackingField: 0
+      <porters>k__BackingField: 1
+    - <helmets>k__BackingField: 1
+      <speakers>k__BackingField: 2
+      <mannequins>k__BackingField: 1
+      <guards>k__BackingField: 0
+      <cables>k__BackingField: 1
+      <porters>k__BackingField: 0
+    - <helmets>k__BackingField: 4
+      <speakers>k__BackingField: 2
+      <mannequins>k__BackingField: 0
+      <guards>k__BackingField: 1
+      <cables>k__BackingField: 0
+      <porters>k__BackingField: 1
+    - <helmets>k__BackingField: 1
+      <speakers>k__BackingField: 1
+      <mannequins>k__BackingField: 2
+      <guards>k__BackingField: 0
+      <cables>k__BackingField: 0
+      <porters>k__BackingField: 0
+    <firstDelaySeconds>k__BackingField: 12
+    <gapMinSeconds>k__BackingField: 25
+    <gapMaxSeconds>k__BackingField: 45
+    <aloneSeconds>k__BackingField: 20
+    <aloneMaxChasers>k__BackingField: 6
+    <downedLimit>k__BackingField: 2
+    <downedPauseSeconds>k__BackingField: 15
+    <bareHeadMultiplier>k__BackingField: 2
+    <keepDistanceMin>k__BackingField: 12
+    <keepDistanceMax>k__BackingField: 18
+    <auraRadius>k__BackingField: 12
+    <burstRadius>k__BackingField: 6
+    <burstStunSeconds>k__BackingField: 3
+    <boxHeight>k__BackingField: 1.265
+    <boxBehind>k__BackingField: 0.315
+    <boxHalfWidth>k__BackingField: 0.25
+    <boxHalfHeight>k__BackingField: 0.365
+    <boxHalfDepth>k__BackingField: 0.145
+    <wakeRange>k__BackingField: 8
+    <stalkRange>k__BackingField: 30
+    <watchMarginDegrees>k__BackingField: 8
+    <unwatchedSeconds>k__BackingField: 0.4
+    <watchedDamageScale>k__BackingField: 0.15
+    <crackedDamageScale>k__BackingField: 1.5
+    <crackedSeconds>k__BackingField: 3

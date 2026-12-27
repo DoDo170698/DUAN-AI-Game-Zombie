@@ -1,0 +1,34 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Monster_growls_2.ogg
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 1105214525 ngày 2025-10-26T04:32:35Z)
+
+Tiêu đề: Monster growls 2.ogg
+Tác giả: stilgar
+Giấy phép ghi trên trang: Public domain (không có liên kết)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/3/36/Monster_growls_2.ogg
+SHA-1 do Commons công bố: cba715f6de775ef2241af358900196681a353dcc
+
+--- Nguyên văn trang mô tả ---
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|<br>
+:'''Title''' Monster Growls 2
+:'''Artist''' stilgar
+:'''Original mp3 data''' Length:0:28 minutes (1.02 MB) Format:FLAC Mono 44kHz 300Kbps (VBR)
+:'''User tags''' Growl, growling, guttural, Monster
+:'''Type''' Single Subject, Human
+:'''PDSounds record number''' 628
+:'''Comment''' Some deep, guttural growls.
+}}
+|Date =2008-08-27
+|Author = stilgar
+|Source = http://www.pdsounds.org/audio/download/628/monstergrowls2.flac
+* PDSounds description: http://www.pdsounds.org/sounds/monster_growls_2
+*Transferred by [[User:Fæ|Fæ]]
+|Permission={{PD-pdsounds.org}}
+}}
+== {{int:license-header}} ==
+{{PD-author|stilgar}}
+[[Category:PDsounds.org]]
+[[Category:Sound files uploaded by Fæ]]
+[[Category:Synthetic sounds]]
+[[Category:Monsters]]

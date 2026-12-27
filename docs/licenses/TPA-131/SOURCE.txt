@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ zombie-oscar-creativo/zombie_walk_test.zip (SHA-256 2633aad118b33137fab4ee1fc4631e2c1e15c5a987694eed3159188d80d5fb2f).
+Trang nguồn: https://sketchfab.com/3d-models/zombie-walk-test-165fd9342c364216bfdd8c2f1102223c
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-25 22:38:39

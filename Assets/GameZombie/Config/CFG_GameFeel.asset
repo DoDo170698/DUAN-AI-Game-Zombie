@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d3b614c2b03b694ba8aba907529c545, type: 3}
+  m_Name: CFG_GameFeel
+  m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.GameFeelConfigAsset
+  _values:
+    <cameraShakeScale>k__BackingField: 1
+    <muzzleFlashSeconds>k__BackingField: 0.04
+    <tracerSeconds>k__BackingField: 0.06
+    <weaponKickback>k__BackingField: 0.05
+    <fireShakePistol>k__BackingField: 0.15
+    <fireShakeRifle>k__BackingField: 0.12
+    <fireShakeShotgun>k__BackingField: 0.6
+    <fireShakeSeconds>k__BackingField: 0.1
+    <hitMarkerSeconds>k__BackingField: 0.12
+    <headshotMarkerScale>k__BackingField: 1.4
+    <killMarkerSeconds>k__BackingField: 0.25
+    <killFreezeSeconds>k__BackingField: 0.05
+    <killFreezeCooldown>k__BackingField: 0.15
+    <corpseImpulse>k__BackingField: 4
+    <corpseImpulseShotgun>k__BackingField: 7
+    <hitFlashSeconds>k__BackingField: 0.06
+    <shoveShake>k__BackingField: 0.4
+    <damageArcSeconds>k__BackingField: 1
+    <damageVignetteSeconds>k__BackingField: 0.4
+    <damageShake>k__BackingField: 0.8
+    <damageShakeSeconds>k__BackingField: 0.15
+    <lowHealthThreshold>k__BackingField: 30
+    <heartbeatInterval>k__BackingField: 0.9
+    <downedCameraSeconds>k__BackingField: 0.4
+    <downedRoll>k__BackingField: 12
+    <downedDesaturation>k__BackingField: 60
+    <revivedFadeSeconds>k__BackingField: 0.6
+    <adsFieldOfView>k__BackingField: 48
+    <adsSensitivityMultiplier>k__BackingField: 0.75
+    <gunDuckingDb>k__BackingField: -4
+    <gunDuckingSeconds>k__BackingField: 0.3

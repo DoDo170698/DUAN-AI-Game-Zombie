@@ -1,0 +1,64 @@
+// Turns the clip frames each body is at into one world space matrix per bone, once per frame for every pass.
+#pragma kernel Palette
+
+struct Pose
+{
+    float3 position;
+    float yaw;
+    // Two frames to mix, how far between them, how much of the second clip is seen.
+    float4 clipA;
+    // Two frames of the second clip, how far between them, body width.
+    float4 clipB;
+    // w: which matrices of _Flinches, from 1 on; 0 for a body that only does what its clips say.
+    float4 jerk;
+};
+
+StructuredBuffer<float4> _ClipRows;
+// Which part of a body each bone belongs to, and what a hit adds to each part: ZombieFlinch.cs works it out.
+StructuredBuffer<int> _BoneParts;
+StructuredBuffer<float4> _Flinches;
+StructuredBuffer<Pose> _Poses;
+RWStructuredBuffer<float4> _PaletteOut;
+uint _BoneCount;
+uint _MatrixCount;
+uint _RowsPerFlinch;
+
+float3x4 Row(float frame, uint bone)
+{
+    uint i = ((uint)frame * _BoneCount + bone) * 3;
+    return float3x4(_ClipRows[i], _ClipRows[i + 1], _ClipRows[i + 2]);
+}
+
+[numthreads(64, 1, 1)]
+void Palette(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= _MatrixCount) return;
+    uint bone = id.x % _BoneCount;
+    Pose pose = _Poses[id.x / _BoneCount];
+
+    float3x4 m = lerp(Row(pose.clipA.x, bone), Row(pose.clipA.y, bone), pose.clipA.z);
+    if (pose.clipA.w > 0)
+        m = lerp(m, lerp(Row(pose.clipB.x, bone), Row(pose.clipB.y, bone), pose.clipB.z), pose.clipA.w);
+
+    float s, c;
+    sincos(pose.yaw, s, c);
+    float w = pose.clipB.w;
+    float3x3 turn = float3x3(c * w, 0, s * w, 0, 1, 0, -s * w, 0, c * w);
+    float3x4 world = mul(turn, m);
+
+    // Seen from the spot the body stands on.
+    uint flinch = (uint)pose.jerk.w;
+    if (flinch > 0)
+    {
+        uint r = (flinch - 1) * _RowsPerFlinch + (uint)_BoneParts[bone] * 3;
+        float3x4 part = float3x4(_Flinches[r], _Flinches[r + 1], _Flinches[r + 2]);
+        world = mul((float3x3)part, world);
+        world._m03_m13_m23 += part._m03_m13_m23;
+    }
+    world._m03_m13_m23 += pose.position;
+
+    uint o = id.x * 3;
+    _PaletteOut[o] = world[0];
+    _PaletteOut[o + 1] = world[1];
+    _PaletteOut[o + 2] = world[2];
+}

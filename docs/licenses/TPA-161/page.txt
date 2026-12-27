@@ -1,0 +1,34 @@
+Nguồn: https://commons.wikimedia.org/wiki/File:Male_pain_grunts.ogg
+Ngày đọc: 2026-12-25 (API của Wikimedia Commons, bản sửa 1155808537 ngày 2026-01-29T10:32:31Z)
+
+Tiêu đề: Male pain grunts.ogg
+Tác giả: stilgar
+Giấy phép ghi trên trang: Public domain (không có liên kết)
+Tệp: https://upload.wikimedia.org/wikipedia/commons/e/e3/Male_pain_grunts.ogg
+SHA-1 do Commons công bố: 6c0dfdc272ea6f3082af4d3baa959fc3f583bb48
+
+--- Nguyên văn trang mô tả ---
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|<br>
+:'''Title''' Male Pain Grunts
+:'''Artist''' stilgar
+:'''Original mp3 data''' Length:0:28 minutes (1.01 MB) Format:FLAC Mono 44kHz 301Kbps (VBR)
+:'''User tags''' Game, Grunt, grunting, Male, Pain, strained
+:'''Type''' Single Subject, Human
+:'''PDSounds record number''' 626
+:'''Comment''' A set of strained/pained human grunts, recorded with video game sound fx in mind.
+}}
+|Date =2008-08-27
+|Author = stilgar
+|Source = http://www.pdsounds.org/audio/download/626/malepain.flac
+* PDSounds description: http://www.pdsounds.org/sounds/male_pain_grunts
+*Transferred by [[User:Fæ|Fæ]]
+|Permission={{PD-pdsounds.org}}
+}}
+== {{int:license-header}} ==
+{{PD-author|stilgar}}
+[[Category:PDsounds.org]]
+[[Category:Sound files uploaded by Fæ]]
+[[Category:Sounds created by people]]
+[[Category:Sounds of pain]]
