@@ -290,7 +290,7 @@ Ba thay đổi lớn: 13 vũ khí, 3 loại đạn và 6 món đồ nhặt trên
 |---|---|
 | EditMode trong Unity, 2.290 bài, mã lúc 16:53 | 2.289 đạt, 1 hỏng: `RogueNetTests.AGunTakenByAClientLiesThereForEverybody`. Lỗi của bài kiểm (bot lấy súng trước khi máy khách vào phòng), đã sửa |
 | EditMode ngoài Unity, mã cuối với ba số độ khó mới, 2.292 bài | 1.875 đạt, 3 hỏng, 414 bài cần engine nên không chạy ở đây. Ba bài hỏng là do bài kiểm ghi cứng ngòi nổ 1 giây hoặc chỉ đúng với một số seed; đã sửa, hai lớp đó đạt 41/41 |
-| PlayMode | Chạy ngay trong bản exe cuối, bốn lớp chính: **84/84 đạt**, 0 lỗi trong nhật ký, 332 giây (phòng chơi chung 6/6, cửa cuốn 4/4, giao diện 69/69, chuyến đi nhiều chặng 5/5). Mục canh ngôn ngữ nêu 8 dòng có dấu tiếng Việt trong bản tiếng Anh, đều là tên riêng (Bầu Sô, cô Mận, tên người chơi thử) và tên tiếng Việt của game in nhỏ dưới tên tiếng Anh, không phải lỗi. Các lớp còn lại (đo hiệu năng, vật cản, so hai lần chạy) chưa chạy lại với bản này |
+| PlayMode | Chạy ngay trong bản exe cuối, mở như người chơi mở: **96/96 đạt**, 0 lỗi trong nhật ký, 360 giây (phòng chơi chung 6/6, cửa cuốn 4/4, giao diện 69/69, chuyến đi nhiều chặng 5/5, BOT chơi trọn trận 4/4, màn chơi 6/6, vật cản 1/1, chỗ đứng an toàn 1/1). Mục canh ngôn ngữ nêu 8 dòng có dấu tiếng Việt trong bản tiếng Anh, đều là tên riêng (Bầu Sô, cô Mận, tên người chơi thử) và tên tiếng Việt của game in nhỏ dưới tên tiếng Anh, không phải lỗi. Hai lớp chưa chạy lại với bản này: `DeterminismTests` (so hai lần chạy cùng seed) và `PresentationIsolationTests` (mức đồ họa không đổi trận) |
 
 ### 10.2 Độ khó với kho đồ mới
 
@@ -331,4 +331,4 @@ Lượt đầu, trên bản dựng 17:30, có 4 mục hỏng. Một là lỗi th
 
 - Âm thanh mới chỉ đo bằng máy, chưa có người nghe.
 - Bản macOS chưa chạy trên máy Mac thật.
-- Chưa đo lại tốc độ khung hình với đồ mới. Số zombie tối đa cùng lúc không đổi.
+- Chưa có số tốc độ khung hình hợp lệ với đồ mới. Một lượt đo ở góc chợ rộng với 150 zombie được trung bình 80 fps, 1 % thấp nhất 44 fps, nhưng lúc đó chương trình khác chiếm 43 % CPU nên không tính (0.5.5 đo lúc máy rảnh: 129 và 78). Tải vẽ gần như không đổi: 7.172 lệnh vẽ so với 7.111, 3,47 triệu tam giác so với 3,50 triệu.
