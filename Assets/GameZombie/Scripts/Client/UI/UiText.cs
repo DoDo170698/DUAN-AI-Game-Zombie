@@ -168,7 +168,11 @@ namespace GameZombie.Client
         public static string HearsMic => T("Zombie nghe micro", "Zombies hear you");
         public static string HearsMicNote => T("Nói to thì zombie ở xa cũng nghe thấy.", "The louder you are, the farther it carries.");
         public static string MicDevice => T("Thiết bị", "Device");
+#if UNITY_STANDALONE_OSX
+        public static string MicDefaultDevice => T("Mặc định của máy Mac", "System default");
+#else
         public static string MicDefaultDevice => T("Mặc định của Windows", "Windows default");
+#endif
         public static string MicThreshold => T("Ngưỡng", "Threshold");
         public static string MicThresholdNote => T("Kéo vạch cao hơn tiếng ồn trong phòng.", "Set the line above the noise in your room.");
         public static string MicPrivacy => T("Âm thanh chỉ nằm trong bộ nhớ để đo độ to, không ghi tệp, không gửi đi đâu.", "Sound stays in memory, only to measure how loud you are. Never saved, never sent.");
@@ -188,8 +192,13 @@ namespace GameZombie.Client
                 case MicState.Listening: return null;
                 case MicState.NoDevice: return T("Không tìm thấy micro. Cắm micro rồi bấm Thử lại.", "No microphone found. Plug one in and press Retry.");
                 case MicState.NoSignal:
+#if UNITY_STANDALONE_OSX
+                    return T("Micro không có tín hiệu. Mở Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Micrô, cho phép game rồi bấm Thử lại.",
+                        "No signal from the microphone. Open System Settings > Privacy & Security > Microphone, allow the game and press Retry.");
+#else
                     return T("Micro không có tín hiệu. Kiểm tra nút tắt tiếng, hoặc mở Cài đặt Windows > Quyền riêng tư > Micro và cho phép ứng dụng.",
                         "No signal from the microphone. Check its mute switch, or open Windows Settings > Privacy > Microphone and allow apps to use it.");
+#endif
                 case MicState.Failed: return T("Không mở được micro. Có thể ứng dụng khác đang dùng.", "Couldn't open the microphone. Another app may be using it.");
                 default: return T("Đang mở micro…", "Opening the microphone…");
             }
@@ -228,8 +237,13 @@ namespace GameZombie.Client
         public static string CoopTitle => T("CHƠI CÙNG BẠN", "PLAY WITH FRIENDS");
         public static string YourName => T("Tên của bạn", "Your name");
         public static string CreateRoom => T("Tạo phòng", "Create a room");
+#if UNITY_STANDALONE_OSX
+        public static string FirewallNote => T("Lần đầu tạo phòng, máy Mac có thể hỏi quyền nhận kết nối và tìm thiết bị trong mạng. Hãy chọn Cho phép để bạn bè vào được.",
+            "The first time, your Mac may ask about incoming connections and devices on your network. Allow both so your friends can get in.");
+#else
         public static string FirewallNote => T("Lần đầu tạo phòng, Windows có thể hỏi quyền tường lửa. Hãy chọn Cho phép ở mạng riêng để bạn bè vào được.",
             "The first time, Windows may ask about the firewall. Allow access on private networks so your friends can get in.");
+#endif
         public static string JoinByAddress => T("Vào bằng địa chỉ", "Join by address");
         public static string AddressExample => T("Ví dụ 192.168.1.20", "e.g. 192.168.1.20");
         public static string Join => T("Vào", "Join");

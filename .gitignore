@@ -51,3 +51,7 @@ crashlytics-build.properties
 # Python
 __pycache__/
 *.pyc
+
+# New versions go to the Releases page on GitHub, not into Git LFS: two of them would fill the free 10 GB
+/Release/*.zip
+/Release/*.part

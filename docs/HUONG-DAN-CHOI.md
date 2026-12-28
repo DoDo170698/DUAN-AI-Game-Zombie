@@ -2,7 +2,8 @@
 
 English: [HOW-TO-PLAY.md](HOW-TO-PLAY.md)
 
-Bấm đúp `tools\play.cmd` để vào game (toàn màn hình, trên màn chính). Chưa có bản dựng thì chạy `tools\full-build.cmd` trước.
+**Windows**: chạy `GameZombie.exe`. **macOS**: mở `GameZombie`, lần đầu phải cho phép game trong Cài đặt hệ thống, cách làm nằm trong tệp
+`DOC-TRUOC-READ-FIRST.txt` đi kèm. Ai tự dựng từ mã nguồn thì chơi bằng `tools\play.cmd`.
 
 **Đọc phần 1 trong khoảng 3 phút là chơi được.** Phần 2 chỉ để tra khi cần.
 
@@ -204,13 +205,14 @@ Muốn **nói với đồng đội** thì bật thêm **Đồng đội nghe đư
 
 ## Chơi cùng bạn
 
-1. Một người chọn **Chơi cùng bạn › Tạo phòng**. Lần đầu Windows hỏi tường lửa: chọn **Cho phép** ở mạng riêng.
+1. Một người chọn **Chơi cùng bạn › Tạo phòng**. Lần đầu Windows hỏi tường lửa: chọn **Cho phép** ở mạng riêng. macOS
+   hỏi quyền mạng cục bộ: cũng chọn **Cho phép**.
 2. Máy khác trong cùng mạng thấy phòng trong danh sách: **bấm đúp** để vào. Khác mạng thì hai máy cần chung một mạng ảo (VPN), rồi gõ địa chỉ mà phòng
    chờ đang hiện vào ô **Vào bằng địa chỉ**.
 3. Mỗi người bấm **Đổi nghề hoặc thẻ** để chọn nghề còn trống. Chủ phòng chọn **Chuyến đi** hoặc **Trận nhanh** và **Mức khó**. Mọi người bấm
    **Sẵn sàng**, chủ phòng bấm **Bắt đầu**.
 
-- Ai cũng phải dùng **cùng một bản dựng** (chép cả thư mục `Builds\Windows`). Cả phòng dùng bộ thẻ của chủ phòng.
+- Ai cũng phải dùng **cùng một phiên bản** của game. Cả phòng dùng bộ thẻ của chủ phòng.
 - Vào giữa trận thì nhận nhân vật từ BOT; rời đi thì BOT nhận lại. Mất kết nối có 10 giây để tự nối lại. Chủ phòng thoát thì trận kết thúc.
 - Từ hai người trở lên, ai không chạm phím 20 giây thì BOT chơi thay, bấm phím bất kỳ là chơi tiếp.
 - Chủ phòng có nút **Mời ra** cạnh tên từng người.
@@ -285,12 +287,17 @@ Cầm tay cầm lên là chữ trên màn hình đổi sang nút tay cầm, ch�
 
 ## Tệp lưu và nâng cấp
 
-- Cài đặt, hồ sơ, chuyến đang lưu và thư mục `Anh` nằm ngay cạnh tệp game (`Builds\Windows`). Chỉ khi thư mục đó không cho ghi thì game mới chuyển sang
+- Windows: cài đặt, hồ sơ, chuyến đang lưu và thư mục `Anh` nằm ngay cạnh `GameZombie.exe`. Chỉ khi thư mục đó không cho ghi thì game mới chuyển sang
   thư mục riêng của Windows cho người dùng (`AppData\LocalLow`) và chép tệp cũ theo.
+- macOS: tất cả nằm trong `~/Library/Application Support/Game-Zombie`, nên kéo bản mới đè lên bản cũ thì không mất gì.
 - Lên bản 5.5 thì **chuyến đang lưu của bản cũ bị bỏ**, menu báo **Bản lưu chuyến trước không dùng được nữa.** Hồ sơ, thẻ đã mở, điểm và cài đặt vẫn còn.
 - Chép cả thư mục cho bạn mình thì hồ sơ và cài đặt của bạn cũng đi theo. Muốn họ bắt đầu từ đầu thì bỏ `settings.json`, `profile.json` và
   `run*.json` khỏi bản chép.
 
 ## Khi có lỗi
 
-Gửi tệp `Logs\play.log`, kèm **Mã chuyến** ở màn kết quả nếu có (trận nhanh thì là **Mã trận**), và mô tả ngắn: đang ở đâu, vừa làm gì.
+Gửi tệp nhật ký, kèm **Mã chuyến** ở màn kết quả nếu có (trận nhanh thì là **Mã trận**), và mô tả ngắn: đang ở đâu, vừa làm gì. Nhật ký nằm ở:
+
+- Windows: `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Game-Zombie\Player.log`
+- macOS: `~/Library/Logs/DefaultCompany/Game-Zombie/Player.log`
+- Chơi bằng `tools\play.cmd`: `Logs\play.log`

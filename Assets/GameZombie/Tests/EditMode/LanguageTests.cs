@@ -275,6 +275,8 @@ namespace GameZombie.Tests
         // Left as it came, but the clock is that of Hanoi.
         [TestCase(SystemLanguage.English, "en-US", WindowsLanguage.UnitedStates, WindowsLanguage.Hanoi, GameLanguage.Vi)]
         [TestCase(SystemLanguage.English, "en-US", -1, WindowsLanguage.Hanoi, GameLanguage.Vi)]
+        [TestCase(SystemLanguage.English, "en-US", -1, WindowsLanguage.Saigon, GameLanguage.Vi)]
+        [TestCase(SystemLanguage.English, "en-US", -1, "Asia/Bangkok", GameLanguage.En)]
         [TestCase(SystemLanguage.English, "en-001", WindowsLanguage.World, WindowsLanguage.Hanoi, GameLanguage.Vi)]
         [TestCase(SystemLanguage.English, null, WindowsLanguage.UnitedStates, WindowsLanguage.Hanoi, GameLanguage.Vi)]
         // The neighbours in the same time zone.

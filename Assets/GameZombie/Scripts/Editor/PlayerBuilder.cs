@@ -14,7 +14,22 @@ namespace GameZombie.Editor
         /// <summary>For reading profiler counters, such as GC allocation per frame, that a release player does not have.</summary>
         public static void BuildWindowsDevelopment() => Build("Builds/WindowsDev/GameZombie.exe", BuildOptions.Development);
 
-        private static void Build(string output, BuildOptions options)
+        /// <summary>
+        /// One app for Intel and Apple processors. Needs "Mac Build Support (Mono)" in the Editor and a start with -buildTarget OSXUniversal, see
+        /// tools/build-mac.cmd. What macOS wants on top, a signature and the rights in Info.plist, comes from tools/pack-mac.py.
+        /// </summary>
+        public static void BuildMac()
+        {
+            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, BuildTarget.StandaloneOSX)) throw new InvalidOperationException("This Editor has no Mac Build Support (Mono).");
+            // The type lives in the module, so it is not there for whoever opens the project without it.
+            System.Reflection.PropertyInfo architecture = Type.GetType("UnityEditor.OSXStandalone.UserBuildSettings, UnityEditor.OSXStandalone.Extensions")?.GetProperty("architecture");
+            if (architecture == null) throw new InvalidOperationException("The macOS module has no setting for the architecture any more.");
+            architecture.SetValue(null, Enum.Parse(architecture.PropertyType, "x64ARM64"));
+            ProjectSetup.ApplyMac();
+            Build("Builds/macOS/GameZombie.app", BuildOptions.None, BuildTarget.StandaloneOSX);
+        }
+
+        private static void Build(string output, BuildOptions options, BuildTarget target = BuildTarget.StandaloneWindows64)
         {
             CreditsBuilder.Build();
             string[] scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
@@ -25,7 +40,7 @@ namespace GameZombie.Editor
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = scenes, locationPathName = output, target = BuildTarget.StandaloneWindows64,
+                scenes = scenes, locationPathName = output, target = target,
                 targetGroup = BuildTargetGroup.Standalone, options = options
             });
             if (report.summary.result != BuildResult.Succeeded)

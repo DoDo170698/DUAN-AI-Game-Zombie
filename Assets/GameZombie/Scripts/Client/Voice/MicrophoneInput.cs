@@ -129,6 +129,9 @@ namespace GameZombie.Client
         private string _name;
         private float[] _channels;
         private int _position;
+#if UNITY_STANDALONE_OSX && !UNITY_EDITOR
+        private static bool s_asked;
+#endif
 
         public string[] Names
         {
@@ -150,6 +153,17 @@ namespace GameZombie.Client
         {
             Close();
             _name = name;
+#if UNITY_STANDALONE_OSX && !UNITY_EDITOR
+            // macOS asks the player once and sends silence until the answer. After a yes the same device is opened again.
+            if (!s_asked && !Application.HasUserAuthorization(UserAuthorization.Microphone))
+            {
+                s_asked = true;
+                Application.RequestUserAuthorization(UserAuthorization.Microphone).completed += _ =>
+                {
+                    if (!ReferenceEquals(_ring, null) && Application.HasUserAuthorization(UserAuthorization.Microphone)) Open(_name);
+                };
+            }
+#endif
             try
             {
                 _ring = Microphone.Start(name, true, 1, LoudnessMeter.SampleRate);

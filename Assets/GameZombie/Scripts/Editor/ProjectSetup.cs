@@ -25,6 +25,18 @@ namespace GameZombie.Editor
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64, false);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64, new[] { GraphicsDeviceType.Direct3D12 });
             SetIcon();
+            ApplyMac();
+        }
+
+        /// <summary>What only the macOS build reads. The other texts a Mac shows are written by tools/pack-mac.py.</summary>
+        public static void ApplyMac()
+        {
+            // A Mac remembers the player's permissions by this name. Once a version is out it has to stay the same.
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, "io.github.dodo170698.gamezombie");
+            // Every pixel of a Retina screen is four times the work, too much for the graphics in most Macs. macOS scales the picture up instead.
+            PlayerSettings.macRetinaSupport = false;
+            // Without a reason in it macOS ends the game at the first use of the microphone.
+            PlayerSettings.macOS.microphoneUsageDescription = "Zombies hear you when you speak. Teammates hear you only if you switch that on in Settings.";
         }
 
         /// <summary>One drawing per size: the small ones are redrawn, not scaled, so that they stay readable in the taskbar.</summary>

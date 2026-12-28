@@ -76,7 +76,15 @@ namespace GameZombie.Client
         /// there it is another one, see <see cref="SaveFolder"/>. The same from the first question to the end of the game.
         /// </summary>
         public static string Folder => _folder ??= Application.isEditor ? Path.Combine(Path.GetDirectoryName(Application.dataPath), ".tmp")
-            : SaveFolder.Choose(Path.GetDirectoryName(Application.dataPath), () => Application.persistentDataPath, Kept, Debug.LogWarning);
+            : SaveFolder.Choose(Beside, () => Application.persistentDataPath, Kept, Debug.LogWarning);
+
+#if UNITY_STANDALONE_OSX
+        // Beside the executable is inside the app there. Writing into it breaks its signature, and the next version would replace the saves with the app.
+        private static string Beside => Environment.GetEnvironmentVariable("HOME") is { Length: > 0 } home
+            ? Path.Combine(home, "Library/Application Support/Game-Zombie") : Application.persistentDataPath;
+#else
+        private static string Beside => Path.GetDirectoryName(Application.dataPath);
+#endif
 
         public static string DefaultPath => Path.Combine(Folder, "settings.json");
 

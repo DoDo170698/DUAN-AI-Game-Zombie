@@ -2,7 +2,8 @@
 
 Tiếng Việt: [HUONG-DAN-CHOI.md](HUONG-DAN-CHOI.md)
 
-Double-click `tools\play.cmd` to start the game (full screen, on your main monitor). No build yet? Run `tools\full-build.cmd` first.
+**Windows**: run `GameZombie.exe`. **macOS**: open `GameZombie`. The first time you have to allow it in System Settings; the file
+`DOC-TRUOC-READ-FIRST.txt` that comes with it says how. If you built the game from source, start it with `tools\play.cmd`.
 
 **Part 1 takes about 3 minutes and it's all you need to start.** Part 2 is only there for looking things up.
 
@@ -210,12 +211,13 @@ To **talk to your team**, turn on **Teammates hear your voice** as well, which i
 ## Playing with friends
 
 1. One of you picks **Play with friends › Create a room**. Windows may ask about the firewall the first time: choose **Allow** for private networks.
+   macOS asks about your local network: choose **Allow** too.
 2. Everyone on the same network sees the room in the list and can **double-click** it to join. Not on the same network? Then you all need the same virtual
    network (VPN). Type the address shown in the lobby into **Join by address**.
 3. Everyone hits **Change job or card** to pick a job nobody has. The host picks **Full Run** or **Quick Match** and the **Difficulty**. Everyone hits
    **Ready**, then the host hits **Start**.
 
-- Everyone needs **the same build** (copy the whole `Builds\Windows` folder). The whole room plays with the host's cards.
+- Everyone needs **the same version** of the game. The whole room plays with the host's cards.
 - Join halfway and you take over a BOT. Leave, and a BOT takes over for you. If your connection drops, the game keeps trying for 10 seconds. If the host leaves, the
   match is over.
 - With two or more players, a BOT takes over for anyone who doesn't touch the controls for 20 seconds. Press any key to play on.
@@ -296,12 +298,17 @@ Pick up the gamepad and the prompts switch to its buttons. Touch the mouse or ke
 
 ## Your files and updates
 
-- Settings, profile, saved runs and the `Anh` folder are right next to the game (`Builds\Windows`). Only if the game isn't allowed to write there does it switch to
+- Windows: settings, profile, saved runs and the `Anh` folder are right next to `GameZombie.exe`. Only if the game isn't allowed to write there does it switch to
   the folder Windows keeps for you (`AppData\LocalLow`), and it copies your old files along.
+- macOS: all of it is in `~/Library/Application Support/Game-Zombie`, so you can drag a new version over the old one without losing anything.
 - Version 5.5 **drops a run saved by an older version**; the menu says **The saved run can't be used any more.** Your profile, unlocked cards, scores and settings stay.
 - If you copy the whole folder for a friend, your profile and settings go with it. If they should start fresh, leave out `settings.json`, `profile.json` and `run*.json`.
 
 ## When something breaks
 
-Send us the file `Logs\play.log`, the **Run code** from the results screen if there is one (in a Quick Match it's the **Match code**), and a few words about where
-you were and what you'd just done.
+Send us the log, the **Run code** from the results screen if there is one (in a Quick Match it's the **Match code**), and a few words about where
+you were and what you'd just done. The log is here:
+
+- Windows: `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Game-Zombie\Player.log`
+- macOS: `~/Library/Logs/DefaultCompany/Game-Zombie/Player.log`
+- Started with `tools\play.cmd`: `Logs\play.log`

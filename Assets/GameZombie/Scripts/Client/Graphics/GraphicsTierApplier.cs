@@ -59,11 +59,13 @@ namespace GameZombie.Client
         /// </summary>
         internal static GraphicsTier Suggested(string card, int megabytes)
         {
+            // A Mac shares its memory with the graphics, so the size says little. Not measured on one: the plain chips start on Medium, Pro and larger on High.
+            if (card.StartsWith("Apple", StringComparison.OrdinalIgnoreCase)) return Regex.IsMatch(card, @"\b(Pro|Max|Ultra)\b") ? GraphicsTier.High : GraphicsTier.Medium;
             // Drivers round the memory down a little. Cards with 6 GB start on High: Ultra keeps 60 frames there in most streets, not in the rain.
             GraphicsTier most = megabytes >= 6500 ? GraphicsTier.Ultra : megabytes >= 3600 ? GraphicsTier.High : megabytes >= 1800 ? GraphicsTier.Medium : GraphicsTier.Low;
             bool shared = Regex.IsMatch(card, @"Intel.*(UHD|HD |Iris)|Radeon(\(TM\))? (Vega|Graphics)|Radeon(\(TM\))? \d+M\b", RegexOptions.IgnoreCase);
             if (shared) return most > GraphicsTier.Low ? GraphicsTier.Medium : GraphicsTier.Low;
-            bool slow = Regex.IsMatch(card, @"GTX (9\d0|10[0-6]0|1630|1650)|RX (4\d0|5[0-9]0\b|6[45]00)|RTX [23]050|Arc.*A3", RegexOptions.IgnoreCase);
+            bool slow = Regex.IsMatch(card, @"GTX (9\d0|10[0-6]0|1630|1650)|RX (4\d0|5[0-9]0\b|6[45]00)|RTX [23]050|Arc.*A3|Radeon Pro", RegexOptions.IgnoreCase);
             return slow && most > GraphicsTier.High ? GraphicsTier.High : most;
         }
 

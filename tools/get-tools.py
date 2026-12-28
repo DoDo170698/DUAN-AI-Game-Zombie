@@ -5,7 +5,8 @@ Chạy từ gốc dự án:
     python -I tools/get-tools.py ffmpeg 7zip   chỉ những thứ này
     python -I tools/get-tools.py --check       chỉ xem đã có gì, không dùng mạng
 
-Dựng và chơi game không cần tới chúng. blender: làm lại mô hình; ffmpeg: âm thanh và phim; uv: chạy MCP cho Unity; 7zip: mở gói .7z.
+Dựng bản Windows và chơi game không cần tới chúng. rcodesign: ký bản macOS; blender: làm lại mô hình; ffmpeg: âm thanh và phim;
+uv: chạy MCP cho Unity; 7zip: mở gói .7z.
 Không cài gì vào máy và không ghi ra ngoài thư mục dự án. Giọng nói AI có lệnh riêng: tools/audio/voice/fetch.py.
 Mã thoát: 0 = đủ, 1 = còn thiếu hoặc hỏng.
 """
@@ -28,6 +29,8 @@ WANTED = {
                 "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.7z"]),
     "uv": ("uvx.exe", 25, "4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f",
            ["https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip"]),
+    "rcodesign": ("rcodesign.exe", 9, "54bb500e2da7a8de02fcae0f331d1cac6e6d7173b4281042ff9c528ba3159aaa",
+                  ["https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-pc-windows-msvc.zip"]),
     "blender": ("blender.exe", 398, "a30713554b8fe83e92114d7792a75cbc5204333b6edd886852c82195572a6c34",
                 ["https://download.blender.org/release/Blender4.5/blender-4.5.18-windows-x64.zip"]),
 }

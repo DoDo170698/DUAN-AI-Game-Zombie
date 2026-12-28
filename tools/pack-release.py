@@ -2,8 +2,10 @@
 
     python -X utf8 -I tools/pack-release.py
 
-Bỏ thư mục "BackUpThisFolder" của Unity (ký hiệu gỡ lỗi, không phát cho người chơi) và kèm hướng dẫn chơi.
+Bỏ thư mục "BackUpThisFolder" của Unity (ký hiệu gỡ lỗi, không phát cho người chơi), bỏ cài đặt, hồ sơ, bản lưu và ảnh của người đã
+chơi thử ngay trong thư mục đó, và kèm hướng dẫn chơi.
 """
+import hashlib
 import re
 import sys
 import zipfile
@@ -17,7 +19,8 @@ def main():
     version = re.search(r"bundleVersion: (\S+)", (ROOT / "ProjectSettings/ProjectSettings.asset").read_text(encoding="utf-8"))[1]
     if not (BUILD / "GameZombie.exe").exists():
         sys.exit("Chưa có bản dựng: chạy tools\\full-build.cmd trước")
-    files = [p for p in sorted(BUILD.rglob("*")) if p.is_file() and not any(word in p.relative_to(BUILD).parts[0] for word in SKIP)]
+    files = [p for p in sorted(BUILD.rglob("*")) if p.is_file() and not any(word in p.relative_to(BUILD).parts[0] for word in SKIP)
+             and not (p.parent == BUILD and p.suffix == ".json") and p.relative_to(BUILD).parts[0] != "Anh"]
     target = ROOT / f"Release/GameZombie-{version}-Windows.zip"
     target.parent.mkdir(exist_ok=True)
     part, sizes = target.with_suffix(".part"), {}
@@ -33,6 +36,8 @@ def main():
         sys.exit(f"Tệp nén hỏng: {bad}")
     part.replace(target)
     print(f"{target.relative_to(ROOT)}: {len(sizes)} tệp, {sum(sizes.values()) / 1e6:.0f} MB nén còn {target.stat().st_size / 1e6:.0f} MB, đã mở lại và khớp từng tệp")
+    with open(target, "rb") as file:
+        print("SHA-256", hashlib.file_digest(file, "sha256").hexdigest())
 
 
 if __name__ == "__main__":

@@ -13,13 +13,15 @@ namespace GameZombie.Client
         internal const int Vietnam = 251, UnitedStates = 244, World = 39070;
         /// <summary>The time zone of Hanoi. Bangkok and Jakarta have the same.</summary>
         internal const string Hanoi = "SE Asia Standard Time";
+        /// <summary>The same place in the words of macOS. Bangkok and Jakarta have names of their own there.</summary>
+        internal const string Saigon = "Asia/Ho_Chi_Minh", OldSaigon = "Asia/Saigon";
 
         /// <summary>Vietnamese for whoever has Windows in Vietnamese or lives in Vietnam, English for everybody else.</summary>
         /// <param name="format">The culture for dates and numbers, such as "vi-VN".</param>
         /// <param name="country">Below zero when Windows does not say.</param>
         /// <param name="zone">The name Windows itself uses for its time zone. Null when it does not say.</param>
         public static GameLanguage Suggested(SystemLanguage windows, string format, int country, string zone) =>
-            windows == SystemLanguage.Vietnamese || country == Vietnam || Speaks(format, "vi") || LeftAsItCame(windows, format, country) && zone == Hanoi ? GameLanguage.Vi : GameLanguage.En;
+            windows == SystemLanguage.Vietnamese || country == Vietnam || Speaks(format, "vi") || LeftAsItCame(windows, format, country) && (zone is Hanoi or Saigon or OldSaigon) ? GameLanguage.Vi : GameLanguage.En;
 
         /// <summary>In English and in the United States, as on many computers in Vietnam. Their clock is right all the same. Whoever has chosen Thailand or Indonesia is there.</summary>
         private static bool LeftAsItCame(SystemLanguage windows, string format, int country) =>
@@ -51,6 +53,8 @@ namespace GameZombie.Client
             {
                 Debug.LogWarning("Windows does not say where it is: " + error.Message);
             }
+#elif UNITY_STANDALONE_OSX
+            zone = TimeZoneInfo.Local.Id;
 #endif
             return (country, zone);
         }

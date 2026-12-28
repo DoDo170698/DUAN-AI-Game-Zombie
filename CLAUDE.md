@@ -1,7 +1,7 @@
 # Game-Zombie (tên tạm)
 
 Game bắn zombie co-op góc nhìn thứ nhất, 3D, bối cảnh Việt Nam. Mỗi lượt chơi 20–30 phút,
-có yếu tố ngẫu nhiên (roguelite). Nền tảng: PC, phát hành qua Steam.
+có yếu tố ngẫu nhiên (roguelite). Nền tảng: Windows và macOS; bản tải nằm ở trang Releases của kho, dự định lên Steam.
 
 ## Đã chốt (2026-12-25)
 
@@ -57,7 +57,7 @@ có yếu tố ngẫu nhiên (roguelite). Nền tảng: PC, phát hành qua Stea
 ## Công cụ
 
 - Kho: `https://github.com/DoDo170698/DUAN-AI-Game-Zombie` (riêng tư), nhánh `main`, tệp lớn qua Git LFS.
-- Máy mới: làm theo README. Unity nằm chỗ khác thì đặt biến môi trường `UNITY_EXE`. Blender, ffmpeg, 7-Zip và
+- Máy mới: làm theo `docs/PHAT-TRIEN.md` (README là trang giới thiệu cho người chơi). Unity nằm chỗ khác thì đặt biến môi trường `UNITY_EXE`. Blender, ffmpeg, 7-Zip và
   uv bản portable tải bằng `python -I tools/get-tools.py`, đúng phiên bản và mã băm ghi bên dưới.
 - Trước khi dựng, `python -X utf8 -I tools/check-light.py .` cho biết cảnh nào phải nướng sáng lại.
 - Unity Editor: `D:\PNN-Unity\6000.6.6f1\Editor\Unity.exe`.
@@ -69,6 +69,13 @@ có yếu tố ngẫu nhiên (roguelite). Nền tảng: PC, phát hành qua Stea
   `Logs\full-content.log` và `Logs\full-player.log`; exe ở `Builds\Windows`). Lần đầu mất hơn 1 giờ vì
   nướng sáng và biên dịch shader, các lần sau nhanh hơn nhiều nhờ cache. Chơi bản đã dựng:
   `tools\play.cmd`.
+- Bản macOS dựng ngay trên Windows sau `full-build.cmd`: `tools\build-mac.cmd` (app ở `Builds\macOS`, zip ở `Release`).
+  Cần module Mac Build Support (Mono); trên máy phát triển module nằm ở `.tools\unity-mac` (2,2 GB), nối vào thư mục
+  Unity bằng junction `Editor\Data\PlaybackEngines\MacStandaloneSupport`. Sửa bất cứ tệp nào trong app sau khi dựng thì
+  phải ký lại, nếu không macOS báo app hỏng; `tools/pack-mac.py` lo việc ký bằng `rcodesign`
+  (`python -I tools/get-tools.py rcodesign`).
+- Bản tải cho người chơi là Release `v<phiên bản>` trên GitHub. Zip của bản mới không đưa vào git (Git LFS miễn phí chỉ có
+  10 GB); các bước ra bản mới ghi ở `docs/PHAT-TRIEN.md`.
 - Kiểm tra biên dịch khi Editor đang đóng: chạy `Unity.exe -batchmode -quit -projectPath .
   -logFile Logs\compile.log` với biến môi trường từ `tools\_env.cmd`, rồi tìm `error CS`
   trong log. Không chạy được khi Editor đang mở dự án.

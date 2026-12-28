@@ -137,6 +137,10 @@ namespace GameZombie.Tests
         [TestCase("Radeon RX 580 Series", 8151, GraphicsTier.High)]
         [TestCase("NVIDIA GeForce GTX 960", 1990, GraphicsTier.Medium)]
         [TestCase("Intel(R) UHD Graphics 630", 8130, GraphicsTier.Medium)]
+        [TestCase("Apple M1", 5461, GraphicsTier.Medium)]
+        [TestCase("Apple M2", 16384, GraphicsTier.Medium)]
+        [TestCase("Apple M3 Pro", 27648, GraphicsTier.High)]
+        [TestCase("AMD Radeon Pro 5500M", 8176, GraphicsTier.High)]
         [TestCase("AMD Radeon(TM) Graphics", 512, GraphicsTier.Low)]
         public void TheFirstStartPicksATierForTheCard(string card, int megabytes, GraphicsTier tier) =>
             Assert.AreEqual(tier, GraphicsTierApplier.Suggested(card, megabytes));

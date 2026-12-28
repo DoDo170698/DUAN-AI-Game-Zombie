@@ -36,3 +36,5 @@ LightingData.asset filter=lfs diff=lfs merge=lfs -text
 # Binary .asset files: baked zombie animation and the walkable areas
 ZA_*.asset filter=lfs diff=lfs merge=lfs -text
 *_NavMesh.asset filter=lfs diff=lfs merge=lfs -text
+# Pictures of the README stay outside LFS: every look at the page would count against the monthly downloads
+docs/images/** !filter !diff !merge -text
