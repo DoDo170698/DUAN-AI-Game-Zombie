@@ -36,6 +36,7 @@ namespace GameZombie.Client
         private HumanBrain _brain;
         private readonly CardBoardLogic _board = new CardBoardLogic();
         private readonly QuickWheelLogic _words = new QuickWheelLogic();
+        private readonly SightLatch _sights = new SightLatch();
         private readonly AimAssist _assist = new AimAssist((from, to) => Physics.Linecast(from, to, GameLayers.WorldMask));
         private Spectator _spectator;
         private SurvivorView[] _bodies;
@@ -65,6 +66,8 @@ namespace GameZombie.Client
         internal GameShell Shell => _shell;
         internal CombatHud Hud => _hud;
         internal FirstPersonCamera Eyes => _camera;
+        /// <summary>The player has clicked for the sights and not yet for none.</summary>
+        internal bool SightsUp => _sights.Up;
         /// <summary>What this match is a stage of.</summary>
         internal RunStage Stage { get; private set; }
         internal bool CanPause => _runner.View != null && _runner.View.Match.Phase != MatchPhase.Ended;
@@ -389,6 +392,8 @@ namespace GameZombie.Client
                 Attend(input);
                 bool blocked = _covered || ended || _attendance.Away || view.Survivor(_playerId).Life == LifeState.Dead;
                 if (_brain.Blocked != blocked) _brain.Blocked = blocked;
+                ref readonly SurvivorState self = ref view.Survivor(_playerId);
+                _sights.Update(ref input, self, view.Config.Weapons[(int)self.Held.Id], _brain.RaisesThrow, blocked, _room != null, FrameClock.Seconds);
                 bool speaks = !blocked && view.Survivor(_playerId).Life == LifeState.Healthy && !_board.IsOpen && !(_board.MayOpen && input.BoardPressed);
                 _brain.Say(_words.Update(input, speaks, view.Config.Survivor.quickWordRest, FrameClock.Seconds));
                 input.Look = _words.Look(input);

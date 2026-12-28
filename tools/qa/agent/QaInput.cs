@@ -85,7 +85,7 @@ namespace GameZombie.Qa
             foreach (Key key in _keys) keys.Set(key, true);
             var mouse = new MouseState { delta = _turn, scroll = new Vector2(0f, _scroll) };
             if (_left) mouse = mouse.WithButton(MouseButton.Left);
-            if (_right) mouse = mouse.WithButton(MouseButton.Right);
+            if (AimButton()) mouse = mouse.WithButton(MouseButton.Right);
 #if QA_KEYS
             AddRaw(ref keys, ref mouse);
 #endif
@@ -94,6 +94,26 @@ namespace GameZombie.Qa
             _turn = Vector2.zero;
             _scroll = 0f;
         }
+
+        /// <summary>
+        /// A scenario says with _right whether it wants the gun at the eye. Since 0.6.1 a click changes that, so the button goes down only
+        /// when the gun is not where it should be. With something to throw in the hand a click would drop that. What a scenario does with raw
+        /// clicks stays as it is.
+        /// </summary>
+        private bool AimButton()
+        {
+#if QA_SIGHTCLICK
+            if (Session != null && View != null && Shell != null && Shell.Menu.Count == 0 && Me.Life != LifeState.Dead)
+            {
+                _aims = _right || _aims && Session.SightsUp;
+                return _aimClick = _aims && !_aimClick && !_keys.Contains(Key.G) && _right != Session.SightsUp;
+            }
+#endif
+            return _right;
+        }
+#if QA_SIGHTCLICK
+        private bool _aims, _aimClick;
+#endif
 
         private void Hold(params Key[] keys)
         {

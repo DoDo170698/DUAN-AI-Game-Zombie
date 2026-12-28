@@ -404,7 +404,7 @@ Phím mặc định. Từ 5.3 bảng ghi phím đang gán; người chơi vừa 
 | Phím | Việc | Phím | Việc |
 |---|---|---|---|
 | W A S D | Di chuyển | Chuột trái | Bắn |
-| Shift | Chạy | Chuột phải | Ngắm (giữ) |
+| Shift | Chạy | Chuột phải | Ngắm (bật/tắt) |
 | Space | Nhảy | R | Nạp đạn |
 | Ctrl | Ngồi (giữ) | F | Đẩy lùi |
 | E | Tương tác, giữ để cứu | 1 / 2 / lăn chuột | Đổi súng |

@@ -238,7 +238,7 @@ namespace GameZombie.Tests
         {
             CollectionAssert.AreEqual(new[]
             {
-                ("W A S D", "Di chuyển"), ("Chuột trái", "Bắn"), ("Shift", "Chạy"), ("Chuột phải", "Ngắm (giữ)"), ("Space", "Nhảy"),
+                ("W A S D", "Di chuyển"), ("Chuột trái", "Bắn"), ("Shift", "Chạy"), ("Chuột phải", "Ngắm (bật/tắt)"), ("Space", "Nhảy"),
                 ("R", "Nạp đạn"), ("Ctrl", "Ngồi (giữ)"), ("F", "Đẩy lùi"), ("G", "Ném (giữ để ngắm)"), ("E", "Tương tác, giữ để cứu"), ("1 / 2 / lăn chuột", "Đổi súng"),
                 ("4", "Băng bó (giữ)"), ("Tab", "Thẻ (giữ hoặc chạm)"), ("T", "Thổi còi"), ("Chuột giữa", "Chỉ mục tiêu"), ("Q", "Câu nhanh (giữ)"), ("Esc", "Tạm dừng"), ("V", "Nói (khi bật micro trong Cài đặt)")
             }, UiText.Controls);

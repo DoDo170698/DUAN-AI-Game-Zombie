@@ -332,3 +332,13 @@ Lượt đầu, trên bản dựng 17:30, có 4 mục hỏng. Một là lỗi th
 - Âm thanh mới chỉ đo bằng máy, chưa có người nghe.
 - Bản macOS chưa chạy trên máy Mac thật.
 - Chưa có số tốc độ khung hình hợp lệ với đồ mới. Một lượt đo ở góc chợ rộng với 150 zombie được trung bình 80 fps, 1 % thấp nhất 44 fps, nhưng lúc đó chương trình khác chiếm 43 % CPU nên không tính (0.5.5 đo lúc máy rảnh: 129 và 78). Tải vẽ gần như không đổi: 7.172 lệnh vẽ so với 7.111, 3,47 triệu tam giác so với 3,50 triệu.
+
+## 11. Bản 0.6.1: ngắm bằng một lần bấm (28/12/2026)
+
+Bấm chuột phải để ngắm, bấm lại để thôi, không phải giữ nữa. Trạng thái nằm ở `SightLatch`; luật trận và giao thức mạng không đổi. Cò tay cầm vẫn là giữ.
+
+- Tự thôi ngắm khi chạy, đổi vũ khí, giơ đồ ném, mở menu, gục hoặc chết. Nạp đạn chỉ tạm hạ súng, nạp xong súng lên lại. Trong phòng nhiều người, 12 giây không đụng phím chuột thì thôi ngắm, để người bỏ máy vẫn được BOT thay.
+- EditMode ngoài Unity: 8 bài mới của `SightLatch` cùng các lớp về phím, phòng chờ và giao diện, 171 đạt, 0 hỏng, 5 bài cần engine nên không chạy ở đây.
+- Trên bản Windows dựng xong lúc 21:37, bấm bằng chuột ảo: lượt `click` 7 đạt, 0 hỏng; lượt `arsenal` 35 đạt, 0 hỏng; nhật ký không có lỗi.
+- Lượt `arsenal` đầu có một mục hỏng do cách kiểm: nhắm vào một điểm cố định nên mũi tên duy nhất của nỏ lọt giữa hai zombie. Nay nhắm vào một con.
+- Chưa chạy lại bộ PlayMode, chưa dựng bản macOS cho 0.6.1.

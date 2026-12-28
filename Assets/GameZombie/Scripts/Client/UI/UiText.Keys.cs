@@ -306,7 +306,7 @@ namespace GameZombie.Client
         public static (string Key, string Does)[] Controls => ForPad ? PadControls : new[]
         {
             (Walk(" "), T("Di chuyển", "Move")), (Key(KeyAction.Attack), T("Bắn", "Shoot")), (Key(KeyAction.Sprint), T("Chạy", "Sprint")),
-            (Key(KeyAction.Aim), T("Ngắm (giữ)", "Aim (hold)")), (Key(KeyAction.Jump), T("Nhảy", "Jump")), (Key(KeyAction.Reload), T("Nạp đạn", "Reload")),
+            (Key(KeyAction.Aim), T("Ngắm (bật/tắt)", "Aim (toggle)")), (Key(KeyAction.Jump), T("Nhảy", "Jump")), (Key(KeyAction.Reload), T("Nạp đạn", "Reload")),
             (Key(KeyAction.Crouch), T("Ngồi (giữ)", "Crouch (hold)")), (Key(KeyAction.Shove), T("Đẩy lùi", "Shove")), (Key(KeyAction.Throw), T("Ném (giữ để ngắm)", "Throw (hold to aim)")),
             (Key(KeyAction.Interact), T("Tương tác, giữ để cứu", "Use, hold to revive")),
             (KeyFirst(KeyAction.SelectPrimary) + " / " + KeyInText(KeyAction.SelectPistol) + T(" / lăn chuột", " / wheel"), T("Đổi súng", "Switch weapon")),
@@ -365,7 +365,7 @@ namespace GameZombie.Client
                 case KeyAction.Crouch: return T("Ngồi (giữ)", "Crouch (hold)");
                 case KeyAction.Jump: return T("Nhảy", "Jump");
                 case KeyAction.Attack: return T("Bắn", "Shoot");
-                case KeyAction.Aim: return T("Ngắm (giữ)", "Aim (hold)");
+                case KeyAction.Aim: return T("Ngắm (bật/tắt)", "Aim (toggle)");
                 case KeyAction.Reload: return T("Nạp đạn, đổi 3 lá", "Reload, redraw 3 cards");
                 case KeyAction.Shove: return T("Đẩy lùi", "Shove");
                 case KeyAction.Throw: return T("Ném (giữ để ngắm)", "Throw (hold to aim)");

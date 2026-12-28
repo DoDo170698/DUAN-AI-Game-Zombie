@@ -14,6 +14,8 @@ namespace GameZombie.Client
         public CommandButtons Held, Pressed;
         /// <summary>Those in Held that stay down without a finger on them.</summary>
         public CommandButtons Latched;
+        /// <summary>The mouse or a key asked for the sights, or for none any more. They do not hold them: that is up to <see cref="SightLatch"/>.</summary>
+        public bool SightsClicked;
         /// <summary>None unless a weapon key was pressed.</summary>
         public WeaponSlot SelectWeapon;
         public bool SwitchWeapon;
@@ -181,6 +183,8 @@ namespace GameZombie.Client
                 if (_buttons[i].IsPressed()) input.Held |= ButtonFlags[i];
                 if (_buttons[i].WasPressedThisFrame()) input.Pressed |= ButtonFlags[i];
             }
+            input.Held &= ~CommandButtons.Aim;
+            input.SightsClicked = (input.Pressed & CommandButtons.Aim) != 0;
             PadFrame pad = ReadPad();
             bool board = boardOpen || boardMayOpen && (input.BoardPressed || (pad.Pressed & PadButtons.View) != 0);
             int number = _primary.WasPressedThisFrame() ? 1 : _pistol.WasPressedThisFrame() ? 2 : _third.WasPressedThisFrame() ? 3 : 0;

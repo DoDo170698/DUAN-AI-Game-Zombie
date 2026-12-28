@@ -130,7 +130,7 @@ namespace GameZombie.Qa
                 else keys.Set(key, true);
             }
             if (_left) Down(map[KeyAction.Attack]);
-            if (_right) Down(map[KeyAction.Aim]);
+            if (AimButton()) Down(map[KeyAction.Aim]);
             AddRaw(ref keys, ref mouse);
             InputSystem.QueueStateEvent(_keyboard, keys);
             InputSystem.QueueStateEvent(_mouse, mouse);

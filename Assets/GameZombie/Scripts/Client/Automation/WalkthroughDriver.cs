@@ -61,7 +61,7 @@ namespace GameZombie.Client
         private float _toss = -TossPause;
         private float _pathAge, _stillTime, _legTime, _tapPause;
         private int _cornerCount, _corner, _combatShots, _aimedShots, _reloadShots, _shoveShots, _fireShots, _bossShots;
-        private bool _tap, _failed, _aim, _filmed;
+        private bool _tap, _failed, _aim, _clicks, _filmed;
         private InputSettings.BackgroundBehavior _background;
 
         private IMatchView View => _runner.View;
@@ -389,7 +389,9 @@ namespace GameZombie.Client
             ref readonly SurvivorState self = ref View.Survivor(MatchSession.PlayerId);
             int threat = NearestVisible(self, out float distance);
             bool fire = false;
-            _aim = threat >= 0 && distance > AimRange;
+            WeaponState weapon = self.Held;
+            WeaponConfig held = View.Config.Weapons[(int)weapon.Id];
+            _aim = threat >= 0 && distance > AimRange && !held.IsMelee;
             if (Tosses(self, threat, distance)) _keys.Add(Key.G);
             else if (threat >= 0)
             {
@@ -399,10 +401,8 @@ namespace GameZombie.Client
             }
             else if (goal == null && lookAt.HasValue) Look(lookAt.Value);
 
-            WeaponState weapon = self.Held;
-            int size = View.Config.Weapons[(int)weapon.Id].magazineSize;
             if (_options.Weapon == WeaponId.Pistol && self.Active != WeaponSlot.Pistol) Tap(Key.Digit2);
-            if (threat < 0 && !self.Reloading && weapon.Magazine < size / 2 && CardRules.MayReload(View, MatchSession.PlayerId)) Tap(Key.R);
+            if (threat < 0 && !self.Reloading && weapon.Magazine < held.magazineSize / 2 && CardRules.MayReload(View, MatchSession.PlayerId)) Tap(Key.R);
             if (threat < 0 && self.Health <= 50 && self.Medkits > 0) _keys.Add(Key.Digit4);
             else if (goal.HasValue && (threat < 0 || distance > StopRange)) Walk(self, goal.Value, threat < 0);
             Send(fire);
@@ -518,7 +518,9 @@ namespace GameZombie.Client
             foreach (Key key in _keys) keys.Set(key, true);
             var mouse = new MouseState { delta = _turn / _session.DegreesPerPixel };
             if (fire) mouse = mouse.WithButton(MouseButton.Left);
-            if (_aim) mouse = mouse.WithButton(MouseButton.Right);
+            // One click brings the gun up and the next one takes it down. With something to throw in the hand a click would drop that.
+            _clicks = !_clicks && !_keys.Contains(Key.G) && _aim != _session.SightsUp;
+            if (_clicks) mouse = mouse.WithButton(MouseButton.Right);
             _aim = false;
             if (_film != null) _film.Press(ref keys, ref mouse);
             InputSystem.QueueStateEvent(_keyboard, keys);

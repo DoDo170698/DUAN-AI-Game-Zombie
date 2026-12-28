@@ -40,7 +40,7 @@ If the game shows up in Vietnamese, hit the **English** button in the bottom rig
 |---|---|
 | W A S D | Move |
 | Shift / Ctrl / Space | Sprint / crouch (hold) / jump |
-| Left / right click | Shoot or swing / aim (hold) |
+| Left / right click | Shoot or swing / aim (click to aim, click again to stop) |
 | R | Reload |
 | 1 / 2 / mouse wheel | Main weapon / sidearm / switch |
 | F | Shove zombies back |
@@ -138,7 +138,7 @@ a gun. Press **E** to swap: it replaces your main weapon and comes with you to t
 | **SMG** | 40 | The fastest gun you can get. Brutal up close, weaker past 10 m |
 | **Shotgun** | 8 | One shot drops a few of them standing close together. Weaker past 8 m |
 | **Sawed-off** | 5 | Hits harder than the shotgun up close and throws a whole pack back. Past ten steps it does next to nothing |
-| **Sniper rifle** | 5 | Hold right click to look through the scope. One bullet goes through five of them. From the hip you'll hardly hit anything |
+| **Sniper rifle** | 5 | Right-click to look through the scope, and again to stop. One bullet goes through five of them. From the hip you'll hardly hit anything |
 | **Machine gun** | 100 | For holding a gate. You walk 12% slower and reloading takes almost 5 seconds. Crouch, and it shoots much straighter |
 | **Launcher** | 1 | Blows up everything within almost 5 m. Few shells, and the whole area hears it |
 | **Crossbow** | 1 | Almost silent, and an arrow goes through two of them |
@@ -338,7 +338,7 @@ Pick up the gamepad and the prompts switch to its buttons. Touch the mouse or ke
 - Windows: settings, profile, saved runs and the `Anh` folder are right next to `DeadWayOut.exe`. Only if the game isn't allowed to write there does it switch to
   the folder Windows keeps for you (`AppData\LocalLow`), and it copies your old files along.
 - macOS: all of it is in `~/Library/Application Support/Dead Way Out`, so you can drag a new version over the old one without losing anything.
-- Version 0.6.0 **drops a run saved by an older version**; the menu says **The saved run can't be used any more.** Your profile, unlocked cards, scores and settings stay.
+- A run saved in 0.6.0 goes on in 0.6.1. One saved **before 0.6.0 is dropped**; the menu says **The saved run can't be used any more.** Your profile, unlocked cards, scores and settings always stay.
 - If you copy the whole folder for a friend, your profile and settings go with it. If they should start fresh, leave out `settings.json`, `profile.json` and `run*.json`.
 
 ## When something breaks

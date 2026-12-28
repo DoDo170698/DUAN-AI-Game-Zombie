@@ -38,7 +38,7 @@ Game hiện tiếng Anh thì bấm nút **Tiếng Việt** ở góc dưới bên
 |---|---|
 | W A S D | Đi |
 | Shift / Ctrl / Space | Chạy / ngồi (giữ) / nhảy |
-| Chuột trái / phải | Bắn hoặc chém / ngắm (giữ) |
+| Chuột trái / phải | Bắn hoặc chém / ngắm (bấm để ngắm, bấm lại để thôi) |
 | R | Nạp đạn |
 | 1 / 2 / lăn chuột | Vũ khí chính / súng ngắn / đổi qua lại |
 | F | Đẩy zombie ra |
@@ -133,7 +133,7 @@ chính và theo bạn sang chặng sau. Khẩu cũ nằm lại đó, đổi lạ
 | **Tiểu liên** | 40 | Bắn nhanh nhất. Rất mạnh ở gần, quá 10 m thì yếu dần |
 | **Shotgun** | 8 | Một phát hạ vài con đứng sát nhau. Quá 8 m thì yếu dần |
 | **Súng cưa nòng** | 5 | Mạnh hơn shotgun khi sát người và đẩy lùi cả đám, xa quá mười bước thì gần như vô dụng |
-| **Súng bắn tỉa** | 5 | Giữ chuột phải để nhìn qua ống ngắm. Một viên xuyên năm con. Bắn không ngắm thì khó trúng |
+| **Súng bắn tỉa** | 5 | Bấm chuột phải để nhìn qua ống ngắm, bấm lại để thôi. Một viên xuyên năm con. Bắn không ngắm thì khó trúng |
 | **Trung liên** | 100 | Để giữ cổng. Đi chậm hơn 12%, nạp đạn gần 5 giây, ngồi xuống thì chụm hơn hẳn |
 | **Súng phóng lựu** | 1 | Nổ trong vòng gần 5 m. Ít đạn, và cả khu đều nghe |
 | **Nỏ** | 1 | Gần như không ra tiếng, mũi tên xuyên hai con |
@@ -327,7 +327,7 @@ Cầm tay cầm lên là chữ trên màn hình đổi sang nút tay cầm, ch�
 - Windows: cài đặt, hồ sơ, chuyến đang lưu và thư mục `Anh` nằm ngay cạnh `DeadWayOut.exe`. Chỉ khi thư mục đó không cho ghi thì game mới chuyển sang
   thư mục riêng của Windows cho người dùng (`AppData\LocalLow`) và chép tệp cũ theo.
 - macOS: tất cả nằm trong `~/Library/Application Support/Dead Way Out`, nên kéo bản mới đè lên bản cũ thì không mất gì.
-- Lên bản 0.6.0 thì **chuyến đang lưu của bản cũ bị bỏ**, menu báo **Bản lưu chuyến trước không dùng được nữa.** Hồ sơ, thẻ đã mở, điểm và cài đặt vẫn còn.
+- Từ 0.6.0 lên 0.6.1 thì chuyến đang lưu chơi tiếp được. Từ bản cũ hơn 0.6.0 thì **chuyến đang lưu bị bỏ**, menu báo **Bản lưu chuyến trước không dùng được nữa.** Hồ sơ, thẻ đã mở, điểm và cài đặt luôn còn.
 - Chép cả thư mục cho bạn mình thì hồ sơ và cài đặt của bạn cũng đi theo. Muốn họ bắt đầu từ đầu thì bỏ `settings.json`, `profile.json` và
   `run*.json` khỏi bản chép.
 

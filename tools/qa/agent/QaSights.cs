@@ -27,6 +27,66 @@ namespace GameZombie.Qa
             _gun = WeaponId.Rifle;
         }
 
+#if QA_SIGHTCLICK
+        /// <summary>Since 0.6.1 one click aims and the next one ends it. Real clicks: the button is up again long before anything is checked.</summary>
+        private IEnumerator SightClick()
+        {
+            yield return Until(() => Shell != null && !Shell.IsLoading, LoadTimeout, "the game");
+            _gun = WeaponId.Rifle;
+            yield return Fresh(1, quietBots: true, noZombies: true);
+            Sim.Context.Debug.Invulnerable = true;
+            FindRoom(View.Level.Route[Mathf.Min(1, View.Level.Route.Count - 1)].Position, 12f, 20f, out Vector3 room, out float yaw);
+            Put(_me, room);
+            yield return Face(yaw);
+            string aim = Shell.Devices.Keys[KeyAction.Aim];
+            bool AtTheEye() => Session.SightsUp && Me.Aiming && Me.AdsProgress > 0.99f;
+            bool AtTheHip() => !Session.SightsUp && !Me.Aiming && Me.AdsProgress < 0.01f;
+
+            yield return Shot("click-0-hip", 0.6f);
+            yield return RawTap(aim);
+            yield return Seconds(1f);
+            Check("click", "one click brings the gun to the eye, and it stays there", AtTheEye(), Me.AdsProgress);
+            yield return Shot("click-1-aimed", 0f);
+            yield return RawTap(aim);
+            yield return Seconds(0.6f);
+            Check("click", "the next click takes it down", AtTheHip(), Me.AdsProgress);
+            yield return Shot("click-2-hip", 0f);
+
+            yield return RawTap(aim);
+            _left = true;
+            yield return Seconds(0.3f);
+            _left = false;
+            yield return Tap(Key.R);
+            yield return Seconds(0.4f);
+            bool lowered = Me.Reloading && !Me.Aiming;
+            yield return Seconds(View.Config.Weapons[(int)Me.Held.Id].reloadSeconds + 0.5f);
+            Check("click", "after a reload the gun comes back to the eye", lowered && !Me.Reloading && AtTheEye(), lowered);
+            Hold(Key.W, Key.LeftShift);
+            yield return Seconds(0.5f);
+            float speed = new Vector2(Me.Velocity.x, Me.Velocity.z).magnitude;
+            LetGo();
+            yield return Seconds(0.3f);
+            Check("click", "whoever runs does not aim any more", AtTheHip() && speed > View.Config.Survivor.walkSpeed, speed);
+
+            yield return RawTap(aim);
+            yield return Seconds(0.5f);
+            bool before = AtTheEye();
+            yield return Tap(Key.Digit2);
+            yield return Seconds(0.8f);
+            Check("click", "the other gun begins at the hip", before && Me.Active == WeaponSlot.Pistol && AtTheHip(), before);
+            yield return RawTap(aim);
+            yield return Seconds(0.5f);
+            before = AtTheEye();
+            yield return Tap(Key.Escape);
+            yield return Until(() => Shell.Menu.Count > 0, 3f, "the pause");
+            yield return Shot("click-3-pause", 0.3f);
+            yield return Tap(Key.Escape);
+            yield return Until(() => Shell.Menu.Count == 0, 3f, "the match again");
+            yield return Seconds(0.5f);
+            Check("click", "a menu ends it", before && AtTheHip(), before);
+        }
+#endif
+
         private IEnumerator Sight(string gun, Vector3 room, float yaw)
         {
             foreach (float distance in new[] { 6f, 15f })

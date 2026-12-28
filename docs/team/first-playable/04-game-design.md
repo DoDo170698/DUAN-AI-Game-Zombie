@@ -55,7 +55,7 @@ Chạy thẳng không làm trận ngắn dưới 8 phút: gọi cứu hộ càng
 | medkitUseSeconds | 3.0 s [2–4] | Giữ phím; buông thì hủy, không mất túi. Bị đánh không hủy | medkitMoveMultiplier | 0.5 hệ số [0–0.7] | Không bắn khi đang băng |
 | medkitMinMissingHealth | 10 HP [1–30] | Thiếu ít hơn mức này thì không băng được, tránh phí túi | ammoBoxRifleRounds / ammoBoxShotgunShells | 90 / 24 viên [60–120 / 16–32] | Cho súng chính, không vượt trần; đầy thì không nhặt được |
 
-**Phím**: WASD đi, Shift chạy, Space nhảy, Ctrl ngồi (giữ), chuột trái bắn, chuột phải ngắm (giữ), R nạp, 1/2/cuộn chuột đổi súng, F đẩy, E tương tác (giữ để cứu; nhìn đồng đội bị thương và giữ để băng cho họ bằng túi của mình), 4 tự băng (giữ), Esc tạm dừng. Ngồi: vướng trần thì chưa đứng dậy; ngồi và ngắm cùng lúc lấy tốc độ nhỏ hơn. Ngắm, bắn, nạp thắng chạy: đang làm thì nút chạy không có tác dụng.
+**Phím**: WASD đi, Shift chạy, Space nhảy, Ctrl ngồi (giữ), chuột trái bắn, chuột phải ngắm (bấm bật, bấm lại tắt), R nạp, 1/2/cuộn chuột đổi súng, F đẩy, E tương tác (giữ để cứu; nhìn đồng đội bị thương và giữ để băng cho họ bằng túi của mình), 4 tự băng (giữ), Esc tạm dừng. Ngồi: vướng trần thì chưa đứng dậy; ngồi và ngắm cùng lúc lấy tốc độ nhỏ hơn. Ngắm, bắn, nạp thắng chạy: đang làm thì nút chạy không có tác dụng.
 ## 3. Vũ khí — `WeaponConfig` (mỗi súng một asset)
 Người thật chọn súng chính ở menu: "Súng trường" (mặc định) hoặc "Shotgun". Bot: 3 súng trường, 2 shotgun (`botRifleCount` = 3, `botShotgunCount` = 2). Tất cả là hitscan.
 | Khóa | Đơn vị | Súng lục | Súng trường | Shotgun |

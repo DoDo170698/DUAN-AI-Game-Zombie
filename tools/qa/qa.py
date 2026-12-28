@@ -172,7 +172,7 @@ def compile_agent(copy, tests=None):
     # Version 5.3: keys of one's own with a gamepad, and a second language.
     with open(os.path.join(data_folder(copy), 'Managed', 'GameZombie.Client.dll'), 'rb') as file:
         names = file.read()
-    options += ['-define:' + define for define, name in (('QA_KEYS', b'\0KeyMap\0'), ('QA_LANG', b'\0GameLanguage\0'), ('QA_POSES', b'\0FallSinkOther\0'), ('QA_BUS', b'\0RescueBusTrack\0'), ('QA_FLINCH', b'\0ZombieFlinch\0'), ('QA_MOMENTS', b'\0MomentLog\0'), ('QA_CAPTIONS', b'SoundCaptionPanel')) if name in names]
+    options += ['-define:' + define for define, name in (('QA_KEYS', b'\0KeyMap\0'), ('QA_LANG', b'\0GameLanguage\0'), ('QA_POSES', b'\0FallSinkOther\0'), ('QA_BUS', b'\0RescueBusTrack\0'), ('QA_FLINCH', b'\0ZombieFlinch\0'), ('QA_MOMENTS', b'\0MomentLog\0'), ('QA_CAPTIONS', b'SoundCaptionPanel'), ('QA_SIGHTCLICK', b'\0SightLatch\0')) if name in names]
     if tests:
         managed = os.path.join(data_folder(copy), 'Managed')
         nunit = glob.glob(os.path.join(ROOT, 'Library', 'PackageCache', 'com.unity.ext.nunit@*', 'net4*', '*', 'nunit.framework.dll'))

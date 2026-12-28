@@ -317,6 +317,9 @@ namespace GameZombie.Qa
                 case "fuzz": return Fuzz();
                 case "sound": return Sound();
                 case "sights": return Sights();
+#if QA_SIGHTCLICK
+                case "click": return SightClick();
+#endif
                 case "aimed": return Aimed();
                 case "film": return Film();
                 case "rules": return Rules();

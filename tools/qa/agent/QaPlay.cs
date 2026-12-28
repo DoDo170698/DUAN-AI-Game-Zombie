@@ -362,7 +362,16 @@ namespace GameZombie.Qa
             yield return Shot("controls-aim");
             _right = false;
             yield return Seconds(0.6f);
-            Check("AC-03", "right mouse button aims while held", aimed && narrow < wide - 3f && Me.AdsProgress < 0.01f, new Vector2(wide, narrow));
+            Check("AC-03", "right mouse button aims", aimed && narrow < wide - 3f && Me.AdsProgress < 0.01f, new Vector2(wide, narrow));
+#if QA_SIGHTCLICK
+            string aim = Shell.Devices.Keys[KeyAction.Aim];
+            yield return RawTap(aim);
+            yield return Seconds(0.6f);
+            bool stays = Session.SightsUp && Me.AdsProgress > 0.99f;
+            yield return RawTap(aim);
+            yield return Seconds(0.6f);
+            Check("AC-03", "one click aims, and the next one ends it", stays && !Session.SightsUp && Me.AdsProgress < 0.01f, stays);
+#endif
 
             from = _events.Count;
             int reserve = Me.Primary.Reserve, missing = rifle.magazineSize - Me.Primary.Magazine;

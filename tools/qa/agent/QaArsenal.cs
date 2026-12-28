@@ -122,7 +122,8 @@ namespace GameZombie.Qa
             yield return Face(_roomYaw);
             yield return Shot("gun-" + gun + "-hip", 0.5f);
             float far = numbers.IsMelee ? 1.4f : 7f;
-            for (int i = 0; i < 3; i++) NewZombie(Ahead(far + 0.3f * i, (i - 1) * 0.5f), _roomYaw + 180f, i);
+            var three = new ZombieHandle[3];
+            for (int i = 0; i < 3; i++) three[i] = NewZombie(Ahead(far + 0.3f * i, (i - 1) * 0.5f), _roomYaw + 180f, i);
             yield return Frames(2);
             if (!numbers.IsMelee)
             {
@@ -130,7 +131,8 @@ namespace GameZombie.Qa
                 yield return Seconds(Mathf.Max(0.5f, numbers.adsSeconds + 0.3f));
                 yield return Shot("gun-" + gun + "-aimed", 0f);
             }
-            yield return FacePoint(Ahead(far) + Vector3.up * 1.3f);
+            // Straight at the middle one: a single arrow also passes between two of them.
+            yield return FacePoint(View.Zombies.Get(three[1].Slot).Position + Vector3.up * 1.3f);
             int from = _events.Count;
             for (int i = 0; i < 3; i++)
             {
