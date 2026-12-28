@@ -5,13 +5,13 @@
 <p align="center"><b>Tiếng Việt</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-Windows.zip"><img src="docs/images/tai-windows-vi.png" width="300" alt="Tải cho Windows"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-Windows.zip"><img src="docs/images/tai-windows-vi.png" width="300" alt="Tải cho Windows"></a>
   &nbsp;
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-macOS.zip"><img src="docs/images/tai-macos-vi.png" width="300" alt="Tải cho macOS"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-macOS.zip"><img src="docs/images/tai-macos-vi.png" width="300" alt="Tải cho macOS"></a>
 </p>
 
 <p align="center">
-  Bản 0.6.0 · <a href="#tải-và-cài">Cách cài</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/phim-gioi-thieu-vi.mp4">Phim giới thiệu, 72 giây</a> · <a href="docs/HUONG-DAN-CHOI.md">Hướng dẫn chơi</a>
+  Bản 0.6.1 · <a href="#tải-và-cài">Cách cài</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/phim-gioi-thieu-vi.mp4">Phim giới thiệu, 72 giây</a> · <a href="docs/HUONG-DAN-CHOI.md">Hướng dẫn chơi</a>
 </p>
 
 # Mở Đường Máu
@@ -37,8 +37,8 @@ Mất điện, cửa cuốn đã kéo kín, chuyến xe cuối chạy đêm nay.
 
 | Máy | Tệp | Dung lượng |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.0-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-Windows.zip) | 1,54 GB |
-| macOS 12 trở lên (Apple Silicon và Intel) | [DeadWayOut-0.6.0-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-macOS.zip) | 1,55 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.1-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-Windows.zip) | 1,54 GB |
+| macOS 12 trở lên (Apple Silicon và Intel) | [DeadWayOut-0.6.1-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-macOS.zip) | 1,55 GB |
 
 Mọi bản đều có ở trang [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases). Bấm vào mà GitHub báo 404 nghĩa là kho còn để riêng tư: hãy đăng nhập bằng tài khoản GitHub đã được chủ kho mời.
 
@@ -46,7 +46,7 @@ Mọi bản đều có ở trang [Releases](https://github.com/DoDo170698/DUAN-A
 
 1. Tải tệp Windows ở trên.
 2. Bấm chuột phải vào tệp zip, chọn **Giải nén tất cả** (Extract All). Đừng chạy game ngay bên trong tệp zip.
-3. Mở thư mục `DeadWayOut-0.6.0` vừa giải nén, chạy **DeadWayOut.exe**.
+3. Mở thư mục `DeadWayOut-0.6.1` vừa giải nén, chạy **DeadWayOut.exe**.
 4. Nếu Windows báo đã bảo vệ máy của bạn, bấm **Thông tin thêm** (More info), rồi **Vẫn chạy** (Run anyway). Game chưa mua chữ ký số nên Windows chưa nhận ra.
 
 ### macOS
@@ -86,12 +86,12 @@ macOS hỏi thêm quyền **micro** khi bạn bật micro trong game, và quyề
 
 | Tệp | SHA-256 |
 |---|---|
-| Windows | `c69e323490d203411be739aa5e75495384cb1ba155fa02da491df1061618e441` |
-| macOS | `39e83fac065c1a139f5e691f7290c90101e97f3fcc5f7ab2089261c0817b4034` |
+| Windows | `95c10fd5644a0d60ad0660c7df76f628913312600f14103b14be54cd98b19dce` |
+| macOS | `95e645b0044770692128856a7b733815def132b61152233e0672ec610141d71f` |
 
-Windows, trong Command Prompt: `certutil -hashfile DeadWayOut-0.6.0-Windows.zip SHA256`
+Windows, trong Command Prompt: `certutil -hashfile DeadWayOut-0.6.1-Windows.zip SHA256`
 
-macOS, trong Terminal: `shasum -a 256 DeadWayOut-0.6.0-macOS.zip`
+macOS, trong Terminal: `shasum -a 256 DeadWayOut-0.6.1-macOS.zip`
 
 </details>
 
@@ -247,7 +247,7 @@ Vào game chọn **Chuyến đi**, bấm **Enter** để đi kiểu Dạo Đêm,
 |---|---|---|---|---|
 | **W A S D** | Đi | | **E** (nhấn) | Nhặt đồ, mở tủ, chọn đường |
 | **Shift** / **Ctrl** / **Space** | Chạy / ngồi / nhảy | | **E** (giữ) | Cứu người, mở cổng, bật cầu dao |
-| **Chuột trái** / **phải** | Bắn / ngắm | | **4** (giữ) | Tự băng bó |
+| **Chuột trái** / **phải** | Bắn / ngắm (bấm lại để thôi) | | **4** (giữ) | Tự băng bó |
 | **R** | Nạp đạn | | **Tab** | Bảng thẻ |
 | **1** / **2** | Vũ khí chính / súng ngắn | | **Q** (giữ) | Câu nói nhanh |
 | **F** | Đẩy zombie ra | | **T** | Thổi còi |
@@ -333,7 +333,7 @@ Mô tả ngắn: đang ở đâu, vừa làm gì, kèm **Mã chuyến** ở màn
 
 ## Tình trạng
 
-Bản Windows 0.6.0 chơi được trọn vẹn từ đầu tới cuối, một mình hoặc nhiều người. Những chỗ biết là chưa hoàn thiện: bản macOS chưa chơi thử trên máy Mac thật, tay cầm chưa thử với máy thật, và chơi khác mạng còn phải nhờ mạng ảo.
+Bản Windows 0.6.1 chơi được trọn vẹn từ đầu tới cuối, một mình hoặc nhiều người. Những chỗ biết là chưa hoàn thiện: bản macOS chưa chơi thử trên máy Mac thật, tay cầm chưa thử với máy thật, và chơi khác mạng còn phải nhờ mạng ảo.
 
 ## Cho người phát triển
 

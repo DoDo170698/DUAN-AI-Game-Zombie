@@ -5,13 +5,13 @@
 <p align="center"><a href="README.md">Tiếng Việt</a> · <b>English</b></p>
 
 <p align="center">
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
   &nbsp;
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
 </p>
 
 <p align="center">
-  Version 0.6.0 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
+  Version 0.6.1 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
 </p>
 
 # Dead Way Out
@@ -37,8 +37,8 @@ The power is out, the shutters are down, and the last bus leaves tonight. The de
 
 | Your computer | File | Size |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.0-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-Windows.zip) | 1.54 GB |
-| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.6.0-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-macOS.zip) | 1.55 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.1-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-Windows.zip) | 1.54 GB |
+| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.6.1-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-macOS.zip) | 1.55 GB |
 
 Every version is on the [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases) page. If GitHub answers with a 404, the repository is still private: sign in with a GitHub account that its owner has invited.
 
@@ -46,7 +46,7 @@ Every version is on the [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zo
 
 1. Download the Windows file above.
 2. Right-click the zip and choose **Extract All**. Don't start the game from inside the zip.
-3. Open the new folder `DeadWayOut-0.6.0` and run **DeadWayOut.exe**.
+3. Open the new folder `DeadWayOut-0.6.1` and run **DeadWayOut.exe**.
 4. If Windows says it protected your PC, click **More info**, then **Run anyway**. The game has no paid code signature, so Windows doesn't know it yet.
 
 ### macOS
@@ -86,12 +86,12 @@ macOS also asks about the **microphone** when you turn it on in the game, and ab
 
 | File | SHA-256 |
 |---|---|
-| Windows | `c69e323490d203411be739aa5e75495384cb1ba155fa02da491df1061618e441` |
-| macOS | `39e83fac065c1a139f5e691f7290c90101e97f3fcc5f7ab2089261c0817b4034` |
+| Windows | `95c10fd5644a0d60ad0660c7df76f628913312600f14103b14be54cd98b19dce` |
+| macOS | `95e645b0044770692128856a7b733815def132b61152233e0672ec610141d71f` |
 
-Windows, in Command Prompt: `certutil -hashfile DeadWayOut-0.6.0-Windows.zip SHA256`
+Windows, in Command Prompt: `certutil -hashfile DeadWayOut-0.6.1-Windows.zip SHA256`
 
-macOS, in Terminal: `shasum -a 256 DeadWayOut-0.6.0-macOS.zip`
+macOS, in Terminal: `shasum -a 256 DeadWayOut-0.6.1-macOS.zip`
 
 </details>
 
@@ -247,7 +247,7 @@ Pick **Full Run**, press **Enter** for a Night Stroll, pick a job, then follow t
 |---|---|---|---|---|
 | **W A S D** | Move | | **E** (press) | Pick up, open the locker, vote for a road |
 | **Shift** / **Ctrl** / **Space** | Sprint / crouch / jump | | **E** (hold) | Revive, open a gate, throw a breaker |
-| **Left** / **right click** | Shoot / aim | | **4** (hold) | Heal yourself |
+| **Left** / **right click** | Shoot / aim (click again to stop) | | **4** (hold) | Heal yourself |
 | **R** | Reload | | **Tab** | Your cards |
 | **1** / **2** | Main weapon / sidearm | | **Q** (hold) | Quick phrases |
 | **F** | Shove zombies back | | **T** | Whistle |
@@ -333,7 +333,7 @@ Say where you were and what you had just done, and add the run code from the res
 
 ## Where it stands
 
-On Windows, version 0.6.0 can be played from start to finish, alone or together. Known gaps: the macOS version hasn't been played on a real Mac yet, gamepads haven't been tried with real hardware yet, and playing across the internet still needs a virtual network.
+On Windows, version 0.6.1 can be played from start to finish, alone or together. Known gaps: the macOS version hasn't been played on a real Mac yet, gamepads haven't been tried with real hardware yet, and playing across the internet still needs a virtual network.
 
 ## For developers
 

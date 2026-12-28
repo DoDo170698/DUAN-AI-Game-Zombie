@@ -341,4 +341,5 @@ Bấm chuột phải để ngắm, bấm lại để thôi, không phải giữ 
 - EditMode ngoài Unity: 8 bài mới của `SightLatch` cùng các lớp về phím, phòng chờ và giao diện, 171 đạt, 0 hỏng, 5 bài cần engine nên không chạy ở đây.
 - Trên bản Windows dựng xong lúc 21:37, bấm bằng chuột ảo: lượt `click` 7 đạt, 0 hỏng; lượt `arsenal` 35 đạt, 0 hỏng; nhật ký không có lỗi.
 - Lượt `arsenal` đầu có một mục hỏng do cách kiểm: nhắm vào một điểm cố định nên mũi tên duy nhất của nỏ lọt giữa hai zombie. Nay nhắm vào một con.
-- Chưa chạy lại bộ PlayMode, chưa dựng bản macOS cho 0.6.1.
+- Bản macOS dựng từ cùng mã nguồn lúc 22:39: có đủ mã mới, mọi thư viện có cả Intel lẫn Apple Silicon, 252 mục trong chữ ký đều khớp. Chưa mở trên máy Mac thật.
+- Chưa chạy lại bộ PlayMode cho 0.6.1.
