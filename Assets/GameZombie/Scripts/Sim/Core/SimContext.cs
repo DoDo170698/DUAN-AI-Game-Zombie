@@ -24,6 +24,8 @@ namespace GameZombie.Sim
         public TeamCards TeamCards;
         /// <summary>Null when the last stand has none.</summary>
         public BossSystem Boss;
+        /// <summary>Null where <see cref="Cards"/> is.</summary>
+        public BlastSystem Blasts;
 
         public MatchState Match;
         /// <summary>Set once, when the stand begins: so many waves of it are zombies the team ran past, and so many of its first wave are there.</summary>
@@ -59,6 +61,8 @@ namespace GameZombie.Sim
         public WeaponSlot PreviousSelect;
         public float FireBufferLeft, Bloom, FootstepLeft;
         public bool Sprinting, DryFireLatched;
+        /// <summary>The hand with something to throw is up; it was taken down again, until the next press.</summary>
+        public bool HandRaised, HandDropped;
         /// <summary>Half a second, in steps.</summary>
         public const int OldestPicture = 30;
         /// <summary>How old the picture was that the player aimed at.</summary>
@@ -99,6 +103,7 @@ namespace GameZombie.Sim
             PreviousSelect = WeaponSlot.None;
             FireBufferLeft = 0f;
             DryFireLatched = false;
+            HandRaised = HandDropped = false;
             VoicePeak = VoiceLoudness.Silent;
             InteractPress = default;
             MedkitPress = default;

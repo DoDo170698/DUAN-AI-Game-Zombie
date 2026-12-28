@@ -42,6 +42,7 @@ namespace GameZombie.Client
     public sealed class WalkthroughDriver : MonoBehaviour
     {
         private const float LegTimeout = 120f, MatchTimeout = 900f;
+        private const float TossNear = 7f, TossFar = 16f, TossHold = 0.7f, TossPause = 4f;
         private const float FireRange = 28f, StopRange = 7f, ShoveRange = 1.6f, AimRange = 9f;
 
         private readonly HashSet<Key> _keys = new HashSet<Key>();
@@ -57,6 +58,7 @@ namespace GameZombie.Client
         private NavMeshPath _path;
         private Vector3 _lastPosition;
         private Vector2 _turn, _lastTurn;
+        private float _toss = -TossPause;
         private float _pathAge, _stillTime, _legTime, _tapPause;
         private int _cornerCount, _corner, _combatShots, _aimedShots, _reloadShots, _shoveShots, _fireShots, _bossShots;
         private bool _tap, _failed, _aim, _filmed;
@@ -252,7 +254,7 @@ namespace GameZombie.Client
             yield return WalkTo(front, "front of gate " + (id + 1));
             if (!_filmed) yield return Push(gate, reach => result.reachOpening = reach);
             Shoot((id == 0 ? "2" : "3") + "-gate" + (id + 1) + "-opening");
-            for (float waited = 0f; View.Gate(id).Mode != GateMode.Open && !_failed; waited += Time.deltaTime)
+            for (float waited = 0f; !GateRules.LetsWalk(View, id) && !_failed; waited += Time.deltaTime)
             {
                 if (waited > LegTimeout) Fail("gate " + (id + 1) + " never opened");
                 Step(null, gate.Center + Vector3.back * 8f + Vector3.up * -0.5f);
@@ -388,7 +390,8 @@ namespace GameZombie.Client
             int threat = NearestVisible(self, out float distance);
             bool fire = false;
             _aim = threat >= 0 && distance > AimRange;
-            if (threat >= 0)
+            if (Tosses(self, threat, distance)) _keys.Add(Key.G);
+            else if (threat >= 0)
             {
                 Vector3 target = View.Zombies.Get(threat).Position + Vector3.up * 1.25f;
                 fire = Look(target) < Mathf.Max(1.2f, 14f / Mathf.Max(1f, distance));
@@ -396,13 +399,42 @@ namespace GameZombie.Client
             }
             else if (goal == null && lookAt.HasValue) Look(lookAt.Value);
 
-            WeaponState weapon = self.Active == WeaponSlot.Pistol ? self.Pistol : self.Primary;
+            WeaponState weapon = self.Held;
             int size = View.Config.Weapons[(int)weapon.Id].magazineSize;
             if (_options.Weapon == WeaponId.Pistol && self.Active != WeaponSlot.Pistol) Tap(Key.Digit2);
             if (threat < 0 && !self.Reloading && weapon.Magazine < size / 2 && CardRules.MayReload(View, MatchSession.PlayerId)) Tap(Key.R);
             if (threat < 0 && self.Health <= 50 && self.Medkits > 0) _keys.Add(Key.Digit4);
             else if (goal.HasValue && (threat < 0 || distance > StopRange)) Walk(self, goal.Value, threat < 0);
             Send(fire);
+        }
+
+        /// <summary>Holds the hand up towards the threat for a moment and lets go; then the gun is due again.</summary>
+        private bool Tosses(in SurvivorState self, int threat, float distance)
+        {
+            if (_toss < 0f) _toss = Mathf.Min(0f, _toss + Time.deltaTime);
+            if (self.Throwables == 0 || threat < 0 || _toss < 0f || _toss == 0f && (distance < TossNear || distance > TossFar)) return false;
+            Vector3 eye = SurvivorGeometry.EyePosition(self, View.Config.Survivor), way = Flat(View.Zombies.Get(threat).Position - eye);
+            Look(eye + Quaternion.AngleAxis(TossPitch(way.magnitude), Vector3.Cross(Vector3.up, way)) * way.normalized * 10f);
+            _toss += Time.deltaTime;
+            if (_toss < TossHold) return true;
+            _toss = -TossPause;
+            return false;
+        }
+
+        /// <summary>Degrees down from level at which it lands so far away on flat ground.</summary>
+        private float TossPitch(float distance)
+        {
+            GearConfig gear = View.Config.Gear;
+            float best = 0f, miss = float.MaxValue;
+            for (float pitch = -30f; pitch <= 30f; pitch += 2f)
+            {
+                Vector3 v = ThrowPath.Velocity(0f, pitch, gear);
+                float lands = v.z * (v.y + Mathf.Sqrt(v.y * v.y + 2f * gear.throwGravity * View.Config.Survivor.eyeHeight)) / gear.throwGravity;
+                if (Mathf.Abs(lands - distance) >= miss) continue;
+                miss = Mathf.Abs(lands - distance);
+                best = pitch;
+            }
+            return best;
         }
 
         private void Walk(in SurvivorState self, Vector3 goal, bool turn)
@@ -413,7 +445,7 @@ namespace GameZombie.Client
                 _pathAge = 0f;
                 int mask = NavMesh.AllAreas;
                 for (int i = 0; i < View.GateCount; i++)
-                    if (View.Gate(i).Mode != GateMode.Open) mask &= ~(1 << NavMesh.GetAreaFromName("Gate" + (i + 1)));
+                    if (!GateRules.LetsWalk(View, i)) mask &= ~(1 << NavMesh.GetAreaFromName("Gate" + (i + 1)));
                 NavMesh.SamplePosition(self.Position, out NavMeshHit from, 2f, mask);
                 NavMesh.SamplePosition(goal, out NavMeshHit to, 2f, mask);
                 NavMesh.CalculatePath(from.position, to.position, mask, _path);

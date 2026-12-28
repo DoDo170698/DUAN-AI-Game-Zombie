@@ -304,7 +304,7 @@ namespace GameZombie.Tests
         public void RP15_OnlyAGameWithoutAnyOptionKeepsAProfile()
         {
             Assert.IsTrue(AutomationOptions.Parse(new string[0]).Plain);
-            Assert.IsTrue(AutomationOptions.Parse(new[] { "Game-Zombie.exe", "-screen-fullscreen", "0", "-logFile", "x.log" }).Plain);
+            Assert.IsTrue(AutomationOptions.Parse(new[] { "DeadWayOut.exe", "-screen-fullscreen", "0", "-logFile", "x.log" }).Plain);
             foreach (string line in new[] { "-gz-seed 5", "-gz-quality low", "-gz-log x", "-gz-host", "-gz-join 127.0.0.1", "-gz-uitour", "-gz-autoplay", "-gz-stage 2", "-gz-something-new" })
                 Assert.IsFalse(AutomationOptions.Parse(line.Split(' ')).Plain, line);
         }

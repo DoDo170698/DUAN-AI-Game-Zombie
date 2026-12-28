@@ -238,7 +238,7 @@ namespace GameZombie.Sim
             if (!CardRules.MayWhistle(_view, id)) cost += CannotWhistle;
             if (State.LouderId == id) cost -= Followed;
             if (CardRules.Has(_view, id, CardId.C02)) cost -= BeatCard;
-            return cost + (bot.Primary.Id == WeaponId.Rifle ? RifleElsewhere : 0f);
+            return cost + (bot.Primary.Id.Like() == WeaponId.Rifle ? RifleElsewhere : 0f);
         }
 
         private float SwitchCost(int id)
@@ -247,7 +247,7 @@ namespace GameZombie.Sim
             if (bot.Action == HoldAction.ThrowSwitch) return -1000f;
             float cost = HordeData.FlatDistance(bot.Position, _view.Level.Circles[Circle].SwitchPosition);
             if (CardRules.Has(_view, id, CardId.C13)) cost -= SwitchCard;
-            return cost + (bot.Primary.Id == WeaponId.Rifle ? RifleElsewhere : 0f);
+            return cost + (bot.Primary.Id.Like() == WeaponId.Rifle ? RifleElsewhere : 0f);
         }
 
         // Posts of the gunners --------------------------------------------------------------------------------------------
@@ -285,7 +285,7 @@ namespace GameZombie.Sim
         private void TakePost(int id)
         {
             ref readonly SurvivorState bot = ref _view.Survivor(id);
-            float from = Mathf.Atan2(_approach.x, _approach.z) * Mathf.Rad2Deg, wanted = bot.Primary.Id == WeaponId.Shotgun ? Rings[0] : Rings[1];
+            float from = Mathf.Atan2(_approach.x, _approach.z) * Mathf.Rad2Deg, wanted = bot.Primary.Id.Like() == WeaponId.Shotgun ? Rings[0] : Rings[1];
             int right = 0;
             for (int other = 0; other < _post.Length; other++) if (_hasPost[other]) right += SideOf(_post[other]);
             float best = float.MaxValue;

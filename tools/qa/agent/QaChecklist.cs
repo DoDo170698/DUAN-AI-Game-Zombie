@@ -280,11 +280,6 @@ namespace GameZombie.Qa
             }
             yield return AtMenu();
             Now("MainMenuScreen");
-            yield return ClickOn("Shotgun");
-            bool gun = Shell.Settings.Current.primaryWeapon == WeaponId.Shotgun;
-            yield return ClickOn(Word("Súng trường", "Rifle"));
-            gun &= Shell.Settings.Current.primaryWeapon == WeaponId.Rifle;
-            if (!gun) _notClickable.Add("the guns do not change");
             yield return ClickOn(UiText.Settings);
             Now("SettingsScreen");
             yield return ClickOn(UiText.Back);

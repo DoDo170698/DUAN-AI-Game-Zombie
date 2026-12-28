@@ -20,13 +20,14 @@ namespace GameZombie.Client
         [Tooltip("One for each thing that can lie around after a zombie dropped it.")]
         [SerializeField] private GameObject[] _drops = new GameObject[0];
 
-        [Tooltip("Guns that lie about: two places, each with one model for every WeaponId in their order.")]
-        [SerializeField] private GameObject[] _guns = new GameObject[0];
+        [Tooltip("Guns and gear that lie about.")]
+        [SerializeField] private LootArtAsset _loot;
 
         [Tooltip("The light rings of the last fight, with their switches.")]
         [SerializeField] private GameObject _arena;
 
         private IMatchView _shown;
+        private FindsView _finds;
 
         /// <summary>Before the match runs its first steps in this frame.</summary>
         private void Update() => Follow();
@@ -37,9 +38,9 @@ namespace GameZombie.Client
             IMatchView view = _shown;
             if (view == null || !view.Config.Roguelite.enabled) return;
             for (int id = 0; id < _cabinets.Length; id++)
-                _cabinets[id].Show(view.Gate(view.Level.Cabinets[id].GateId).Mode, (view.Cards.Team.OpenedCabinets & (1 << id)) != 0, Time.deltaTime);
+                _cabinets[id].Show(GateRules.LetsWalk(view, view.Level.Cabinets[id].GateId), (view.Cards.Team.OpenedCabinets & (1 << id)) != 0, Time.deltaTime);
             ShowDrops(view);
-            ShowGuns(view);
+            if (_loot != null && view.Config.Roguelite.finds) (_finds ??= new FindsView(_loot, transform)).Show(view);
         }
 
         private void Follow()
@@ -62,29 +63,7 @@ namespace GameZombie.Client
                 cabinet.gameObject.SetActive(roguelite);
             }
             foreach (GameObject drop in _drops) drop.SetActive(false);
-            foreach (GameObject gun in _guns) gun.SetActive(false);
-        }
-
-        internal const int GunPlaces = 2;
-
-        private void ShowGuns(IMatchView view)
-        {
-            int kinds = _guns.Length / GunPlaces;
-            for (int id = 0, place = 0; id < view.PickupCount && place < GunPlaces; id++)
-            {
-                ref readonly PickupState pickup = ref view.Pickup(id);
-                if (pickup.Kind != PickupKind.Gun) continue;
-                for (int kind = 0; kind < kinds; kind++)
-                {
-                    GameObject gun = _guns[place * kinds + kind];
-                    bool here = pickup.Available && kind == (int)pickup.Gun.Id;
-                    if (gun.activeSelf == here) continue;
-                    // On its side, and the same way round on every machine.
-                    if (here) gun.transform.SetPositionAndRotation(pickup.Position + Vector3.up * 0.03f, Quaternion.Euler(0f, id * 67f, 90f));
-                    gun.SetActive(here);
-                }
-                place++;
-            }
+            _finds?.Clear();
         }
 
         private void ShowDrops(IMatchView view)

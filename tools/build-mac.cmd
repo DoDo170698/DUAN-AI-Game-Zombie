@@ -1,5 +1,5 @@
 @echo off
-rem The macOS version, built on Windows: one app for Intel and Apple processors, signed and packed as Release\GameZombie-<version>-macOS.zip.
+rem The macOS version, built on Windows: one app for Intel and Apple processors, signed and packed as Release\DeadWayOut-<version>-macOS.zip.
 rem The Editor must be closed and the content built (tools\full-build.cmd does it).
 rem Needs the Editor module "Mac Build Support (Mono)", and rcodesign from: python -I tools\get-tools.py rcodesign
 rem

@@ -91,6 +91,13 @@ namespace GameZombie.Sim
         [field: SerializeField] public float botYieldRange { get; internal set; } = 15f;
         [field: SerializeField] public float humanNeedsAmmoPercent { get; internal set; } = 60f;
         [field: SerializeField] public float botPickupDelay { get; internal set; } = 4f;
+        /// <summary>The same for guns while the player has none, and for gear he has a use for.</summary>
+        [field: SerializeField] public float botFindDelay { get; internal set; } = 10f;
+        /// <summary>From the beginning of a match, for the mat by the start: so long the bots stand back while a player there has no gun yet.</summary>
+        [field: SerializeField] public float botMatDelay { get; internal set; } = 30f;
+        /// <summary>A bot takes a vest when less than this is left of its own, and a drink when it has less health than that.</summary>
+        [field: SerializeField] public int botVestBelow { get; internal set; } = 50;
+        [field: SerializeField] public int botDrinkHealth { get; internal set; } = 60;
         [field: SerializeField] public int botHealSelfHealth { get; internal set; } = 40;
         [field: SerializeField] public float botHealSafeRange { get; internal set; } = 8f;
         [field: SerializeField] public int botHealHumanHealth { get; internal set; } = 35;
@@ -173,6 +180,13 @@ namespace GameZombie.Sim
         /// <summary>C03: so many on their way are worth a lid, while nobody is nearer than this. It never lands closer than that to a teammate.</summary>
         [field: SerializeField] public int botLidZombies { get; internal set; } = 6;
         [field: SerializeField] public float botLidClearRange { get; internal set; } = 10f;
+        /// <summary>So many together are worth a grenade or a bottle, and so many in all are worth firecrackers. Then nobody throws for a while.</summary>
+        [field: SerializeField] public int botTossZombies { get; internal set; } = 6;
+        [field: SerializeField] public int botCrackerZombies { get; internal set; } = 10;
+        [field: SerializeField] public float botTossInterval { get; internal set; } = 7f;
+        /// <summary>Never nearer to a teammate, and not with a hunter this near.</summary>
+        [field: SerializeField] public float botTossClearRange { get; internal set; } = 4f;
+        [field: SerializeField] public float botTossRange { get; internal set; } = 20f;
         /// <summary>C05: share of the usual distance at which it opens fire.</summary>
         [field: SerializeField] public float botMuffledRangeScale { get; internal set; } = 0.7f;
         /// <summary>C06: with less health than this it sits down and holds its breath, unless somebody needs help.</summary>

@@ -240,7 +240,7 @@ namespace GameZombie.Client
             // Later stages have no opening card; the one that was drawn waits for the next run.
             OpeningDraw opening = run == null || run.Stage == 0 ? _shell.TakeOpening() : new OpeningDraw { Seed = run.RunSeed };
             _seat = _playerId = _room != null ? _room.Seat : run != null ? run.Player : opening.Survivor;
-            var setup = new MatchSetup { Seed = opening.Seed, Carry = run, LongWarnings = Stage.Variant.LongWarnings, HumanPrimary = _shell.Primary, HumanSurvivorId = _playerId, AutoPlay = _options.NetBench || _options.RidesAlong, Primaries = _room != null ? _shell.Rooms.Guns : null };
+            var setup = new MatchSetup { Seed = opening.Seed, Carry = run, LongWarnings = Stage.Variant.LongWarnings, HumanPrimary = _shell.Primary, HumanSurvivorId = _playerId, AutoPlay = _options.NetBench || _options.RidesAlong };
             // In a room everybody picks the first card at the start of the match, unless it is the one of his job.
             if (_room != null) setup.StartCards = _shell.Rooms.StartCards;
             if (_room == null && opening.Card != CardId.None)
@@ -250,6 +250,7 @@ namespace GameZombie.Client
             }
             if (_options.NetBench) setup.Debug = new DebugOptions { HoldZombieCount = true, Invulnerable = true, InfiniteReserve = true };
             setup.Debug.OnlySpecial = _options.Special;
+            setup.Debug.Gear = _options.Gear;
             _runner.StartMatch(setup);
             if (_options.NetBench) return;
             if (!_options.RidesAlong) TakeControl();
@@ -384,7 +385,7 @@ namespace GameZombie.Client
             if (_brain != null)
             {
                 float aim = view.Survivor(_playerId).AdsProgress;
-                input = _controls.Read(DegreesPerPixel * Mathf.Lerp(1f, _feelAsset.Values.adsSensitivityMultiplier, aim), HowToTurn(view, aim), _board.IsOpen, _board.MayOpen);
+                input = _controls.Read(DegreesPerPixel * Mathf.Lerp(1f, FirstPersonCamera.AimedTurn(view.Config, view.Survivor(_playerId), _feelAsset.Values), aim), HowToTurn(view, aim), _board.IsOpen, _board.MayOpen);
                 Attend(input);
                 bool blocked = _covered || ended || _attendance.Away || view.Survivor(_playerId).Life == LifeState.Dead;
                 if (_brain.Blocked != blocked) _brain.Blocked = blocked;
@@ -392,6 +393,7 @@ namespace GameZombie.Client
                 _brain.Say(_words.Update(input, speaks, view.Config.Survivor.quickWordRest, FrameClock.Seconds));
                 input.Look = _words.Look(input);
                 _brain.Sample(input);
+                _viewModel.Raising = _vfx.Raising = _brain.RaisesThrow;
                 if (_attendance.Shows) _brain.Touch();
                 _board.Update(input, _hud.Staged ?? view, _playerId, !_covered && !ended && !_attendance.Away, FrameClock.Seconds);
                 _brain.Choose(_board.Request, _board.RequestOffer);

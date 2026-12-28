@@ -11,6 +11,10 @@ namespace GameZombie.Sim
     {
         public DamageSource Source; public int SourceId; public WeaponId Weapon;
         public HitZone Zone; public int Amount; public Vector3 Point, Direction;
+        /// <summary>Goes through a helmet.</summary>
+        public bool Pierces;
+        /// <summary>Fire that eats on: nobody is told of it before it kills.</summary>
+        public bool Burns;
     }
 
     public enum DamageResult : byte { Ignored, Applied, Downed, Killed }

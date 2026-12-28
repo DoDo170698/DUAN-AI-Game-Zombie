@@ -35,6 +35,10 @@ namespace GameZombie.Sim
                     {
                         if (self.Medkits >= config.medkitCarryMax) return Fail(RejectReason.MedkitFull, out reason);
                     }
+                    else if (pickup.Kind == PickupKind.Gear)
+                    {
+                        if (!GearRules.Helps(view, id, pickup.Gear)) return Fail(RejectReason.GearFull, out reason);
+                    }
                     else if (pickup.Kind != PickupKind.Gun && self.Primary.Reserve >= view.Config.Weapons[(int)self.Primary.Id].reserveMax)
                         return Fail(RejectReason.AmmoFull, out reason);
                     break;
@@ -71,7 +75,7 @@ namespace GameZombie.Sim
         }
 
         /// <summary>The cabinet waits for its gate. An open one is out of the game: <see cref="TryGetPoint"/> does not find it.</summary>
-        public static bool IsUnlocked(IMatchView view, int cabinetId) => view.Gate(view.Level.Cabinets[cabinetId].GateId).Mode == GateMode.Open;
+        public static bool IsUnlocked(IMatchView view, int cabinetId) => GateRules.LetsWalk(view, view.Level.Cabinets[cabinetId].GateId);
 
         /// <summary>Also true when only somebody next to the healer would gain from it, with a card that shares the medkit.</summary>
         public static bool CanHeal(IMatchView view, int healerId, int targetId, out RejectReason reason)

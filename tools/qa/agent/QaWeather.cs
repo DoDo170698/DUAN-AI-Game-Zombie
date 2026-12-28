@@ -427,36 +427,30 @@ namespace GameZombie.Qa
         private IEnumerator FoundGuns()
         {
             yield return Until(() => Shell != null && !Shell.IsLoading, LoadTimeout, "the game");
-            RogueliteConfig rules = Shell.Config.Roguelite;
-            Check("found guns", "this build has them", rules.foundGuns, new Vector2(rules.smgChance, rules.macheteChance));
-            if (!rules.foundGuns) yield break;
-            yield return Fresh(1, quietBots: true, noZombies: true);
-            int smgs = 0, blades = 0;
-            ulong both = 0;
-            var wrong = new List<string>();
-            for (ulong seed = 1; seed <= 1000; seed++)
-            {
-                MatchLayout layout = MatchLayout.Choose(seed, View.Level, View.Config);
-                if (layout.Guns.Any(g => g.Gun == WeaponId.Smg)) smgs++;
-                if (layout.Guns.Any(g => g.Gun == WeaponId.Machete)) blades++;
-                if (layout.Guns.Length == 2 && both == 0) both = seed;
-                if (layout.Guns.Length > 2 || layout.Guns.Select(g => g.Gun).Distinct().Count() != layout.Guns.Length || layout.Guns.Select(g => g.Pickup).Distinct().Count() != layout.Guns.Length || layout.Guns.Any(g => !layout.PickupActive[g.Pickup]))
-                    wrong.Add(seed + ": " + string.Join(" ", layout.Guns.Select(g => g.Gun + "@" + g.Pickup)));
-            }
-            Check("found guns", "1,000 matches: a submachine gun in 60 %, a blade in 50 %, never two of a kind or two in one place", Mathf.Abs(smgs - 1000f * rules.smgChance) < 50f && Mathf.Abs(blades - 1000f * rules.macheteChance) < 50f && wrong.Count == 0,
-                new Map { ["submachine guns"] = smgs, ["blades"] = blades, ["wrong"] = wrong.Take(10).ToList() });
-            yield return Fresh(both, quietBots: true, noZombies: true);
+            Check("found guns", "this build has them", Shell.Config.Roguelite.finds);
+            if (!Shell.Config.Roguelite.finds) yield break;
+            _gun = WeaponId.Rifle;
+            ulong seed = 1;
+            do yield return Fresh(seed, quietBots: true, noZombies: true);
+            while (WhereLies(WeaponId.Smg) < 0 && ++seed < 12);
             Sim.Context.Debug.Invulnerable = true;
-            foreach (WeaponId gun in new[] { WeaponId.Smg, WeaponId.Machete }) yield return TakeTheGun(gun);
+            yield return TakeTheGun(WeaponId.Smg);
             yield return Submachine();
             yield return Blade();
             yield return InOtherHands();
         }
 
+        /// <returns>The number of its pickup, or -1.</returns>
+        private int WhereLies(WeaponId gun)
+        {
+            for (int i = 0; i < View.PickupCount; i++) if (View.Pickup(i).Available && View.Pickup(i).Kind == PickupKind.Gun && View.Pickup(i).Gun.Id == gun) return i;
+            return -1;
+        }
+
         /// <summary>Seen on the ground, offered, taken with E, and the own one stays there with every round it had.</summary>
         private IEnumerator TakeTheGun(WeaponId gun)
         {
-            int at = Sim.Context.Layout.Guns.First(g => g.Gun == gun).Pickup;
+            int at = WhereLies(gun);
             Vector3 lies = View.Pickup(at).Position;
             string name = UiText.Weapon(gun);
             foreach (float distance in new[] { 1.2f, 3f, 8f })

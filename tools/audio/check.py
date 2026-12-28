@@ -12,7 +12,9 @@ from scipy.io import wavfile
 PROJECT = Path(__file__).resolve().parents[2]
 NAME = re.compile(r"^(SFX|MUS|AMB)(_[A-Z][A-Za-z0-9]*)+(_\d\d)?\.wav$")
 MAX_SECONDS = {"SFX_Shotgun_ShellInsert": 0.45, "SFX_Rifle_Reload": 2.2, "SFX_Pistol_Reload": 1.5,
-               "SFX_Shotgun_ReloadStart": 0.41, "SFX_Weapon_Switch": 0.5, "SFX_Survivor_Heartbeat": 0.9}
+               "SFX_Shotgun_ReloadStart": 0.41, "SFX_Weapon_Switch": 0.5, "SFX_Survivor_Heartbeat": 0.9,
+               "SFX_Carbine_Reload": 1.9, "SFX_Sniper_Reload": 2.8, "SFX_Lmg_Reload": 4.6, "SFX_Launcher_Reload": 2.1, "SFX_Crossbow_Reload": 1.35,
+               "SFX_Revolver_Reload": 2.4}
 
 
 def dbfs(v):

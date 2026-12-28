@@ -21,7 +21,14 @@ SOCKETS = {
     # Eight millimetres above the receiver: stock and trigger hand then fall out of the picture of an aimed gun.
     "Shotgun": {"Socket_Sight": (0.0, LEAF["top"], .1050), "Socket_Front": (.0001, .0850, .7710)},
     "Pistol": {"Socket_Sight": (0.0, .07353, .0039), "Socket_Front": (.00056, .07269, .1738)},
+    "Lmg": {"Socket_Sight": (0.0, .1398, .2019), "Socket_Front": (0.0, .1318, .7050)},
+    "Sawed": {"Socket_Sight": (0.0, LEAF["top"], .1050), "Socket_Front": (.0001, .0850, .5600)},
+    # The middle of the tube at both ends: whoever aims looks through it.
+    "Sniper": {"Socket_Sight": (.0005, .0890, .1141), "Socket_Front": (.0005, .0890, .2217)},
+    "Carbine": {"Socket_Sight": (0.0, .1773, .0250), "Socket_Front": (0.0, .1774, .4317)},
+    "Axe": {"Socket_Sight": (0.0, .0300, .1000), "Socket_Front": (0.0, .0300, .3000)},
 }
+LMG_LONGER, LMG_FROM = .12, .545  # everything from the front sight on moves ahead; the bare barrel behind it stretches
 
 
 def _within(p, x, y, z):
@@ -181,7 +188,7 @@ def edit(weapon, part, p, n, uv, patch=None):
     p, n = p.copy(), n.copy()
     x, y, z = p[..., 0], p[..., 1], p[..., 2]
     origin = np.arange(len(p))
-    if weapon == "Rifle" and part == "Body":
+    if weapon in ("Rifle", "Lmg") and part == "Body":
         # A new rear plate with two thin ears: the notch is 8.8 mm wide and 8 mm deep instead of 1.5 by 1.5.
         old = _within(p, (0, .0094), (.129, .1366), (.2018, .2057)).all(1) & ~_within(p, (0, .0051), (.129, .1327), (.2054, .2057)).all(1)
         face = old & (n[..., 2].mean(1) < -.9)
@@ -200,11 +207,24 @@ def edit(weapon, part, p, n, uv, patch=None):
         y[post & (y > .1314)] = .1318
         p, n, uv = _join(p, n, uv, extra)
         origin = np.append(origin, np.full(len(p) - len(origin), steel))
+        if weapon == "Lmg":
+            p[..., 2] = np.where(p[..., 2] > LMG_FROM, p[..., 2] + LMG_LONGER, p[..., 2])
+    elif weapon == "Sawed" and part == "Body":
+        steel = np.flatnonzero(_within(p, (0, .02), (.06, .0705), (.30, .60)).any(1))[0]
+        p, n, uv = _join(p, n, uv, rear_sight(.1050, .1086) + front_sight(SOCKETS[weapon]["Socket_Front"][1], .5600))
+        origin = np.append(origin, np.full(len(p) - len(origin), steel))
     elif weapon == "Shotgun" and part == "Body":
         # The small blade of the model stays where it is, inside the new ramp.
         blade = _within(p, (0, .00145), (.0700, .0720), (.7650, .7765))
         p, n, uv = _join(p, n, uv, rear_sight(.1050, .1086) + front_sight(SOCKETS[weapon]["Socket_Front"][1], .7710))
         origin = np.append(origin, np.full(len(p) - len(origin), np.flatnonzero(blade.any(1))[0]))
+    elif weapon == "Carbine" and part == "Body":
+        # The hole of the rear sight: 10 mm instead of 6.4, for the same reason as the notches.
+        ring = _within(p, (0, .0062), (.1500, .1835), (.0230, .0268))
+        across, up = x[ring], y[ring] - SOCKETS[weapon]["Socket_Sight"][1]
+        r = np.hypot(across, up)
+        grow = np.interp(r, (0, .0032, .0046, .0056, .0200), (0, .0050, .0060, .0068, .0212)) / np.maximum(r, 1e-6)
+        x[ring], y[ring] = across * grow, SOCKETS[weapon]["Socket_Sight"][1] + up * grow
     elif weapon == "Pistol" and part == "Slide":
         plate = _within(p, (0, .0049), (.0700, .0736), (.0038, .0079))
         y[plate & (np.abs(x) < .0007)] -= .0007

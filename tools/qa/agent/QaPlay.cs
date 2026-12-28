@@ -534,7 +534,7 @@ namespace GameZombie.Qa
                 yield return Shot("controls-pickup-" + kind);
                 yield return Tap(Key.E);
                 yield return Seconds(0.1f);
-                bool got = kind == PickupKind.Medkit ? Me.Medkits == 1 : Me.Primary.Reserve == 10 + (Me.Primary.Id == WeaponId.Shotgun ? body.ammoBoxShotgunShells : body.ammoBoxRifleRounds);
+                bool got = kind == PickupKind.Medkit ? Me.Medkits == 1 : Me.Primary.Reserve == 10 + View.Config.Weapons[(int)Me.Primary.Id].boxRounds;
                 Check("AC-03", "E picks up: " + kind, got && !View.Pickup(item).Available, View.Pickup(item).Position);
                 Check("AC-25", "the HUD offers to pick up: " + kind, prompt);
 
@@ -980,10 +980,6 @@ namespace GameZombie.Qa
             yield return Seconds(0.5f);
             yield return Shot("player-menu");
             yield return Press(Key.UpArrow);
-            WeaponId before = Shell.Settings.Current.primaryWeapon;
-            yield return Press(before == WeaponId.Shotgun ? Key.LeftArrow : Key.RightArrow);
-            WeaponId chosen = Shell.Settings.Current.primaryWeapon;
-            Check("AC-15", "the menu changes the primary gun", chosen != before, chosen);
             yield return WalkTo(UiText.Settings);
             yield return Press(Key.Enter);
             Check("AC-02", "the settings open from the menu", Shell.Menu.Top is SettingsScreen, Shell.Menu.Top.GetType().Name);
@@ -1003,7 +999,7 @@ namespace GameZombie.Qa
             _here["secondsToMatch"] = Now - clicked;
             Session.Controls.RestrictTo(Mine);
             if (Shell.Menu.Top is PauseScreen) Shell.Menu.CloseTop();
-            Check("AC-15", "the match begins with the gun from the menu", Me.Primary.Id == chosen, Me.Primary.Id);
+            Check("AC-15", "the match begins with a machete and a pistol", Me.Primary.Id == WeaponId.Machete && Me.Pistol.Id == WeaponId.Pistol, Me.Primary.Id + " " + Me.Pistol.Id);
             Check("options", "a player gets no more pictures than the screen shows (VSync or a limit)", QualitySettings.vSyncCount > 0 || Application.targetFrameRate > 0,
                 new Vector2(QualitySettings.vSyncCount, Application.targetFrameRate));
             yield return Shot("player-match", 1f);

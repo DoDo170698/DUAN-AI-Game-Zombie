@@ -32,7 +32,7 @@ namespace GameZombie.Sim
             if (!HoldsLastRounds(view, id)) return false;
             WeaponState weapon = view.Survivor(id).Primary;
             CardConfig cards = view.Config.Cards;
-            return weapon.Magazine > 0 && weapon.Magazine <= (weapon.Id == WeaponId.Shotgun ? cards.lastRoundsShotgun : cards.lastRounds);
+            return weapon.Magazine > 0 && weapon.Magazine <= (weapon.Id.Like() == WeaponId.Shotgun ? cards.lastRoundsShotgun : cards.lastRounds);
         }
 
         /// <summary>The pistol is left out: its rounds never end, so the price would mean nothing and every third shot would kill.</summary>

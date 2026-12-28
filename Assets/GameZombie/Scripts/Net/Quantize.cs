@@ -59,10 +59,8 @@ namespace GameZombie.Net
                 target[layout.GateAt(id) + GateField.Mode] = (int)gate.Mode;
                 target[layout.GateAt(id) + GateField.Progress] = Quantize.Unsigned(gate.Progress, 1f / 255f, 8);
             }
-            for (int id = 0; id < layout.Pickups; id++) target[layout.PickupAt(id)] = view.Pickup(id).Available ? 1 : 0;
-            for (int i = 0; i < WorldLayout.MostGuns; i++) target[layout.GunAt(i)] = 0;
-            for (int id = 0, gun = 0; id < layout.Pickups && gun < WorldLayout.MostGuns; id++)
-                if (view.Pickup(id).Kind == PickupKind.Gun) target[layout.GunAt(gun++)] = (int)view.Pickup(id).Gun.Id;
+            for (int id = 0; id < layout.FirstFind; id++) target[layout.PickupAt(id)] = view.Pickup(id).Available ? 1 : 0;
+            for (int id = layout.FirstFind; id < layout.Pickups; id++) target[layout.PickupAt(id)] = FindNet.Pack(view.Pickup(id), view.Config);
             RogueQuantizer.Fill(view, layout, tick, target);
             BossQuantizer.Fill(view, layout, tick, target);
             RunQuantizer.Fill(view, layout, tick, target);
@@ -141,6 +139,17 @@ namespace GameZombie.Net
             target[at + SurvivorField.PushY] = push != 0 ? Quantize.Velocity(s.Push.y) : 0;
             target[at + SurvivorField.PushZ] = push != 0 ? Quantize.Velocity(s.Push.z) : 0;
             target[at + SurvivorField.PushEnd] = push;
+            target[at + SurvivorField.PistolId] = (int)s.Pistol.Id;
+            target[at + SurvivorField.PrimaryRounds] = (int)s.Primary.Rounds;
+            target[at + SurvivorField.PrimaryRoundsLeft] = Mathf.Clamp(s.Primary.RoundsLeft, 0, 127);
+            target[at + SurvivorField.PrimarySilenced] = s.Primary.Silenced ? 1 : 0;
+            target[at + SurvivorField.PistolRounds] = (int)s.Pistol.Rounds;
+            target[at + SurvivorField.PistolRoundsLeft] = Mathf.Clamp(s.Pistol.RoundsLeft, 0, 127);
+            target[at + SurvivorField.PistolSilenced] = s.Pistol.Silenced ? 1 : 0;
+            target[at + SurvivorField.Armor] = Mathf.Clamp(s.Armor, 0, 127);
+            target[at + SurvivorField.Throwable] = (int)s.Throwable;
+            target[at + SurvivorField.Throwables] = Mathf.Clamp(s.Throwables, 0, 3);
+            target[at + SurvivorField.BoostEnd] = Quantize.EndTick(s.BoostLeft, tick);
         }
 
         /// <summary>An empty slot is all zeros; the codec relies on it.</summary>

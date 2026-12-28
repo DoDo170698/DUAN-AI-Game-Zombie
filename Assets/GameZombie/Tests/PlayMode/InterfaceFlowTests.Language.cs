@@ -14,7 +14,7 @@ namespace GameZombie.Tests
     {
         /// <summary>What can be read there and has a letter that English does not have. The name of the game may be Vietnamese.</summary>
         private static string[] NotEnglish(VisualElement on) =>
-            on.Query<Label>().ToList().Where(l => Visible(l) && l.text.Any(c => char.IsLetter(c) && c > '\u007F') && l.text != Application.productName.ToUpperInvariant()).Select(l => l.text).ToArray();
+            on.Query<Label>().ToList().Where(l => Visible(l) && l.text.Any(c => char.IsLetter(c) && c > '\u007F') && l.text != UiText.GameTitle && l.text != UiText.OtherTitle).Select(l => l.text).ToArray();
 
         [UnityTest]
         public IEnumerator TheMenuChangesTheLanguageAtOnceAndBack()

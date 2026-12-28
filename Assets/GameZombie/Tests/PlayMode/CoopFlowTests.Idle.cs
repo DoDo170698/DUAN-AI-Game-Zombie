@@ -29,7 +29,7 @@ namespace GameZombie.Tests
             _shell.Menu.Open(new CoopScreen(_shell));
             yield return null;
             Assert.IsTrue(_shell.Rooms.Create(localNetwork: false));
-            _guest = new RoomClient(_line = UdpTransport.Join(_shell.Rooms.Session.Address), _shell.Rooms.RulesHash, "Mai", WeaponId.Rifle);
+            _guest = new RoomClient(_line = UdpTransport.Join(_shell.Rooms.Session.Address), _shell.Rooms.RulesHash, "Mai");
             yield return Until(() => _shell.Rooms.Session.Room.People == 2, "the guest comes in", 5f);
             yield return null;
         }
@@ -82,8 +82,8 @@ namespace GameZombie.Tests
             yield return OpenRoom();
             GzButton button = Buttons(UiText.SendAway).Single();
             button.Focus();
-            _guest.Weapon = WeaponId.Shotgun;
-            yield return Until(() => Seat(1).Weapon == WeaponId.Shotgun, "the guest takes another gun", 5f);
+            _guest.Choose(1, secondCard: true);
+            yield return Until(() => Seat(1).SecondCard, "the guest takes the other card", 5f);
             yield return null;
             yield return null;
             Assert.AreSame(button, Buttons(UiText.SendAway).Single());
@@ -117,7 +117,7 @@ namespace GameZombie.Tests
         [UnityTest, Timeout(600000)]
         public IEnumerator AGuestHasNoSuchButtonAndLearnsWhyHeIsOut()
         {
-            using var host = new RoomHost(UdpTransport.Host(0, out int port), _shell.Rooms.RulesHash, _shell.Config.Bot, "Lan", WeaponId.Rifle);
+            using var host = new RoomHost(UdpTransport.Host(0, out int port), _shell.Rooms.RulesHash, "Lan");
             bool After(bool done)
             {
                 host.Update(Time.unscaledDeltaTime);

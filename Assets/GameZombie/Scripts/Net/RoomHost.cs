@@ -17,7 +17,6 @@ namespace GameZombie.Net
 
         private readonly ITransport _line;
         private readonly NetSettings _settings;
-        private readonly BotConfig _bots;
         private readonly ulong _rulesHash;
         private readonly uint _roomId = (uint)NetHost.NewTicket();
         private readonly List<Guest> _guests = new List<Guest>(RoomState.SeatCount);
@@ -42,16 +41,14 @@ namespace GameZombie.Net
         private bool _changed, _closed;
 
         /// <param name="rulesHash">ConfigHash of the rules. The level is compared when a match starts.</param>
-        public RoomHost(ITransport line, ulong rulesHash, BotConfig bots, string name, WeaponId weapon, NetSettings settings = null, int seat = 0, bool secondCard = false)
+        public RoomHost(ITransport line, ulong rulesHash, string name, NetSettings settings = null, int seat = 0, bool secondCard = false)
         {
             _line = line ?? throw new ArgumentNullException(nameof(line));
-            _bots = bots ?? throw new ArgumentNullException(nameof(bots));
             _settings = settings ?? new NetSettings();
             _relay = new VoiceRelay(_settings);
             _rulesHash = rulesHash;
             State.HostSeat = seat;
-            State.Seats[seat] = new RoomSeat { SecondCard = secondCard, Holder = SeatHolder.Person, Name = PlayerName.Clean(name), Person = _persons, Weapon = weapon, Ready = true };
-            ArmBots();
+            State.Seats[seat] = new RoomSeat { SecondCard = secondCard, Holder = SeatHolder.Person, Name = PlayerName.Clean(name), Person = _persons, Ready = true };
             _line.Received += Receive;
             _line.Disconnected += OnDisconnected;
         }
@@ -71,13 +68,6 @@ namespace GameZombie.Net
                 Nonce = nonce, Version = NetProtocol.Version, RoomId = _roomId, RulesHash = _rulesHash, Phase = State.Phase, People = State.People,
                 Full = FreeSeat(0ul) < 0, HostName = State.HostName
             }.Write(answer);
-        }
-
-        public void SetWeapon(WeaponId weapon)
-        {
-            if (State.Seats[State.HostSeat].Weapon == weapon) return;
-            State.Seats[State.HostSeat].Weapon = weapon;
-            _changed = true;
         }
 
         /// <summary>The host wants to be this survivor and start with this card of his job.</summary>
@@ -133,8 +123,7 @@ namespace GameZombie.Net
 
         /// <summary>Calls everybody into the next match. It may run already or not: whoever is ready first waits for the other.</summary>
         /// <param name="run">What the match is a stage of. Every stage is a match of the room.</param>
-        /// <returns>The guns for MatchSetup.Primaries.</returns>
-        public WeaponId[] StartMatch(RunStage run = default)
+        public void StartMatch(RunStage run = default)
         {
             CloseMatch();
             // Another game right after the last one. A later stage is still the same game.
@@ -145,7 +134,6 @@ namespace GameZombie.Net
             // The new match counts from the start. Who has left the survivor to a bot stays away until the next key.
             for (int seat = 0; seat < RoomState.SeatCount; seat++) State.Seats[seat].Leaving = false;
             Tell();
-            return Array.ConvertAll(State.Seats, seat => seat.Weapon);
         }
 
         /// <summary>The match of this round runs now. Its players may take their survivors.</summary>
@@ -293,9 +281,8 @@ namespace GameZombie.Net
             Show(guest.Seat, AttentionOf(guest));
             Grant(guest, enter.Wish);
             ref RoomSeat mine = ref State.Seats[guest.Seat];
-            _changed |= mine.Weapon != enter.Weapon || mine.Ready != enter.Ready || mine.SecondCard != enter.SecondCard;
+            _changed |= mine.Ready != enter.Ready || mine.SecondCard != enter.SecondCard;
             mine.SecondCard = enter.SecondCard;
-            mine.Weapon = enter.Weapon;
             mine.Ready = enter.Ready;
             Send(guest, enter.Stamp);
         }
@@ -421,19 +408,11 @@ namespace GameZombie.Net
             _line.Drop(peer);
         }
 
-        private void ArmBots()
-        {
-            int bot = 0;
-            for (int seat = 0; seat < RoomState.SeatCount; seat++)
-                if (State.Seats[seat].Holder == SeatHolder.Bot) State.Seats[seat].Weapon = _bots.PrimaryOf(bot++);
-        }
-
         // Packets ---------------------------------------------------------------------------------
 
         private void Tell()
         {
             _changed = false;
-            if (State.Phase == RoomPhase.Lobby || _match == null) ArmBots();
             foreach (Guest guest in _guests) Send(guest, null);
             Changed?.Invoke();
         }

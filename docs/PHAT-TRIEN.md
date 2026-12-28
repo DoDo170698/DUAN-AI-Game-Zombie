@@ -27,9 +27,9 @@ Các lệnh trong `tools` tìm Unity ở `D:\PNN-Unity\6000.6.6f1`, rồi ở ch
 
 | Bản | Lệnh | Kết quả |
 |---|---|---|
-| Windows | `tools\full-build.cmd`, chơi thử bằng `tools\play.cmd` | `Builds\Windows\GameZombie.exe` |
-| Windows, nén để gửi đi | `python -X utf8 -I tools/pack-release.py` | `Release\GameZombie-<phiên bản>-Windows.zip` |
-| macOS, dựng, ký và nén | `tools\build-mac.cmd` | `Builds\macOS\GameZombie.app` và `Release\GameZombie-<phiên bản>-macOS.zip` |
+| Windows | `tools\full-build.cmd`, chơi thử bằng `tools\play.cmd` | `Builds\Windows\DeadWayOut.exe` |
+| Windows, nén để gửi đi | `python -X utf8 -I tools/pack-release.py` | `Release\DeadWayOut-<phiên bản>-Windows.zip` |
+| macOS, dựng, ký và nén | `tools\build-mac.cmd` | `Builds\macOS\DeadWayOut.app` và `Release\DeadWayOut-<phiên bản>-macOS.zip` |
 
 `full-build.cmd` dựng lại cả nội dung (cảnh, vật liệu, thẻ) rồi mới ra exe, nên chạy nó trước `build-mac.cmd`.
 

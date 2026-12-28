@@ -15,17 +15,14 @@ namespace GameZombie.Editor
         public const string Medkit = BuildPaths.Prefabs + "/PF_Pickup_Medkit.prefab";
         public const string AmmoBox = BuildPaths.Prefabs + "/PF_Pickup_Ammo.prefab";
         /// <summary>In the order of WeaponId.</summary>
-        public static readonly string[] ViewModels =
-        {
-            BuildPaths.Prefabs + "/PF_ViewModel_Pistol.prefab", BuildPaths.Prefabs + "/PF_ViewModel_Rifle.prefab",
-            BuildPaths.Prefabs + "/PF_ViewModel_Shotgun.prefab", BuildPaths.Prefabs + "/PF_ViewModel_Smg.prefab", BuildPaths.Prefabs + "/PF_ViewModel_Machete.prefab"
-        };
+        public static readonly string[] ViewModels = System.Array.ConvertAll((WeaponId[])System.Enum.GetValues(typeof(WeaponId)), weapon => BuildPaths.Prefabs + "/PF_ViewModel_" + weapon + ".prefab");
         /// <summary>Width and height of PF_Gate; a wider gate is scaled.</summary>
         public static readonly Vector2 GateSize = new Vector2(4f, 3f);
 
         public static void Build()
         {
             BuildPaths.EnsureFolder(BuildPaths.Prefabs);
+            LootArtBuilder.Build();
             BuildSurvivor();
             BuildGate();
             PickupArtBuilder.Build("Medkit", Medkit);

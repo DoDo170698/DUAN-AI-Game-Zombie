@@ -35,7 +35,12 @@ namespace GameZombie.Client
         SmgFire, SmgFireFar, SmgReload, MacheteSwing, MacheteHit,
         CableHum, CableCharge, CableFizzle, CableShock, CableJump, CableShocked, CableDying, CableBurst,
         PorterStep, PorterWindup, PorterSweep, PorterHit, BasketHit, BasketBreak,
-        AlarmGong, LureMusic
+        AlarmGong, LureMusic,
+        CarbineFire, CarbineFireFar, CarbineReload, SniperFire, SniperFireFar, SniperBolt, SniperReload, LmgFire, LmgFireFar, LmgReload, SawedFire, SawedFireFar,
+        LauncherFire, LauncherFireFar, LauncherReload, CrossbowFire, CrossbowReload, RevolverFire, RevolverFireFar, RevolverReload, AxeSwing, AxeHit,
+        SilencedFire, RoundBlast, RoundFire, ArrowHit, ZombieIgnite,
+        GrenadeThrow, MolotovThrow, FirecrackerThrow, GrenadeLand, MolotovBreak, MolotovFire, FirecrackerLoop, FirecrackerEnd, Explosion, ExplosionFar,
+        PickupRounds, PickupGrenade, PickupBottle, PickupFirecracker, PickupVest, PickupDrink, PickupSilencer
     }
 
     [Serializable]

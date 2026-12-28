@@ -1026,6 +1026,9 @@ MonoBehaviour:
   _slideLocksOpen: 0
   _pumpAction: 1
   _oneHanded: 0
+  _boltReach: {x: 0, y: 0, z: 0}
+  _slideFolds: 0
+  _singleShot: 0
 --- !u!1 &3231524427188106624
 GameObject:
   m_ObjectHideFlags: 0

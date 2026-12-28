@@ -138,6 +138,44 @@ namespace GameZombie.Tests
             Assert.AreEqual((only, 1), (carry.Team[2].Cards, (int)carry.Team[2].TurnsDone));
         }
 
+        /// <summary>A vest, things to throw, and guns with a silencer and rounds from a tin.</summary>
+        private void Equip(int id)
+        {
+            ref SurvivorState s = ref Body(id);
+            (s.Armor, s.Throwable, s.Throwables, s.BoostLeft) = (63, GearKind.Molotov, 2, 9f);
+            s.Primary = new WeaponState { Id = WeaponId.Lmg, Magazine = 40, Reserve = 200, Rounds = RoundKind.Blast, RoundsLeft = 31, Silenced = true };
+            s.Pistol = new WeaponState { Id = WeaponId.Revolver, Magazine = 5, Reserve = -1, Rounds = RoundKind.Fire, RoundsLeft = 7, Silenced = true };
+        }
+
+        [Test]
+        public void WhatWasFoundGoesAlongIntoTheNextStage()
+        {
+            AllInside();
+            Equip(0);
+            WeaponState primary = Body(0).Primary, pistol = Body(0).Pistol;
+            RunCarry carry = Leave();
+            RunRules.Rest(carry, _m.Config);
+            Begin(carry);
+            Assert.AreEqual((63, GearKind.Molotov, 2), (_m.S(0).Armor, _m.S(0).Throwable, _m.S(0).Throwables));
+            Assert.AreEqual((primary, pistol), (_m.S(0).Primary, _m.S(0).Pistol));
+            Assert.AreEqual(0f, _m.S(0).BoostLeft, "The drink has worn off.");
+        }
+
+        [Test]
+        public void WhoeverReturnsFromTheDeadHasHisGunsAndNothingOnThem()
+        {
+            AllInside();
+            Equip(1);
+            _m.Kill(1);
+            RunCarry carry = Leave();
+            RunRules.Rest(carry, _m.Config);
+            Begin(carry);
+            SurvivorState s = _m.S(1);
+            Assert.AreEqual((LifeState.Healthy, 0, GearKind.None, 0), (s.Life, s.Armor, s.Throwable, s.Throwables));
+            Assert.AreEqual((WeaponId.Lmg, RoundKind.Plain, 0, false), (s.Primary.Id, s.Primary.Rounds, s.Primary.RoundsLeft, s.Primary.Silenced));
+            Assert.AreEqual((WeaponId.Revolver, RoundKind.Plain, 0, false), (s.Pistol.Id, s.Pistol.Rounds, s.Pistol.RoundsLeft, s.Pistol.Silenced));
+        }
+
         /// <summary>The next stage goes on counting, also for a card that was lost.</summary>
         [Test]
         public void TheCardLogGoesOnFromTheLastStage()

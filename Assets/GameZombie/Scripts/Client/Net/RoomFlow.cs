@@ -40,12 +40,10 @@ namespace GameZombie.Client
         public RoomSession Session { get; private set; }
         /// <summary>The voices of the others there. Null when the player is in no room.</summary>
         public RoomVoices Voices { get; private set; }
-        public WeaponId[] Guns { get; private set; }
         public int Port => _options.Port;
         /// <summary>The player took over a bot in the middle of a match.</summary>
         public bool CameLate { get; private set; }
         private string PlayerName => _options.Name ?? _shell.Settings.Current.playerName;
-        private WeaponId Weapon => _options.Weapon.HasValue && _options.Weapon != WeaponId.Pistol ? _options.Weapon.Value : _shell.Settings.Current.primaryWeapon;
         private bool WantsSecond => _shell.HasJobs && _shell.Profile.Current.lastSecond && _shell.Profile.Current.HasSecondCard(_shell.OwnJob);
         /// <summary>For the first stage of the match the host has just called. Null without jobs.</summary>
         public StartCard[] StartCards { get; private set; }
@@ -59,7 +57,7 @@ namespace GameZombie.Client
             Leave();
             try
             {
-                Begin(RoomSession.Open(_shell.Config, _options, localNetwork, PlayerName, Weapon, _shell.OwnJob, WantsSecond));
+                Begin(RoomSession.Open(_shell.Config, _options, localNetwork, PlayerName, _shell.OwnJob, WantsSecond));
             }
             catch (SocketException error)
             {
@@ -81,7 +79,7 @@ namespace GameZombie.Client
             _shell.Menu.Open(new WaitScreen(UiText.Entering(title), UiText.Cancel, Cancel));
             try
             {
-                Begin(RoomSession.Join(_shell.Config, _options, address, PlayerName, Weapon, _ticket));
+                Begin(RoomSession.Join(_shell.Config, _options, address, PlayerName, _ticket));
                 // Whoever comes back gets the survivor he had.
                 if (_shell.HasJobs && _ticket == 0ul) Session.Choose(_shell.OwnJob, WantsSecond);
             }
@@ -119,7 +117,7 @@ namespace GameZombie.Client
 
         private void Call()
         {
-            Guns = Session.Host.StartMatch(_shell.StageToCome());
+            Session.Host.StartMatch(_shell.StageToCome());
             // A bot has the first card: the second is a prize for people.
             StartCards = !_shell.HasJobs ? null : Array.ConvertAll(Enumerable.Range(0, RoomState.SeatCount).ToArray(),
                 id => new StartCard { Card = JobCards.Card(_shell.Config, id, Session.Room.Seats[id].SecondCard) });

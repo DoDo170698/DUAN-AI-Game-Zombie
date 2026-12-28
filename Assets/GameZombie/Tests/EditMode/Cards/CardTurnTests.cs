@@ -160,6 +160,29 @@ namespace GameZombie.Tests
         }
 
         [Test]
+        public void TheCabinetOpensAsSoonAsThereIsRoomToWalkUnderItsGate()
+        {
+            _m.Place(1, new Vector3(2f, 0f, 18f));
+            _m.HoldInteract(1, InteractKind.OpenGate, 0);
+            _m.Seconds(1.6f);
+            _m.Release(1);
+            _m.Place(0, new Vector3(8f, 0f, 17f));
+            float room = 0f;
+            int presses = 0;
+            for (; _m.TeamCards().OpenedCabinets == 0; presses++)
+            {
+                Assert.Less(room, 1.9f, "Everybody can walk through, and it is still locked.");
+                room = _m.Sim.Gate(0).Progress * _m.Level.Gates[0].Size.y;
+                _m.HoldInteract(0, InteractKind.OpenCabinet, 0);
+                _m.Ticks(1);
+                _m.Release(0);
+            }
+            Assert.AreEqual(1.9f, room, 0.02f, "It was locked until then.");
+            Assert.AreEqual((GateMode.Opening, presses - 1), (_m.Sim.Gate(0).Mode, _m.Rejections(RejectReason.WrongState)));
+            for (int id = 0; id < 6; id++) Assert.AreEqual(2, _m.Hand(id).Turns);
+        }
+
+        [Test]
         public void RT05_BadRequestsAreRefused()
         {
             _m.OpenCabinet(0);

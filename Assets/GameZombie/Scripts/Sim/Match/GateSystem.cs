@@ -2,6 +2,19 @@ using UnityEngine;
 
 namespace GameZombie.Sim
 {
+    /// <summary>What fits under a gate that is on its way up. Whoever crouches is stopped by the gate itself, not by a rule.</summary>
+    public static class GateRules
+    {
+        /// <summary>A little more than a survivor needs to walk upright, so that nobody scrapes along the edge.</summary>
+        public const float WalkHeight = 1.9f;
+
+        /// <summary>Bots, zombies and the goal on the screen take the way from this moment on.</summary>
+        public static bool LetsWalk(in GateDef gate, in GateState state) =>
+            state.Mode == GateMode.Open || state.Mode == GateMode.Opening && gate.Size.y * state.Progress >= WalkHeight;
+
+        public static bool LetsWalk(IMatchView view, int gateId) => LetsWalk(view.Level.Gates[gateId], view.Gate(gateId));
+    }
+
     /// <summary>Roller gates: Closed, Opening, Open, one way only.</summary>
     internal sealed class GateSystem
     {

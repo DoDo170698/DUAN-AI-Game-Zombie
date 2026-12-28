@@ -31,7 +31,7 @@ namespace GameZombie.Editor
             MenuSceneBuilder.Build();
             ProjectSetup.SetSceneList(new[] { MenuSceneBuilder.Scene, BuildPaths.LevelScene, BuildPaths.PerfScene }.Concat(StageBuilder.Scenes).ToArray());
             ConfigBuilder.OfferRuns();
-            ConfigBuilder.OfferGuns();
+            ConfigBuilder.OfferFinds();
             AssetDatabase.SaveAssets();
             Debug.Log("GameZombie content built.");
         }

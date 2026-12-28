@@ -64,7 +64,7 @@ namespace GameZombie.Client
 
         private bool PlaysStages => _options.WholeRun || _options.Stage > 0;
 
-        private void BeginRun() => _run.BeginAt(_options.Seed + (ulong)_runs++, Mathf.Max(1, _options.Stage), _options.Weapon ?? WeaponId.Rifle, _options.Variant, _options.Road);
+        private void BeginRun() => _run.BeginAt(_options.Seed + (ulong)_runs++, Mathf.Max(1, _options.Stage), _options.Weapon ?? WeaponId.Pistol, _options.Variant, _options.Road);
 
         /// <summary>Starts the next match on a freshly loaded scene.</summary>
         /// <returns>False when it belongs in another scene, which is loading now.</returns>
@@ -86,7 +86,7 @@ namespace GameZombie.Client
             runner.SpeedMultiplier = _options.Speed;
             runner.StartMatch(new MatchSetup
             {
-                Carry = _run?.Carry, Seed = _options.Seed + (ulong)_report.matches, HumanPrimary = _options.Weapon ?? WeaponId.Rifle, AutoPlay = true, LongWarnings = _options.LongWarnings
+                Carry = _run?.Carry, Seed = _options.Seed + (ulong)_report.matches, HumanPrimary = _options.Weapon ?? WeaponId.Pistol, AutoPlay = true, LongWarnings = _options.LongWarnings
             });
             _report.matches++;
             _monitor = new MatchMonitor(runner);

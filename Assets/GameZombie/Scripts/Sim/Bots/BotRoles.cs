@@ -247,7 +247,7 @@ namespace GameZombie.Sim
             return false;
         }
 
-        private static bool HasRifle(in SurvivorState bot) => bot.Primary.Id == WeaponId.Rifle && bot.Primary.Magazine + bot.Primary.Reserve > 0;
+        private static bool HasRifle(in SurvivorState bot) => bot.Primary.Id.Like() == WeaponId.Rifle && bot.Primary.Magazine + bot.Primary.Reserve > 0;
 
         /// <summary>Close enough to somebody that a bot should have started to deal with it.</summary>
         private bool IsClose(Vector3 position)

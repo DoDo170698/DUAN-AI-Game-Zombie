@@ -12,7 +12,7 @@ namespace GameZombie.Client
     /// </summary>
     internal sealed class MainMenuScreen : GzScreen
     {
-        private const float Width = 640f, HalfWidth = 312f, FirstRow = 496f, AfterPrimary = 96f, RowStep = 76f;
+        private const float Width = 640f, HalfWidth = 312f, FirstRow = 356f, AfterPrimary = 96f, RowStep = 76f;
 
         private readonly GameShell _shell;
         private readonly VisualElement _column, _newCards;
@@ -44,21 +44,11 @@ namespace GameZombie.Client
             }
 
             VisualElement column = _column = UiKit.At(UiKit.Block(this, "gz-edge"), top: 0f, width: Width);
-            UiKit.At(UiKit.Text(column, "t-display", Application.productName.ToUpperInvariant()), left: 0f, top: 110f);
-            UiKit.At(UiKit.Text(column, "t-label is-second", UiText.PrimaryWeapon), left: 3f, top: 296f);
-            MatchConfig config = shell.Config;
-            var weapon = new GzSegment(new[]
-            {
-                (UiText.Weapon(WeaponId.Rifle), UiText.RifleInfo(config.Weapons[(int)WeaponId.Rifle].magazineSize)),
-                (UiText.Weapon(WeaponId.Shotgun), UiText.ShotgunInfo(config.Weapons[(int)WeaponId.Shotgun].magazineSize))
-            }, shell.Settings.Current.primaryWeapon == WeaponId.Shotgun ? 1 : 0, choice =>
-            {
-                shell.Settings.Edit(s => s.primaryWeapon = choice == 1 ? WeaponId.Shotgun : WeaponId.Rifle);
-                shell.Settings.Save();
-            });
-            column.Add(UiKit.At(weapon, left: 0f, top: 340f, width: Width, height: 112f));
+            UiKit.At(UiKit.Text(column, "t-display", UiText.GameTitle), left: 0f, top: 124f);
+            // The name in the other language, as on the poster of an imported film.
+            UiKit.At(UiKit.Text(column, "t-label is-second gz-subtitle", UiText.OtherTitle), left: 4f, top: 236f);
 
-            int stages = config.Run.stages.Count;
+            int stages = shell.Config.Run.stages.Count;
             bool broken = false;
             RunCarry kept = shell.OffersRuns ? shell.Run.Kept(out broken) : null;
             if (kept != null) Row(UiText.ContinueRun(kept.Difficulty, kept.Stage, stages), shell.ContinueRun, UiSound.Start);
@@ -77,7 +67,7 @@ namespace GameZombie.Client
             if (shell.OffersRuns)
             {
                 _sheet = new DailySheet(shell.Daily, () => shell.Menu.Open(new DailyScreen(shell)));
-                Add(UiKit.At(_sheet, top: 296f));
+                Add(UiKit.At(_sheet, top: FirstRow));
             }
             UiKit.At(UiKit.Text(this, "t-small is-second is-plated", UiText.Version(Application.version)), right: 48f, bottom: 40f);
             // Named in the other language: whoever does not understand this one has to find it.

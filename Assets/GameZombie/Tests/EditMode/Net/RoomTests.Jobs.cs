@@ -12,10 +12,9 @@ namespace GameZombie.Tests
         public void InTheLobbyEverybodyMayTakeTheSeatOfABot()
         {
             TestRoom room = WithMaiAndVinh(out Player mai, out Player vinh);
-            mai.Room.Weapon = WeaponId.Shotgun;
             mai.Room.Choose(4, true);
             room.Run(0.3f);
-            Assert.AreEqual((4, "Mai", WeaponId.Shotgun, true), (mai.Room.Seat, room.Seats[4].Name, room.Seats[4].Weapon, room.Seats[4].SecondCard));
+            Assert.AreEqual((4, "Mai", true), (mai.Room.Seat, room.Seats[4].Name, room.Seats[4].SecondCard));
             Assert.AreEqual((SeatHolder.Bot, false), (room.Seats[1].Holder, room.Seats[1].SecondCard));
             Assert.AreEqual((3, true), (room.Host.State.People, vinh.Room.Room.Seats[4].SecondCard), "The others see it.");
 

@@ -51,14 +51,14 @@ namespace GameZombie.Tests
                 // Nobody fights on the way here, and nothing is said to be left there.
                 foreach (StageNumbers stage in Config.Run.stages) stage.wayZombies = 0;
                 Wire.Other = peer => _wires.TryGetValue(peer, out Wire wire) ? wire : null;
-                Host = new RoomHost(new PoorLine(Wire, delay, loss, delay * 0.2f, 99), 7ul, Config.Bot, "Lan", WeaponId.Rifle, settings);
+                Host = new RoomHost(new PoorLine(Wire, delay, loss, delay * 0.2f, 99), 7ul, "Lan", settings);
             }
 
             public Guest Enter(string name, float loadSeconds = 0.5f, ulong ticket = 0ul)
             {
                 var guest = new Guest { LoadSeconds = loadSeconds, Wire = new Wire { Other = _ => Wire, Number = _number } };
                 _wires[_number++] = guest.Wire;
-                guest.Room = new RoomClient(Line(guest), 7ul, name, WeaponId.Rifle, ticket);
+                guest.Room = new RoomClient(Line(guest), 7ul, name, ticket);
                 Guests.Add(guest);
                 return guest;
             }

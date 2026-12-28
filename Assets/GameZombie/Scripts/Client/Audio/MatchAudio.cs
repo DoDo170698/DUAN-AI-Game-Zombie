@@ -82,7 +82,7 @@ namespace GameZombie.Client
         }
     }
 
-    internal enum DuckCause { Danger, Horde, OwnShot, Downed, Screech, BossWave, Speech, Warning, Voice, Count }
+    internal enum DuckCause { Danger, Horde, OwnShot, Downed, Screech, BossWave, Speech, Warning, Voice, Blast, Count }
 
     /// <summary>
     /// All sound of one match (08-audio-plan.md). Lives in the level scene and dies with it, so no loop can outlast a match.
@@ -97,6 +97,7 @@ namespace GameZombie.Client
         private MatchRunner _runner;
         private AudioContext _context;
         private CombatAudio _combat;
+        private GearAudio _gear;
         private SurvivorAudio _survivors;
         private ZombieAudio _zombies;
         private WorldAudio _world;
@@ -132,6 +133,7 @@ namespace GameZombie.Client
             _cards = new CardAudio(_context);
             _boss = new BossAudio(_context);
             _combat = new CombatAudio(_context);
+            _gear = new GearAudio(_context);
             _survivors = new SurvivorAudio(_context);
             _zombies = new ZombieAudio(_context);
             _world = new WorldAudio(_context);
@@ -173,6 +175,7 @@ namespace GameZombie.Client
             if (_echo.Heard(e)) return;
             _context.Fight.OnEvent(e);
             _combat.OnEvent(e);
+            _gear.OnEvent(e);
             _survivors.OnEvent(e);
             _zombies.OnEvent(e);
             // After the others: a break changes what a zombie sounds like.
@@ -197,7 +200,7 @@ namespace GameZombie.Client
                 _context.Mix.Lower((int)DuckCause.Horde, AudioBus.Music, -6f, 0.1f, 2.5f, 1f);
                 _context.Mix.Lower((int)DuckCause.Horde, AudioBus.Ambience, -6f, 0.1f, 2.5f, 1f);
             }
-            else if (e.Type == GameplayEventType.ShotFired && _context.IsOwn(e.ActorId))
+            else if (e.Type == GameplayEventType.ShotFired && _context.IsOwn(e.ActorId) && !e.Silenced && e.Param != (byte)WeaponId.Crossbow)
                 _context.Mix.Lower((int)DuckCause.OwnShot, AudioBus.Ambience, -3f, 0.02f, 0.2f, 0.6f);
             else if (e.Type == GameplayEventType.SpecialPartBroken && e.Param == (byte)SpecialKind.Speaker)
                 _context.Mix.Lower((int)DuckCause.Screech, AudioBus.Music, -4f, 0.05f, 1f, 0.5f);
@@ -208,6 +211,7 @@ namespace GameZombie.Client
                 _zombies.StopLoops();
                 _context.Special.StopLoops();
                 _boss.StopLoops();
+                _gear.StopLoops();
                 _rain.StopLoops();
             }
         }
@@ -224,7 +228,8 @@ namespace GameZombie.Client
                 _context.Special.Update(dt);
                 _boss.Update();
                 _cards.Update(dt);
-                _combat.Update();
+                _combat.Update(dt);
+                _gear.Update(dt);
                 _survivors.Update(dt);
                 _zombies.Update(dt);
                 _world.Update(dt);

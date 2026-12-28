@@ -106,7 +106,7 @@ namespace GameZombie.Sim
             if (s.Active == slot) return;
             s.Active = slot;
             s.AdsProgress = 0f;
-            s.EquipLeft = _ctx.Weapon(slot == WeaponSlot.Pistol ? s.Pistol.Id : s.Primary.Id).equipSeconds;
+            s.EquipLeft = _ctx.Weapon(s.Held.Id).equipSeconds;
         }
     }
 }

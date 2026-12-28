@@ -45,7 +45,7 @@ namespace GameZombie.Tests
             EveryActionHasItsOwnKey(map);
             Assert.IsTrue(map.IsDefault);
             Assert.AreEqual("", map.ToText());
-            Assert.AreEqual("w s a d leftShift leftCtrl space leftButton rightButton r f 1 2 3 e 4 t middleButton v tab q", string.Join(" ", All.Select(a => map[a].Substring(map[a].IndexOf('/') + 1))));
+            Assert.AreEqual("w s a d leftShift leftCtrl space leftButton rightButton r f g 1 2 3 e 4 t middleButton v tab q", string.Join(" ", All.Select(a => map[a].Substring(map[a].IndexOf('/') + 1))));
         }
 
         [Test]
@@ -218,6 +218,7 @@ namespace GameZombie.Tests
         private static (string Text, KeyAction[] Names)[] Sentences(MatchConfig config) => new[]
         {
             (UiText.Hints[(int)Hint.Move], new[] { KeyAction.Forward, KeyAction.Back, KeyAction.Left, KeyAction.Right, KeyAction.Sprint }),
+            (UiText.Hints[(int)Hint.Take], new[] { KeyAction.Interact }), (UiText.Hints[(int)Hint.Throw], new[] { KeyAction.Throw }),
             (UiText.Hints[(int)Hint.Shove], new[] { KeyAction.Shove }), (UiText.Hints[(int)Hint.Heal], new[] { KeyAction.UseMedkit }),
             (UiText.Hints[(int)Hint.Reload], new[] { KeyAction.Reload }), (UiText.Hints[(int)Hint.Revive], new[] { KeyAction.Interact }),
             (UiText.SpectatingTip, new[] { KeyAction.Attack, KeyAction.Aim }), (UiText.TakeBody, new[] { KeyAction.Interact }), (UiText.HintShelf, new[] { KeyAction.UseMedkit }),
@@ -238,12 +239,13 @@ namespace GameZombie.Tests
             CollectionAssert.AreEqual(new[]
             {
                 ("W A S D", "Di chuyển"), ("Chuột trái", "Bắn"), ("Shift", "Chạy"), ("Chuột phải", "Ngắm (giữ)"), ("Space", "Nhảy"),
-                ("R", "Nạp đạn"), ("Ctrl", "Ngồi (giữ)"), ("F", "Đẩy lùi"), ("E", "Tương tác, giữ để cứu"), ("1 / 2 / lăn chuột", "Đổi súng"),
+                ("R", "Nạp đạn"), ("Ctrl", "Ngồi (giữ)"), ("F", "Đẩy lùi"), ("G", "Ném (giữ để ngắm)"), ("E", "Tương tác, giữ để cứu"), ("1 / 2 / lăn chuột", "Đổi súng"),
                 ("4", "Băng bó (giữ)"), ("Tab", "Thẻ (giữ hoặc chạm)"), ("T", "Thổi còi"), ("Chuột giữa", "Chỉ mục tiêu"), ("Q", "Câu nhanh (giữ)"), ("Esc", "Tạm dừng"), ("V", "Nói (khi bật micro trong Cài đặt)")
             }, UiText.Controls);
             CollectionAssert.AreEqual(new[]
             {
-                "WASD để đi, Shift để chạy", "F để đẩy lùi", "Giữ 4 để tự băng bó", "Nhắm vào đầu để hạ nhanh hơn", "R để nạp đạn", "Lại gần và giữ E để cứu"
+                "WASD để đi, Shift để chạy", "Súng nằm trên tấm bạt: lại gần rồi nhấn E để lấy", "F để đẩy lùi", "Giữ G để ngắm, thả ra là ném", "Giữ 4 để tự băng bó",
+                "Nhắm vào đầu để hạ nhanh hơn", "R để nạp đạn", "Lại gần và giữ E để cứu"
             }, UiText.Hints);
             CollectionAssert.AreEqual(new[]
             {
@@ -273,7 +275,8 @@ namespace GameZombie.Tests
         {
             UiText.English = english;
             var map = new KeyMap();
-            string free = "bcghijklmnopuxyz567890";
+            // The last one is free again as soon as walking has got another.
+            string free = "bchijklmnopuxyz567890w";
             for (int i = 0; i < All.Length; i++) Assert.IsNull(map.Bind(All[i], Board + free[i]));
             UiText.UseKeys(map, false);
             var config = new MatchConfig();
@@ -281,7 +284,7 @@ namespace GameZombie.Tests
                 foreach (KeyAction action in names)
                     StringAssert.Contains(free[(int)action].ToString().ToUpperInvariant(), text, action + " in: " + text);
             string all = string.Join(" ", Sentences(config).Select(s => " " + s.Text));
-            foreach (string gone in new[] { "WASD", "W A S D", "Shift", "Tab", "Ctrl", "Space", " F ", " E ", " V ", "(T)", "Chuột trái", "Chuột phải", "Chuột giữa", "Left mouse", "Right mouse", "Middle mouse" })
+            foreach (string gone in new[] { "WASD", "W A S D", "Shift", "Tab", "Ctrl", "Space", " F ", " G ", " E ", " V ", "(T)", "Chuột trái", "Chuột phải", "Chuột giữa", "Left mouse", "Right mouse", "Middle mouse" })
                 StringAssert.DoesNotContain(gone, all);
         }
 
@@ -291,7 +294,7 @@ namespace GameZombie.Tests
             UiText.English = english;
             UiText.UseKeys(new KeyMap(), true);
             string all = string.Join(" ", Sentences(new MatchConfig()).Select(s => " " + s.Text)) + " " + UiText.BrightnessNote + " " + UiText.OtherPage + " " + UiText.TeamPage;
-            foreach (string gone in new[] { "WASD", "W A S D", "Shift", "Tab", "Ctrl", "Space", "Esc", " F ", " E ", " V ", "(T)", " 4 ", "huột", "mouse", "wheel" }) StringAssert.DoesNotContain(gone, all);
+            foreach (string gone in new[] { "WASD", "W A S D", "Shift", "Tab", "Ctrl", "Space", "Esc", " F ", " G ", " E ", " V ", "(T)", " 4 ", "huột", "mouse", "wheel" }) StringAssert.DoesNotContain(gone, all);
             foreach (string there in new[] { "LB", "RB", "RT", "LT", "X", "Y", "View", "Menu" }) StringAssert.Contains(there, all);
             Assert.AreEqual(("View", "X", "LB"), (UiText.BoardKey, UiText.RerollKey, UiText.Key(KeyAction.Shove)));
             foreach (KeyAction action in new[] { KeyAction.UseMedkit, KeyAction.Whistle, KeyAction.Talk, KeyAction.Words })
@@ -309,7 +312,7 @@ namespace GameZombie.Tests
             UiText.UseKeys(new KeyMap(), true, make: make);
             string all = string.Join(" ", Sentences(new MatchConfig()).Select(s => " " + s.Text)) + " " + UiText.BrightnessNote;
             string cards = make == PadMake.DualSense ? "Create" : "Share";
-            foreach (string gone in new[] { "LB", "RB", "RT", "LT", "View", "Menu", " X ", " Y ", " F ", " E ", "Esc", "huột" }) StringAssert.DoesNotContain(gone, all);
+            foreach (string gone in new[] { "LB", "RB", "RT", "LT", "View", "Menu", " X ", " Y ", " F ", " G ", " E ", "Esc", "huột" }) StringAssert.DoesNotContain(gone, all);
             foreach (string there in new[] { "L1", "R1", "L2", "R2", cards, "Options" }) StringAssert.Contains(there, all);
             Assert.AreEqual((cards, "Options", "L1", "R1", "L2", "R2"), (UiText.BoardKey, UiText.PauseKey, UiText.Key(KeyAction.Shove), UiText.Key(KeyAction.Reload), UiText.Key(KeyAction.Aim), UiText.Key(KeyAction.Attack)));
 
@@ -390,7 +393,7 @@ namespace GameZombie.Tests
             map.Bind(KeyAction.Attack, Mouse + "forwardButton");
             UiText.UseKeys(map, false);
             Assert.AreEqual(UiText.ArrowSign.ToString(), UiText.Key(KeyAction.Shove));
-            StringAssert.StartsWith("Mũi tên lên để đẩy", UiText.Hints[1]);
+            StringAssert.StartsWith("Mũi tên lên để đẩy", UiText.Hints[(int)Hint.Shove]);
             StringAssert.Contains("bấm mũi tên lên đẩy", UiText.SpecialHints[1]);
             Assert.AreEqual("Chuột 5, chuột phải để đổi người", UiText.SpectatingTip);
             string[] keys = { "upArrow", "downArrow", "leftArrow", "rightArrow" };
@@ -601,6 +604,41 @@ namespace GameZombie.Tests
             input = hands.Step(button);
             Assert.AreEqual((does, CommandButtons.None, false, true), (input.Held, input.Pressed, input.AnyKey, input.Any));
             Assert.AreEqual(CommandButtons.None, hands.Step().Held);
+        }
+
+        /// <summary>There is no button left for throwing. Which of the two it does is decided when it goes down.</summary>
+        [Test]
+        public void WhileAimingTheButtonThatReloadsThrows()
+        {
+            var hands = new Hands();
+            const PadButtons Aims = PadButtons.LeftTrigger, Reloads = PadButtons.RightShoulder;
+            hands.Step(Aims);
+            PlayerInput input = hands.Step(Aims | Reloads);
+            Assert.AreEqual((CommandButtons.Aim | CommandButtons.Throw, CommandButtons.Throw), (input.Held, input.Pressed));
+            Assert.AreEqual(CommandButtons.Throw, hands.Step(Reloads).Held, "The other finger may let go first.");
+            Assert.AreEqual(CommandButtons.None, hands.Step().Held, "That is the throw.");
+            Assert.AreEqual(CommandButtons.Reload, hands.Step(Reloads).Held);
+            Assert.AreEqual(CommandButtons.Aim | CommandButtons.Reload, hands.Step(Aims | Reloads).Held, "It began as reloading.");
+        }
+
+        /// <summary>The arm on the screen goes up and down at the moments at which the match thinks so too.</summary>
+        [Test]
+        public void TheHandIsUpWhileTheKeyToThrowIsHeldUntilAimingOrShovingTakesItDown([Values(CommandButtons.Aim, CommandButtons.Shove)] CommandButtons stops)
+        {
+            var brain = new HumanBrain(0f, 0f);
+            bool Raises(CommandButtons held, CommandButtons pressed = CommandButtons.None)
+            {
+                brain.Sample(new PlayerInput { Held = held, Pressed = pressed });
+                return brain.RaisesThrow;
+            }
+            Assert.IsFalse(Raises(CommandButtons.None));
+            Assert.IsTrue(Raises(CommandButtons.Throw, CommandButtons.Throw) && Raises(CommandButtons.Throw));
+            Assert.IsFalse(Raises(CommandButtons.Throw | stops, stops));
+            Assert.IsFalse(Raises(CommandButtons.Throw), "It stays down although the key does.");
+            Assert.IsFalse(Raises(CommandButtons.None));
+            Assert.IsTrue(Raises(CommandButtons.Throw, CommandButtons.Throw), "The next press is a new one.");
+            brain.Blocked = true;
+            Assert.IsFalse(brain.RaisesThrow, "Nobody throws behind a menu.");
         }
 
         [Test]

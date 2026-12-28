@@ -38,9 +38,8 @@ namespace GameZombie.Client
             for (int i = 0; i < view.GateCount && i < 2; i++)
             {
                 if (stage && i == view.Level.Exit.GateId) continue;
-                GateMode mode = view.Gate(i).Mode;
-                if (mode == GateMode.Open) continue;
-                if (mode == GateMode.Opening) return stage ? Goal.GateWait : i == 0 ? Goal.Gate1Wait : Goal.Gate2Wait;
+                if (GateRules.LetsWalk(view, i)) continue;
+                if (view.Gate(i).Mode == GateMode.Opening) return stage ? Goal.GateWait : i == 0 ? Goal.Gate1Wait : Goal.Gate2Wait;
                 float limit = _nearGate == i ? FarDistance : NearDistance;
                 Vector3 offset = view.Level.Gates[i].SwitchPosition - self.Position;
                 bool near = offset.x * offset.x + offset.z * offset.z <= limit * limit;

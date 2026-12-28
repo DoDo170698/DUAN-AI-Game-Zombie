@@ -57,13 +57,14 @@ namespace GameZombie.Client
                 case GameplayEventType.ReloadStarted: _animator.StartReload(e.Amount == 0); break;
                 case GameplayEventType.ShockArc: _animator.Shock(); break;
                 case GameplayEventType.SurvivorThrown: _animator.Throw(e.Direction, e.Value); break;
+                case GameplayEventType.GearThrown: _animator.Toss(); break;
             }
         }
 
         public void Animate(in SurvivorState s, MatchConfig config, Vector3 position, float dt)
         {
             Prepare();
-            WeaponId held = s.Active == WeaponSlot.Pistol ? s.Pistol.Id : s.Primary.Id;
+            WeaponId held = s.Held.Id;
             _held = (int)held;
             _animator.Step(s, config, _guns[_held], dt);
             transform.SetPositionAndRotation(position, Quaternion.identity);

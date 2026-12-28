@@ -9,12 +9,14 @@ namespace GameZombie.Sim
         None = 0, Fire = 1, Aim = 2, Reload = 4, Jump = 8, Crouch = 16, Sprint = 32,
         Shove = 64, Interact = 128, UseMedkit = 256, Whistle = 512, Mark = 1024,
         /// <summary>No action: the player is at the keys, though nothing else here shows it, as while reading the cards. No body ever sees it.</summary>
-        Present = 2048
+        Present = 2048,
+        /// <summary>Held it raises the hand, let go it throws.</summary>
+        Throw = 4096
     }
 
     public enum WeaponSlot : byte { None = 0, Primary = 1, Pistol = 2 }
     public enum InteractKind : byte { None, Revive, HealOther, Pickup, OpenGate, CallRescue, OpenCabinet, ThrowSwitch, HoldBreaker, CloseSafeDoor, TakeRoad, TakeBody, StartHorn }
-    public enum RejectReason : byte { Invalid, OutOfRange, WrongState, Busy, MedkitFull, AmmoFull, NoAmmo, NoMedkit, HealthFull, CardGone, HoldsBreath }
+    public enum RejectReason : byte { Invalid, OutOfRange, WrongState, Busy, MedkitFull, AmmoFull, NoAmmo, NoMedkit, HealthFull, CardGone, HoldsBreath, GearFull }
     /// <summary>Take and Reroll are for the survivor's own cards, Vote for the card of the team.</summary>
     public enum CardAction : byte { None, Take1, Take2, Take3, Reroll, Vote1, Vote2, Vote3 }
 
@@ -46,7 +48,7 @@ namespace GameZombie.Sim
     internal static class CommandSanitizer
     {
         private const float MaxPitch = 89f;
-        private const CommandButtons AllButtons = (CommandButtons)0x7FF;
+        private const CommandButtons AllButtons = (CommandButtons)0x7FF | CommandButtons.Throw;
 
         /// <summary>Commands are untrusted. Bad numbers fall back to the current state of the body.</summary>
         public static SurvivorCommand Clean(SurvivorCommand command, in SurvivorState state, uint tick)

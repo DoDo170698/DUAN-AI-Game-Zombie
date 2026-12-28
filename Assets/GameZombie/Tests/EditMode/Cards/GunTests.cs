@@ -7,33 +7,23 @@ using UnityEngine;
 
 namespace GameZombie.Tests
 {
-    /// <summary>The home-made SMG and the machete: where they lie, what they do, and who takes them.</summary>
+    /// <summary>The home-made SMG and the machete: what they do, and who takes them. Where guns lie is in FindLayoutTests.</summary>
     public class GunTests
     {
-        private const int Smg = 2, Machete = 3;
-
-        /// <summary>Four places, two of them used, with both guns in the match.</summary>
+        /// <summary>A medkit, a box, and the two on the mat.</summary>
         private static void WithGuns(MatchFixture m)
         {
-            m.Config.Roguelite.foundGuns = true;
-            m.Config.Roguelite.smgChance = m.Config.Roguelite.macheteChance = 1f;
+            m.Config.Roguelite.finds = true;
+            m.Config.Roguelite.matGuns = new[] { WeaponId.Smg, WeaponId.Machete };
             m.Config.Rescue.mapMedkits = m.Config.Rescue.mapAmmoBoxes = 1;
             m.Level.Pickups = Enumerable.Range(0, 4).Select(i => new PickupState
             {
                 Id = i, Kind = i % 2 == 0 ? PickupKind.Medkit : PickupKind.AmmoBox, Position = new Vector3(-30f, 0f, 3f * i), Available = true
             }).ToArray();
+            m.Level.AddFinds(FindKit.Mat(-30f, 12f), FindKit.Mat(-30f, 15f));
         }
 
         private static int Find(MatchFixture m, WeaponId gun) => Enumerable.Range(0, m.Sim.PickupCount).Single(i => m.Sim.Pickup(i).Kind == PickupKind.Gun && m.Sim.Pickup(i).Gun.Id == gun);
-
-        private static void Take(MatchFixture m, int id, int pickup)
-        {
-            m.Place(id, m.Sim.Pickup(pickup).Position + Vector3.right * 0.5f);
-            m.Release(id);
-            m.HoldInteract(id, InteractKind.Pickup, pickup);
-            m.Ticks(1);
-            m.Release(id);
-        }
 
         private static MatchFixture Armed(WeaponId gun, bool realHorde = true)
         {
@@ -41,51 +31,6 @@ namespace GameZombie.Tests
             for (int id = 1; id < 6; id++) m.Place(id, new Vector3(id * 5f, 0f, -200f));
             m.Place(0, Vector3.zero);
             return m;
-        }
-
-        // Where they lie ----------------------------------------------------------------------------------------------
-
-        [Test]
-        public void AStageHasAtMostOneOfEachWhereNothingElseLies()
-        {
-            MatchConfig without = new MatchConfig(), with = new MatchConfig();
-            with.Roguelite.foundGuns = true;
-            LevelData level = MatchFixture.CreateLevel();
-            level.Pickups = Enumerable.Range(0, 30).Select(i => new PickupState
-            {
-                Id = i, Kind = i < 24 ? i % 3 == 0 ? PickupKind.Medkit : PickupKind.AmmoBox : PickupKind.AmmoHalf, Position = new Vector3(i, 0f, 20f * (i % 3) + 5f), Available = i < 24
-            }).ToArray();
-            int smgs = 0, machetes = 0;
-            var places = new HashSet<int>();
-            for (ulong seed = 0; seed < 4000; seed++)
-            {
-                MatchLayout plain = MatchLayout.Choose(seed, level, without), found = MatchLayout.Choose(seed, level, with);
-                Assert.IsEmpty(plain.Guns);
-                CollectionAssert.AreEqual(found.Guns, MatchLayout.Choose(seed, level, with).Guns);
-                Assert.IsTrue(found.Guns.Length <= 2 && found.Guns.Select(g => g.Gun).Distinct().Count() == found.Guns.Length);
-                foreach ((int pickup, WeaponId gun) in found.Guns)
-                {
-                    Assert.IsTrue(!plain.PickupActive[pickup] && found.PickupActive[pickup] && pickup < 24);
-                    found.PickupActive[pickup] = false;
-                    places.Add(pickup);
-                    if (gun == WeaponId.Smg) smgs++;
-                    else if (gun == WeaponId.Machete) machetes++;
-                    else Assert.Fail(gun.ToString());
-                }
-                CollectionAssert.AreEqual(plain.PickupActive, found.PickupActive, "Everything else stays where it was.");
-                Assert.AreEqual((plain.ObstacleGroup, plain.LiveMannequins.Length), (found.ObstacleGroup, found.LiveMannequins.Length));
-            }
-            Assert.AreEqual(4000 * with.Roguelite.smgChance, smgs, 120f);
-            Assert.AreEqual(4000 * with.Roguelite.macheteChance, machetes, 120f);
-            Assert.AreEqual(24, places.Count);
-        }
-
-        [Test]
-        public void ALevelWithoutRoomHasNone()
-        {
-            var config = new MatchConfig();
-            config.Roguelite.foundGuns = true;
-            Assert.IsEmpty(MatchLayout.Choose(1, MatchFixture.CreateLevel(), config).Guns);
         }
 
         // Taking one -------------------------------------------------------------------------------------------------
@@ -99,14 +44,14 @@ namespace GameZombie.Tests
             s.Primary.Magazine = 7;
             s.Primary.Reserve = 55;
             s.Active = WeaponSlot.Pistol;
-            Take(m, 0, smg);
-            Assert.AreEqual((WeaponId.Smg, 40, 100, WeaponSlot.Primary), (s.Primary.Id, s.Primary.Magazine, s.Primary.Reserve, s.Active));
+            m.Take(0, smg);
+            Assert.AreEqual((WeaponId.Smg, 40, m.Config.Weapons[(int)WeaponId.Smg].reserveStart, WeaponSlot.Primary), (s.Primary.Id, s.Primary.Magazine, s.Primary.Reserve, s.Active));
             Assert.Greater(s.EquipLeft, 0.3f);
             GameplayEvent e = m.Last(GameplayEventType.PickupTaken);
             Assert.AreEqual((0, (byte)PickupKind.Gun, (int)WeaponId.Smg), (e.ActorId, e.Param, e.Amount));
             PickupState left = m.Sim.Pickup(smg);
             Assert.AreEqual((PickupKind.Gun, true, WeaponId.Rifle, 7, 55), (left.Kind, left.Available, left.Gun.Id, left.Gun.Magazine, left.Gun.Reserve));
-            Take(m, 0, smg);
+            m.Take(0, smg);
             Assert.AreEqual((WeaponId.Rifle, 7, 55), (s.Primary.Id, s.Primary.Magazine, s.Primary.Reserve));
             Assert.AreEqual(WeaponId.Smg, m.Sim.Pickup(smg).Gun.Id);
         }
@@ -116,7 +61,7 @@ namespace GameZombie.Tests
         {
             var m = new MatchFixture(beforeStart: WithGuns);
             int smg = Find(m, WeaponId.Smg);
-            Take(m, 0, smg);
+            m.Take(0, smg);
             m.HoldInteract(0, InteractKind.Pickup, smg);
             m.Ticks(60);
             Assert.AreEqual(2, m.Count(GameplayEventType.PickupTaken));
@@ -127,21 +72,21 @@ namespace GameZombie.Tests
         {
             var m = new MatchFixture(beforeStart: WithGuns);
             int box = Enumerable.Range(0, 4).Single(i => m.Sim.Pickup(i).Available && m.Sim.Pickup(i).Kind == PickupKind.AmmoBox);
-            Take(m, 0, Find(m, WeaponId.Machete));
+            m.Take(0, Find(m, WeaponId.Machete));
             Assert.AreEqual((WeaponId.Machete, 1, -1), (m.S(0).Primary.Id, m.S(0).Primary.Magazine, m.S(0).Primary.Reserve));
-            Take(m, 0, box);
+            m.Take(0, box);
             Assert.AreEqual((true, 1), (m.Sim.Pickup(box).Available, m.Rejections(RejectReason.AmmoFull)));
-            Take(m, 0, Find(m, WeaponId.Smg));
+            m.Take(0, Find(m, WeaponId.Smg));
             m.Sim.Context.Survivors[0].Primary.Reserve = 50;
-            Take(m, 0, box);
+            m.Take(0, box);
             Assert.AreEqual((false, 150), (m.Sim.Pickup(box).Available, m.S(0).Primary.Reserve));
         }
 
         [Test]
-        public void BothGoAlongToTheNextStage()
+        public void EveryGunGoesAlongToTheNextStage()
         {
             var config = new MatchConfig();
-            foreach (WeaponId gun in new[] { WeaponId.Smg, WeaponId.Machete })
+            foreach (WeaponId gun in Enum.GetValues(typeof(WeaponId)).Cast<WeaponId>().Where(gun => !gun.IsSidearm()))
             {
                 RunCarry carry = RunShortcut.To(7, 2, gun, config, RunVariant.Usual);
                 Assert.AreEqual(gun, carry.Team[0].Primary.Id);
@@ -153,8 +98,8 @@ namespace GameZombie.Tests
                 Assert.IsTrue(RunRules.IsValid(carry, config) && carry.Team[0].Primary.Id == gun, "back from the dead with the same one");
                 MatchFixture m = CardKit.Match(new MatchSetup { Seed = 1, Carry = carry });
                 Assert.AreEqual(carry.Team[0].Primary, m.S(0).Primary);
-                carry.Team[0].Primary.Magazine = 41;
-                Assert.IsFalse(RunRules.IsValid(carry, config));
+                carry.Team[0].Primary.Magazine = config.Weapons[(int)gun].magazineSize + 1;
+                Assert.IsFalse(RunRules.IsValid(carry, config), gun.ToString());
             }
         }
 
@@ -290,6 +235,8 @@ namespace GameZombie.Tests
             Assert.IsFalse(BotCardUse.IsBetterGun(config, blade, Gun(WeaponId.Shotgun, 0, 0)));
             Assert.IsTrue(BotCardUse.IsBetterGun(config, blade, smg));
             Assert.IsFalse(BotCardUse.IsBetterGun(config, blade, blade));
+            Assert.IsFalse(BotCardUse.IsBetterGun(config, blade, Gun(WeaponId.Revolver, 6, -1)), "It has a sidearm already.");
+            Assert.IsFalse(BotCardUse.IsBetterGun(config, blade, Gun(WeaponId.Launcher, 1, 12)), "Shells are for somebody who thinks of the whole room.");
         }
 
         private static MatchFixture WithBot(Action<MatchFixture> change)
@@ -310,9 +257,8 @@ namespace GameZombie.Tests
             m.Kill(0);
             int smg = Find(m, WeaponId.Smg);
             m.Place(1, m.Sim.Pickup(smg).Position + Vector3.right * 5f);
-            m.Sim.Context.Survivors[1].Primary.Magazine = 5;
-            m.Sim.Context.Survivors[1].Primary.Reserve = 5;
-            foreach (int id in Enumerable.Range(0, 4)) if (m.Sim.Pickup(id).Kind != PickupKind.Gun) m.Sim.Context.Pickups[id].Available = false;
+            m.Sim.Context.Survivors[1].Primary = new WeaponState { Id = WeaponId.Rifle, Magazine = 5, Reserve = 5 };
+            for (int id = 0; id < m.Level.FirstFind; id++) m.Sim.Context.Pickups[id].Available = false;
             m.Seconds(6f);
             Assert.AreEqual(WeaponId.Smg, m.S(1).Primary.Id);
             Assert.AreEqual(1, m.Count(GameplayEventType.PickupTaken));

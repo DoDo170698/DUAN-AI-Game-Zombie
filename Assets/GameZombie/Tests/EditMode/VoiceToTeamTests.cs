@@ -65,9 +65,9 @@ namespace GameZombie.Tests
                 host.Other = _ => guest;
                 guest.Other = _ => host;
                 Line = new CountingLine(guest);
-                Host = new RoomHost(host, 7ul, new BotConfig(), "Lan", WeaponId.Rifle);
+                Host = new RoomHost(host, 7ul, "Lan");
                 Host.Heard += (in VoicePacket packet) => Heard.Add(packet);
-                Guest = new RoomClient(Line, 7ul, "Mai", WeaponId.Rifle);
+                Guest = new RoomClient(Line, 7ul, "Mai");
                 Settings.Edit(s =>
                 {
                     s.micMode = mode;

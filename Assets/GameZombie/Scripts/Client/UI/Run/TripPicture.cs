@@ -29,7 +29,7 @@ namespace GameZombie.Client
             UiKit.Plate(UiKit.At(UiKit.Block(this), left: 64f, top: 40f), "t-title", trip.Won ? UiText.Won : UiText.FellAt(UiText.Place(trip.Stage, run)));
             VisualElement corner = UiKit.At(UiKit.Block(this), top: 40f, right: 64f);
             corner.style.alignItems = Align.FlexEnd;
-            UiKit.Text(corner, "t-number", Application.productName);
+            UiKit.Text(corner, "t-number", UiText.GameName);
             UiKit.Text(corner, "t-body is-second", UiText.FullDay(trip.Day));
 
             VisualElement frame = UiKit.At(UiKit.Block(this), left: 64f, top: 150f, width: 1140f, height: 570f);

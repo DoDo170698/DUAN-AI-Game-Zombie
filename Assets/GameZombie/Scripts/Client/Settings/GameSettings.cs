@@ -55,7 +55,6 @@ namespace GameZombie.Client
         public bool reduceFlashes, reduceCameraShake;
         /// <summary>For the matches this machine leads: alone, and as the host of a room for everybody in it.</summary>
         public bool longWarnings;
-        public WeaponId primaryWeapon = WeaponId.Rifle;
         public bool flashlight = true;
         public GraphicsTier qualityTier = GraphicsTier.High;
         /// <summary>Seen from the tier High on, and never together with reduceCameraShake.</summary>
@@ -82,7 +81,6 @@ namespace GameZombie.Client
             micThreshold = Mathf.Clamp(micThreshold, 0, 100);
             micDevice ??= "";
             brightness = Mathf.Clamp(brightness, 0, 100);
-            if (primaryWeapon != WeaponId.Shotgun) primaryWeapon = WeaponId.Rifle;
             playerName = PlayerName.Clean(playerName);
             if (!UdpTransport.IsAddress(lastAddress)) lastAddress = "";
             specialsLearned &= AllSpecials;
@@ -115,7 +113,6 @@ namespace GameZombie.Client
             Line(nameof(reduceFlashes), reduceFlashes ? "true" : "false");
             Line(nameof(reduceCameraShake), reduceCameraShake ? "true" : "false");
             Line(nameof(longWarnings), longWarnings ? "true" : "false");
-            Line(nameof(primaryWeapon), primaryWeapon == WeaponId.Shotgun ? "\"shotgun\"" : "\"rifle\"");
             Line(nameof(flashlight), flashlight ? "true" : "false");
             Line(nameof(qualityTier), "\"" + qualityTier.ToString().ToLowerInvariant() + "\"");
             Line(nameof(motionBlur), motionBlur ? "true" : "false");
@@ -175,7 +172,6 @@ namespace GameZombie.Client
             result.reduceFlashes = Flag(nameof(reduceFlashes), result.reduceFlashes);
             result.reduceCameraShake = Flag(nameof(reduceCameraShake), result.reduceCameraShake);
             result.longWarnings = Flag(nameof(longWarnings), result.longWarnings);
-            if (Raw(nameof(primaryWeapon), "\"rifle\"|\"shotgun\"") == "\"shotgun\"") result.primaryWeapon = WeaponId.Shotgun;
             result.flashlight = Flag(nameof(flashlight), result.flashlight);
             string tier = Raw(nameof(qualityTier), "\"low\"|\"medium\"|\"high\"|\"ultra\"");
             if (tier != null) result.qualityTier = (GraphicsTier)Enum.Parse(typeof(GraphicsTier), tier.Trim('"'), true);

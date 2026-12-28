@@ -60,6 +60,12 @@ namespace GameZombie.Sim
         /// Entries of kind AmmoHalf are empty places for what zombies drop.
         /// </summary>
         public IReadOnlyList<PickupState> Pickups { get; internal set; }
+        /// <summary>
+        /// Where guns and gear can lie. They are the last of the pickups, in the same order, and of kind Gun there;
+        /// <see cref="MatchLayout.Finds"/> says what really lies in them.
+        /// </summary>
+        public IReadOnlyList<FindSpot> Finds { get; internal set; } = Array.Empty<FindSpot>();
+        public int FirstFind => Pickups.Count - Finds.Count;
         /// <summary>How many of the placed items, the last ones, belong to a jammed road. They are not among what a match picks from.</summary>
         public int JamBoxes { get; internal set; }
         /// <summary>One point in each area that closed gates separate, in route order: gate i joins anchors i and i + 1.</summary>
@@ -80,12 +86,18 @@ namespace GameZombie.Sim
         internal LevelData Copy() => (LevelData)MemberwiseClone();
     }
 
-    public enum PickupKind : byte { Medkit, AmmoBox, AmmoHalf, Gun }
+    /// <summary>A place where a gun or gear can lie. OnMat: on the mat beside the start.</summary>
+    [Serializable] public struct FindSpot { public Vector3 Position; public float Yaw; public bool OnMat; }
+
+    public enum PickupKind : byte { Medkit, AmmoBox, AmmoHalf, Gun, Gear }
     [Serializable] public struct PickupState
     {
         public int Id; public PickupKind Kind; public Vector3 Position; public bool Available;
-        /// <summary>Only for a gun. Whoever takes it leaves his own there, so it never goes away. A client knows the Id alone.</summary>
+        /// <summary>Only for a gun. Whoever takes it leaves his own there, so it never goes away. A client knows what it is and roughly how full.</summary>
         [NonSerialized] public WeaponState Gun;
+        /// <summary>Only for gear. Of things to throw there can be more than one.</summary>
+        [NonSerialized] public GearKind Gear;
+        [NonSerialized] public int Count;
     }
 
     /// <summary>Everything presentation and brains may see. Read-only.</summary>
@@ -114,10 +126,9 @@ namespace GameZombie.Sim
 
     public sealed class MatchSetup
     {
+        /// <summary>HumanPrimary as it is means what the rules say: a machete where guns are found, otherwise a rifle.</summary>
         public ulong Seed; public WeaponId HumanPrimary; public bool AutoPlay;
         public int HumanSurvivorId = 0; public DebugOptions Debug;
-        /// <summary>One for every survivor, as chosen in the room. Null: HumanPrimary for the human and the usual mix for the bots.</summary>
-        public WeaponId[] Primaries;
         /// <summary>Cards picked before the match, by survivor. Null, or None for one of them: that survivor picks at the start of the match.</summary>
         public StartCard[] StartCards;
         /// <summary>The match is a stage of this run. Its seed then follows from the run, and what the team carries wins over the guns and cards above.</summary>
@@ -133,5 +144,7 @@ namespace GameZombie.Sim
         public bool Invulnerable, InfiniteReserve, HoldZombieCount;
         /// <summary>For films and tests: this kind comes again and again, soon after the start, and no other. None: what the night brings.</summary>
         public SpecialKind OnlySpecial;
+        /// <summary>The human begins as if this had been picked up already.</summary>
+        public GearKind Gear;
     }
 }

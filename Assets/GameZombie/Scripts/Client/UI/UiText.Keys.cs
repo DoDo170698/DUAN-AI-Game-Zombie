@@ -202,6 +202,7 @@ namespace GameZombie.Client
                 case KeyAction.Aim: return PadName(PadButtons.LeftTrigger);
                 case KeyAction.Reload: return PadName(PadButtons.RightShoulder);
                 case KeyAction.Shove: return PadName(PadButtons.LeftShoulder);
+                case KeyAction.Throw: return PadName(PadButtons.LeftTrigger) + " + " + PadName(PadButtons.RightShoulder);
                 case KeyAction.Jump: return PadName(PadButtons.A, spelled: true);
                 case KeyAction.Crouch: return PadName(PadButtons.B, spelled: true);
                 case KeyAction.Interact: return PadName(PadButtons.X, spelled: true);
@@ -257,7 +258,9 @@ namespace GameZombie.Client
         public static string[] Hints => new[]
         {
             Walk("") + T(" để đi, ", " to move, ") + (ForPad ? T("nhấn cần để chạy", "press it to sprint") : KeyInText(KeyAction.Sprint) + T(" để chạy", " to sprint")),
+            T("Súng nằm trên tấm bạt: lại gần rồi nhấn ", "Guns on the mat: get close and press ") + KeyInText(KeyAction.Interact) + T(" để lấy", " to take one"),
             KeyFirst(KeyAction.Shove) + T(" để đẩy lùi", " to shove them back"),
+            HoldDown + KeyInText(KeyAction.Throw) + T(" để ngắm, thả ra là ném", " to aim, let go to throw"),
             HoldDown + KeyInText(KeyAction.UseMedkit) + T(" để tự băng bó", " to heal yourself"),
             T("Nhắm vào đầu để hạ nhanh hơn", "Aim for the head to drop them faster"),
             KeyFirst(KeyAction.Reload) + T(" để nạp đạn", " to reload"),
@@ -304,7 +307,7 @@ namespace GameZombie.Client
         {
             (Walk(" "), T("Di chuyển", "Move")), (Key(KeyAction.Attack), T("Bắn", "Shoot")), (Key(KeyAction.Sprint), T("Chạy", "Sprint")),
             (Key(KeyAction.Aim), T("Ngắm (giữ)", "Aim (hold)")), (Key(KeyAction.Jump), T("Nhảy", "Jump")), (Key(KeyAction.Reload), T("Nạp đạn", "Reload")),
-            (Key(KeyAction.Crouch), T("Ngồi (giữ)", "Crouch (hold)")), (Key(KeyAction.Shove), T("Đẩy lùi", "Shove")),
+            (Key(KeyAction.Crouch), T("Ngồi (giữ)", "Crouch (hold)")), (Key(KeyAction.Shove), T("Đẩy lùi", "Shove")), (Key(KeyAction.Throw), T("Ném (giữ để ngắm)", "Throw (hold to aim)")),
             (Key(KeyAction.Interact), T("Tương tác, giữ để cứu", "Use, hold to revive")),
             (KeyFirst(KeyAction.SelectPrimary) + " / " + KeyInText(KeyAction.SelectPistol) + T(" / lăn chuột", " / wheel"), T("Đổi súng", "Switch weapon")),
             (Key(KeyAction.UseMedkit), T("Băng bó (giữ)", "Heal (hold)")), (Key(KeyAction.Cards), T("Thẻ (giữ hoặc chạm)", "Cards (hold or tap)")),
@@ -316,7 +319,8 @@ namespace GameZombie.Client
         private static (string Key, string Does)[] PadControls => new[]
         {
             (T("Cần trái", "Left stick"), T("Di chuyển", "Move")), (T("Cần phải", "Right stick"), T("Nhìn", "Look")), (Key(KeyAction.Attack), T("Bắn", "Shoot")), (Key(KeyAction.Aim), T("Ngắm (giữ)", "Aim (hold)")),
-            (Key(KeyAction.Reload), T("Nạp đạn", "Reload")), (Key(KeyAction.Shove), T("Đẩy lùi", "Shove")), (Key(KeyAction.Jump), T("Nhảy", "Jump")), (Key(KeyAction.Crouch), T("Ngồi hoặc đứng", "Crouch or stand")),
+            (Key(KeyAction.Reload), T("Nạp đạn", "Reload")), (Key(KeyAction.Shove), T("Đẩy lùi", "Shove")), (Key(KeyAction.Throw), T("Ném (giữ để ngắm)", "Throw (hold to aim)")),
+            (Key(KeyAction.Jump), T("Nhảy", "Jump")), (Key(KeyAction.Crouch), T("Ngồi hoặc đứng", "Crouch or stand")),
             (Key(KeyAction.Interact), T("Tương tác, giữ để cứu", "Use, hold to revive")), (Key(KeyAction.SelectPrimary), T("Đổi súng", "Switch weapon")),
             (Key(KeyAction.Sprint), T("Chạy", "Sprint")), (Key(KeyAction.Mark), T("Chỉ mục tiêu", "Mark a target")),
             (Key(KeyAction.UseMedkit), T("Băng bó (giữ)", "Heal (hold)")), (Key(KeyAction.Whistle), T("Thổi còi", "Whistle")),
@@ -364,8 +368,9 @@ namespace GameZombie.Client
                 case KeyAction.Aim: return T("Ngắm (giữ)", "Aim (hold)");
                 case KeyAction.Reload: return T("Nạp đạn, đổi 3 lá", "Reload, redraw 3 cards");
                 case KeyAction.Shove: return T("Đẩy lùi", "Shove");
+                case KeyAction.Throw: return T("Ném (giữ để ngắm)", "Throw (hold to aim)");
                 case KeyAction.SelectPrimary: return T("Súng chính, thẻ 1", "Primary weapon, card 1");
-                case KeyAction.SelectPistol: return T("Súng lục, thẻ 2", "Pistol, card 2");
+                case KeyAction.SelectPistol: return T("Súng phụ, thẻ 2", "Sidearm, card 2");
                 case KeyAction.ThirdCard: return T("Thẻ 3", "Card 3");
                 case KeyAction.Interact: return T("Tương tác, giữ để cứu", "Use, hold to revive");
                 case KeyAction.UseMedkit: return T("Băng bó (giữ)", "Heal (hold)");

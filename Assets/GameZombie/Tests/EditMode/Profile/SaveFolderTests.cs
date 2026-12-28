@@ -90,5 +90,47 @@ namespace GameZombie.Tests
             Assert.AreEqual(1, _told.Count);
             StringAssert.Contains("The disk is full.", _told[0]);
         }
+
+        // On a Mac the folder is called like the game, and that has a new name -------------------------------------------
+
+        private (string From, string To) Names() => (Path.Combine(_root, "old name"), Path.Combine(_root, "new name"));
+
+        private static void Keep(string folder, string file, string text)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(folder, file)));
+            File.WriteAllText(Path.Combine(folder, file), text);
+        }
+
+        [Test]
+        public void WhatWasKeptUnderTheOldNameGoesOnUnderTheNewOne()
+        {
+            (string from, string to) = Names();
+            Keep(from, "profile.json", "a profile");
+            Keep(from, "pictures/one.png", "a picture");
+            SaveFolder.Rename(from, to);
+            Assert.IsFalse(Directory.Exists(from));
+            Assert.AreEqual(("a profile", "a picture"), (File.ReadAllText(Path.Combine(to, "profile.json")), File.ReadAllText(Path.Combine(to, "pictures/one.png"))));
+        }
+
+        [Test]
+        public void WhoHasPlayedUnderBothNamesLosesNeither()
+        {
+            (string from, string to) = Names();
+            Keep(from, "profile.json", "an old profile");
+            Keep(from, "run.json", "an old run");
+            Keep(to, "profile.json", "a new profile");
+            SaveFolder.Rename(from, to);
+            Assert.AreEqual(("an old profile", "an old run", "a new profile"),
+                (File.ReadAllText(Path.Combine(from, "profile.json")), File.ReadAllText(Path.Combine(from, "run.json")), File.ReadAllText(Path.Combine(to, "profile.json"))));
+            Assert.AreEqual(1, Directory.GetFileSystemEntries(to).Length, "Nothing is mixed.");
+        }
+
+        [Test]
+        public void WhoNeverPlayedUnderTheOldNameGetsNoFolder()
+        {
+            (string from, string to) = Names();
+            Assert.DoesNotThrow(() => SaveFolder.Rename(from, to));
+            Assert.IsFalse(Directory.Exists(from) || Directory.Exists(to));
+        }
     }
 }

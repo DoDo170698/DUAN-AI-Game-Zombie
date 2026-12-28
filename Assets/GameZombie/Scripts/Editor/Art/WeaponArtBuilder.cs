@@ -39,6 +39,9 @@ namespace GameZombie.Editor
             public Vector3 RunShift = new Vector3(-0.06f, -0.075f, -0.02f), RunTurn = new Vector3(-12f, -36f, 14f);
             public Vector3 LeftToElbow = new Vector3(-0.42f, -0.68f, -0.6f), RightToElbow = new Vector3(0.35f, -0.6f, -0.7f);
             public Action<Transform> Boxes;
+            /// <summary>BoltReach: from the grip to the handle of the bolt. SlideFolds: the slide is a string. SingleShot: one round at a time.</summary>
+            public Vector3 BoltReach;
+            public bool SlideFolds, SingleShot;
         }
 
         /// <summary>
@@ -123,7 +126,7 @@ namespace GameZombie.Editor
                     return new Spec
                     {
                         Name = "Pistol", Slide = "Slide", SlideTravel = 0.035f, TriggerDegrees = -12f, HammerDegrees = -40f, KickScale = 0.8f, KickPitch = 6f, SteadyDegrees = 1.5f,
-                        SlideLocksOpen = true, LeftOverRight = true, LeftToElbow = new Vector3(-0.16f, -0.86f, -0.48f), RightToElbow = new Vector3(0.08f, -0.87f, -0.48f),
+                        SlideLocksOpen = true, LeftOverRight = true, LeftToElbow = new Vector3(-0.45f, -0.62f, -0.64f), RightToElbow = new Vector3(0.40f, -0.60f, -0.69f),
                         SightDistance = 0.54f, HipFieldOfView = 42.1f, AimFieldOfView = 31.1f,
                         Hip = new Vector3(0.096f, -0.135f, 0.35f), HipEuler = new Vector3(-1f, -4f, 2f), ReloadShift = new Vector3(-0.016f, 0.015f, 0.07f), RunShift = new Vector3(-0.04f, -0.03f, 0.06f),
                         Right = Behind(20f, 6f, new Vector3(0.012f, -0.016f, -0.016f)), IndexCurl = new Vector3(34f, 62f, 30f),
@@ -136,8 +139,89 @@ namespace GameZombie.Editor
                         Magazine = new Hold(new Vector3(-0.012f, -0.05f, -0.004f), new Vector3(0.9f, 0.4f, 0f), new Vector3(0f, 0.2f, 0.98f)),
                         MagazineOut = new Vector3(-0.06f, -0.3f, -0.08f), Boxes = PistolBoxes
                     };
+                default: return DescribeLike(weapon);
+            }
+        }
+
+        /// <summary>The later weapons are held like one of the first five, with what is different about them.</summary>
+        private static Spec DescribeLike(WeaponId weapon)
+        {
+            Spec spec = Describe(weapon == WeaponId.Sniper || weapon == WeaponId.Crossbow ? WeaponId.Shotgun : weapon.Like());
+            spec.Name = weapon.ToString();
+            switch (weapon)
+            {
+                case WeaponId.Carbine:
+                    (spec.SlideTravel, spec.KickScale, spec.KickPitch, spec.SightDistance) = (0.08f, 0.65f, 1.7f, 0.19f);
+                    spec.Hip = new Vector3(0.276f, -0.198f, 0.4f);
+                    spec.Left = new Hold(new Vector3(-0.008f, 0.072f, 0.29f), new Vector3(0.42f, 0.9f, 0f), new Vector3(0.64f, -0.28f, 0.71f));
+                    spec.BodyLeft = new Hold(new Vector3(-0.016f, 0.078f, 0.31f), new Vector3(0.7f, 0.72f, 0f), new Vector3(0.6f, -0.45f, 0.66f));
+                    spec.Magazine = new Hold(new Vector3(-0.013f, -0.02f, 0.165f), Vector3.right, new Vector3(0f, 0.25f, 0.97f));
+                    break;
+                case WeaponId.Lmg:
+                    (spec.KickScale, spec.KickPitch) = (0.7f, 1.6f);
+                    spec.Hip = new Vector3(0.29f, -0.176f, 0.41f);
+                    spec.Magazine = new Hold(new Vector3(-0.06f, -0.02f, 0.157f), Vector3.right, new Vector3(0f, 0.25f, 0.97f));
+                    spec.MagazineOut = new Vector3(-0.12f, -0.44f, -0.05f);
+                    break;
+                case WeaponId.Sniper:
+                    (spec.Slide, spec.SlideTravel, spec.LeftOnSlide, spec.ShellByShell) = ("Bolt", 0.085f, false, false);
+                    (spec.KickScale, spec.KickPitch, spec.SteadyDegrees, spec.SightDistance) = (1.5f, 5f, 5f, 0.2f);
+                    spec.BoltReach = new Vector3(0.035f, 0.05f, 0.05f);
+                    spec.AimLeftShift = Vector3.zero;
+                    spec.Hip = new Vector3(0.284f, -0.152f, 0.37f);
+                    Forward(spec, -0.008f);
+                    spec.Left = new Hold(new Vector3(-0.006f, 0.002f, 0.32f), new Vector3(0.3f, 0.95f, 0f), new Vector3(0.5f, -0.25f, 0.83f));
+                    spec.LeftThumb = null;
+                    spec.BodyLeft = new Hold(new Vector3(-0.018f, 0.008f, 0.34f), new Vector3(0.7f, 0.72f, 0f), new Vector3(0.6f, -0.45f, 0.66f));
+                    spec.Magazine = new Hold(new Vector3(-0.014f, -0.008f, 0.17f), new Vector3(0.7f, 0.7f, 0f), new Vector3(0.2f, 0.1f, 0.97f));
+                    spec.MagazineOut = new Vector3(-0.08f, -0.32f, -0.06f);
+                    break;
+                case WeaponId.Launcher:
+                    (spec.Slide, spec.LeftOnSlide, spec.ShellByShell, spec.PumpAction, spec.SingleShot) = ("", false, false, false, true);
+                    (spec.KickScale, spec.KickPitch, spec.SightDistance) = (1.8f, 6.5f, 0.46f);
+                    spec.AimLeftShift = Vector3.zero;
+                    Forward(spec, -0.01f);
+                    spec.Left = new Hold(new Vector3(-0.004f, 0.004f, 0.24f), new Vector3(0.2f, 0.98f, 0f), new Vector3(0.42f, -0.2f, 0.89f));
+                    spec.LeftThumb = null;
+                    spec.BodyLeft = new Hold(new Vector3(-0.018f, 0.012f, 0.26f), new Vector3(0.7f, 0.72f, 0f), new Vector3(0.6f, -0.45f, 0.66f));
+                    spec.Magazine = new Hold(new Vector3(-0.022f, 0.045f, 0.185f), new Vector3(0.94f, 0.35f, 0f), new Vector3(0f, 0.2f, 0.98f));
+                    spec.MagazineOut = new Vector3(-0.12f, -0.32f, -0.14f);
+                    break;
+                case WeaponId.Crossbow:
+                    // Drawn, the string is a V behind the limbs; let go it lies flat between their ends.
+                    (spec.Slide, spec.SlideTravel, spec.SlideFolds, spec.SlideLocksOpen) = ("Bolt", -0.147f, true, true);
+                    (spec.LeftOnSlide, spec.ShellByShell, spec.PumpAction, spec.SingleShot) = (false, false, false, true);
+                    (spec.KickScale, spec.KickPitch, spec.SteadyDegrees, spec.SightDistance) = (0.5f, 1.5f, 1.5f, 0.17f);
+                    spec.AimLeftShift = Vector3.zero;
+                    spec.Hip = new Vector3(0.262f, -0.17f, 0.36f);
+                    Forward(spec, -0.008f);
+                    spec.Left = new Hold(new Vector3(-0.004f, -0.006f, 0.21f), new Vector3(0.2f, 0.98f, 0f), new Vector3(0.42f, -0.2f, 0.89f));
+                    spec.LeftThumb = null;
+                    spec.BodyLeft = new Hold(new Vector3(-0.018f, 0.002f, 0.23f), new Vector3(0.7f, 0.72f, 0f), new Vector3(0.6f, -0.45f, 0.66f));
+                    spec.Magazine = new Hold(new Vector3(-0.012f, 0.058f, 0.14f), new Vector3(0.94f, 0.35f, 0f), new Vector3(0f, 0.12f, 0.99f));
+                    spec.MagazineOut = new Vector3(-0.1f, -0.3f, -0.12f);
+                    break;
+                case WeaponId.Sawed:
+                    (spec.KickScale, spec.KickPitch) = (1.9f, 7f);
+                    spec.Hip = new Vector3(0.27f, -0.146f, 0.35f);
+                    break;
+                case WeaponId.Axe: break;
+                case WeaponId.Revolver:
+                    (spec.Slide, spec.SlideTravel, spec.SlideLocksOpen) = ("", 0f, false);
+                    (spec.KickScale, spec.KickPitch, spec.SteadyDegrees) = (1.3f, 10f, 4f);
+                    spec.Magazine = new Hold(new Vector3(-0.022f, 0.056f, 0.04f), Vector3.right, new Vector3(0f, 0.3f, 0.95f));
+                    spec.MagazineOut = new Vector3(-0.042f, -0.012f, 0f);
+                    break;
                 default: throw new ArgumentOutOfRangeException(nameof(weapon), weapon, "Nobody has described how this weapon is held.");
             }
+            return spec;
+        }
+
+        /// <summary>The trigger sits a little further ahead, and the hand behind it with it.</summary>
+        private static void Forward(Spec spec, float metres)
+        {
+            spec.Right.Point += Vector3.forward * metres;
+            spec.BodyRight.Point += Vector3.forward * metres;
         }
 
         public static void BuildViewModel(WeaponId weapon, string path)
@@ -156,18 +240,6 @@ namespace GameZombie.Editor
 
         internal static bool HasModel(WeaponId weapon) =>
             AssetDatabase.LoadAssetAtPath<GameObject>(WeaponAssetImport.Weapons + "/Weapon_" + weapon + "/MS_Weapon_" + weapon + ".fbx") != null;
-
-        /// <summary>The bare gun, for one that lies on the ground. Null while its files are not in the project.</summary>
-        internal static GameObject BuildLyingGun(WeaponId weapon, Transform parent)
-        {
-            if (!HasModel(weapon)) return null;
-            string name = "Weapon_" + weapon, folder = WeaponAssetImport.Weapons + "/" + name + "/";
-            var root = new GameObject(name);
-            root.transform.SetParent(parent, false);
-            FromModel(BuildPaths.Load<GameObject>(folder + "MS_" + name + ".fbx"), 1, SaveMaterial(folder, name), Child(root.transform, "Visual"));
-            foreach (Collider collider in root.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(collider);
-            return root;
-        }
 
         private static ViewModelRig BuildGun(WeaponId weapon, string name, int lod, Func<ViewModelRig, Transform, (HandPoser Right, HandPoser Left)> arms)
         {
@@ -211,6 +283,9 @@ namespace GameZombie.Editor
             rig._slideLocksOpen = spec.SlideLocksOpen;
             rig._pumpAction = spec.PumpAction;
             rig._oneHanded = spec.OneHanded;
+            rig._boltReach = spec.BoltReach;
+            rig._slideFolds = spec.SlideFolds;
+            rig._singleShot = spec.SingleShot;
 
             (HandPoser right, HandPoser left) = arms(rig, visual);
             Hands(rig, spec, visual, parts, right, left);
@@ -255,7 +330,7 @@ namespace GameZombie.Editor
             return socket;
         }
 
-        private static Material SaveMaterial(string folder, string name)
+        internal static Material SaveMaterial(string folder, string name)
         {
             string path = folder + "M_" + name + ".mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);

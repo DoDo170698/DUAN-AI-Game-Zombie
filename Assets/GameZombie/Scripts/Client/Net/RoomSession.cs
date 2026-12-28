@@ -25,11 +25,11 @@ namespace GameZombie.Client
         }
 
         /// <exception cref="SocketException">The port is taken.</exception>
-        public static RoomSession Open(MatchConfig config, AutomationOptions options, bool localNetwork, string name, WeaponId weapon, int seat = 0, bool secondCard = false)
+        public static RoomSession Open(MatchConfig config, AutomationOptions options, bool localNetwork, string name, int seat = 0, bool secondCard = false)
         {
             UdpTransport socket = UdpTransport.Host(options.Port, localNetwork);
             MeteredLine line = Measured(socket, options);
-            var host = new RoomHost(line, ConfigHash.Of(config, null), config.Bot, name, weapon, seat: seat, secondCard: secondCard);
+            var host = new RoomHost(line, ConfigHash.Of(config, null), name, seat: seat, secondCard: secondCard);
             socket.AnswerStranger = host.AnswerQuery;
             string address = localNetwork ? UdpTransport.LocalAddress() : "127.0.0.1";
             if (address != null && socket.LocalPort != UdpTransport.DefaultPort) address += ":" + socket.LocalPort;
@@ -38,10 +38,10 @@ namespace GameZombie.Client
 
         /// <exception cref="SocketException">No network.</exception>
         /// <exception cref="ArgumentException">Not an address.</exception>
-        public static RoomSession Join(MatchConfig config, AutomationOptions options, string address, string name, WeaponId weapon, ulong ticket)
+        public static RoomSession Join(MatchConfig config, AutomationOptions options, string address, string name, ulong ticket)
         {
             MeteredLine line = Measured(UdpTransport.Join(address), options);
-            return new RoomSession(line, null, new RoomClient(line, ConfigHash.Of(config, null), name, weapon, ticket), address);
+            return new RoomSession(line, null, new RoomClient(line, ConfigHash.Of(config, null), name, ticket), address);
         }
 
         private static MeteredLine Measured(ITransport line, AutomationOptions options)
@@ -69,16 +69,6 @@ namespace GameZombie.Client
         {
             add { if (Host != null) Host.Heard += value; else Client.Heard += value; }
             remove { if (Host != null) Host.Heard -= value; else Client.Heard -= value; }
-        }
-
-        public WeaponId Weapon
-        {
-            get => Room.Seats[Seat].Weapon;
-            set
-            {
-                if (Host != null) Host.SetWeapon(value);
-                else Client.Weapon = value;
-            }
         }
 
         /// <summary>The player wants to be this survivor and start with this card of his job. A guest hears later whether he is.</summary>

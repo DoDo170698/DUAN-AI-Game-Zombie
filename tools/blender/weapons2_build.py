@@ -382,8 +382,12 @@ def picture(item, folder):
     cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.clip_start = .01; sc.render.resolution_x, sc.render.resolution_y = 960, 480
     # The importer turns the file's +Z into -Y and its +Y into +Z.
     mid = Vector((0, -.03 if item == "Smg" else -.19, .035 if item == "Smg" else -.01)); far = 1.02 if item == "Smg" else .95
+    if item not in ("Smg", "Machete"):
+        lo, hi = lib.bounds([o.matrix_world @ v.co for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("LOD0") for v in o.data.vertices]); mid, far = (Vector(lo) + Vector(hi)) / 2, (hi[1] - lo[1]) * 1.45
     shots = {"right": (mid + Vector((-far, -.12, .16)), mid, 40), "left": (mid + Vector((far, -.12, .16)), mid, 40), "eye": (Vector((.03, .42, .33)) if item == "Smg" else Vector((.12, .34, .28)), Vector((0, -.25, .05)), 46)}
     for key, (at, to, angle) in shots.items():
+        if key == "eye" and item not in ("Smg", "Machete"):
+            at, to = mid + Vector((.12, .62, .42)) * far, mid
         cam.location = at; cam.rotation_euler = (Vector(to) - Vector(at)).to_track_quat("-Z", "Y").to_euler(); cam.data.angle = math.radians(angle)
         sc.render.filepath = os.path.join(WORK, f"preview_{item}_{key}.png"); bpy.ops.render.render(write_still=True)
 

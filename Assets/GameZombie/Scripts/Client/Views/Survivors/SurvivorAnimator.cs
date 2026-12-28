@@ -57,7 +57,7 @@ namespace GameZombie.Client
         /// <summary>How far a blow tips the body that it throws, and how much farther than those of the player his arms fly: he is seen from across the street.</summary>
         private const float TipDegrees = 26f, FlingScale = 2f;
 
-        private const float FallRate = 1.3f, RiseSeconds = 1.2f, ReadySeconds = 2.5f, ShoveSeconds = 0.45f, BackwardsAngle = 100f;
+        private const float FallRate = 1.3f, RiseSeconds = 1.2f, ReadySeconds = 2.5f, ShoveSeconds = 0.45f, TossSeconds = 0.75f, BackwardsAngle = 100f;
 
         private readonly SurvivorMotionAsset _clips;
         private readonly float _leg, _size;
@@ -68,7 +68,7 @@ namespace GameZombie.Client
         private Stagger _stagger;
         private bool _started, _backwards, _turning, _emptyReload;
         private float _speed, _legs, _phase, _clock, _crouch, _air, _ready, _run, _kneel, _busy, _lying, _fallTime, _prop, _both, _sinceShot = 10f, _sinceHit = 10f;
-        private float _shove = 1f, _slide;
+        private float _shove = 1f, _slide, _toss = 1f, _tossing;
 
         /// <summary>The body in world directions.</summary>
         public readonly SurvivorPose Pose = new SurvivorPose();
@@ -101,6 +101,8 @@ namespace GameZombie.Client
         }
 
         public void Shove() => _shove = 0f;
+        /// <summary>The left arm throws something.</summary>
+        public void Toss() => _toss = 0f;
         public void Hit() => _sinceHit = 0f;
         public void Shock() => _shock.Start();
         /// <param name="way">In the world.</param>
@@ -115,7 +117,7 @@ namespace GameZombie.Client
                 _started = true;
                 _legs = yaw;
             }
-            WeaponState weapon = s.Active == WeaponSlot.Pistol ? s.Pistol : s.Primary;
+            WeaponState weapon = s.Held;
             _clock += dt;
             _sinceShot += dt;
             _sinceHit += dt;
@@ -142,11 +144,12 @@ namespace GameZombie.Client
                 && _sinceShot > 0.4f && !s.Reloading && !busy, dt / 0.2f);
 
             Legs(flat, yaw, dt);
-            UpperBody(yaw, pitch, Carries[(int)weapon.Id].Twist, gun.OneHanded);
+            UpperBody(yaw, pitch, Carries[(int)weapon.Id.Like()].Twist, gun.OneHanded);
+            Fling(yaw, pitch, healthy, dt);
             Kneel(yaw);
             Flinch(yaw);
             Reel(yaw);
-            LieDown(s.Life, yaw, pitch, !gun.OneHanded && weapon.Id != WeaponId.Pistol, dt);
+            LieDown(s.Life, yaw, pitch, !gun.OneHanded && !weapon.Id.IsSidearm(), dt);
             Tremble();
             Hold(s, config.Weapons[(int)weapon.Id], weapon, gun, yaw, pitch, dt);
         }
@@ -251,6 +254,21 @@ namespace GameZombie.Client
             Quaternion head = look * Quaternion.Euler(pitch * 0.85f, 0f, twist > 10f ? -9f * _ready : 0f);
             Pose[BodyJoint.Neck] = Quaternion.Slerp(top, head, 0.55f);
             Pose[BodyJoint.Head] = head;
+        }
+
+        /// <summary>Over the shoulder and forward with the left arm, which lets go of the gun for it.</summary>
+        private void Fling(float yaw, float pitch, bool healthy, float dt)
+        {
+            _toss = healthy ? Mathf.Min(1f, _toss + dt / TossSeconds) : 1f;
+            _tossing = _toss >= 1f ? 0f : WeaponViewModel.Ease(WeaponViewModel.Between(_toss, 0f, 0.16f)) * (1f - WeaponViewModel.Ease(WeaponViewModel.Between(_toss, 0.62f, 1f)));
+            if (_tossing <= 0f) return;
+            float swing = WeaponViewModel.Ease(WeaponViewModel.Between(_toss, 0.14f, 0.5f)), weight = _tossing;
+            Quaternion look = Quaternion.Euler(pitch * 0.3f, yaw, 0f);
+            void Aim(BodyJoint joint, Vector3 from, Vector3 to) =>
+                Pose[joint] = Quaternion.Slerp(Pose[joint], look * Quaternion.FromToRotation(Vector3.left, Vector3.Slerp(from.normalized, to.normalized, swing)), weight);
+            Aim(BodyJoint.LeftUpperArm, new Vector3(-0.6f, 0.7f, -0.35f), new Vector3(-0.25f, 0.2f, 0.95f));
+            Aim(BodyJoint.LeftLowerArm, new Vector3(-0.1f, 0.85f, -0.5f), new Vector3(0.05f, -0.2f, 1f));
+            Aim(BodyJoint.LeftHand, new Vector3(0f, 0.8f, -0.6f), new Vector3(0.05f, -0.5f, 0.9f));
         }
 
         private void Kneel(float yaw)
@@ -375,7 +393,7 @@ namespace GameZombie.Client
                 _kick.Step(Vector3.zero, 420f, 30f, h);
                 _turn.Step(Vector3.zero, 380f, 24f, h);
             }
-            ref readonly Carry carry = ref Carries[(int)weapon.Id];
+            ref readonly Carry carry = ref Carries[(int)weapon.Id.Like()];
             float ready = WeaponViewModel.Ease(_ready), aim = WeaponViewModel.Ease(s.AdsProgress), run = WeaponViewModel.Ease(_run), up = Mathf.Max(ready, aim);
             Vector3 position = Vector3.Lerp(Vector3.Lerp(Vector3.Lerp(carry.Low, carry.Ready, ready), carry.Aim, aim), carry.Run, run);
             Quaternion rotation = Quaternion.Slerp(Quaternion.Slerp(Quaternion.Euler(carry.LowEuler), Quaternion.Euler(carry.ReadyEuler), up), Quaternion.Euler(carry.RunEuler), run);
@@ -384,7 +402,7 @@ namespace GameZombie.Client
 
             Gun = ViewModelPose.At(position, rotation);
             if (gun.OneHanded) _cut.Apply(ref Gun, CutArc);
-            Gun.MagazineShown = !gun.ShellByShell;
+            Gun.MagazineShown = gun.SingleShot ? weapon.Magazine > 0 || s.Reloading : !gun.ShellByShell;
             Gun.Trigger = Mathf.Clamp01(1f - _sinceShot / 0.12f);
             Gun.Slide = Slide(gun, s, weapon, dt);
             if (s.Reloading && !gun.OneHanded)
@@ -405,7 +423,7 @@ namespace GameZombie.Client
             float hold = Armed ? Mathf.Clamp01(1f - _busy * 2f) : 0f;
             if (_lying > 0f) hold *= s.Life == LifeState.Downed ? _prop : 1f - _lying * 4f;
             Gun.RightHold = hold;
-            Gun.LeftHold = hold * Mathf.Max(1f - Mathf.Clamp01(_lying * 2f), _both) * (1f - _stagger.LetGo);
+            Gun.LeftHold = hold * Mathf.Max(1f - Mathf.Clamp01(_lying * 2f), _both) * (1f - _stagger.LetGo) * (1f - _tossing);
         }
 
         private float Slide(ViewModelRig gun, in SurvivorState s, in WeaponState weapon, float dt)

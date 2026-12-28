@@ -56,11 +56,13 @@ namespace GameZombie.Tests
                 Assert.AreEqual(i, _level.Pickups[i].Id);
                 if (i >= old) Assert.Greater(_level.Pickups[i].Position.y, 0.3f, "New pickup " + i + " lies on something.");
             }
+            LevelData level = _level.ToLevelData();
             _config.Roguelite.enabled = false;
-            MatchLayout layout = MatchLayout.Choose(7, _level.ToLevelData(), _config);
+            MatchLayout layout = MatchLayout.Choose(7, level, _config);
             _config.Roguelite.enabled = true;
             Assert.AreEqual(-1, layout.ObstacleGroup);
-            Assert.IsTrue(Enumerable.Range(0, layout.PickupActive.Length).All(i => layout.PickupActive[i] == i < old));
+            // What is found on the way has a switch of its own.
+            Assert.IsTrue(Enumerable.Range(0, level.FirstFind).All(i => layout.PickupActive[i] == i < old));
         }
 
         [Test]
@@ -101,8 +103,7 @@ namespace GameZombie.Tests
             for (ulong seed = 1; seed <= 200; seed++)
             {
                 MatchLayout layout = MatchLayout.Choose(seed, level, _config);
-                // A gun lies where a medkit or a box could have been.
-                List<PickupState> active = level.Pickups.Where(p => layout.PickupActive[p.Id] && layout.Guns.All(gun => gun.Item1 != p.Id)).ToList();
+                List<PickupState> active = level.Pickups.Where(p => layout.PickupActive[p.Id] && p.Id < level.FirstFind).ToList();
                 Assert.AreEqual(_config.Rescue.mapMedkits, active.Count(p => p.Kind == PickupKind.Medkit), "Seed " + seed);
                 Assert.AreEqual(_config.Rescue.mapAmmoBoxes, active.Count(p => p.Kind == PickupKind.AmmoBox), "Seed " + seed);
                 for (int region = 0; region <= level.Gates.Count; region++)

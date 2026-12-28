@@ -20,6 +20,7 @@ namespace GameZombie.Client
 
         public void Shot(WeaponId weapon)
         {
+            weapon = weapon.Like();
             if (weapon == WeaponId.Shotgun) Add(0.55f, 0.7f, 0.18f);
             else if (weapon == WeaponId.Machete) Add(0.2f, 0.25f, 0.1f);
             else Add(weapon == WeaponId.Rifle ? 0.18f : 0.1f, 0.45f, 0.08f);
@@ -30,6 +31,9 @@ namespace GameZombie.Client
 
         /// <param name="distance">From the boss to the player.</param>
         public void Stomp(float distance) => Add(Mathf.Clamp01(1f - distance / StompRange), 0.3f * Mathf.Clamp01(1f - distance / StompRange), 0.5f);
+
+        /// <summary>Something blew up so many metres away.</summary>
+        public void Blast(float distance) => Add(Mathf.Clamp01(1.1f - distance / StompRange), 0.6f * Mathf.Clamp01(1.1f - distance / StompRange), 0.35f);
 
         public void Update(float dt)
         {

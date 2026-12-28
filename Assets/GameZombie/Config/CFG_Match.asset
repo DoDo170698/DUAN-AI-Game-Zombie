@@ -18,6 +18,15 @@ MonoBehaviour:
   _shotgun: {fileID: 11400000, guid: cb359e4e48e754842bf5a7f83c6c9c7f, type: 2}
   _smg: {fileID: 11400000, guid: f5d44141af6766e448e2768232b8804e, type: 2}
   _machete: {fileID: 11400000, guid: ca8ded4c405252d41925edd8bd6f2f7d, type: 2}
+  _carbine: {fileID: 11400000, guid: 0c2f36f0c550ab64b87fefe964a465cd, type: 2}
+  _sniper: {fileID: 11400000, guid: a3b52d7b3dc365548bf3a355b20e709b, type: 2}
+  _lmg: {fileID: 11400000, guid: f98379a70f30aa04dbb9317ee0edb9ca, type: 2}
+  _sawed: {fileID: 11400000, guid: 020784c55538f28429a4d37682e59e40, type: 2}
+  _launcher: {fileID: 11400000, guid: aa39499f7ca26754f9bb685b4bb610e8, type: 2}
+  _crossbow: {fileID: 11400000, guid: 71b3549c83815954db457a6f123c31af, type: 2}
+  _axe: {fileID: 11400000, guid: ed0a243d75d8d0d418c6de0dd7966091, type: 2}
+  _revolver: {fileID: 11400000, guid: 303483ff23762cf4484ba15309367be4, type: 2}
+  _gear: {fileID: 11400000, guid: 419af9e05b6b9a5448ad47ecb4126232, type: 2}
   _zombie: {fileID: 11400000, guid: a5f151e0f7697214980bdbf5d48dd98b, type: 2}
   _director: {fileID: 11400000, guid: 66ef186fb663b7d4984ce59caf2fcf44, type: 2}
   _holdout: {fileID: 11400000, guid: 85d85dc247ebe364ab1266c89b1aba01, type: 2}

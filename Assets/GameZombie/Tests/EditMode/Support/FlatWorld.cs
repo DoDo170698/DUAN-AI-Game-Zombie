@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace GameZombie.Tests
 {
-    /// <summary>Endless floor at y = 0 plus boxes. A gate blocks its box until it is fully open.</summary>
+    /// <summary>Endless floor at y = 0 plus boxes. A gate blocks its box until somebody can walk under it.</summary>
     internal sealed class FlatWorld : IWorldQuery, INavQuery, IGateWorld
     {
         public readonly List<Bounds> Walls = new List<Bounds>();
@@ -17,7 +17,7 @@ namespace GameZombie.Tests
         public void Apply(in GateState gate)
         {
             AppliedGates.Add(gate);
-            if (gate.Mode == GateMode.Open) GateBlockers.Remove(gate.Id);
+            if (GateBlockers.TryGetValue(gate.Id, out Bounds box) && GateRules.LetsWalk(new GateDef { Size = box.size }, gate)) GateBlockers.Remove(gate.Id);
         }
 
         public bool Raycast(Vector3 origin, Vector3 dir, float maxDist, out WorldHit hit)

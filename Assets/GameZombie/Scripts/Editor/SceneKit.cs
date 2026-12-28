@@ -89,6 +89,7 @@ namespace GameZombie.Editor
             BuildPaths.Assign(vfx, "_runner", runner);
             BuildPaths.Assign(vfx, "_feelAsset", BuildPaths.Load<GameFeelConfigAsset>(ConfigBuilder.FeelAsset));
             BuildPaths.Assign(vfx, "_zombies", UnityEngine.Object.FindAnyObjectByType<ZombieRenderer>());
+            BuildPaths.Assign(vfx, "_loot", BuildPaths.Load<LootArtAsset>(LootArtBuilder.Asset));
             VfxArtBuilder.Assign(vfx);
             return vfx;
         }

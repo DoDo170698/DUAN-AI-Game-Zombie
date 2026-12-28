@@ -63,7 +63,7 @@ namespace GameZombie.Client
                 if (called)
                 {
                     Icon icon = mark.Kind == MarkKind.Zombie ? Icon.Target : mark.Kind == MarkKind.Place ? Icon.Mark
-                        : hud.View.Pickup(mark.Slot).Kind == PickupKind.Medkit ? Icon.Medkit : hud.View.Pickup(mark.Slot).Kind == PickupKind.Gun ? Icon.Mark : Icon.Ammo;
+                        : GzIcon.Of(hud.View.Pickup(mark.Slot));
                     _called[id].Set(icon, Palette.Text, Palette.Of((Speaker)id), mark.Left / hud.View.Config.Roguelite.markCalledSeconds, id == hud.PlayerId ? -1 : id, hud.Metres(at));
                     _called[id].Hush(Put(_called[id], hud, at, hud.Watched.AdsProgress > 0.5f ? AimedOpacity : NearOpacity, lift: CalledLift, stays: true));
                 }

@@ -182,7 +182,7 @@ namespace GameZombie.Client
 
         // What happens around the cards
         public static string OpenCabinet => T("Mở tủ đồ", "Open the locker");
-        public static string CabinetLocked => T("Tủ mở khi cổng mở xong", "Unlocks once the gate is open");
+        public static string CabinetLocked => T("Tủ mở khi cổng lên đủ cao", "Unlocks once the gate is high enough");
         public static string NoticeBlocked => T("Lưng Tựa Lưng đã chặn một đòn", "Back to Back blocked a hit");
         public static string OnlyWhenEmpty => T("Chỉ nạp được khi hết băng", "Reloads only when empty");
         public static string NoticeTeamCard(CardId card) => T("Cả đội lấy ", "The team takes ") + Card(card);

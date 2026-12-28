@@ -20,7 +20,7 @@ namespace GameZombie.Client
         {
             IMatchView view = _runner.View;
             if (view == null) return;
-            for (int i = 0; i < _pickups.Length; i++) Set(_pickups[i], view.Pickup(i).Available && view.Pickup(i).Kind != PickupKind.Gun);
+            for (int i = 0; i < _pickups.Length; i++) Set(_pickups[i], view.Pickup(i).Available && view.Pickup(i).Kind != PickupKind.Gun && view.Pickup(i).Kind != PickupKind.Gear);
             for (int i = 0; i < _jamBoxes.Length; i++) Set(_jamBoxes[i], i < view.Level.JamBoxes && view.Pickup(_pickups.Length + i).Available);
             for (int i = 0; i < _closedLamps.Length; i++)
             {

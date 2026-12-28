@@ -24,13 +24,16 @@ namespace GameZombie.Sim
         // The cable and the porter.
         ShockArc, ShockBurst, PorterSweep, SurvivorThrown,
         // The wheel of words.
-        QuickWordSaid
+        QuickWordSaid,
+        // Things that are thrown, shells and fire.
+        GearThrown, GearLanded, Exploded, ZombieBurning
     }
 
     /// <summary>
     /// Blittable; unused fields keep their default. Details beyond the architecture document:
     /// BulletImpact: Position = end of the pellet, Direction = zero when it did not end on the world, Amount = pellet index.
     /// CommandRejected: Param = RejectReason, Param2 = InteractKind, TargetId = requested target.
+    /// ShotFired and BulletImpact: Param2 = RoundKind; of a shot with a silencer it is <see cref="SilencedShot"/> more.
     /// Weapon events: Param = WeaponId. Shoved: Amount = zombies hit. BrainChanged: Param = 1 for a human brain.
     /// SurvivorDamaged on a downed survivor: Amount = 0, Value = bleed-out seconds lost.
     /// ZombieAlerted: once in the life of a zombie. With Param = NoiseKind.Voice the voice of ActorId drew it away from
@@ -57,12 +60,20 @@ namespace GameZombie.Sim
     /// BellRung, once for every side they come from: Position = there, Amount = zombies of all sides, Param = number of the side,
     /// Param2 = how many sides, Value = seconds until they come out. HornStarted: Value = seconds. StashTaken: TargetId = pickup, Amount = zombies called.
     /// QuickWordSaid: Param = QuickWord, Value = how far zombies hear it.
+    /// PickupTaken of gear: Amount = GearKind. GearThrown and GearLanded: Param = GearKind. Thrown: Direction = from the hand to
+    /// where it lands, Value = seconds in the air. Landed: Value = how long it burns, cracks or ticks from now on.
+    /// Exploded: ActorId = whose it was, Param = GearKind, None for the shell of a launcher, Value = radius, Amount = zombies hit.
+    /// ZombieBurning: TargetId = zombie slot, Value = seconds.
     /// </summary>
     public struct GameplayEvent
     {
         public GameplayEventType Type; public uint Tick;
         public int ActorId, TargetId;
         public Vector3 Position, Direction; public int Amount; public byte Param, Param2; public float Value;
+
+        public const byte SilencedShot = 8;
+        public readonly RoundKind Rounds => (RoundKind)(Param2 & 3);
+        public readonly bool Silenced => (Param2 & SilencedShot) != 0;
     }
 
     /// <summary>Collects events and publishes them once per finished tick. Events raised between ticks go out with the next one.</summary>

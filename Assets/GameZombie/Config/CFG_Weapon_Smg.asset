@@ -47,6 +47,8 @@ MonoBehaviour:
     <penetrationCount>k__BackingField: 0
     <penetrationDamageMultiplier>k__BackingField: 0
     <noiseRadius>k__BackingField: 40
+    <moveScale>k__BackingField: 1
+    <boxRounds>k__BackingField: 100
     <meleeTargets>k__BackingField: 0
     <meleeRange>k__BackingField: 0
     <meleeArc>k__BackingField: 0

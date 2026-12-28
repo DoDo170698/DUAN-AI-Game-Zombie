@@ -89,6 +89,7 @@ namespace GameZombie.Sim
                 to.Primary = s.Primary;
                 to.Pistol = s.Pistol;
                 to.Primary.Cooldown = to.Pistol.Cooldown = 0f;
+                (to.Throwable, to.Throwables, to.Armor) = (s.Throwable, s.Throwables, s.Armor);
                 to.Stats = s.Stats;
                 // Both belong to the match that ends here.
                 to.Stats.Outcome = SurvivorOutcome.None;
@@ -120,7 +121,8 @@ namespace GameZombie.Sim
         {
             s.Dead = false;
             s.Health = config.Run.returnHealth;
-            s.Medkits = 0;
+            s.Medkits = s.Throwables = s.Armor = 0;
+            s.Throwable = GearKind.None;
             s.Primary = Loaded(s.Primary.Id, config);
             s.Primary.Reserve = 0;
             s.Primary.Reserve = AtLeast(s.Primary, config.Run.returnAmmoShare, config);
@@ -154,7 +156,8 @@ namespace GameZombie.Sim
             foreach (CarriedSurvivor s in carry.Team)
             {
                 bool valid = !s.Dead && s.Health > 0 && s.Health <= config.Survivor.maxHealth && s.Medkits >= 0 && s.Medkits <= config.Survivor.medkitCarryMax &&
-                             IsWeapon(s.Primary, false, config) && IsWeapon(s.Pistol, true, config) && AreCards(s.Cards, false, config) &&
+                             IsWeapon(s.Primary, false, config) && IsWeapon(s.Pistol, true, config) && s.Armor >= 0 && s.Armor <= config.Gear.vestPoints &&
+                             (s.Throwable == GearKind.None ? s.Throwables == 0 : GearRules.IsThrown(s.Throwable) && s.Throwables > 0 && s.Throwables <= config.Gear.throwMost) && AreCards(s.Cards, false, config) &&
                              s.Turns <= MostTurns && s.TurnsDone <= MostTurns && s.Rerolled <= MostTurns && s.RerollsLeft <= MostTurns &&
                              (s.Newest == CardId.None || (int)s.Newest < 32 && (s.Cards & CardOffers.Bit(s.Newest)) != 0u);
                 if (!valid) return false;
@@ -167,7 +170,8 @@ namespace GameZombie.Sim
 
         private static bool IsWeapon(in WeaponState weapon, bool pistol, MatchConfig config)
         {
-            if ((int)weapon.Id >= config.Weapons.Count || (weapon.Id == WeaponId.Pistol) != pistol) return false;
+            if ((int)weapon.Id >= config.Weapons.Count || weapon.Id.IsSidearm() != pistol || weapon.Rounds > RoundKind.Pierce ||
+                weapon.RoundsLeft < 0 || weapon.RoundsLeft > config.Gear.tinMost || (weapon.Rounds == RoundKind.Plain) != (weapon.RoundsLeft == 0)) return false;
             WeaponConfig numbers = config.Weapons[(int)weapon.Id];
             return weapon.Magazine >= 0 && weapon.Magazine <= numbers.magazineSize && weapon.Cooldown == 0f &&
                    (numbers.reserveMax < 0 ? weapon.Reserve == numbers.reserveMax : weapon.Reserve >= 0 && weapon.Reserve <= numbers.reserveMax);
@@ -193,6 +197,7 @@ namespace GameZombie.Sim
             s.Medkits = from.Medkits;
             s.Primary = from.Primary;
             s.Pistol = from.Pistol;
+            (s.Throwable, s.Throwables, s.Armor) = (from.Throwable, from.Throwables, from.Armor);
             s.Stats = from.Stats;
         }
 

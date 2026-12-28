@@ -115,6 +115,11 @@ def main():
         ("Đau của mình / súng trường", level("Hurt"), gun, -9, 0), ("Đau của mình / shotgun", level("Hurt"), guns["ShotgunFire"], -11, 0),
         ("Đau của mình, nhân vật nữ / súng trường", level("BreathHurt", 1.6), gun, -13, 0),
         ("Nhạc khi yên / không gian ngõ", quiet, beds["AlleyNight"], -4, 3),
+        ("Súng ngắm / súng trường", level("SniperFire"), gun, 2, 6), ("Súng máy / súng trường", level("LmgFire"), gun, 0, 3),
+        ("Cưa nòng / shotgun", level("SawedFire"), guns["ShotgunFire"], 1, 4), ("Ổ quay / súng lục", level("RevolverFire"), guns["PistolFire"], 2, 6),
+        ("Giảm thanh / súng trường", level("SilencedFire"), gun, -14, -8), ("Nỏ / súng trường", level("CrossbowFire"), gun, -15, -8),
+        ("Nổ lớn / súng ngắm", level("Explosion"), level("SniperFire"), 1, 5), ("Đạn nổ 15 m / súng trường", level("RoundBlast", 1, 15), gun, -13, -4),
+        ("Lửa 5 m / nền", level("MolotovFire", 1, 5), bed, 4, 12), ("Thay băng súng máy / nền", level("LmgReload"), bed, 9, 99),
     ]
     wrong = 0
     for name, a, b, low, high in pairs:

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ee216477103ed849b2d322499c63fd8, type: 3}
+  m_Name: ART_Loot
+  m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.LootArtAsset
+  _things:
+  - {fileID: 0}
+  - {fileID: 6847149550039613540, guid: 6c78ae193245b7c4b9925ca03e111355, type: 3}
+  - {fileID: 5598901439703333395, guid: 75c6e9ccb45408449bd85336e56db463, type: 3}
+  - {fileID: 3975556725215718078, guid: 4dd7e1309250bdd40881556f858af0a9, type: 3}
+  - {fileID: 3524365254199878243, guid: c3bc475d548c31d43b2ce2e11016f90a, type: 3}
+  - {fileID: 5531187892291437972, guid: ad6063bc374f80b40af3e10186a54ea0, type: 3}
+  - {fileID: 4194494458083561064, guid: b5539a49312ec5a45a51abb160ec00e3, type: 3}
+  - {fileID: 8547550637971078810, guid: 39fe3db320748f34eb2b3b64ba582d69, type: 3}
+  - {fileID: 2167837776572069341, guid: 5f47e45bcf0bcd644a25907f7c3bf292, type: 3}
+  - {fileID: 3353129563758872338, guid: c929c7ca5f2f48e45bd38ba709489f92, type: 3}
+  - {fileID: 1377120508058096396, guid: a02897a13072e7e4f884dfe5b1e80e7e, type: 3}
+  - {fileID: 9173700107106597417, guid: 2f359783bf8299d4589195abfcbf0291, type: 3}
+  - {fileID: 8884393798402220447, guid: e63921199fb36e746b041926b86a77a2, type: 3}
+  - {fileID: 2514605345023134933, guid: 789dea32bdd4d6f42970d5e92ce71de4, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 5828771158531429346, guid: 45ae3078b56f2e04cb6e66b205aadaf7, type: 3}
+  - {fileID: 3171452496624820710, guid: f0242c97c1f125940ab2bbbf37161a1a, type: 3}
+  - {fileID: 7130811894300930272, guid: 4e0023be9336e9b45a27efb01c325419, type: 3}
+  - {fileID: 3013111666480655773, guid: a7292b61c9f96b64d9591c42208f7bbd, type: 3}
+  - {fileID: 4590554008951706912, guid: 10e8729c5a443d340ba0afe71117abf2, type: 3}
+  - {fileID: 8460121117924317624, guid: c0af4acd85998554aa98aca42d7094ba, type: 3}
+  - {fileID: 3676367924643631710, guid: 707d8d1d0010b1e498db848a094af342, type: 3}
+  - {fileID: 2686387414440168974, guid: fe6cc84e9febd764f9ebae5892dedcc0, type: 3}
+  - {fileID: 2787566435539314488, guid: 6e54c833c485f614abaff716cce7f7ed, type: 3}
+  _mat: {fileID: 7409516369267372703, guid: 5668d222d3cbcce45aec40e08c91d1ec, type: 3}
+  _smallMat: {fileID: 2558272915301322532, guid: dea515fac87c0c149b15271900eb5a04, type: 3}
+  _arrow: {fileID: 4714987249470946088, guid: de87e2b6025d6654d9271707158d4817, type: 3}
+  _shell: {fileID: 8463668414529807238, guid: e39ac7d92548370419be278524c565ac, type: 3}

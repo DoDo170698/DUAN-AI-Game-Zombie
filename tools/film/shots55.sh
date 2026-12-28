@@ -7,6 +7,8 @@
 #   LOOK=1 bash tools/film/shots55.sh [name...]      small and quick: .tmp/film/look-<name>/stills_1.jpg has three pictures of every shot
 #   SCOUT="13 15 20" bash tools/film/shots55.sh hem  no pictures: one line for each seed with what happens and when
 #   FORCE=1  again, although it is there       WANT=0.5.6  the version they are for ("" is any)       LIST=1  only prints the list
+#   ROOM=6   gigabytes that must be free before a take, instead of 12
+#   WANT=0.6.0 bash tools/film/shots55.sh bat lmg phong bomxang      the takes of the guns that lie about, new in 0.6
 # Every take: .tmp/film/<name>/ with film.mp4, camera.jsonl and film.shots_1.jpg. The raw pictures are deleted at once.
 cd "$(dirname "$0")/../.." || exit 1
 P=$PWD want=" $* " number=0 missing=
@@ -25,7 +27,7 @@ one(){
   else [ "$rank" != - ] && [ "$number" -le "${FIRST:-12}" ] || return; fi
   [ -n "$LIST" ] && { printf '%-10s %-3s %3s s  %-8s %s\n' "$n" "$([ "$rank" = - ] && echo - || echo $number)" "$most" "$cam" "$*"; return; }
   while [ -e .tmp/locks/quiet ]; do sleep 20; done                       # somebody measures
-  [ "$(free)" -lt 12 ] && { echo "$n: less than 12 GB free, left out"; missing="$missing $n"; return; }
+  [ "$(free)" -lt "${ROOM:-12}" ] && { echo "$n: less than ${ROOM:-12} GB free, left out"; missing="$missing $n"; return; }
   log=.tmp/film-$n.log; t0=$(date +%s)
   if [ -n "$SCOUT" ]; then
     [ "$cam" = tour ] && return
@@ -76,6 +78,12 @@ one nghe-en  - 420 tour     $JOBS -gz-language en
 one hud-hem  -  16 mat      $ALLEY
 one hud-baixe - 26 mat-som  -gz-stage 2 -gz-road ketxe -gz-seed 20
 one hud-trum -  30 mat-trum -gz-stage 4 -gz-seed 3
+# 0.6: guns and gear from the ground.
+one bat      -  19 bat      -gz-view room -gz-stage 1 -gz-seed 13 -gz-no-hud             # the tarp at the start; for a player the bots leave it alone
+one lmg      -  30 mat      -gz-seed 5 -gz-weapon Lmg -gz-no-hud
+one phong    -  30 mat      -gz-seed 5 -gz-weapon Launcher -gz-no-hud                    # shells into the horde
+one bomxang  -  30 mat      -gz-seed 5 -gz-weapon Carbine -gz-gear Molotov -gz-no-hud    # a bottle of petrol, then the carbine
+one luudan   -  30 mat      -gz-seed 5 -gz-weapon Sniper -gz-gear Grenade
 # More of the same, should one of the others not please.
 one gac      -  36 gac      -gz-stage 1 -gz-seed 13 -gz-special guard                    # Ông Gác in the alley
 one ketxe    -  45 baixe    -gz-stage 2 -gz-road ketxe -gz-seed 11                       # the same lot, another door

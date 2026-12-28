@@ -1,4 +1,4 @@
-"""Nén bản dựng trong Builds/Windows thành Release/GameZombie-<phiên bản>-Windows.zip rồi mở lại để kiểm từng tệp.
+"""Nén bản dựng trong Builds/Windows thành Release/DeadWayOut-<phiên bản>-Windows.zip rồi mở lại để kiểm từng tệp.
 
     python -X utf8 -I tools/pack-release.py
 
@@ -17,16 +17,18 @@ BUILD, SKIP = ROOT / "Builds/Windows", ("_BackUpThisFolder_", "_DoNotShip")
 
 def main():
     version = re.search(r"bundleVersion: (\S+)", (ROOT / "ProjectSettings/ProjectSettings.asset").read_text(encoding="utf-8"))[1]
-    if not (BUILD / "GameZombie.exe").exists():
+    if not (BUILD / "DeadWayOut.exe").exists():
         sys.exit("Chưa có bản dựng: chạy tools\\full-build.cmd trước")
+    if others := [p.name for p in BUILD.glob("*_Data") if p.name != "DeadWayOut_Data"]:
+        sys.exit(f"Trong {BUILD.name} còn bản dựng dưới tên khác, dọn trước đã: {others}")
     files = [p for p in sorted(BUILD.rglob("*")) if p.is_file() and not any(word in p.relative_to(BUILD).parts[0] for word in SKIP)
              and not (p.parent == BUILD and p.suffix == ".json") and p.relative_to(BUILD).parts[0] != "Anh"]
-    target = ROOT / f"Release/GameZombie-{version}-Windows.zip"
+    target = ROOT / f"Release/DeadWayOut-{version}-Windows.zip"
     target.parent.mkdir(exist_ok=True)
     part, sizes = target.with_suffix(".part"), {}
     with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as packed:
         for path in files + [ROOT / "docs/HUONG-DAN-CHOI.md", ROOT / "docs/HOW-TO-PLAY.md"]:
-            name = f"GameZombie-{version}/" + (path.relative_to(BUILD) if path.is_relative_to(BUILD) else Path(path.name)).as_posix()
+            name = f"DeadWayOut-{version}/" + (path.relative_to(BUILD) if path.is_relative_to(BUILD) else Path(path.name)).as_posix()
             packed.write(path, name)
             sizes[name] = path.stat().st_size
     with zipfile.ZipFile(part) as packed:

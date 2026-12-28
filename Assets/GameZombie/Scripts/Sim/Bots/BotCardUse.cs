@@ -104,9 +104,13 @@ namespace GameZombie.Sim
             return ReservePercent(view, donor) > config.botSwapMatePercent ? config.botSwapReloadPercent : 0f;
         }
 
-        /// <summary>Bots shoot well and do not like to be close: a gun with rounds beats a blade, and a blade only an empty gun.</summary>
+        /// <summary>
+        /// Bots shoot well and do not like to be close: a gun with rounds beats a blade, and a blade only an empty gun. A sidearm is as
+        /// good as another, and a launcher is for somebody who thinks of the whole room.
+        /// </summary>
         public static bool IsBetterGun(MatchConfig config, in WeaponState own, in WeaponState other)
         {
+            if (other.Id.IsSidearm() || config.Weapons[(int)other.Id].blastRadius > 0f) return false;
             bool blade = config.Weapons[(int)own.Id].IsMelee;
             float has = blade ? 0f : RoundsPercent(config, own);
             if (config.Weapons[(int)other.Id].IsMelee) return !blade && has <= config.Bot.botTakeBladePercent;
@@ -144,7 +148,7 @@ namespace GameZombie.Sim
         /// <summary>D2: an ammo box waits until those who would get a share are there.</summary>
         public static bool WaitsForMates(IMatchView view, int id, in PickupState pickup)
         {
-            if (pickup.Kind == PickupKind.Medkit || pickup.Kind == PickupKind.Gun || !CardRules.Has(view, id, CardId.D2)) return false;
+            if (pickup.Kind != PickupKind.AmmoBox && pickup.Kind != PickupKind.AmmoHalf || !CardRules.Has(view, id, CardId.D2)) return false;
             CardConfig cards = view.Config.Cards;
             int alive = 0, near = 0;
             for (int other = 0; other < view.SurvivorCount; other++)

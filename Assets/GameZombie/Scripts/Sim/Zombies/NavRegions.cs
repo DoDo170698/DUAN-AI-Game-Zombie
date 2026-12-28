@@ -100,11 +100,11 @@ namespace GameZombie.Sim
         {
             int open = 0;
             for (int i = 0; i < _ctx.Gates.Length; i++)
-                if (_ctx.Gates[i].Mode == GateMode.Open) open++;
+                if (GateRules.LetsWalk(_ctx.Level.Gates[i], _ctx.Gates[i])) open++;
             if (open == _openGates) return false;
             _openGates = open;
             for (int i = 0; i < _ctx.Gates.Length; i++)
-                _merged[i + 1] = _ctx.Gates[i].Mode == GateMode.Open ? _merged[i] : i + 1;
+                _merged[i + 1] = GateRules.LetsWalk(_ctx.Level.Gates[i], _ctx.Gates[i]) ? _merged[i] : i + 1;
             return true;
         }
     }

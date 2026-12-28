@@ -15,7 +15,7 @@ namespace GameZombie.Sim
     /// <summary>Checks tuning values once, before a match starts. Uses reflection, so never call it per tick.</summary>
     public static class ConfigValidator
     {
-        public const int WeaponCount = 5;
+        public const int WeaponCount = WeaponIds.Count;
         private const int MaxZombies = 150;
         private const float MaxWarpSeconds = 15f;
 
@@ -64,6 +64,7 @@ namespace GameZombie.Sim
             }
 
             bool complete = CheckGroup("Survivor", config.Survivor, errors);
+            complete &= CheckGroup("Gear", config.Gear, errors);
             complete &= CheckGroup("Zombie", config.Zombie, errors);
             complete &= CheckGroup("Director", config.Director, errors);
             complete &= CheckGroup("Holdout", config.Holdout, errors);
@@ -127,6 +128,10 @@ namespace GameZombie.Sim
                     for (int i = 0; i < entries.Length; i++) complete &= CheckGroup(path + "[" + i + "]", entries.GetValue(i), errors);
                     return complete;
                 }
+                case Array names when names.Length > 0 && names.GetType().GetElementType().IsEnum:
+                    for (int i = 0; i < names.Length; i++)
+                        if (!Enum.IsDefined(names.GetType().GetElementType(), names.GetValue(i)) || names.GetValue(i) is GearKind.None) errors.Add(path + "[" + i + "] names nothing.");
+                    return true;
                 case null:
                 case Array _:
                     errors.Add(path + " is empty.");
@@ -179,6 +184,8 @@ namespace GameZombie.Sim
                 Ordered(name + ".reserve", weapon.reserveStart, weapon.reserveMax, errors);
                 Ordered(name + ".falloff", weapon.falloffStart, weapon.falloffEnd, errors);
                 Ordered(name + ".range", weapon.falloffEnd, weapon.maxRange, errors);
+                if ((weapon.blastRadius > 0f) != (weapon.blastDamage > 0)) errors.Add(name + " needs both a blastRadius and a blastDamage, or neither.");
+                if (weapon.reserveMax > 0 && weapon.boxRounds <= 0) errors.Add(name + " needs boxRounds.");
             }
         }
 
@@ -240,6 +247,7 @@ namespace GameZombie.Sim
 
             Ordered("holdout", rescue.holdoutMin, rescue.holdoutMax, errors);
             Ordered("boarding", rescue.boardingEarlyCloseSeconds, rescue.boardingSeconds, errors);
+            Ordered("tin", config.Gear.tinLeast, config.Gear.tinMost, errors);
             Ordered("aloneVote", config.Roguelite.aloneVoteWarnSeconds, config.Roguelite.aloneVoteSeconds, errors);
         }
 

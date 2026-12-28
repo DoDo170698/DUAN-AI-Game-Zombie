@@ -18,7 +18,6 @@ namespace GameZombie.Net
         public string Name;
         /// <summary>Who it is, as long as the room is open: the host gives everybody a number of his own, and the same one again after a break. 0 for a bot.</summary>
         public ushort Person;
-        public WeaponId Weapon;
         public bool Ready;
         /// <summary>Starts a run with the second card of his job. The room takes the player's word for it: nobody gets stronger by it.</summary>
         public bool SecondCard;
@@ -89,7 +88,6 @@ namespace GameZombie.Net
             {
                 writer.Write((uint)seat.Holder, 2);
                 writer.Write(seat.Leaving);
-                writer.Write(seat.Weapon == WeaponId.Shotgun);
                 writer.Write(seat.Ready);
                 writer.Write(seat.SecondCard);
                 if (seat.Holder == SeatHolder.Bot) continue;
@@ -110,7 +108,7 @@ namespace GameZombie.Net
             if (HostSeat >= SeatCount) reader.Fail();
             for (int i = 0; i < SeatCount; i++)
             {
-                var seat = new RoomSeat { Holder = (SeatHolder)reader.Read(2), Leaving = reader.ReadBool(), Weapon = reader.ReadBool() ? WeaponId.Shotgun : WeaponId.Rifle, Ready = reader.ReadBool(), SecondCard = reader.ReadBool() };
+                var seat = new RoomSeat { Holder = (SeatHolder)reader.Read(2), Leaving = reader.ReadBool(), Ready = reader.ReadBool(), SecondCard = reader.ReadBool() };
                 if (seat.Leaving && seat.Holder != SeatHolder.Person) reader.Fail();
                 if (seat.Holder != SeatHolder.Bot) (seat.Name, seat.Person) = (PlayerName.Read(ref reader), (ushort)reader.Read(16));
                 Seats[i] = seat;

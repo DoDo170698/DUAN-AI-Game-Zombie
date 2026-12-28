@@ -248,7 +248,9 @@ namespace GameZombie.Tests
         [Test]
         public void TheFullestWorldFitsOnePacket()
         {
-            var layout = new WorldLayout(6, 2, 40, 150, LevelData.DropSlots, WorldLayout.MostCircles);
+            // As many finds as LootPlacer lays out in a stage at the most.
+            const int Finds = 44;
+            var layout = new WorldLayout(6, 2, 40 + Finds, 150, LevelData.DropSlots, WorldLayout.MostCircles, Finds);
             var world = new int[layout.Length];
             foreach (Block block in layout.Blocks)
                 for (int i = 0; i < block.Count; i++)
@@ -256,6 +258,12 @@ namespace GameZombie.Tests
             for (int i = 0; i < WorldLayout.MostSpecials; i++) world[layout.SpecialAt(i) + SpecialField.Slot] = i;
             // The stage of the boss has no safe room.
             Array.Clear(world, layout.RunAt, WorldLayout.Run.Count);
+            for (int id = 0; id < layout.FirstFind; id++) world[layout.PickupAt(id)] = 1;
+            for (int id = layout.FirstFind; id < layout.Pickups; id++)
+            {
+                world[layout.PickupAt(id)] = 7 << 5 | FindCode.Last;
+                Assert.IsTrue(FindNet.IsValid(world[layout.PickupAt(id)]));
+            }
             var data = new byte[4096];
             var sender = new SnapshotSender(layout, new NetSettings());
             for (int i = 0; i < 40; i++) sender.Events.Add(new GameplayEvent { Type = GameplayEventType.BossWave, ActorId = 1, Position = Vector3.one, Direction = Vector3.one * 9f, Value = 0.3f, Amount = 9 });
@@ -264,8 +272,19 @@ namespace GameZombie.Tests
             int length = sender.Write(data, 1, world, 1) + NetProtocol.ChecksumBytes;
             Console.WriteLine("everything new at once: " + length + " B, the world without zombies " + sender.LastSurvivorBits / 8 + " B, zombies that wait " + sender.LastDeferred);
             Assert.LessOrEqual(length, 1200);
-            // The speaker, the stash, the clocks of the cards and the second basket took the room of three. Only the first packet of whoever joins is as full as this.
-            Assert.LessOrEqual(sender.LastDeferred, 150 - 5);
+            // The speaker, the stash, the clocks of the cards and the second basket took the room of three, what the six have found on the way
+            // that of three more. Only the first packet of whoever joins is as full as this, and only while so many events wait.
+            Assert.LessOrEqual(sender.LastDeferred, 150 - 2);
+
+            // Nobody has answered yet, so the whole world goes out again, but after a few packets no event waits any more.
+            for (uint packet = 2; packet <= 10; packet++)
+            {
+                length = sender.Write(data, packet, world, 1) + NetProtocol.ChecksumBytes;
+                Assert.LessOrEqual(length, 1200, "Packet " + packet);
+            }
+            Assert.Less(sender.LastEventBits, 32);
+            Console.WriteLine("without events: " + length + " B, zombies that wait " + sender.LastDeferred);
+            Assert.LessOrEqual(sender.LastDeferred, 150 - 30);
         }
 
         [Test]

@@ -40,7 +40,7 @@ namespace GameZombie.Client
         };
 
         private PadButtons _owned;
-        private bool _wasCovered = true, _crouches, _sprints;
+        private bool _wasCovered = true, _crouches, _sprints, _throws;
         private float _untouched;
 
         /// <summary>The player gets up and walks: he is down or dead, or is somebody else now.</summary>
@@ -64,8 +64,11 @@ namespace GameZombie.Client
             input.BoardPressed |= (pad.Pressed & PadButtons.View) != 0;
             if (pad.Move != Vector2.zero) input.Move = pad.Move;
 
-            foreach ((PadButtons button, CommandButtons does) in Meanings)
+            // There is no button left for throwing: with the gun at the eye the one that reloads does it.
+            if ((pressed & PadButtons.RightShoulder) != 0) _throws = (held & PadButtons.LeftTrigger) != 0;
+            foreach ((PadButtons button, CommandButtons usual) in Meanings)
             {
+                CommandButtons does = _throws && button == PadButtons.RightShoulder ? CommandButtons.Throw : usual;
                 if ((held & button) != 0) input.Held |= does;
                 if ((pressed & button) != 0) input.Pressed |= does;
             }

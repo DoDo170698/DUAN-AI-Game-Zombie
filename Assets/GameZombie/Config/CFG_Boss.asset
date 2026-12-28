@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: CFG_Boss
   m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.BossConfigAsset
   _values:
-    <runChorusScale>k__BackingField: 1.04
+    <runChorusScale>k__BackingField: 1.2
     <enabled>k__BackingField: 1

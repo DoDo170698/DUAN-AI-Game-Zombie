@@ -23,6 +23,7 @@ namespace GameZombie.Sim
         private readonly BotMover _mover;
         private readonly BotSpecialist _specialist;
         private readonly BotLid _lid;
+        private readonly BotToss _toss;
         private readonly BotGuardWatch _guard;
         private readonly BotGaze _gaze;
         private readonly BotEvasion _evasion;
@@ -62,6 +63,7 @@ namespace GameZombie.Sim
             _mover = new BotMover(squad.Nav, config);
             _specialist = new BotSpecialist(squad.Board, config, id);
             _lid = new BotLid(squad, config, id);
+            _toss = new BotToss(squad, config, id);
             _gaze = new BotGaze(squad, config, id);
             _evasion = new BotEvasion(squad, config, id);
             _random = new SimRandom(squad.Seed, RandomStream.Bot, (uint)id);
@@ -91,7 +93,7 @@ namespace GameZombie.Sim
 
             CommandButtons buttons = CommandButtons.None;
             var command = new SurvivorCommand();
-            bool throws = _lid.Busy, busy = UseHands(view, self, ref command, ref buttons) || throws || _hides;
+            bool lid = _lid.Busy, throws = lid || _toss.Busy, busy = UseHands(view, self, ref command, ref buttons) || throws || _hides;
             Vector3 way = _hides ? Vector3.zero : Steer(view, self, ctx.Dt);
 
             CommandButtons shot = CommandButtons.None;
@@ -101,7 +103,7 @@ namespace GameZombie.Sim
                 command.SelectWeapon = _gunner.ManageWeapon(view, self, ctx.Dt, ref buttons);
                 if (ShouldShove(view, self)) shot = CommandButtons.Shove;
             }
-            if (throws) shot = _lid.Throw(view, self, _gunner, ctx.Dt);
+            if (throws) shot = lid ? _lid.Throw(view, self, _gunner, ctx.Dt) : _toss.Throw(self, _gunner, ctx.Dt);
             _shoveHeld = (shot & CommandButtons.Shove) != 0;
             buttons |= shot;
             if (_whistles) buttons |= CommandButtons.Whistle;
@@ -136,6 +138,7 @@ namespace GameZombie.Sim
                 : !_guard.WouldHear(view, self) && (BotCardUse.Whistles(view, _board, self) || GivesBeat(view, self));
             _hides = !tooFar && BotCardUse.Hides(view, _board, self, _gunner.NearestChaser);
             _lid.Decide(view, self, _gunner.NearestChaser);
+            if (!_lid.Busy && !_hides && !_guard.WouldHear(view, self)) _toss.Decide(view, self, _gunner.NearestChaser);
             if (self.Life != LifeState.Healthy)
             {
                 _mover.Stop();
@@ -371,7 +374,7 @@ namespace GameZombie.Sim
             bool arrived = works && InteractionRules.TryGetPoint(view, _id, node.Interact, node.TargetId, out Vector3 point)
                 ? SurvivorGeometry.ReachDistance(self, point, view.Config.Survivor) <= view.Config.Survivor.interactRange - 0.1f
                 : Flat(node.Position - self.Position).magnitude <= LeaderNodeDistance;
-            bool done = node.Interact == InteractKind.OpenGate ? view.Gate(node.TargetId).Mode == GateMode.Open
+            bool done = node.Interact == InteractKind.OpenGate ? GateRules.LetsWalk(view, node.TargetId)
                 : node.Interact == InteractKind.CallRescue || node.Interact == InteractKind.HoldBreaker ? view.Match.Phase != MatchPhase.Advancing : arrived;
             if (done)
             {
@@ -472,6 +475,7 @@ namespace GameZombie.Sim
                 ref readonly PickupState pickup = ref view.Pickup(i);
                 if (!pickup.Available || !Needs(view, self, pickup) || TeamCardRules.CallsZombies(view, i) || BotCardUse.WaitsForMates(view, _id, pickup)) continue;
                 float distance = Flat(pickup.Position - self.Position).magnitude;
+                distance += BotFinds.Reluctance(pickup);
                 if (distance >= best || (_board.ItemClaim[i] >= 0 && _board.ItemClaim[i] != _id) || MustYield(view, i)) continue;
                 if (!_squad.TryPathLength(self.Position, pickup.Position, out float path) || path > _config.botPickupRange * 2f) continue;
                 best = distance;
@@ -485,7 +489,7 @@ namespace GameZombie.Sim
 
         private bool Needs(IMatchView view, in SurvivorState self, in PickupState pickup) => pickup.Kind == PickupKind.Medkit
             ? self.Medkits == 0
-            : pickup.Kind == PickupKind.Gun ? BotCardUse.IsBetterGun(view.Config, self.Primary, pickup.Gun)
+            : pickup.Kind == PickupKind.Gun || pickup.Kind == PickupKind.Gear ? BotFinds.Wants(view, self, pickup)
             : BotCardUse.ReservePercent(view, _id) < _config.botSeekAmmoPercent;
 
         /// <summary>
@@ -495,6 +499,7 @@ namespace GameZombie.Sim
         private bool MustYield(IMatchView view, int item)
         {
             if (_board.HumanId < 0) return false;
+            if (BotFinds.IsPlayersTurn(view, item)) return true;
             ref readonly SurvivorState human = ref view.Survivor(_board.HumanId);
             ref readonly PickupState pickup = ref view.Pickup(item);
             Vector3 offset = pickup.Position - human.Position;
@@ -504,13 +509,13 @@ namespace GameZombie.Sim
                 if (Vector3.Angle(SurvivorGeometry.Forward(human.Yaw, human.Pitch), toItem) <= GazeAngle) return true;
             }
             if (offset.magnitude > _config.botYieldRange) return false;
-            // A gun is a matter of taste: he gets the time to look at it and no more.
+            // Guns and gear are a matter of taste: he gets the time to look at them and no more.
             bool lacks = pickup.Kind == PickupKind.Medkit
                 ? human.Medkits == 0
-                : pickup.Kind != PickupKind.Gun && BotCardUse.ReservePercent(view, human.Id) < _config.humanNeedsAmmoPercent;
+                : pickup.Kind != PickupKind.Gun && pickup.Kind != PickupKind.Gear && BotCardUse.ReservePercent(view, human.Id) < _config.humanNeedsAmmoPercent;
             uint since = _board.HumanNearItemSince[item];
             if (_squad.Boss.Fights && pickup.Kind != PickupKind.Medkit) return since == 0 || view.Match.Tick - since < SimTime.ToTicks(_config.botBossPickupDelay);
-            return lacks || since == 0 || view.Match.Tick - since < SimTime.ToTicks(_config.botPickupDelay);
+            return lacks || since == 0 || view.Match.Tick - since < SimTime.ToTicks(BotFinds.PlayersSeconds(view, human.Id, pickup));
         }
 
         // Hands ---------------------------------------------------------------------------------------------------------
@@ -547,8 +552,8 @@ namespace GameZombie.Sim
                 case BotGoal.HealOther: return MayHeal(self) && Interact(view, self, InteractKind.HealOther, _goalTarget, ref command, ref buttons);
                 case BotGoal.Pickup:
                     // A pickup is a press, so every other tick lets go.
-                    // His own gun lies there now. He would take it back and forth until he thinks again.
-                    if (view.Pickup(_goalTarget).Kind == PickupKind.Gun && !Needs(view, self, view.Pickup(_goalTarget))) return false;
+                    // His own thing lies there now. He would take it back and forth until he thinks again.
+                    if ((view.Pickup(_goalTarget).Kind == PickupKind.Gun || view.Pickup(_goalTarget).Kind == PickupKind.Gear) && !Needs(view, self, view.Pickup(_goalTarget))) return false;
                     if (view.Match.Tick % 2 == 0) Interact(view, self, InteractKind.Pickup, _goalTarget, ref command, ref buttons);
                     return false;
                 case BotGoal.Cabinet:
@@ -585,7 +590,7 @@ namespace GameZombie.Sim
             if (_shoveHeld || self.Life != LifeState.Healthy || self.ShoveCooldown > 0f) return false;
             if (_specialist.WantsPush(view, self)) return true;
             if (_gunner.NearestChaser > view.Config.Survivor.shoveRange) return false;
-            WeaponState weapon = self.Active == WeaponSlot.Pistol ? self.Pistol : self.Primary;
+            WeaponState weapon = self.Held;
             if (_gunner.ChasersClose < BotCardUse.ZombiesForAPush(view, _id) && weapon.Magazine > 0) return false;
             Vector3 offset = _gunner.NearestChaserPosition - self.Position;
             return Mathf.Abs(Mathf.DeltaAngle(self.Yaw, YawOf(offset))) <= view.Config.Survivor.shoveArc * 0.5f;

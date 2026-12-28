@@ -177,7 +177,7 @@ namespace GameZombie.Client
             Forget();
             if (!_shell.Rooms.Create(localNetwork: false)) yield break;
             yield return Shot("Q-07-lobby");
-            for (int i = 0; i < 3; i++) yield return Press(Key.DownArrow);
+            for (int i = 0; i < 2; i++) yield return Press(Key.DownArrow);
             yield return Press(Key.RightArrow);
             Check(_shell.Rooms.Session.Room.Next.Difficulty == RunVariant.Normal, "the host cannot choose a night that is closed to him");
             yield return Shot("Q-07-lobby-closed");

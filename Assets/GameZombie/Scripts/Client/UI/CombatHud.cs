@@ -29,6 +29,7 @@ namespace GameZombie.Client
         private MarkerLayer _markers;
         private HealthPanel _health;
         private AmmoPanel _ammo;
+        private GearPanel _gear;
         private TeamPanel _team;
         private VoicePanel _voice;
         private ObjectivePanel _objective;
@@ -132,6 +133,7 @@ namespace GameZombie.Client
             VisualElement safe = UiKit.At(UiKit.Block(area), margin, margin, margin, margin);
             safe.Add(_health = new HealthPanel());
             safe.Add(_ammo = new AmmoPanel());
+            safe.Add(_gear = new GearPanel());
             safe.Add(_team = new TeamPanel());
             safe.Add(_voice = new VoicePanel());
             safe.Add(_objective = new ObjectivePanel());
@@ -268,12 +270,14 @@ namespace GameZombie.Client
             if (alive || spectating) _health.Refresh(_context);
             UiKit.Show(_ammo, alive && !spectating);
             if (alive && !spectating) _ammo.Refresh(_context);
+            UiKit.Show(_gear, self.Life == LifeState.Healthy && !spectating);
+            _gear.Refresh(_context);
             // The dead speak over the radio.
             bool talks = alive ? _context.Voice.InMatch && !spectating : _context.Voice.ToTeam;
             _voice.Refresh(_context, talks);
             _team.StandAbove(microphone: talks);
             _markers.Refresh(_context, _objective.Goal, _team);
-            _overlay.Refresh(_context.Watched, alive && !spectating, _camera.transform.eulerAngles.y, _camera.fieldOfView, _context.Dt);
+            _overlay.Refresh(_context.Watched, alive && !spectating, alive && !spectating && _context.View.Config.Weapons[(int)_context.Watched.Held.Id].scopeFieldOfView > 0f, _camera.transform.eulerAngles.y, _camera.fieldOfView, _context.Dt);
             _vignette.Refresh(_context.Watched, _context.Still, _context.Dt);
             _shockRim.Refresh(_context.Still ? _context.Feel.reducedFlashScale : 1f, _context.Dt);
             _prompt.Refresh(_context, _team.BleedoutShare(self));

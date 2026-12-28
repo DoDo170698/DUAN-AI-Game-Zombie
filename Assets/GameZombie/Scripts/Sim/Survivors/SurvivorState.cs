@@ -4,8 +4,35 @@ using UnityEngine;
 namespace GameZombie.Sim
 {
     public enum LifeState : byte { Healthy, Downed, Dead }
-    /// <summary>Sent as a number: new ones go to the end. Smg and Machete are never chosen in the menu, only found.</summary>
-    public enum WeaponId : byte { Pistol, Rifle, Shotgun, Smg, Machete }
+    /// <summary>Sent as a number: new ones go to the end.</summary>
+    public enum WeaponId : byte { Pistol, Rifle, Shotgun, Smg, Machete, Carbine, Sniper, Lmg, Sawed, Launcher, Crossbow, Axe, Revolver }
+
+    public static class WeaponIds
+    {
+        public const WeaponId Last = WeaponId.Revolver;
+        public const int Count = (int)Last + 1;
+
+        /// <summary>Carried beside a big gun, and all that is left to somebody on the ground.</summary>
+        public static bool IsSidearm(this WeaponId id) => id == WeaponId.Pistol || id == WeaponId.Revolver;
+
+        /// <summary>The one of the first five that it handles like. For whatever does not tell all of them apart.</summary>
+        public static WeaponId Like(this WeaponId id)
+        {
+            switch (id)
+            {
+                case WeaponId.Carbine:
+                case WeaponId.Sniper:
+                case WeaponId.Lmg:
+                case WeaponId.Crossbow: return WeaponId.Rifle;
+                case WeaponId.Sawed:
+                case WeaponId.Launcher: return WeaponId.Shotgun;
+                case WeaponId.Axe: return WeaponId.Machete;
+                case WeaponId.Revolver: return WeaponId.Pistol;
+                default: return id;
+            }
+        }
+    }
+
     public enum HoldAction : byte { None, Revive, HealSelf, HealOther, OpenGate, CallRescue, ThrowSwitch, HoldBreaker, CloseSafeDoor }
     public enum SurvivorOutcome : byte { None, Escaped, LeftBehind, Dead }
 
@@ -16,6 +43,9 @@ namespace GameZombie.Sim
         /// <summary>-1 means unlimited.</summary>
         public int Reserve;
         public float Cooldown;
+        /// <summary>From a tin: the next shots are of this kind, as many as are left. They stay with the gun.</summary>
+        public RoundKind Rounds; public int RoundsLeft;
+        public bool Silenced;
     }
 
     [Serializable]
@@ -46,7 +76,9 @@ namespace GameZombie.Sim
         public int Id; public bool IsHuman; public LifeState Life;
         public Vector3 Position, PrevPosition, Velocity; public float Yaw, Pitch;
         public bool Grounded, Crouching, Aiming; public int Health;
+        /// <summary>Primary is whatever is on the shoulder, a blade too. Pistol is the sidearm.</summary>
         public WeaponState Primary, Pistol; public WeaponSlot Active;
+        public readonly WeaponState Held => Active == WeaponSlot.Pistol ? Pistol : Primary;
         /// <summary>ReloadLeft is in seconds of a plain reload; with a card they pass faster.</summary>
         public bool Reloading; public float ReloadLeft, EquipLeft, ShoveCooldown; public int Medkits;
         /// <summary>RecoilPitch is zero or negative (muzzle climbs); it adds to Pitch, RecoilYaw adds to Yaw.</summary>
@@ -58,5 +90,11 @@ namespace GameZombie.Sim
         public SurvivorStats Stats;
         /// <summary>Thrown by the boss: a speed on top of walking, and for how long.</summary>
         public Vector3 Push; public float PushLeft;
+        /// <summary>What the hand throws, and how many of them are left. None with zero.</summary>
+        public GearKind Throwable; public int Throwables;
+        /// <summary>What is left of the vest.</summary>
+        public int Armor;
+        /// <summary>Seconds of a quicker step, from a drink.</summary>
+        public float BoostLeft;
     }
 }

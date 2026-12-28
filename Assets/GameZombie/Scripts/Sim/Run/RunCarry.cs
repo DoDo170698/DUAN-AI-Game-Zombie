@@ -10,6 +10,7 @@ namespace GameZombie.Sim
         public bool Dead;
         public int Health, Medkits;
         public WeaponState Primary, Pistol;
+        public GearKind Throwable; public int Throwables, Armor;
         /// <summary>One bit per <see cref="CardId"/>.</summary>
         public uint Cards;
         /// <summary>Turns are still open; TurnsDone counts those of the whole run, so no offer ever comes twice.</summary>

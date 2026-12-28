@@ -8,7 +8,7 @@ namespace GameZombie.Net
     /// </summary>
     internal struct Enter
     {
-        public ushort Version, Stamp; public ulong RulesHash, Ticket; public string Name; public WeaponId Weapon; public bool Ready, SecondCard;
+        public ushort Version, Stamp; public ulong RulesHash, Ticket; public string Name; public bool Ready, SecondCard;
         /// <summary>Another survivor the player would like to be, or NoWish. The host grants it in the lobby while a bot has that seat.</summary>
         public byte Wish;
         public const byte NoWish = 7;
@@ -22,7 +22,6 @@ namespace GameZombie.Net
             writer.Write64(RulesHash);
             writer.Write64(Ticket);
             writer.Write(Stamp, 16);
-            writer.Write(Weapon == WeaponId.Shotgun);
             writer.Write(Ready);
             writer.Write(SecondCard);
             writer.Write(Wish, 3);
@@ -39,7 +38,6 @@ namespace GameZombie.Net
             RulesHash = reader.Read64();
             Ticket = reader.Read64();
             Stamp = (ushort)reader.Read(16);
-            Weapon = reader.ReadBool() ? WeaponId.Shotgun : WeaponId.Rifle;
             Ready = reader.ReadBool();
             SecondCard = reader.ReadBool();
             Wish = (byte)reader.Read(3);

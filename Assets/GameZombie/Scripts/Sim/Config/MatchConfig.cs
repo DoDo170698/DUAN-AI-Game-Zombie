@@ -12,14 +12,8 @@ namespace GameZombie.Sim
         [field: SerializeField] public SurvivorConfig Survivor { get; internal set; } = new SurvivorConfig();
         /// <summary>Indexed by <see cref="WeaponId"/>.</summary>
         public IReadOnlyList<WeaponConfig> Weapons { get => _weapons; internal set => _weapons = value?.ToArray(); }
-        [SerializeField] private WeaponConfig[] _weapons =
-        {
-            WeaponConfig.CreateDefault(WeaponId.Pistol),
-            WeaponConfig.CreateDefault(WeaponId.Rifle),
-            WeaponConfig.CreateDefault(WeaponId.Shotgun),
-            WeaponConfig.CreateDefault(WeaponId.Smg),
-            WeaponConfig.CreateDefault(WeaponId.Machete)
-        };
+        [SerializeField] private WeaponConfig[] _weapons = Enumerable.Range(0, WeaponIds.Count).Select(id => WeaponConfig.CreateDefault((WeaponId)id)).ToArray();
+        [field: SerializeField] public GearConfig Gear { get; internal set; } = new GearConfig();
         [field: SerializeField] public ZombieConfig Zombie { get; internal set; } = new ZombieConfig();
         [field: SerializeField] public DirectorConfig Director { get; internal set; } = new DirectorConfig();
         [field: SerializeField] public HoldoutConfig Holdout { get; internal set; } = new HoldoutConfig();

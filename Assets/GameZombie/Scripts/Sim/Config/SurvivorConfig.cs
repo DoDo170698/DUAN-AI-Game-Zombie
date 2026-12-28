@@ -63,9 +63,6 @@ namespace GameZombie.Sim
         [field: SerializeField] public float medkitUseSeconds { get; internal set; } = 3f;
         [field: SerializeField] public float medkitMoveMultiplier { get; internal set; } = 0.5f;
         [field: SerializeField] public int medkitMinMissingHealth { get; internal set; } = 10;
-        [field: SerializeField] public int ammoBoxRifleRounds { get; internal set; } = 90;
-        [field: SerializeField] public int ammoBoxShotgunShells { get; internal set; } = 24;
-        [field: SerializeField] public int ammoBoxSmgRounds { get; internal set; } = 100;
 
         [field: SerializeField] public float fireInputBufferSeconds { get; internal set; } = 0.1f;
         [field: SerializeField] public bool autoReloadOnEmpty { get; internal set; } = true;

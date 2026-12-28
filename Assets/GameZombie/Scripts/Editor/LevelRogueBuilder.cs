@@ -45,6 +45,7 @@ namespace GameZombie.Editor
             for (int group = -1; group < GroupCount; group++) problems.AddRange(LevelRogueCheck.Problems(level, group).Concat(LevelRogueCheck.Arena(level, group)));
             // LevelRogueTests fails on the same list; a build goes on, so that there is something to look at.
             foreach (string problem in problems) Debug.LogError("Rogue problem " + problem);
+            LootPlacer.Place(level);
             SceneKit.Save(scene, BuildPaths.LevelScene);
         }
 
@@ -62,14 +63,13 @@ namespace GameZombie.Editor
             foreach ((LevelRogueParts part, Vector3 shift) in parts)
                 if (part.Rings.Length > 0) arena = BuildArena(Child(root.transform, "Arena"), level, part, shift);
             GameObject[] drops = BuildDrops(Child(root.transform, "Drops"));
-            GameObject[] guns = BuildGuns(Child(root.transform, "Guns"));
 
             var view = root.AddComponent<LevelLayoutView>();
             BuildPaths.Assign(view, "_runner", UnityEngine.Object.FindAnyObjectByType<MatchRunner>());
             BuildPaths.Assign(view, "_statues", statues);
             BuildPaths.Assign(view, "_cabinets", cabinets);
             BuildPaths.Assign(view, "_drops", drops);
-            BuildPaths.Assign(view, "_guns", guns);
+            BuildPaths.Assign(view, "_loot", BuildPaths.Load<LootArtAsset>(LootArtBuilder.Asset));
             if (arena != null) BuildPaths.Assign(view, "_arena", arena.gameObject);
             EditorUtility.SetDirty(level);
             return root;
@@ -398,16 +398,6 @@ namespace GameZombie.Editor
             // Half a box, and a look at it says so.
             drop.transform.localScale = Vector3.one * 0.72f;
             return drop;
-        }).ToArray();
-
-        /// <summary>For each place one of every gun: whoever takes one leaves his own there.</summary>
-        private static GameObject[] BuildGuns(Transform parent) => Enumerable.Range(0, LevelLayoutView.GunPlaces * ConfigValidator.WeaponCount).Select(i =>
-        {
-            var weapon = (WeaponId)(i % ConfigValidator.WeaponCount);
-            GameObject gun = WeaponArtBuilder.BuildLyingGun(weapon, parent) ?? new GameObject("Weapon_" + weapon + " (no model)");
-            gun.transform.SetParent(parent, false);
-            gun.SetActive(false);
-            return gun;
         }).ToArray();
 
         private static bool TryRest(string piece, Vector3 near, float yaw, PickupKind kind, out Vector3 best)

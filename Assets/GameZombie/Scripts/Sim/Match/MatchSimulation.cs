@@ -18,6 +18,7 @@ namespace GameZombie.Sim
         private readonly WeaponSystem _weapons;
         private readonly ShoveSystem _shove;
         private readonly LidSystem _lids;
+        private readonly ThrowSystem _throws;
         private readonly InteractionSystem _interactions;
         private readonly LifeSystem _life;
         private readonly VoiceNoise _voices;
@@ -42,7 +43,6 @@ namespace GameZombie.Sim
             if (motors == null || motors.Length != TeamSize) throw new ArgumentException("Exactly " + TeamSize + " motors are needed.", nameof(motors));
             if (setup.HumanSurvivorId < 0 || setup.HumanSurvivorId >= TeamSize) throw new ArgumentException("HumanSurvivorId is out of range.", nameof(setup));
             if (setup.StartCards != null && setup.StartCards.Length != TeamSize) throw new ArgumentException("StartCards needs one entry for each of the " + TeamSize + ".", nameof(setup));
-            if (setup.Primaries != null && setup.Primaries.Length != TeamSize) throw new ArgumentException("Primaries needs one weapon for each of the " + TeamSize + ".", nameof(setup));
             if (setup.Carry?.Team != null && setup.Carry.Team.Length != TeamSize) throw new ArgumentException("Carry needs all " + TeamSize + " survivors.", nameof(setup));
             ThrowIfInvalid(config, level);
             config = (setup.Carry == null ? RunStage.Alone(setup.LongWarnings) : RunStage.Of(setup.Carry)).RulesOf(config);
@@ -70,7 +70,7 @@ namespace GameZombie.Sim
             _ctx.Noise.RainScale = stage?.RainNoiseScale ?? 1f;
             for (int i = 0; i < _ctx.Gates.Length; i++) _ctx.Gates[i] = new GateState { Id = i };
             for (int i = 0; i < _ctx.Pickups.Length; i++) _ctx.Pickups[i].Available &= _ctx.Layout.PickupActive[i];
-            _ctx.Layout.ApplyGuns(_ctx.Pickups, config);
+            _ctx.Layout.ApplyFinds(_ctx.Pickups, level, config);
             CreateSurvivors(setup);
             _ctx.Cards = new CardSystem(_ctx, setup.StartCards, setup.HumanSurvivorId);
 
@@ -81,6 +81,8 @@ namespace GameZombie.Sim
             _weapons = new WeaponSystem(_ctx, Damage);
             _shove = new ShoveSystem(_ctx);
             _lids = new LidSystem(_ctx);
+            _ctx.Blasts = new BlastSystem(_ctx, Damage);
+            _throws = new ThrowSystem(_ctx, _ctx.Blasts);
             _voices = new VoiceNoise(_ctx);
             _whistles = new WhistleSystem(_ctx, _voices);
             _marks = new MarkSystem(_ctx);
@@ -102,6 +104,7 @@ namespace GameZombie.Sim
                 _ctx.Runtime[id].Brain.OnAttached(id);
             }
             _gates.ApplyAll();
+            if (setup.Debug.Gear != GearKind.None) _interactions.Give(setup.HumanSurvivorId, setup.Debug.Gear);
         }
 
         public ref readonly MatchState Match => ref _ctx.Match;
@@ -187,6 +190,8 @@ namespace GameZombie.Sim
             _weapons.Tick(dt);
             _shove.Tick(dt);
             _lids.Tick(dt);
+            _throws.Tick(dt);
+            _ctx.Blasts.Tick(dt);
             _interactions.Tick(dt);
             _life.Tick(dt);
             _gates.Tick();
@@ -263,8 +268,7 @@ namespace GameZombie.Sim
             {
                 SpawnPose pose = _ctx.Level.SurvivorSpawns[id];
                 _ctx.Motors[id].Teleport(pose.Position);
-                WeaponId primary = setup.Primaries != null ? PrimaryOrDefault(setup.Primaries[id])
-                    : id == setup.HumanSurvivorId ? PrimaryOrDefault(setup.HumanPrimary) : _ctx.Config.Bot.PrimaryOf(botIndex++);
+                WeaponId primary = PrimaryOrDefault(id == setup.HumanSurvivorId ? setup.HumanPrimary : _ctx.Config.Roguelite.finds ? WeaponId.Pistol : _ctx.Config.Bot.PrimaryOf(botIndex++));
                 _ctx.Survivors[id] = new SurvivorState
                 {
                     Id = id, Life = LifeState.Healthy, Health = config.maxHealth, Medkits = config.startMedkits,
@@ -281,8 +285,9 @@ namespace GameZombie.Sim
             }
         }
 
-        // The pistol is the enum default and never a primary, so an unset choice becomes the menu default.
-        private static WeaponId PrimaryOrDefault(WeaponId chosen) => chosen == WeaponId.Pistol || chosen > WeaponId.Machete ? WeaponId.Rifle : chosen;
+        // The pistol is the enum default and never a primary, so it stands for no choice at all.
+        private WeaponId PrimaryOrDefault(WeaponId chosen) =>
+            !chosen.IsSidearm() && chosen <= WeaponIds.Last ? chosen : _ctx.Config.Roguelite.finds ? WeaponId.Machete : WeaponId.Rifle;
 
         private WeaponState LoadedWeapon(WeaponId id)
         {

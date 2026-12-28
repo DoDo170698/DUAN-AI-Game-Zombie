@@ -80,12 +80,19 @@ namespace GameZombie.Client
         private void OnGameplayEvent(GameplayEvent e)
         {
             if (_brain == null) return;
-            if (e.Type == GameplayEventType.ShotFired && e.ActorId == _survivorId) Shake(FireShake((WeaponId)e.Param), _feel.fireShakeSeconds);
+            if (e.Type == GameplayEventType.ShotFired && e.ActorId == _survivorId) Shake(FireShake(((WeaponId)e.Param).Like()), _feel.fireShakeSeconds);
             else if (e.Type == GameplayEventType.Shoved && e.ActorId == _survivorId) Shake(_feel.shoveShake, _feel.fireShakeSeconds);
             else if (e.Type == GameplayEventType.SurvivorDamaged && e.TargetId == _survivorId) Shake(_feel.damageShake, _feel.damageShakeSeconds);
             else if (e.Type == GameplayEventType.ShockArc && e.ActorId == _survivorId) Shake(_feel.shockShake, ShockTremor.Seconds);
             else if (e.Type == GameplayEventType.SurvivorThrown && e.ActorId == _survivorId) _stagger.Throw(e.Direction, e.Value);
+            else if (e.Type == GameplayEventType.Exploded)
+            {
+                float near = 1f - Vector3.Distance(e.Position, transform.position) / BlastReach;
+                if (near > 0f) Shake(_feel.damageShake * 1.4f * near, BlastSeconds);
+            }
         }
+
+        private const float BlastReach = 24f, BlastSeconds = 0.5f;
 
         private float FireShake(WeaponId weapon) =>
             weapon == WeaponId.Pistol ? _feel.fireShakePistol : weapon == WeaponId.Rifle || weapon == WeaponId.Smg ? _feel.fireShakeRifle : weapon == WeaponId.Machete ? _feel.shoveShake : _feel.fireShakeShotgun;
@@ -132,9 +139,20 @@ namespace GameZombie.Client
             Vector3 shake = ShakeOffset(dt) + _stagger.Tilt(_yaw, _feel.thrownPitch, _feel.thrownRoll) * shaky;
             transform.SetPositionAndRotation(feet + Vector3.up * _eyeHeight + _stagger.EyeShift * shaky, Quaternion.Euler(
                 _pitch + _recoil.x + shake.x, _yaw + _recoil.y + shake.y, _feel.downedRoll * Mathf.SmoothStep(0f, 1f, _downed) + shake.z));
-            _camera.fieldOfView = Mathf.Lerp(config.baseFieldOfView, _feel.adsFieldOfView, Mathf.SmoothStep(0f, 1f, self.AdsProgress));
+            _camera.fieldOfView = Mathf.Lerp(config.baseFieldOfView, AimedFieldOfView(view.Config, self, _feel), Mathf.SmoothStep(0f, 1f, self.AdsProgress));
             LimitAspect(_brain != null ? view.Config.Tech.spawnViewAspect : SpectateAspect(view.Config));
         }
+
+        /// <summary>A scope shows less of the street, and larger.</summary>
+        internal static float AimedFieldOfView(MatchConfig config, in SurvivorState self, GameFeelConfig feel)
+        {
+            float scope = config.Weapons[(int)self.Held.Id].scopeFieldOfView;
+            return scope > 0f ? scope : feel.adsFieldOfView;
+        }
+
+        /// <summary>How fast the view turns with the sights up, of its usual speed: with a scope as much slower as it shows things larger.</summary>
+        internal static float AimedTurn(MatchConfig config, in SurvivorState self, GameFeelConfig feel) =>
+            feel.adsSensitivityMultiplier * AimedFieldOfView(config, self, feel) / feel.adsFieldOfView;
 
         private static float SpectateAspect(MatchConfig config) =>
             Mathf.Tan(config.Director.botSpawnViewAngle * 0.5f * Mathf.Deg2Rad) / Mathf.Tan(config.Survivor.baseFieldOfView * 0.5f * Mathf.Deg2Rad);

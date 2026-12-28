@@ -74,7 +74,7 @@ namespace GameZombie.Sim
         /// <summary>How long he counts somebody after the last sound.</summary>
         [field: SerializeField] public float chorusHeardSeconds { get; internal set; } = 30f;
         /// <summary>At the end of a run the team brings twice as many cards as to a single match. So many times larger is his chorus then.</summary>
-        [field: SerializeField] public float runChorusScale { get; internal set; } = 1.04f;
+        [field: SerializeField] public float runChorusScale { get; internal set; } = 1.2f;
         public IReadOnlyList<float> chorusInterval { get => _chorusInterval; internal set => _chorusInterval = value?.ToArray(); }
         [SerializeField] private float[] _chorusInterval = { 40f, 35f, 30f };
         /// <summary>Helmets that come with it.</summary>

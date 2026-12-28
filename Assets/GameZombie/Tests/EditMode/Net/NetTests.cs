@@ -90,7 +90,7 @@ namespace GameZombie.Tests
             Assert.Greater(match.Sim.Match.ZombiesKilled, 20);
         }
 
-        private static void AssertSame(in SurvivorState expected, in SurvivorState shown)
+        internal static void AssertSame(in SurvivorState expected, in SurvivorState shown)
         {
             Assert.Less(Vector3.Distance(expected.Position, shown.Position), 0.01f);
             Assert.Less(Vector3.Distance(expected.Velocity, shown.Velocity), 0.01f);
@@ -98,8 +98,12 @@ namespace GameZombie.Tests
             Assert.AreEqual(expected.Pitch, shown.Pitch, 0.01f);
             Assert.AreEqual((expected.IsHuman, expected.Life, expected.Grounded, expected.Crouching, expected.Aiming, expected.Health, expected.Medkits),
                 (shown.IsHuman, shown.Life, shown.Grounded, shown.Crouching, shown.Aiming, shown.Health, shown.Medkits));
-            Assert.AreEqual((expected.Active, expected.Primary.Id, expected.Primary.Magazine, expected.Primary.Reserve, expected.Pistol.Magazine, expected.Pistol.Reserve),
-                (shown.Active, shown.Primary.Id, shown.Primary.Magazine, shown.Primary.Reserve, shown.Pistol.Magazine, shown.Pistol.Reserve));
+            Assert.AreEqual((expected.Active, expected.Primary.Id, expected.Primary.Magazine, expected.Primary.Reserve, expected.Pistol.Id, expected.Pistol.Magazine, expected.Pistol.Reserve),
+                (shown.Active, shown.Primary.Id, shown.Primary.Magazine, shown.Primary.Reserve, shown.Pistol.Id, shown.Pistol.Magazine, shown.Pistol.Reserve));
+            Assert.AreEqual((expected.Primary.Rounds, expected.Primary.RoundsLeft, expected.Primary.Silenced, expected.Pistol.Rounds, expected.Pistol.RoundsLeft, expected.Pistol.Silenced),
+                (shown.Primary.Rounds, shown.Primary.RoundsLeft, shown.Primary.Silenced, shown.Pistol.Rounds, shown.Pistol.RoundsLeft, shown.Pistol.Silenced));
+            Assert.AreEqual((expected.Armor, expected.Throwable, expected.Throwables), (shown.Armor, shown.Throwable, shown.Throwables));
+            Assert.AreEqual(expected.BoostLeft, shown.BoostLeft, 0.018f);
             Assert.AreEqual((expected.Reloading, expected.Action, expected.ActionTargetId, expected.ReviverId),
                 (shown.Reloading, shown.Action, shown.ActionTargetId, shown.ReviverId));
             Assert.AreEqual(expected.Primary.Cooldown, shown.Primary.Cooldown, 0.018f);

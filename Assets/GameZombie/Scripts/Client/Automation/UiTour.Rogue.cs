@@ -131,7 +131,7 @@ namespace GameZombie.Client
             {
                 s = new HudStage(real);
                 s.Give(0, CardId.C01, CardId.C07, CardId.C14, CardId.D1, CardId.D5);
-                s.Survivors[0].Primary.Magazine = 2;
+                s.Survivors[0].Primary = new WeaponState { Id = WeaponId.Rifle, Magazine = 2, Reserve = 180 };
                 s.Hands[0].LureLeft = lure;
                 s.Hands[0].LureCooldownLeft = cooldown;
                 s.Hands[0].BlockCooldownLeft = block;
@@ -147,7 +147,7 @@ namespace GameZombie.Client
             // The price of "the last five rounds": no reload before the magazine is empty.
             s = new HudStage(real);
             s.Give(0, CardId.C14);
-            s.Survivors[0].Primary.Magazine = 3;
+            s.Survivors[0].Primary = new WeaponState { Id = WeaponId.Rifle, Magazine = 3, Reserve = 180 };
             hud.Staged = s;
             yield return Seconds(0.1f);
             hud.OnGameplayEvent(new GameplayEvent { Type = GameplayEventType.CommandRejected, Param = (byte)RejectReason.WrongState });

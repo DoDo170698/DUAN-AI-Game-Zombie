@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.RogueliteConfigAsset
   _values:
     <enabled>k__BackingField: 1
-    <spawnMultiplier>k__BackingField: 1.15
+    <spawnMultiplier>k__BackingField: 1.3
     <rerollsPerMatch>k__BackingField: 1
     <voteSeconds>k__BackingField: 20
     <aloneVoteSeconds>k__BackingField: 45
@@ -24,12 +24,38 @@ MonoBehaviour:
     <botScoreLikeHuman>k__BackingField: 3
     <botScoreLikeSelf>k__BackingField: 2
     <botPenaltyRefused>k__BackingField: 5
+    <botRerolls>k__BackingField: 0
+    <botRerollBelow>k__BackingField: 1
     <botWhistlersLeft>k__BackingField: 3
     <whistleCooldown>k__BackingField: 3
-    <foundGuns>k__BackingField: 1
     <jobs>k__BackingField: 1
-    <smgChance>k__BackingField: 0.6
-    <macheteChance>k__BackingField: 0.5
+    _jobCards:
+    - <job>k__BackingField: 1
+      <first>k__BackingField: 7
+      <second>k__BackingField: 3
+    - <job>k__BackingField: 2
+      <first>k__BackingField: 15
+      <second>k__BackingField: 2
+    - <job>k__BackingField: 3
+      <first>k__BackingField: 16
+      <second>k__BackingField: 17
+    - <job>k__BackingField: 4
+      <first>k__BackingField: 4
+      <second>k__BackingField: 19
+    - <job>k__BackingField: 5
+      <first>k__BackingField: 1
+      <second>k__BackingField: 12
+    - <job>k__BackingField: 6
+      <first>k__BackingField: 5
+      <second>k__BackingField: 6
+    <finds>k__BackingField: 1
+    _matGuns: 0102050308y
+    _matExtras: 0a060b0c01050203y
+    <matLater>k__BackingField: 4
+    <areaGuns>k__BackingField: 3
+    <areaGear>k__BackingField: 5
+    _wayGuns: 0706090a0c0b0508030709y
+    _wayGear: 040506070801020309040507y
     <foundAmmoShare>k__BackingField: 0.5
     <markRange>k__BackingField: 60
     <markSeconds>k__BackingField: 2.5

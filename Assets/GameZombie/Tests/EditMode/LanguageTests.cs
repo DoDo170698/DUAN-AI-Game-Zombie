@@ -53,6 +53,7 @@ namespace GameZombie.Tests
                 {
                     case "id": case "by": case "who": case "you": case "reviverId": case "targetId": return new object[] { 0, 1 };
                     case "difficulty": case "index": return new object[] { 0, 1, 2 };
+                    case "playerId": return new object[] { -1, 0 };
                     case "day": case "today": return new object[] { 20261227, 20270309 };
                     default: return new object[] { 1, 2, 65 };
                 }
@@ -74,7 +75,18 @@ namespace GameZombie.Tests
                 return Enum.GetValues(typeof(RouteMark)).Cast<RouteMark>().SelectMany(mark => new[] { (RoutePiece.P01, RoutePiece.P02), (RoutePiece.P04, RoutePiece.P06), (RoutePiece.P05, RoutePiece.P06), (RoutePiece.P03, RoutePiece.None) }
                     .Select(piece => (object)new StagePlan { Mark = mark, First = piece.Item1, Second = piece.Item2 })).ToArray();
             if (type == typeof(RunViewState)) return new object[] { new RunViewState { Seed = 77, Stage = 1, StageCount = 4 } };
-            if (type == typeof(IMatchView)) return new object[] { CardKit.Calm().Sim };
+            if (type == typeof(IMatchView))
+            {
+                MatchFixture armed = CardKit.Calm();
+                armed.Arm(0, GearKind.Grenade);
+                return new object[] { CardKit.Calm().Sim, armed.Sim };
+            }
+            if (type == typeof(WeaponState))
+                return Enum.GetValues(typeof(WeaponId)).Cast<WeaponId>().Select(gun => new WeaponState { Id = gun, Magazine = 1 }).Append(new WeaponState { Id = WeaponId.Rifle }).Cast<object>().ToArray();
+            if (type == typeof(WeaponId?)) return new object[] { null, WeaponId.Shotgun, WeaponId.Smg };
+            if (type == typeof(PickupState))
+                return new[] { new PickupState { Kind = PickupKind.Medkit }, new PickupState { Kind = PickupKind.AmmoBox }, new PickupState { Kind = PickupKind.AmmoHalf }, new PickupState { Kind = PickupKind.Gun, Gun = new WeaponState { Id = WeaponId.Smg, Magazine = 9 } } }
+                    .Concat(Enum.GetValues(typeof(GearKind)).Cast<GearKind>().Select(gear => new PickupState { Kind = PickupKind.Gear, Gear = gear, Count = 1 })).Cast<object>().ToArray();
             if (type == typeof(DailyRow))
                 return new object[] { new DailyRow { day = 20261227 }, new DailyRow { day = 20261227, score = 5318, stages = 4, won = true, closed = true }, new DailyRow { day = 20261227, closed = true }, new DailyRow { day = 20261227, closed = true, left = true } };
             if (type == typeof(DailyRuns)) return new object[] { new DailyRuns(new ProfileStore(null, RunVariantTests.NewPool), new RunDirector(config, null), () => new DateTime(2026, 12, 27, 5, 0, 0, DateTimeKind.Utc)) };
@@ -156,8 +168,17 @@ namespace GameZombie.Tests
         [Test]
         public void NoVietnameseIsLeftInTheEnglishTexts()
         {
-            string[] wrong = Everything().Where(t => t.English != null && IsVietnamese(t.English)).Select(t => t.Where + ": " + t.English).Distinct().ToArray();
+            string[] wrong = Everything().Where(t => t.Where != nameof(UiText.OtherTitle) && t.English != null && IsVietnamese(t.English)).Select(t => t.Where + ": " + t.English).Distinct().ToArray();
             CollectionAssert.IsEmpty(wrong, string.Join("\n", wrong));
+        }
+
+        /// <summary>As on the poster of an imported film. It is the only place where the other language is left standing.</summary>
+        [Test]
+        public void TheNameOfTheGameInTheOtherLanguageStandsBelowItsOwn()
+        {
+            string vietnamese = In(false, () => UiText.GameTitle), english = In(true, () => UiText.GameTitle);
+            Assert.AreNotEqual(vietnamese, english);
+            Assert.AreEqual((english, vietnamese), (In(false, () => UiText.OtherTitle), In(true, () => UiText.OtherTitle)));
         }
 
         /// <summary>Seconds, metres, rounds and points come from the same config, so a number that stands in one language only is a wrong sentence.</summary>
@@ -300,7 +321,7 @@ namespace GameZombie.Tests
         public void TheCommandLineCanChooseForOneStart()
         {
             Assert.IsNull(AutomationOptions.Parse(new string[0]).Language);
-            AutomationOptions player = AutomationOptions.Parse(new[] { "Game-Zombie.exe", "-gz-language", "en" });
+            AutomationOptions player = AutomationOptions.Parse(new[] { "DeadWayOut.exe", "-gz-language", "en" });
             Assert.AreEqual(((GameLanguage?)GameLanguage.En, true, false, false), (player.Language, player.Plain, player.SkipsMenu, player.Automated), "Still a player with his own files.");
             AutomationOptions tour = AutomationOptions.Parse(new[] { "-gz-uitour", "-gz-language", "vi" });
             Assert.AreEqual(((GameLanguage?)GameLanguage.Vi, false, true), (tour.Language, tour.Plain, tour.Automated));

@@ -57,7 +57,8 @@ namespace GameZombie.Client
 
         public bool Heard(in GameplayEvent e)
         {
-            if (e.Type < GameplayEventType.BossArrived) return false;
+            // A burning zombie is told of again and again, and a whole group of them would drive everything else out of the memory.
+            if (e.Type < GameplayEventType.BossArrived || e.Type == GameplayEventType.ZombieBurning) return false;
             foreach (ref readonly GameplayEvent old in new System.ReadOnlySpan<GameplayEvent>(_heard))
                 if (old.Type == e.Type && old.Tick == e.Tick && old.ActorId == e.ActorId && old.TargetId == e.TargetId) return true;
             _heard[_next] = e;

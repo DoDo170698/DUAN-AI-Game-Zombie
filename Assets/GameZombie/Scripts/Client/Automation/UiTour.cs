@@ -106,7 +106,7 @@ namespace GameZombie.Client
             yield return Menu();
             yield return Wait(() => Session != null && !_shell.IsLoading, 60f, "the match starts");
             yield return Seconds(1.5f);
-            Check(Session.Runner.View.Survivor(0).Primary.Id == WeaponId.Shotgun, "the match uses the weapon chosen in the menu");
+            Check(Session.Runner.View.Survivor(0).Primary.Id == WeaponId.Machete, "a night begins with a blade and a pistol");
             Check(Session.Runner.View.Cards.Hand(0).Owned == 1u << (int)_openingCard, "the match begins with the card chosen before");
             yield return Shot("H-01-start");
             yield return BoardKeys();
@@ -135,11 +135,7 @@ namespace GameZombie.Client
             yield return Seconds(1f);
             Check(_shell.Menu.Top is MainMenuScreen, "the game opens with the menu");
             yield return Shot("S-01-menu");
-            yield return Press(Key.UpArrow);
-            yield return Press(Key.RightArrow);
-            Check(_shell.Settings.Current.primaryWeapon == WeaponId.Shotgun, "right arrow chooses the shotgun");
-            yield return Shot("S-01-menu-shotgun");
-            for (int i = 0; i < 4; i++) yield return Press(Key.DownArrow);
+            for (int i = 0; i < 3; i++) yield return Press(Key.DownArrow);
             yield return Press(Key.Enter);
             Check(_shell.Menu.Top is SettingsScreen, "enter opens the settings");
             yield return Press(Key.LeftArrow);
@@ -318,7 +314,12 @@ namespace GameZombie.Client
             session.Runner.Paused = true;
             IMatchView real = session.Runner.View;
             CombatHud hud = session.Hud;
-            HudStage Fresh() => new HudStage(real);
+            HudStage Fresh()
+            {
+                var stage = new HudStage(real);
+                stage.Survivors[0].Primary = new WeaponState { Id = WeaponId.Rifle, Magazine = 30, Reserve = 180 };
+                return stage;
+            }
             GameplayEvent Event(GameplayEventType type, int actor, int target) => new GameplayEvent { Type = type, ActorId = actor, TargetId = target };
 
             foreach (int health in new[] { 60, 45, 29 })

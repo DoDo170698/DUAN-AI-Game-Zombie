@@ -46,7 +46,7 @@ namespace GameZombie.Net
     public static class NetProtocol
     {
         /// <summary>Raise it with every change of the packet format.</summary>
-        public const ushort Version = 12;
+        public const ushort Version = 13;
         internal const uint Magic = 0x5A4D3247u;
         internal const int ChecksumBytes = 4;
         internal const int MaxPacketBytes = 4096;

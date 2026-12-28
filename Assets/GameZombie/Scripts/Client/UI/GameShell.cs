@@ -284,6 +284,7 @@ namespace GameZombie.Client
             }
             else if (e.Type == GameplayEventType.SurvivorDamaged && e.TargetId == player) Rumble.Levels.Hurt(e.Amount);
             else if (e.Type == GameplayEventType.BossWave && player >= 0) Rumble.Levels.Stomp(Vector3.Distance(e.Position, _session.Runner.View.Survivor(player).Position));
+            else if (e.Type == GameplayEventType.Exploded && player >= 0) Rumble.Levels.Blast(Vector3.Distance(e.Position, _session.Runner.View.Survivor(player).Position));
         }
 
         private GzScreen CreatePause() => CreatePause(null);
@@ -442,15 +443,15 @@ namespace GameZombie.Client
             return Application.CanStreamedLevelBeLoaded(scene) ? scene : MatchScene;
         }
 
-        /// <summary>-gz-weapon wins over the saved choice; the pistol is always carried, so it is never the primary.</summary>
-        internal WeaponId Primary => _options.Weapon.HasValue && _options.Weapon != WeaponId.Pistol ? _options.Weapon.Value : Settings.Current.primaryWeapon;
+        /// <summary>What -gz-weapon puts in the hands. Without it the rules say with what a match begins.</summary>
+        internal WeaponId Primary => _options.Weapon ?? WeaponId.Pistol;
 
         /// <summary>For the prefab: where a machine that plays alone begins.</summary>
         internal string FirstScene(AutomationOptions options)
         {
             if (options.Stage == 0 && !options.WholeRun) return MatchScene;
             var run = new RunDirector(_matchConfig.CreateMatchConfig(), null);
-            run.BeginAt(options.Seed, Mathf.Max(1, options.Stage), WeaponId.Rifle, options.Variant, options.Road);
+            run.BeginAt(options.Seed, Mathf.Max(1, options.Stage), WeaponId.Pistol, options.Variant, options.Road);
             return SceneOf(run.Plan);
         }
 

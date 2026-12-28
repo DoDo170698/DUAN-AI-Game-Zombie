@@ -14,7 +14,7 @@ namespace GameZombie.Client
         private CommandButtons _held, _tapped;
         private Vector2 _move;
         private WeaponSlot _select;
-        private bool _switchWeapon, _blocked, _waitForRelease, _cardPause;
+        private bool _switchWeapon, _blocked, _waitForRelease, _cardPause, _throwDropped;
         private CardAction _card;
         private byte _cardOffer;
         private QuickWord _word;
@@ -31,6 +31,9 @@ namespace GameZombie.Client
         public bool IsHuman => true;
         /// <summary>How loud the player speaks right now, as <see cref="SurvivorCommand.Voice"/>.</summary>
         public byte Voice { get; set; }
+
+        /// <summary>The hand is up with something to throw. Aiming or shoving takes it down again until the next press, as in the match.</summary>
+        public bool RaisesThrow => !_blocked && !_throwDropped && (_held & CommandButtons.Throw) != 0;
 
         /// <summary>The player is dead and wants to go on as a bot. The match grants it as soon as it may.</summary>
         public bool WantsBody { get; set; }
@@ -69,6 +72,8 @@ namespace GameZombie.Client
             CommandButtons allowed = _waitForRelease ? ~CommandButtons.Fire : ~CommandButtons.None;
             _held = input.Held & allowed;
             _tapped |= input.Pressed & allowed;
+            if ((_held & CommandButtons.Throw) == 0) _throwDropped = false;
+            else if ((input.Pressed & (CommandButtons.Aim | CommandButtons.Shove)) != 0) _throwDropped = true;
             if (input.AnyKey) Touch();
             if (input.SelectWeapon != WeaponSlot.None) _select = input.SelectWeapon;
             _switchWeapon |= input.SwitchWeapon;

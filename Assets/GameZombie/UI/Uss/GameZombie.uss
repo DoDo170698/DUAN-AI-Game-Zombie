@@ -37,6 +37,8 @@
 .gz-root .t-button { font-size: 26px; -unity-font-definition: var(--f-bold); }
 .gz-root .t-body { font-size: 22px; -unity-font-definition: var(--f-regular); }
 .gz-root .t-small { font-size: 20px; -unity-font-definition: var(--f-regular); }
+/* The name of the game in the other language, below the big one. */
+.gz-root .gz-subtitle { letter-spacing: 10px; }
 .gz-compact .t-label { font-size: 30px; }
 .gz-compact .t-button { font-size: 28px; }
 .gz-compact .t-body { font-size: 26px; }

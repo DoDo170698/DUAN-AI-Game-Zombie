@@ -115,7 +115,6 @@ namespace GameZombie.Tests
                 s.soundCaptions = s.longWarnings = true;
                 s.reduceFlashes = s.reduceCameraShake = s.reduceGore = true;
                 s.flashlight = false;
-                s.primaryWeapon = WeaponId.Shotgun;
                 s.qualityTier = GraphicsTier.Low;
                 s.brightness = 65;
                 s.playerName = "Bảy \"A\\B\", {";
@@ -153,18 +152,21 @@ namespace GameZombie.Tests
                      {
                          "\"mouseSensitivity\": 1.0", "\"keys\": \"\"", "\"padSensitivity\": 1.0", "\"padInvertY\": false", "\"aimAssist\": true", "\"rumble\": true", "\"masterVolume\": 80", "\"speechVolume\": 100", "\"voiceVolume\": 100", "\"subtitles\": true", "\"teamTalk\": \"full\"", "\"ownTalk\": true",
                          "\"micMode\": \"off\"", "\"voiceToTeam\": false", "\"soundCaptions\": false", "\"longWarnings\": false", "\"reduceFlashes\": false", "\"reduceCameraShake\": false",
-                         "\"primaryWeapon\": \"rifle\"", "\"flashlight\": true", "\"qualityTier\": \"high\"", "\"motionBlur\": false", "\"brightness\": 50", "\"reduceGore\": false",
+                         "\"flashlight\": true", "\"qualityTier\": \"high\"", "\"motionBlur\": false", "\"brightness\": 50", "\"reduceGore\": false",
                          "\"playerName\": \"Người chơi\"", "\"lastAddress\": \"\""
                      })
                 StringAssert.Contains(line, json);
             GameSettings.Parse(json, out bool complete);
             Assert.IsTrue(complete);
+            StringAssert.DoesNotContain("primaryWeapon", json, "Nobody chooses a gun any more.");
+            GameSettings.Parse(json.Replace("\"flashlight\"", "\"primaryWeapon\": \"shotgun\", \"flashlight\""), out complete);
+            Assert.IsTrue(complete, "The file of somebody who chose one before is as good as any.");
         }
 
         [Test]
         public void BadSettingsFallBackOneByOne()
         {
-            GameSettings s = GameSettings.Parse("{ \"mouseSensitivity\": 99, \"masterVolume\": \"loud\", \"speechVolume\": 400, \"teamTalk\": \"never\", \"reduceFlashes\": true, \"primaryWeapon\": \"bow\", \"brightness\": -40, \"playerName\": \"<b>Một cái tên dài hơn mười sáu chữ\", \"lastAddress\": \"nha.lan.vn\" }", out bool complete);
+            GameSettings s = GameSettings.Parse("{ \"mouseSensitivity\": 99, \"masterVolume\": \"loud\", \"speechVolume\": 400, \"teamTalk\": \"never\", \"reduceFlashes\": true, \"flashlight\": \"dim\", \"brightness\": -40, \"playerName\": \"<b>Một cái tên dài hơn mười sáu chữ\", \"lastAddress\": \"nha.lan.vn\" }", out bool complete);
             Assert.IsFalse(complete);
             Assert.AreEqual(GameSettings.MaxSensitivity, s.mouseSensitivity);
             Assert.AreEqual(80, s.masterVolume);
@@ -172,7 +174,7 @@ namespace GameZombie.Tests
             Assert.AreEqual(TeamTalk.Full, s.teamTalk);
             Assert.IsTrue(s.subtitles && s.ownTalk, "What an older file does not know is as for a new player.");
             Assert.IsTrue(s.reduceFlashes);
-            Assert.AreEqual(WeaponId.Rifle, s.primaryWeapon);
+            Assert.IsTrue(s.flashlight);
             Assert.AreEqual(0, s.brightness);
             Assert.AreEqual("Một cái tên dài", s.playerName);
             Assert.AreEqual("", s.lastAddress);
@@ -257,19 +259,19 @@ namespace GameZombie.Tests
         }
 
         [Test]
-        public void ResetKeepsThePrimaryWeapon()
+        public void ResetKeepsWhoThePlayerIsAndWhichKeysHeUses()
         {
             var store = new SettingsStore(null);
             store.Edit(s =>
             {
-                s.primaryWeapon = WeaponId.Shotgun;
+                s.keys = "Reload=<Keyboard>/k";
                 s.masterVolume = 5;
                 s.reduceFlashes = true;
                 s.playerName = "Lan";
+                s.lastAddress = "10.0.0.5:27016";
             });
             store.Reset();
-            Assert.AreEqual("Lan", store.Current.playerName);
-            Assert.AreEqual(WeaponId.Shotgun, store.Current.primaryWeapon);
+            Assert.AreEqual(("Lan", "10.0.0.5:27016", "Reload=<Keyboard>/k"), (store.Current.playerName, store.Current.lastAddress, store.Current.keys));
             Assert.AreEqual(80, store.Current.masterVolume);
             Assert.IsFalse(store.Current.reduceFlashes);
         }
@@ -459,12 +461,36 @@ namespace GameZombie.Tests
         public void AGunOnTheGroundSaysWhatItIs()
         {
             var f = new MatchFixture();
-            f.Sim.Context.Pickups[0].Kind = PickupKind.Gun;
-            foreach ((WeaponId gun, string text) in new[] { (WeaponId.Smg, "tiểu liên"), (WeaponId.Machete, "mã tấu"), (WeaponId.Rifle, "súng trường"), (WeaponId.Shotgun, "Shotgun") })
+            ref PickupState item = ref f.Sim.Context.Pickups[0];
+            item.Kind = PickupKind.Gun;
+            foreach ((WeaponId gun, string text) in new[] { (WeaponId.Smg, "tiểu liên"), (WeaponId.Machete, "mã tấu"), (WeaponId.Rifle, "súng trường"), (WeaponId.Shotgun, "Shotgun"), (WeaponId.Crossbow, "nỏ") })
             {
-                f.Sim.Context.Pickups[0].Gun = new WeaponState { Id = gun };
-                Assert.AreEqual("Đổi lấy " + text, UiText.Prompt(InteractKind.Pickup, 0, f.Sim));
+                item.Gun = new WeaponState { Id = gun, Magazine = 1 };
+                Assert.AreEqual("Lấy " + text, UiText.Prompt(InteractKind.Pickup, 0, f.Sim));
+                Assert.AreEqual("Lấy " + text + ", để lại súng trường", UiText.Prompt(InteractKind.Pickup, 0, f.Sim, 0));
             }
+            item.Gun = new WeaponState { Id = WeaponId.Revolver };
+            Assert.AreEqual("Lấy súng ổ quay, để lại súng lục (hết đạn)", UiText.Prompt(InteractKind.Pickup, 0, f.Sim, 0), "It takes the place of the pistol and not of the rifle.");
+        }
+
+        [Test]
+        public void GearOnTheGroundSaysWhatItDoes()
+        {
+            var f = new MatchFixture();
+            ref PickupState item = ref f.Sim.Context.Pickups[0];
+            item.Kind = PickupKind.Gear;
+            foreach ((GearKind gear, string text) in new[]
+                     {
+                         (GearKind.FireRounds, "Nạp đạn cháy cho súng trường"), (GearKind.Silencer, "Gắn ống giảm thanh cho súng trường"), (GearKind.Grenade, "Nhặt lựu đạn"),
+                         (GearKind.Vest, "Mặc áo giáp"), (GearKind.Drink, "Uống nước tăng lực")
+                     })
+            {
+                item.Gear = gear;
+                Assert.AreEqual(text, UiText.Prompt(InteractKind.Pickup, 0, f.Sim, 0));
+            }
+            ref SurvivorState s = ref f.Sim.Context.Survivors[0];
+            (s.Throwable, s.Throwables, item.Gear) = (GearKind.Molotov, 1, GearKind.Grenade);
+            Assert.AreEqual("Đổi bom xăng lấy lựu đạn", UiText.Prompt(InteractKind.Pickup, 0, f.Sim, 0));
         }
 
         [Test]

@@ -104,7 +104,7 @@ namespace GameZombie.Tests
         public void AC06_NothingReachableFromTheViewOrConfigAssetsIsWritable()
         {
             Type[] assets = typeof(MatchConfigAsset).Assembly.GetTypes().Where(t => t.Name.EndsWith("ConfigAsset")).ToArray();
-            Assert.AreEqual(14, assets.Length);
+            Assert.AreEqual(15, assets.Length);
             var seen = new HashSet<Type>();
             var queue = new Queue<Type>(assets.Append(typeof(IMatchView)));
             var problems = new List<string>();
@@ -130,7 +130,7 @@ namespace GameZombie.Tests
                 foreach (MethodInfo method in type.GetMethods(own)) queue.Enqueue(method.ReturnType);
             }
             CollectionAssert.IsEmpty(problems);
-            CollectionAssert.IsSubsetOf(new[] { typeof(LevelData), typeof(MatchConfig), typeof(WeaponConfig), typeof(TechConfig) }, seen);
+            CollectionAssert.IsSubsetOf(new[] { typeof(LevelData), typeof(MatchConfig), typeof(WeaponConfig), typeof(GearConfig), typeof(TechConfig) }, seen);
         }
 
         [Test]

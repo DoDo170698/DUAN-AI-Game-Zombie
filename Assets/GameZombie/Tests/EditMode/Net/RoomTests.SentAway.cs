@@ -139,8 +139,8 @@ namespace GameZombie.Tests
         public void EveryWordOfItMayGetLostOverUdp([Values(false, true)] bool lost)
         {
             var gagged = new Gagged(UdpTransport.Host(0, out int port));
-            using var host = new RoomHost(gagged, 7ul, new BotConfig(), "Lan", WeaponId.Rifle);
-            using var mai = new RoomClient(UdpTransport.Join("127.0.0.1:" + port), 7ul, "Mai", WeaponId.Rifle);
+            using var host = new RoomHost(gagged, 7ul, "Lan");
+            using var mai = new RoomClient(UdpTransport.Join("127.0.0.1:" + port), 7ul, "Mai");
             void Until(RoomClient client, RoomClientState state)
             {
                 for (float t = 0f; t < 4f && client.State != state; t += 0.01f)
@@ -160,7 +160,7 @@ namespace GameZombie.Tests
             // The host does not know this address any more. It asks for the proof, and then the ticket speaks for itself.
             Until(mai, RoomClientState.Refused);
             Assert.AreEqual((RejectCode.SentAway, 1), (mai.RejectCode, host.State.People));
-            using var again = new RoomClient(UdpTransport.Join("127.0.0.1:" + port), 7ul, "Mai", WeaponId.Rifle, ticket);
+            using var again = new RoomClient(UdpTransport.Join("127.0.0.1:" + port), 7ul, "Mai", ticket);
             Until(again, RoomClientState.Refused);
             Assert.AreEqual(RejectCode.SentAway, again.RejectCode);
         }

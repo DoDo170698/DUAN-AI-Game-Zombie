@@ -10,12 +10,12 @@ namespace GameZombie.Sim
     /// </summary>
     public sealed class MatchLayout
     {
-        private enum Part : uint { Medkits, AmmoBoxes, Obstacles, Mannequins, Guards, Guns }
+        private enum Part : uint { Medkits, AmmoBoxes, Obstacles, Mannequins, Guards, Finds }
 
         /// <summary>By pickup id.</summary>
         public bool[] PickupActive { get; private set; }
-        /// <summary>Pickups that hold a gun instead of what the level puts there, and which one. At most one of each kind.</summary>
-        public (int Pickup, WeaponId Gun)[] Guns { get; private set; }
+        /// <summary>What lies in each place for finds, in the order of <see cref="LevelData.Finds"/>, as a <see cref="FindCode"/>.</summary>
+        public byte[] Finds { get; private set; }
         /// <summary>-1 for none.</summary>
         public int ObstacleGroup { get; private set; }
         /// <summary>Indices into the mannequin spots of the level, never of one near the start. The other spots hold real mannequins.</summary>
@@ -36,7 +36,7 @@ namespace GameZombie.Sim
         {
             if (level == null) throw new ArgumentNullException(nameof(level));
             if (config == null) throw new ArgumentNullException(nameof(config));
-            var layout = new MatchLayout { PickupActive = new bool[level.Pickups.Count], Guns = Array.Empty<(int, WeaponId)>(), ObstacleGroup = -1, LiveMannequins = Array.Empty<byte>(), LiveGuards = Array.Empty<byte>() };
+            var layout = new MatchLayout { PickupActive = new bool[level.Pickups.Count], Finds = new byte[level.Finds.Count], ObstacleGroup = -1, LiveMannequins = Array.Empty<byte>(), LiveGuards = Array.Empty<byte>() };
             bool random = config.Roguelite.enabled;
             int medkits = config.Rescue.mapMedkits, boxes = config.Rescue.mapAmmoBoxes, early = 0;
             if (stage.HasValue)
@@ -51,8 +51,8 @@ namespace GameZombie.Sim
                 for (int i = 0; i < level.JamBoxes && i < config.Run.jamAmmoBoxes; i++) layout.PickupActive[layout._lastOwn + 1 + i] = true;
             layout.ChoosePickups(level, PickupKind.Medkit, medkits, early, random, new SimRandom(seed, RandomStream.Layout, (uint)Part.Medkits));
             layout.ChoosePickups(level, PickupKind.AmmoBox, boxes, 0, random, new SimRandom(seed, RandomStream.Layout, (uint)Part.AmmoBoxes));
+            if (config.Roguelite.finds) layout.PlaceFinds(level, config.Roguelite, !stage.HasValue || stage.Value.Index == 0, new SimRandom(seed, RandomStream.Layout, (uint)Part.Finds));
             if (!random) return layout;
-            if (config.Roguelite.foundGuns) layout.PlaceGuns(level, config.Roguelite, new SimRandom(seed, RandomStream.Layout, (uint)Part.Guns));
 
             if (level.ObstacleGroups > 0)
                 layout.ObstacleGroup = new SimRandom(seed, RandomStream.Layout, (uint)Part.Obstacles).Range(0, level.ObstacleGroups);
@@ -72,7 +72,7 @@ namespace GameZombie.Sim
         {
             int last = level.Pickups.Count - 1;
             if (level.JamBoxes == 0) return last;
-            while (last >= 0 && level.Pickups[last].Kind == PickupKind.AmmoHalf) last--;
+            while (last >= 0 && level.Pickups[last].Kind >= PickupKind.AmmoHalf) last--;
             return last - level.JamBoxes;
         }
 
@@ -116,35 +116,73 @@ namespace GameZombie.Sim
             }
         }
 
-        /// <summary>Where a medkit or a box could have been. Call it when those have their places.</summary>
-        private void PlaceGuns(LevelData level, RogueliteConfig config, SimRandom dice)
+        /// <summary>
+        /// The mat has a gun for everybody when a run begins, and a few after a safe room. Between the gates lie some more, and gear.
+        /// Every kind has its turn before any comes again, so no two nights are alike and none is poor.
+        /// </summary>
+        private void PlaceFinds(LevelData level, RogueliteConfig config, bool begins, SimRandom dice)
         {
-            var open = new List<int>();
-            for (int id = 0; id <= _lastOwn; id++)
-                if (level.Pickups[id].Available && !PickupActive[id] && level.Pickups[id].Kind <= PickupKind.AmmoBox) open.Add(id);
-            var guns = new List<(int, WeaponId)>();
-            void Place(WeaponId gun, float chance)
+            var mat = new List<int>();
+            var areas = new List<int>[level.Gates.Count + 1];
+            for (int i = 0; i < areas.Length; i++) areas[i] = new List<int>();
+            for (int i = 0; i < level.Finds.Count; i++) (level.Finds[i].OnMat ? mat : areas[RegionOf(level, level.Finds[i].Position)]).Add(i);
+
+            var way = new Bag<WeaponId>(config.wayGuns);
+            var extras = new Bag<WeaponId>(config.matExtras);
+            int count = begins ? mat.Count : Mathf.Min(config.matLater, mat.Count), fixedOnes = begins ? config.matGuns.Count : 0;
+            for (int n = 0; n < count; n++) Lay(mat, FindCode.Of(n < fixedOnes ? config.matGuns[n] : begins ? extras.Draw(ref dice) : way.Draw(ref dice)), ref dice);
+
+            var gear = new Bag<GearKind>(config.wayGear);
+            foreach (List<int> area in areas)
             {
-                if (dice.Value01() >= chance || open.Count == 0) return;
-                int id = open[dice.Range(0, open.Count)];
-                Take(open, id);
-                guns.Add((id, gun));
+                for (int n = 0; n < config.areaGuns && area.Count > 0; n++) Lay(area, FindCode.Of(way.Draw(ref dice)), ref dice);
+                for (int n = 0; n < config.areaGear && area.Count > 0; n++) Lay(area, FindCode.Of(gear.Draw(ref dice)), ref dice);
             }
-            Place(WeaponId.Smg, config.smgChance);
-            Place(WeaponId.Machete, config.macheteChance);
-            Guns = guns.ToArray();
         }
 
-        /// <summary>Puts the guns among the pickups of a match.</summary>
-        public void ApplyGuns(PickupState[] pickups, MatchConfig config)
+        private void Lay(List<int> open, byte what, ref SimRandom dice)
         {
-            foreach ((int id, WeaponId gun) in Guns)
+            int pick = dice.Range(0, open.Count), spot = open[pick];
+            open.RemoveAt(pick);
+            Finds[spot] = what;
+            PickupActive[PickupActive.Length - Finds.Length + spot] = true;
+        }
+
+        /// <summary>Everything in it comes out once, in any order, before it is filled again.</summary>
+        private sealed class Bag<T>
+        {
+            private readonly IReadOnlyList<T> _all;
+            private readonly List<T> _left = new List<T>();
+            public Bag(IReadOnlyList<T> all) => _all = all;
+
+            public T Draw(ref SimRandom dice)
             {
-                WeaponConfig weapon = config.Weapons[(int)gun];
-                pickups[id].Kind = PickupKind.Gun;
-                pickups[id].Gun = new WeaponState
+                if (_left.Count == 0) _left.AddRange(_all);
+                int pick = dice.Range(0, _left.Count);
+                T drawn = _left[pick];
+                _left.RemoveAt(pick);
+                return drawn;
+            }
+        }
+
+        /// <summary>Puts the finds among the pickups of a match.</summary>
+        public void ApplyFinds(PickupState[] pickups, LevelData level, MatchConfig config)
+        {
+            for (int i = 0; i < Finds.Length; i++)
+            {
+                ref PickupState pickup = ref pickups[level.FirstFind + i];
+                if (Finds[i] == 0) continue;
+                if (FindCode.IsGear(Finds[i]))
                 {
-                    Id = gun, Magazine = weapon.magazineSize, Reserve = weapon.reserveMax < 0 ? weapon.reserveMax : Mathf.CeilToInt(weapon.reserveMax * config.Roguelite.foundAmmoShare)
+                    (pickup.Kind, pickup.Gear, pickup.Count) = (PickupKind.Gear, FindCode.Gear(Finds[i]), 1);
+                    continue;
+                }
+                WeaponConfig weapon = config.Weapons[(int)FindCode.Gun(Finds[i])];
+                pickup.Kind = PickupKind.Gun;
+                pickup.Gun = new WeaponState
+                {
+                    Id = weapon.id, Magazine = weapon.magazineSize,
+                    Reserve = level.Finds[i].OnMat || weapon.reserveMax < 0 ? weapon.reserveStart : Mathf.CeilToInt(weapon.reserveMax * config.Roguelite.foundAmmoShare)
                 };
             }
         }

@@ -125,7 +125,7 @@ namespace GameZombie.Client
                 target = -1;
             }
             // Somebody else may have changed what lies there.
-            int gun = kind == InteractKind.Pickup && hud.View.Pickup(target).Kind == PickupKind.Gun ? (int)hud.View.Pickup(target).Gun.Id : 0;
+            int item = kind == InteractKind.Pickup ? Told(hud.View.Pickup(target), self) : 0;
             bool full = kind == InteractKind.Pickup && IsFull(hud, self, target);
             bool shut = kind == InteractKind.OpenCabinet && !MarkerLayer.CanBeOpened(hud.View, target);
             // The words change while somebody is still on his way in.
@@ -146,7 +146,7 @@ namespace GameZombie.Client
             }
             if (busy) _progress.Set(self.ActionProgress, Palette.Action);
             int what = busy ? 100 + (int)self.Action : refused ? 200 + _reject.Length : full ? 50 : shut ? 51 : waits ? 52 : off ? 60 + (int)circle.Mode : (int)kind;
-            if (!UiKit.Changed(ref _shown, (what, busy ? self.ActionTargetId : target, refused && !busy ? _reject.GetHashCode() : offFor + gun))) return;
+            if (!UiKit.Changed(ref _shown, (what, busy ? self.ActionTargetId : target, refused && !busy ? _reject.GetHashCode() : offFor + item))) return;
             bool warn = refused && !busy;
             UiKit.Show(_progress, busy);
             UiKit.Show(_key, !warn);
@@ -157,14 +157,34 @@ namespace GameZombie.Client
             _key.Refresh();
             _sentence.EnableInClassList("is-warn", warn);
             _sentence.text = busy ? UiText.Doing(self.Action, self.ActionTargetId) : warn ? "!  " + _reject
-                : full ? hud.View.Pickup(target).Kind == PickupKind.Medkit ? UiText.RejectMedkitFull : UiText.RejectAmmoFull
+                : full ? WhyFull(hud, self, hud.View.Pickup(target))
                 : shut ? UiText.CabinetLocked : off ? UiText.SwitchOf(circle.Mode, offFor)
-                : UiText.Prompt(kind, target, hud.View);
+                : UiText.Prompt(kind, target, hud.View, hud.PlayerId);
         }
 
-        private static bool IsFull(HudContext hud, in SurvivorState self, int pickup) =>
-            hud.View.Pickup(pickup).Kind == PickupKind.Medkit
-                ? self.Medkits >= hud.View.Config.Survivor.medkitCarryMax
-                : hud.View.Pickup(pickup).Kind != PickupKind.Gun && self.Primary.Reserve >= hud.View.Config.Weapons[(int)self.Primary.Id].reserveMax;
+        /// <summary>Another number whenever the sentence about it reads differently: what lies there, whether it is empty, and what the player would leave.</summary>
+        private static int Told(in PickupState item, in SurvivorState self)
+        {
+            if (item.Kind == PickupKind.Gear) return 1000 * FindCode.Of(item.Gear) + 20 * (int)self.Throwable + (int)self.Primary.Id * 200 + (int)self.Primary.Rounds;
+            if (item.Kind != PickupKind.Gun) return 0;
+            WeaponId own = item.Gun.Id.IsSidearm() ? self.Pistol.Id : self.Primary.Id;
+            return 1000 * FindCode.Of(item.Gun.Id) + 2 * (int)own + (item.Gun.Magazine == 0 && item.Gun.Reserve == 0 ? 1 : 0);
+        }
+
+        private static bool IsFull(HudContext hud, in SurvivorState self, int pickup)
+        {
+            ref readonly PickupState item = ref hud.View.Pickup(pickup);
+            switch (item.Kind)
+            {
+                case PickupKind.Medkit: return self.Medkits >= hud.View.Config.Survivor.medkitCarryMax;
+                case PickupKind.Gun: return false;
+                case PickupKind.Gear: return !GearRules.Helps(hud.View, hud.PlayerId, item.Gear);
+                default: return self.Primary.Reserve >= hud.View.Config.Weapons[(int)self.Primary.Id].reserveMax;
+            }
+        }
+
+        private static string WhyFull(HudContext hud, in SurvivorState self, in PickupState item) =>
+            item.Kind == PickupKind.Medkit ? UiText.RejectMedkitFull : item.Kind == PickupKind.Gear ? UiText.GearFull(item.Gear)
+                : hud.View.Config.Weapons[(int)self.Primary.Id].reserveMax < 0 ? UiText.NeedsNoAmmo : UiText.RejectAmmoFull;
     }
 }

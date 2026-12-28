@@ -67,10 +67,10 @@ namespace GameZombie.Client
         private static readonly CommandButtons[] ButtonFlags =
         {
             CommandButtons.Fire, CommandButtons.Aim, CommandButtons.Reload, CommandButtons.Jump, CommandButtons.Crouch,
-            CommandButtons.Sprint, CommandButtons.Shove, CommandButtons.Interact, CommandButtons.UseMedkit, CommandButtons.Whistle, CommandButtons.Mark
+            CommandButtons.Sprint, CommandButtons.Shove, CommandButtons.Interact, CommandButtons.UseMedkit, CommandButtons.Whistle, CommandButtons.Mark, CommandButtons.Throw
         };
         private static readonly string[] ButtonNames =
-            { "Attack", "Aim", "Reload", "Jump", "Crouch", "Sprint", "Shove", "Interact", "UseMedkit", "Whistle", "Mark" };
+            { "Attack", "Aim", "Reload", "Jump", "Crouch", "Sprint", "Shove", "Interact", "UseMedkit", "Whistle", "Mark", "Throw" };
         /// <summary>In the order of PadButtons.</summary>
         private static readonly string[] PadNames =
         {
@@ -96,6 +96,7 @@ namespace GameZombie.Client
             InputAction Bound(string name, string path) => map.FindAction(name) ?? map.AddAction(name, InputActionType.Button, path);
             InputAction Key(string name, string key) => Bound(name, Keyboard + key);
             Key("Whistle", "t");
+            Key("Throw", "g");
             Bound("Mark", Mouse + "middleButton");
             _buttons = new InputAction[ButtonNames.Length];
             for (int i = 0; i < _buttons.Length; i++) _buttons[i] = map.FindAction(ButtonNames[i], true);

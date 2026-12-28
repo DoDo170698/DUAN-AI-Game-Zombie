@@ -7111,6 +7111,203 @@
      "sha256": "af018012af0f8e854925fc0a11799fcc50028fca26e6b6a5bce922226a8bf047"
     }
    ]
+  },
+  {
+   "id": "TPA-188",
+   "name": "bolt_action_rifle_7_62",
+   "category": "Súng",
+   "source": "Poly Haven",
+   "sourcePage": "https://polyhaven.com/a/bolt_action_rifle_7_62",
+   "author": "Mateusz Sadek",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://polyhaven.com/license",
+   "commercialUse": true,
+   "attributionRequired": false,
+   "attribution": null,
+   "redistributeOriginal": true,
+   "licenseReadOn": "2026-12-28",
+   "notes": "Dáng súng có thật: đặt tên hư cấu, xóa chữ khắc",
+   "destination": "polyhaven/bolt_action_rifle_7_62",
+   "files": [
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_2k.fbx",
+     "path": "bolt_action_rifle_7_62_2k.fbx",
+     "bytes": 785260,
+     "sha256": "b8cc29fda80755c9b294839b64a00f34d43f017975d055e655204d4241018725",
+     "md5": "2fdec3552924d8bdf34253ccac0ebc13"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_accesories_alpha_2k.png",
+     "path": "textures/bolt_action_rifle_7_62_accesories_alpha_2k.png",
+     "bytes": 66639,
+     "sha256": "3603d62e268fe528ad89d34a9c1871627ae2091ff0ee141ed045855113fa2007",
+     "md5": "8d8bf10c5cb39f1bbaf402ec11a67768"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_accesories_diff_2k.png",
+     "path": "textures/bolt_action_rifle_7_62_accesories_diff_2k.png",
+     "bytes": 23075747,
+     "sha256": "09c0a4465477f6467656062dc7260735b2f51b699b8460cc0e22123df652ab61",
+     "md5": "e61b6eb7958f7a2ede6369415ffa8ed2"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_accesories_metal_2k.png",
+     "path": "textures/bolt_action_rifle_7_62_accesories_metal_2k.png",
+     "bytes": 2810960,
+     "sha256": "679adc36403d499834b37f94c14bec06e4c6d913ae6d78e99c96cbbe32f69a2d",
+     "md5": "e45e5fb093c956c334383c811af10cc0"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_accesories_nor_gl_2k.png",
+     "path": "textures/bolt_action_rifle_7_62_accesories_nor_gl_2k.png",
+     "bytes": 21878958,
+     "sha256": "61c3c9da82fef057a1130bb1f77e947844c98aab76e655afe353fbf7f984bd4e",
+     "md5": "fe4204d82dd97d1e7abefe335414f368"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_accesories_rough_2k.png",
+     "path": "textures/bolt_action_rifle_7_62_accesories_rough_2k.png",
+     "bytes": 8728009,
+     "sha256": "94f267e4b367eee65ae1cb07cef465dd68f35a2c09e5046369a8ea660195cb30",
+     "md5": "2700b42c6b339983783c56443ecab0d4"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_diff_2k.jpg",
+     "path": "textures/bolt_action_rifle_7_62_diff_2k.jpg",
+     "bytes": 3415930,
+     "sha256": "dffc7b47305ca8d0d6e813ca8284d118e78dec4db27f98baee249401da081af3",
+     "md5": "ceb54adfb834f0db86118f0ccc11fc99"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_metal_2k.exr",
+     "path": "textures/bolt_action_rifle_7_62_metal_2k.exr",
+     "bytes": 1275957,
+     "sha256": "d9ee39c069d7230bf89f548a9a5144d94b3ffd61c28c1baa2e6dda87358d50aa",
+     "md5": "5a929023d0700e784868924f9be78319"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_nor_gl_2k.exr",
+     "path": "textures/bolt_action_rifle_7_62_nor_gl_2k.exr",
+     "bytes": 5955459,
+     "sha256": "242c7a0fb9b410eb7b637a12d6cf075bb968fcef4fb8a3a004b0f4e3e94cc939",
+     "md5": "c90324ff803fffb24d5b8c7f8621617a"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/bolt_action_rifle_7_62/bolt_action_rifle_7_62_rough_2k.exr",
+     "path": "textures/bolt_action_rifle_7_62_rough_2k.exr",
+     "bytes": 3091346,
+     "sha256": "afa400c89f2eb8cd80043deb68dd58b8fe889043c568892418fbb05b3757032e",
+     "md5": "3d7f74bdaf37ae77e82ac7d3ba641840"
+    }
+   ]
+  },
+  {
+   "id": "TPA-189",
+   "name": "stick_grenade",
+   "category": "Vũ khí",
+   "source": "Poly Haven",
+   "sourcePage": "https://polyhaven.com/a/stick_grenade",
+   "author": "singaii",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://polyhaven.com/license",
+   "commercialUse": true,
+   "attributionRequired": false,
+   "attribution": null,
+   "redistributeOriginal": true,
+   "licenseReadOn": "2026-12-28",
+   "notes": "",
+   "destination": "polyhaven/stick_grenade",
+   "files": [
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/stick_grenade/stick_grenade_2k.fbx",
+     "path": "stick_grenade_2k.fbx",
+     "bytes": 136572,
+     "sha256": "3a818a5331957432f3ea4bcd50213a75297f97649d348d241d3a0923c389bfb2",
+     "md5": "d951b30e40e45ef46c1dd4911259fa9c"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stick_grenade/stick_grenade_diff_2k.jpg",
+     "path": "textures/stick_grenade_diff_2k.jpg",
+     "bytes": 2122848,
+     "sha256": "1696b02c4e15037febc5c6ee6b840809f164695852f00549d99bd9a317cb9246",
+     "md5": "5e3a528b3f4fc4ef0514cedc89bc19f9"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/stick_grenade/stick_grenade_metal_2k.exr",
+     "path": "textures/stick_grenade_metal_2k.exr",
+     "bytes": 1016809,
+     "sha256": "70a12a07cf7d75eb100338049fa57f42756c35066ae8c3243ebf9fe8a19b64f0",
+     "md5": "939a5968f1e79342a49c462b7dfc4815"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/stick_grenade/stick_grenade_nor_gl_2k.exr",
+     "path": "textures/stick_grenade_nor_gl_2k.exr",
+     "bytes": 7889783,
+     "sha256": "e9e92fa30938773cfb88045b6fc625815038b787fbb96389af8ba6e2b3445042",
+     "md5": "d14fe404725569d05f9fb599369a1ea6"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/stick_grenade/stick_grenade_rough_2k.exr",
+     "path": "textures/stick_grenade_rough_2k.exr",
+     "bytes": 1352583,
+     "sha256": "9859f7346faf14c645fc9e8a64ba382fbb5c68766c8e2fd77967b3b3d2f8867d",
+     "md5": "b9069085bd4da97338e4936dec83f10d"
+    }
+   ]
+  },
+  {
+   "id": "TPA-190",
+   "name": "hatchet",
+   "category": "Vũ khí",
+   "source": "Poly Haven",
+   "sourcePage": "https://polyhaven.com/a/hatchet",
+   "author": "James Ray Cock, Ulan Cabanilla",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://polyhaven.com/license",
+   "commercialUse": true,
+   "attributionRequired": false,
+   "attribution": null,
+   "redistributeOriginal": true,
+   "licenseReadOn": "2026-12-28",
+   "notes": "",
+   "destination": "polyhaven/hatchet",
+   "files": [
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/hatchet/hatchet_2k.fbx",
+     "path": "hatchet_2k.fbx",
+     "bytes": 212828,
+     "sha256": "4113de91bb81ac41d078e2be36eeae60b344a80e89d4487eef339ce3f867b789",
+     "md5": "57126365709475296932bf5c83b9ca94"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/hatchet/hatchet_nor_gl_2k.exr",
+     "path": "textures/hatchet_nor_gl_2k.exr",
+     "bytes": 5780306,
+     "sha256": "bff5438014c357a9c525ae8a6481fea1c693869ccc25d32acaa39792aae4619f",
+     "md5": "2e01deab05f695a999474628700921ea"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/hatchet/hatchet_diff_2k.jpg",
+     "path": "textures/hatchet_diff_2k.jpg",
+     "bytes": 1935318,
+     "sha256": "35e86f492e4247108e09c2cd3c8488f01a2eaba5f58b882e8b59edc85983548b",
+     "md5": "90d1170093b67a1affdf6058b2b28f65"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/hatchet/hatchet_metal_2k.exr",
+     "path": "textures/hatchet_metal_2k.exr",
+     "bytes": 1618568,
+     "sha256": "46d443285f352c21841c5291f6e8fc7e13ef63d315ac1212d6fc27aabd7d73b4",
+     "md5": "bab74df3c79bfbe9f8a0fd089b9e97f2"
+    },
+    {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/hatchet/hatchet_rough_2k.exr",
+     "path": "textures/hatchet_rough_2k.exr",
+     "bytes": 3956286,
+     "sha256": "2a6bfb33c71e00daa93f247d717860f13af7ecb388956e8392ee6836298a1bb8",
+     "md5": "a4bee19bda891fc2c0b46425dad0982f"
+    }
+   ]
   }
  ]
 }

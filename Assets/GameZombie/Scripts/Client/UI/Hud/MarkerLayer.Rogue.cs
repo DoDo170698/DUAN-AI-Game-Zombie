@@ -153,7 +153,7 @@ namespace GameZombie.Client
         /// <summary>The gate beside it is up and nobody has been there.</summary>
         internal static bool CanBeOpened(IMatchView view, int cabinet) =>
             cabinet < view.Level.Cabinets.Count && view.Config.Roguelite.enabled && (view.Cards.Team.OpenedCabinets & (1 << cabinet)) == 0 &&
-            view.Gate(view.Level.Cabinets[cabinet].GateId).Mode == GateMode.Open;
+            GateRules.LetsWalk(view, view.Level.Cabinets[cabinet].GateId);
 
         /// <summary>One that still plays dead gets no sign: that would give it away.</summary>
         private static bool IsWatched(HudContext hud, in SpecialState special)

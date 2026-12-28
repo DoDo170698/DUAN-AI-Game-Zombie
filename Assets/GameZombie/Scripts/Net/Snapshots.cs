@@ -124,7 +124,14 @@ namespace GameZombie.Net
             bool changed = false;
             for (int id = 0; id < _layout.Pickups; id++) changed |= known[_layout.PickupAt(id)] != world[_layout.PickupAt(id)];
             writer.Write(changed);
-            for (int id = 0; changed && id < _layout.Pickups; id++) writer.Write(world[_layout.PickupAt(id)] != 0);
+            if (!changed) return;
+            for (int id = 0; id < _layout.FirstFind; id++) writer.Write(world[_layout.PickupAt(id)] != 0);
+            for (int id = _layout.FirstFind; id < _layout.Pickups; id++)
+            {
+                int at = _layout.PickupAt(id);
+                writer.Write(known[at] != world[at]);
+                if (known[at] != world[at]) writer.Write((uint)world[at], FindNet.Bits);
+            }
         }
 
         private void WriteZombies(BitWriter writer, int[] known, int[] world, Snapshot sent, int survivorId, int end)
@@ -261,7 +268,10 @@ namespace GameZombie.Net
             foreach (Block block in _layout.Blocks)
                 for (int i = 0; i < block.Count; i++) DeltaCodec.ReadEntity(ref reader, block.Schema, values, block.At(i));
             if (reader.ReadBool())
-                for (int id = 0; id < _layout.Pickups; id++) values[_layout.PickupAt(id)] = reader.ReadBool() ? 1 : 0;
+            {
+                for (int id = 0; id < _layout.FirstFind; id++) values[_layout.PickupAt(id)] = reader.ReadBool() ? 1 : 0;
+                for (int id = _layout.FirstFind; id < _layout.Pickups; id++) if (reader.ReadBool()) values[_layout.PickupAt(id)] = (int)reader.Read(FindNet.Bits);
+            }
             Events.Read(ref reader, tick);
             bool deferred = reader.ReadBool();
             for (int slot = 0; slot < _layout.Zombies; slot++)
@@ -318,12 +328,13 @@ namespace GameZombie.Net
             for (int id = 0; id < _layout.Survivors; id++)
             {
                 int at = _layout.SurvivorAt(id);
-                valid &= values[at + SurvivorField.Life] <= (int)LifeState.Dead && values[at + SurvivorField.PrimaryId] <= (int)WeaponId.Machete &&
+                valid &= values[at + SurvivorField.Life] <= (int)LifeState.Dead && values[at + SurvivorField.PrimaryId] <= (int)WeaponIds.Last &&
+                         ((WeaponId)values[at + SurvivorField.PistolId]).IsSidearm() && values[at + SurvivorField.Throwable] <= (int)GearKind.Firecracker &&
                          values[at + SurvivorField.Active] <= (int)WeaponSlot.Pistol && values[at + SurvivorField.Action] <= (int)HoldAction.CloseSafeDoor &&
                          values[at + SurvivorField.Reviver] <= _layout.Survivors &&
                          HasTarget((HoldAction)values[at + SurvivorField.Action], values[at + SurvivorField.ActionTarget] - 1);
             }
-            for (int i = 0; i < WorldLayout.MostGuns; i++) valid &= values[_layout.GunAt(i)] <= (int)WeaponId.Machete;
+            for (int id = _layout.FirstFind; id < _layout.Pickups; id++) valid &= FindNet.IsValid(values[_layout.PickupAt(id)]);
             for (int id = 0; id < _layout.Gates; id++) valid &= values[_layout.GateAt(id)] <= (int)GateMode.Open;
             for (int slot = 0; slot < _layout.Zombies; slot++)
             {

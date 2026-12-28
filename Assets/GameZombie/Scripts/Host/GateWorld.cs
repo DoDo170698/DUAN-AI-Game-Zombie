@@ -5,8 +5,9 @@ using UnityEngine;
 
 namespace GameZombie.Host
 {
-    /// <summary>The only place that changes the physical side of a gate, so blocker, panel and NavMesh always agree. What the eye sees of
-    /// the panel slides after them: the door of a safe room is open or shut for everybody at once, whatever the frame rate.</summary>
+    /// <summary>The only place that changes the physical side of a gate, so blocker, panel and NavMesh always agree. A gate that opens by
+    /// itself lifts all of them step by step: the edge somebody sees is the edge that holds them back. The door of a safe room is open or
+    /// shut for everybody at once, whatever the frame rate, and only its picture slides after that.</summary>
     internal sealed class GateWorld : IGateWorld
     {
         /// <summary>NavMesh area of gate 0; gate 1 has the next one. ProjectSetup names them.</summary>
@@ -20,7 +21,8 @@ namespace GameZombie.Host
         private readonly Collider[] _blockers;
         private readonly Collider[][] _solids;
         private readonly Vector3[] _closedPositions;
-        private readonly float[] _heights, _targets, _shown;
+        private readonly GateDef[] _gates;
+        private readonly float[] _targets, _shown;
 
         /// <param name="gates">Where they stand in this match. A stage moves its first one to the place its seed chose.</param>
         public GateWorld(LevelDefinition level, IReadOnlyList<GateDef> gates, NavMeshQuery nav)
@@ -33,7 +35,7 @@ namespace GameZombie.Host
             _blockers = (Collider[])level.GateBlockers.Clone();
             _solids = Array.ConvertAll(_panels, panel => panel.GetComponentsInChildren<Collider>());
             _closedPositions = new Vector3[count];
-            _heights = new float[count];
+            _gates = new GateDef[count];
             _targets = new float[count];
             _shown = new float[count];
             for (int i = 0; i < count; i++)
@@ -41,7 +43,7 @@ namespace GameZombie.Host
                 // From the definition, not from the transform: the panel may still be up after an earlier match.
                 _closedPositions[i] = gates[i].Center;
                 _blockers[i].transform.position = gates[i].Center;
-                _heights[i] = gates[i].Size.y;
+                _gates[i] = gates[i];
                 _nav.AreaMask &= ~AreaBit(i);
             }
             Begin();
@@ -54,10 +56,11 @@ namespace GameZombie.Host
         {
             bool open = gate.Mode == GateMode.Open;
             _targets[gate.Id] = gate.Progress;
-            if (_shown[gate.Id] < 0f) Show(gate.Id, gate.Progress);
+            if (_shown[gate.Id] < 0f || gate.Mode == GateMode.Opening) Show(gate.Id, gate.Progress);
+            _blockers[gate.Id].transform.position = Lifted(gate.Id, gate.Progress);
             _blockers[gate.Id].enabled = !open;
             foreach (Collider solid in _solids[gate.Id]) solid.enabled = !open;
-            if (open) _nav.AreaMask |= AreaBit(gate.Id);
+            if (GateRules.LetsWalk(_gates[gate.Id], gate)) _nav.AreaMask |= AreaBit(gate.Id);
             else _nav.AreaMask &= ~AreaBit(gate.Id);
             Physics.SyncTransforms();
         }
@@ -72,8 +75,10 @@ namespace GameZombie.Host
         private void Show(int id, float progress)
         {
             _shown[id] = progress;
-            _panels[id].position = _closedPositions[id] + Vector3.up * (_heights[id] * progress);
+            _panels[id].position = Lifted(id, progress);
         }
+
+        private Vector3 Lifted(int id, float progress) => _closedPositions[id] + Vector3.up * (_gates[id].Size.y * progress);
 
         private static int AreaBit(int gateId) => 1 << (FirstGateArea + gateId);
     }

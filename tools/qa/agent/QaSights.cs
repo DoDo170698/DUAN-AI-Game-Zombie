@@ -13,10 +13,9 @@ namespace GameZombie.Qa
         private IEnumerator Sights()
         {
             yield return AtMenu();
-            WeaponId kept = Shell.Settings.Current.primaryWeapon;
             foreach (WeaponId gun in new[] { WeaponId.Rifle, WeaponId.Shotgun })
             {
-                Shell.Settings.Edit(s => s.primaryWeapon = gun);
+                _gun = gun;
                 yield return Fresh(1, quietBots: true, noZombies: true);
                 FindRoom(View.Level.Route[Mathf.Min(1, View.Level.Route.Count - 1)].Position, 16f, 22f, out Vector3 room, out float yaw);
                 yield return Sight(gun.ToString(), room, yaw);
@@ -25,7 +24,7 @@ namespace GameZombie.Qa
                 yield return Seconds(1f);
                 yield return Sight("Pistol", room, yaw);
             }
-            Shell.Settings.Edit(s => s.primaryWeapon = kept);
+            _gun = WeaponId.Rifle;
         }
 
         private IEnumerator Sight(string gun, Vector3 room, float yaw)

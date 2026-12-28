@@ -188,7 +188,7 @@ namespace GameZombie.Sim
             mind.SlowLeft = _config.hitSlowSeconds;
             // All pellets of one shot arrive in the same tick from the same shooter.
             float push = info.Weapon == WeaponId.Shotgun ? _config.shotgunKnockback : _ctx.Weapon(info.Weapon).meleeKnockback;
-            if (bySurvivor && push > 0f &&
+            if (bySurvivor && push > 0f && !info.Burns &&
                 (mind.LastKnockSource != info.SourceId || mind.LastKnockTick != _ctx.Match.Tick))
             {
                 mind.LastKnockSource = info.SourceId;

@@ -126,8 +126,10 @@ namespace GameZombie.Client
             Learn(e);
             switch (e.Type)
             {
-                case GameplayEventType.ReloadStarted: Ask(Bark.Reload, key, 0.1f, who: e.ActorId); break;
-                case GameplayEventType.PickupTaken when e.Param != (byte)PickupKind.Gun:
+                // A crossbow and a launcher are loaded after every shot: nobody says so each time.
+                case GameplayEventType.ReloadStarted when view.Config.Weapons[e.Param].magazineSize > 1: Ask(Bark.Reload, key, 0.1f, who: e.ActorId); break;
+                // Of the gear only a tin of rounds is ammunition. There are no lines for the rest.
+                case GameplayEventType.PickupTaken when e.Param != (byte)PickupKind.Gun && (e.Param != (byte)PickupKind.Gear || GearRules.IsRounds((GearKind)e.Amount)):
                     Ask(e.Param == (byte)PickupKind.Medkit ? Bark.FoundMedkit : Bark.FoundAmmo, key, 0.2f, first: e.ActorId, near: e.Position);
                     break;
                 case GameplayEventType.HealStarted when e.TargetId != e.ActorId: Ask(Bark.HealingYou, key, 0.2f, who: e.ActorId); break;

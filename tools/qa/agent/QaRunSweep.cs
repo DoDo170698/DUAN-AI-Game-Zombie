@@ -71,7 +71,7 @@ namespace GameZombie.Qa
                     string scene = SceneManager.GetActiveScene().name;
                     scenes[scene] = Convert.ToInt32(scenes.TryGetValue(scene, out object before) ? before : 0) + 1;
                     if (scene != RunDirector.SceneFor(RunStage.Of(carry).Plan(Shell.Config.Run))) Check("CT-01", name + "the scene of these two pieces is in the build", false, scene);
-                    Runner.StartMatch(new MatchSetup { Seed = trip.Seed, HumanPrimary = WeaponId.Rifle, AutoPlay = true, Carry = carry });
+                    Runner.StartMatch(new MatchSetup { Seed = trip.Seed, HumanPrimary = WeaponId.Pistol, AutoPlay = true, Carry = carry });
                     var stats = new TripStats(Sim);
                     var watch = new Watcher(this);
                     Runner.TickCompleted += stats.Step;

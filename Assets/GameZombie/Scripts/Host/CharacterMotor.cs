@@ -53,7 +53,7 @@ namespace GameZombie.Host
             float radius = _config.capsuleRadius * 0.95f;
             Vector3 low = transform.position + Vector3.up * (_config.crouchCapsuleHeight - radius);
             Vector3 high = transform.position + Vector3.up * (_config.capsuleHeight - radius);
-            return Physics.CheckCapsule(low, high, radius, GameLayers.WorldMask, QueryTriggerInteraction.Ignore);
+            return Physics.CheckCapsule(low, high, radius, GameLayers.CeilingMask, QueryTriggerInteraction.Ignore);
         }
 
         // The skin keeps the capsule off the floor; the offset puts the transform back at the feet.

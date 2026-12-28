@@ -221,6 +221,54 @@ namespace GameZombie.Editor
             yield return R(AudioCue.MacheteSwing, "Weapons/SFX_Machete_Swing", guns, free, 2f, 15f, 0.7f, 60);
             yield return R(AudioCue.MacheteHit, "Weapons/SFX_Machete_Hit", guns, free, 2f, 20f, 0.7f, 50);
 
+            // Guns and gear that one finds (tools/audio/arsenal.py). A sniper rifle and a sawn-off are the loudest, a crossbow and a silenced gun
+            // are not heard beyond the next corner.
+            yield return R(AudioCue.CarbineFire, "Weapons/SFX_Carbine_Fire", guns, others, 4f, 70f, 0.85f, 20, 0.02f);
+            yield return R(AudioCue.CarbineFireFar, "Weapons/SFX_Carbine_FireFar", guns, others, 10f, 120f, 0.6f, 130, 0.02f);
+            yield return R(AudioCue.CarbineReload, "Weapons/SFX_Carbine_Reload", guns, free, 2f, 15f, 0.7f, 70, 0f);
+            yield return R(AudioCue.SniperFire, "Weapons/SFX_Sniper_Fire", guns, others, 4f, 70f, 1f, 20, 0.02f);
+            yield return R(AudioCue.SniperFireFar, "Weapons/SFX_Sniper_FireFar", guns, others, 12f, 160f, 0.6f, 130, 0.02f);
+            yield return R(AudioCue.SniperBolt, "Weapons/SFX_Sniper_Bolt", guns, free, 2f, 15f, 0.7f, 100);
+            yield return R(AudioCue.SniperReload, "Weapons/SFX_Sniper_Reload", guns, free, 2f, 15f, 0.7f, 70, 0f);
+            yield return R(AudioCue.LmgFire, "Weapons/SFX_Lmg_Fire", guns, others, 4f, 70f, 0.85f, 20, 0.02f);
+            yield return R(AudioCue.LmgFireFar, "Weapons/SFX_Lmg_FireFar", guns, others, 10f, 130f, 0.6f, 130, 0.02f);
+            yield return R(AudioCue.LmgReload, "Weapons/SFX_Lmg_Reload", guns, free, 2f, 15f, 0.7f, 70, 0f);
+            yield return R(AudioCue.SawedFire, "Weapons/SFX_Sawed_Fire", guns, others, 4f, 70f, 1f, 20, 0.02f);
+            yield return R(AudioCue.SawedFireFar, "Weapons/SFX_Sawed_FireFar", guns, others, 10f, 130f, 0.6f, 130, 0.02f);
+            yield return R(AudioCue.LauncherFire, "Weapons/SFX_Launcher_Fire", guns, others, 4f, 70f, 0.85f, 20, 0.02f);
+            yield return R(AudioCue.LauncherFireFar, "Weapons/SFX_Launcher_FireFar", guns, others, 8f, 90f, 0.6f, 130, 0.02f);
+            yield return R(AudioCue.LauncherReload, "Weapons/SFX_Launcher_Reload", guns, free, 2f, 15f, 0.7f, 70, 0f);
+            yield return R(AudioCue.CrossbowFire, "Weapons/SFX_Crossbow_Fire", guns, others, 2f, 18f, 0.85f, 20, 0.02f);
+            yield return R(AudioCue.CrossbowReload, "Weapons/SFX_Crossbow_Reload", guns, free, 2f, 15f, 0.7f, 70, 0f);
+            yield return R(AudioCue.RevolverFire, "Weapons/SFX_Revolver_Fire", guns, others, 4f, 70f, 0.85f, 20, 0.02f);
+            yield return R(AudioCue.RevolverFireFar, "Weapons/SFX_Revolver_FireFar", guns, others, 10f, 120f, 0.6f, 130, 0.02f);
+            yield return R(AudioCue.RevolverReload, "Weapons/SFX_Revolver_Reload", guns, free, 2f, 15f, 0.7f, 70, 0f);
+            yield return R(AudioCue.AxeSwing, "Weapons/SFX_Axe_Swing", guns, free, 2f, 15f, 0.7f, 60);
+            yield return R(AudioCue.AxeHit, "Weapons/SFX_Axe_Hit", guns, free, 2f, 20f, 0.7f, 50);
+            yield return R(AudioCue.SilencedFire, "Weapons/SFX_Weapon_SilencedFire", guns, others, 3f, 28f, 0.85f, 20, 0.03f);
+            yield return R(AudioCue.RoundBlast, "Impacts/SFX_Round_Blast", hits, impact, 9f, 70f, 1f, 110);
+            yield return R(AudioCue.RoundFire, "Impacts/SFX_Round_Fire", hits, impact, 5f, 30f, 0.8f, 195);
+            yield return R(AudioCue.ArrowHit, "Impacts/SFX_Arrow_Hit", hits, impact, 4f, 35f, 0.9f, 140);
+            yield return R(AudioCue.ZombieIgnite, "Impacts/SFX_Zombie_Ignite", hits, impact, 5f, 40f, 0.9f, 160);
+
+            yield return R(AudioCue.GrenadeThrow, "Weapons/SFX_Grenade_Throw", guns, free, 2f, 18f, 0.7f, 60);
+            yield return R(AudioCue.MolotovThrow, "Weapons/SFX_Molotov_Throw", guns, free, 2f, 18f, 0.7f, 60);
+            yield return R(AudioCue.FirecrackerThrow, "Weapons/SFX_Firecracker_Throw", guns, free, 2f, 18f, 0.7f, 60);
+            yield return R(AudioCue.GrenadeLand, "World/SFX_Grenade_Land", world, free, 4f, 40f, 0.9f, 35);
+            yield return R(AudioCue.MolotovBreak, "World/SFX_Molotov_Break", world, free, 8f, 80f, 0.9f, 22);
+            yield return R(AudioCue.MolotovFire, "World/SFX_Molotov_Fire_Loop", world, free, 5f, 45f, 0.9f, 55, 0f, 70f);
+            yield return R(AudioCue.FirecrackerLoop, "World/SFX_Firecracker_Loop", world, free, 7f, 110f, 0.9f, 24, 0f, 30f);
+            yield return R(AudioCue.FirecrackerEnd, "World/SFX_Firecracker_End", world, free, 7f, 120f, 0.9f, 18, 0f, 30f);
+            yield return R(AudioCue.Explosion, "World/SFX_Explosion_Near", world, free, 12f, 140f, 1f, 6, 0.03f);
+            yield return R(AudioCue.ExplosionFar, "World/SFX_Explosion_Far", world, free, 25f, 220f, 1f, 12, 0.03f);
+            yield return R(AudioCue.PickupRounds, "Survivors/SFX_Pickup_Rounds", foley, free, 2f, 12f, 0.7f, 90);
+            yield return R(AudioCue.PickupGrenade, "Survivors/SFX_Pickup_Grenade", foley, free, 2f, 12f, 0.7f, 90);
+            yield return R(AudioCue.PickupBottle, "Survivors/SFX_Pickup_Bottle", foley, free, 2f, 12f, 0.7f, 90);
+            yield return R(AudioCue.PickupFirecracker, "Survivors/SFX_Pickup_Firecracker", foley, free, 2f, 12f, 0.7f, 90);
+            yield return R(AudioCue.PickupVest, "Survivors/SFX_Pickup_Vest", foley, free, 2f, 12f, 0.7f, 90);
+            yield return R(AudioCue.PickupDrink, "Survivors/SFX_Pickup_Drink", foley, free, 2f, 12f, 0.7f, 90);
+            yield return R(AudioCue.PickupSilencer, "Survivors/SFX_Pickup_Silencer", foley, free, 2f, 12f, 0.7f, 90);
+
             yield return R(AudioCue.MusicExplore, "Music/MUS_Explore_Loop", music, free, 1f, 8f, 1f, 5, 0f);
             yield return R(AudioCue.MusicTension, "Music/MUS_Tension_Loop", music, free, 1f, 8f, 1f, 5, 0f);
             yield return R(AudioCue.MusicHordeDrums, "Music/MUS_HordeDrums_Loop", music, free, 1f, 8f, 1f, 5, 0f);

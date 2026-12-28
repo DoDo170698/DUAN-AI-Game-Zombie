@@ -80,8 +80,17 @@ namespace GameZombie.Client
 
 #if UNITY_STANDALONE_OSX
         // Beside the executable is inside the app there. Writing into it breaks its signature, and the next version would replace the saves with the app.
-        private static string Beside => Environment.GetEnvironmentVariable("HOME") is { Length: > 0 } home
-            ? Path.Combine(home, "Library/Application Support/Game-Zombie") : Application.persistentDataPath;
+        private static string Beside
+        {
+            get
+            {
+                if (Environment.GetEnvironmentVariable("HOME") is not { Length: > 0 } home) return Application.persistentDataPath;
+                string support = Path.Combine(home, "Library/Application Support"), folder = Path.Combine(support, "Dead Way Out");
+                // The name of the game up to 0.5.5.
+                SaveFolder.Rename(Path.Combine(support, "Game-Zombie"), folder);
+                return folder;
+            }
+        }
 #else
         private static string Beside => Path.GetDirectoryName(Application.dataPath);
 #endif
@@ -121,7 +130,7 @@ namespace GameZombie.Client
 
         private static GameSettings Defaults(GameSettings old) => new GameSettings
         {
-            language = old.language, primaryWeapon = old.primaryWeapon, playerName = old.playerName, lastAddress = old.lastAddress,
+            language = old.language, playerName = old.playerName, lastAddress = old.lastAddress,
             keys = old.keys, padSensitivity = old.padSensitivity, padInvertY = old.padInvertY, aimAssist = old.aimAssist, rumble = old.rumble
         };
 

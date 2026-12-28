@@ -7,7 +7,7 @@ namespace GameZombie.Client
     /// <summary>What a player can put on another key, in the order of the rows.</summary>
     public enum KeyAction
     {
-        Forward, Back, Left, Right, Sprint, Crouch, Jump, Attack, Aim, Reload, Shove, SelectPrimary, SelectPistol, ThirdCard,
+        Forward, Back, Left, Right, Sprint, Crouch, Jump, Attack, Aim, Reload, Shove, Throw, SelectPrimary, SelectPistol, ThirdCard,
         Interact, UseMedkit, Whistle, Mark, Talk, Cards, Words
     }
 
@@ -24,7 +24,7 @@ namespace GameZombie.Client
         private static readonly string[] Defaults =
         {
             Keyboard + "w", Keyboard + "s", Keyboard + "a", Keyboard + "d", Keyboard + "leftShift", Keyboard + "leftCtrl", Keyboard + "space",
-            Mouse + "leftButton", Mouse + "rightButton", Keyboard + "r", Keyboard + "f", Keyboard + "1", Keyboard + "2", Keyboard + "3",
+            Mouse + "leftButton", Mouse + "rightButton", Keyboard + "r", Keyboard + "f", Keyboard + "g", Keyboard + "1", Keyboard + "2", Keyboard + "3",
             Keyboard + "e", Keyboard + "4", Keyboard + "t", Mouse + "middleButton", Keyboard + "v", Keyboard + "tab", Keyboard + "q"
         };
 

@@ -14,7 +14,7 @@ if "%~1"=="" (
   echo Usage: tools\run-build.cmd ^<log-name^> [game arguments...]
   exit /b 2
 )
-set "GAME_EXE=%ROOT%\Builds\Windows\GameZombie.exe"
+set "GAME_EXE=%ROOT%\Builds\Windows\DeadWayOut.exe"
 if not exist "%GAME_EXE%" (
   echo Build not found: %GAME_EXE%
   exit /b 2

@@ -102,7 +102,7 @@ namespace GameZombie.Tests
         }
 
         [UnityTest]
-        public IEnumerator AC31_GateHoldsTheTeamBackUntilItIsOpen([Values(0, 1)] int gate)
+        public IEnumerator AC31_GateHoldsTheTeamBackUntilThereIsRoomToWalkUnderIt([Values(0, 1)] int gate)
         {
             yield return Load(zombies: false);
             GateDef def = _level.Gates[gate];
@@ -136,15 +136,25 @@ namespace GameZombie.Tests
             Assert.Greater(Sim.Gate(gate).Progress, progress, "A second press does not start over.");
             Assert.AreEqual(1, _log.Count(e => e.Type == GameplayEventType.GateActivated));
 
-            for (int tick = 0; Sim.Gate(gate).Mode == GateMode.Opening; tick++)
+            for (int tick = 0; !GateRules.LetsWalk(Sim, gate); tick++)
             {
                 Assert.Less(tick, 60 * 40);
                 Assert.IsFalse(PathThrough(gate));
-                Assert.Less(Front(1), def.Center.z - 0.5f);
+                // It is the edge that holds them, so the first may slip through a little before the way counts as free.
+                if (def.Size.y * Sim.Gate(gate).Progress < Sim.Config.Survivor.capsuleHeight - 0.1f) Assert.Less(Front(1), def.Center.z - 0.5f);
                 _runner.StepTicks(1);
             }
+            Assert.AreEqual(GateMode.Opening, Sim.Gate(gate).Mode, "It is still on its way up.");
+            Assert.IsTrue(PathThrough(gate), "The path opens in the same step.");
+            for (int tick = 0; Sim.Gate(gate).Mode == GateMode.Opening; tick++)
+            {
+                Assert.Less(tick, 60 * 40);
+                Assert.IsTrue(PathThrough(gate));
+                _runner.StepTicks(1);
+            }
+            for (int id = 1; id < 6; id++) Assert.Greater(Sim.Survivor(id).Position.z, def.Center.z + 1f, "Survivor " + id + " did not wait for the last bit.");
             Assert.AreEqual(GateMode.Open, Sim.Gate(gate).Mode);
-            Assert.IsTrue(PathThrough(gate), "The path opens in the same step as the gate.");
+            Assert.IsTrue(PathThrough(gate));
             Assert.AreEqual(GateMode.Closed, Sim.Gate(1 - gate).Mode);
 
             Place(0, new Vector3(def.Center.x, 0f, def.Center.z - 3.5f));

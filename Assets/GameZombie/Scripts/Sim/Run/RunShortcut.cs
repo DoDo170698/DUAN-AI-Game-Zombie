@@ -62,7 +62,7 @@ namespace GameZombie.Sim
             {
                 Health = dice.Range(config.Run.safeHealth, config.Survivor.maxHealth + 1),
                 Medkits = Mathf.Min(config.Run.safeMedkits, config.Survivor.medkitCarryMax),
-                Primary = Loaded(primary == WeaponId.Pistol ? WeaponId.Rifle : primary, dice.Range(config.Run.safeAmmoShare, 1f), config),
+                Primary = Loaded(primary.IsSidearm() ? WeaponId.Rifle : primary, dice.Range(config.Run.safeAmmoShare, 1f), config),
                 Pistol = Loaded(WeaponId.Pistol, 1f, config)
             };
             if (!config.Roguelite.enabled) return s;

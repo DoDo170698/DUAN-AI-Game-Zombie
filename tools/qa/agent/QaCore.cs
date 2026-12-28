@@ -259,6 +259,7 @@ namespace GameZombie.Qa
                 case "rainspeed": return RainSpeed();
                 case "waiting": return WaitingInTheAlley();
                 case "guns": return FoundGuns();
+                case "arsenal": return Arsenal();
                 case "alone": return AloneInTheSafeRoom();
                 case "keeping": return Keeping();
                 case "leaving": return Leaving();
@@ -609,7 +610,7 @@ namespace GameZombie.Qa
         private IEnumerator Adopt(ulong seed, bool quietBots, bool noZombies)
         {
             var brain = (ISurvivorBrain)typeof(MatchSession).GetField("_brain", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(Session);
-            Runner.StartMatch(new MatchSetup { Seed = seed, HumanPrimary = Shell.Settings.Current.primaryWeapon, HumanSurvivorId = _me });
+            Runner.StartMatch(new MatchSetup { Seed = seed, HumanPrimary = _gun, HumanSurvivorId = _me });
             Runner.SetBrain(_me, brain);
             PlugIn();
             Session.Controls.RestrictTo(Mine);

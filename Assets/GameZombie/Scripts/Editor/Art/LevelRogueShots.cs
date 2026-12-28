@@ -69,7 +69,7 @@ namespace GameZombie.Editor
                 foreach (CabinetView view in lockers.GetComponentsInChildren<CabinetView>())
                 {
                     view.ResetState();
-                    view.Show(gate, opened, 1f);
+                    view.Show(gate == GateMode.Open, opened, 1f);
                 }
             }
 

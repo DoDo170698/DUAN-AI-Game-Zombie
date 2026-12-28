@@ -44,6 +44,7 @@ namespace GameZombie.Editor
 
         public static void RebuildAndRun()
         {
+            ConfigBuilder.CreateMissing();
             VfxArtBuilder.Build();
             PrefabBuilder.Build();
             AssetDatabase.SaveAssets();
@@ -150,7 +151,12 @@ namespace GameZombie.Editor
 
         // ---------------------------------------------------------------------------------------------- poses
 
-        private static IEnumerable<WeaponId> Weapons() => ((WeaponId[])Enum.GetValues(typeof(WeaponId))).Where(WeaponArtBuilder.HasModel);
+        /// <summary>All, or those named in GZ_WEAPONS: "Sniper,Axe".</summary>
+        private static IEnumerable<WeaponId> Weapons()
+        {
+            string wanted = Environment.GetEnvironmentVariable("GZ_WEAPONS");
+            return ((WeaponId[])Enum.GetValues(typeof(WeaponId))).Where(WeaponArtBuilder.HasModel).Where(weapon => string.IsNullOrEmpty(wanted) || wanted.Split(',').Contains(weapon.ToString()));
+        }
 
         private static ViewModelRig Take(WeaponId weapon, Transform view)
         {
@@ -316,6 +322,7 @@ namespace GameZombie.Editor
         /// <summary>The largest flash of CombatVfx in its first frame.</summary>
         private static GameObject Flash(Camera eye, ViewModelRig rig, WeaponId weapon, float aim, bool light)
         {
+            weapon = weapon.Like() == WeaponId.Smg ? WeaponId.Rifle : weapon.Like();
             var root = new GameObject("Flash");
             var shape = new GameObject("Shape");
             shape.transform.SetParent(root.transform, false);

@@ -50,7 +50,9 @@ namespace GameZombie.Net
             Action = 33, ActionTarget = 34, ActionProgress = 35, Reviver = 36,
             Kills = 37, Headshots = 38, TimesDowned = 39, Revives = 40, ShotsFired = 41, ShotsHit = 42, Outcome = 43, Noise = 44,
             Lured = 45, KillsWhileDowned = 46, Helmets = 47, WatchSeconds = 48, Speakers = 49, ZoneEntry = 50,
-            PushX = 51, PushY = 52, PushZ = 53, PushEnd = 54;
+            PushX = 51, PushY = 52, PushZ = 53, PushEnd = 54,
+            PistolId = 55, PrimaryRounds = 56, PrimaryRoundsLeft = 57, PrimarySilenced = 58, PistolRounds = 59, PistolRoundsLeft = 60, PistolSilenced = 61,
+            Armor = 62, Throwable = 63, Throwables = 64, BoostEnd = 65;
     }
     /// <summary>Three cards, the number of the offer, and how many turns are open. The same in a hand and for the team.</summary>
     internal static class OfferField { public const int A = 0, B = 1, C = 2, Number = 3, Turns = 4; }
@@ -70,9 +72,6 @@ namespace GameZombie.Net
     }
     internal static class CircleField { public const int Mode = 0, End = 1; }
     internal static class MarkField { public const int Kind = 0, Called = 1, Slot = 2, Generation = 3, End = 4, X = 5, Y = 6, Z = 7; }
-
-    /// <summary>The guns that lie about, by the order of their pickups. Where they lie follows from the seed.</summary>
-    internal static class GunField { public const int First = 0; }
 
     internal static class RunField { public const int Door = 0, Outside = 1, Road = 2, Votes = 3, VoteEnd = 4, SafeEnd = 5; }
 
@@ -112,7 +111,7 @@ namespace GameZombie.Net
             new[] { new Field(1), new Field(2), new Field(1), new Field(1), new Field(1), new Field(8, 5), new Field(3), new Field(2) },
             new[]
             {
-                new Field(3), new Field(8, 3), new Field(10, 5), new Field(16, 5, 8), new Field(8, 3), new Field(10, 5), new Field(16, 5, 8)
+                new Field(4), new Field(8, 3), new Field(10, 5), new Field(16, 5, 8), new Field(8, 3), new Field(10, 5), new Field(16, 5, 8)
             },
             new[] { new Field(1), new Field(16, 5, 8), new Field(16, 5, 8), new Field(16, 5, 8), new Field(16, 5, 8), new Field(16, 5, 8) },
             new[] { new Field(7, 4), new Field(8, 4), new Field(9, 5), new Field(9, 5) },
@@ -124,7 +123,12 @@ namespace GameZombie.Net
             },
             // For the titles after the match.
             new[] { new Field(16, 3, 8), new Field(8, 3), new Field(8, 3), new Field(12, 3), new Field(4), new Field(20) },
-            new[] { new Field(12), new Field(12), new Field(12), new Field(16) });
+            new[] { new Field(12), new Field(12), new Field(12), new Field(16) },
+            // What was found on the way.
+            new[]
+            {
+                new Field(4), new Field(2), new Field(7, 2), new Field(1), new Field(2), new Field(7, 2), new Field(1), new Field(7, 5), new Field(4), new Field(2), new Field(16)
+            });
         public static readonly Schema Hand = new Schema(
             new[] { new Field(32), new Field(6), new Field(6), new Field(6), new Field(4), new Field(3), new Field(1) },
             new[] { new Field(16), new Field(16), new Field(16), new Field(16) },
@@ -148,24 +152,23 @@ namespace GameZombie.Net
             new[] { new Field(1), new Field(6), new Field(2) },
             new[] { new Field(12), new Field(16), new Field(16) });
 
-        public static readonly Schema Gun = new Schema(new[] { new Field(3), new Field(3) });
-        /// <summary>One of each kind that can be found.</summary>
-        public const int MostGuns = 2;
-
         /// <summary>Places for special zombies, and cabinets and circles in a level.</summary>
         public const int MostSpecials = 8, MostCabinets = 2, MostCircles = 3;
 
         public readonly int Survivors, Gates, Pickups, Zombies, Drops, Circles, Length;
+        /// <summary>From this pickup on they are places for finds, and more than there or gone is sent of them.</summary>
+        public readonly int FirstFind;
         /// <summary>Everything that is sent field by field, in the order of the packet.</summary>
         public readonly Block[] Blocks;
-        private readonly Block _survivors, _gates, _hands, _team, _specials, _drops, _boss, _circles, _marks, _run, _guns;
+        private readonly Block _survivors, _gates, _hands, _team, _specials, _drops, _boss, _circles, _marks, _run;
         private readonly int _pickupStart, _zombieStart;
 
         /// <param name="drops">How many of the pickups are places for what zombies drop. Only those move.</param>
         /// <param name="circles">A level without them has no boss either, and nothing about one is sent.</param>
-        public WorldLayout(int survivors, int gates, int pickups, int zombies, int drops = 0, int circles = 0)
+        /// <param name="finds">How many of the pickups, the last ones, are places for finds.</param>
+        public WorldLayout(int survivors, int gates, int pickups, int zombies, int drops = 0, int circles = 0, int finds = 0)
         {
-            if (survivors < 1 || survivors > 6 || gates < 0 || gates > 15 || pickups < 0 || pickups > 255 || zombies < 0 || zombies > 254 || drops > pickups || circles < 0 || circles > MostCircles)
+            if (survivors < 1 || survivors > 6 || gates < 0 || gates > 15 || pickups < 0 || pickups > 255 || zombies < 0 || zombies > 254 || drops + finds > pickups || finds < 0 || circles < 0 || circles > MostCircles)
                 throw new ArgumentOutOfRangeException(nameof(survivors), "The world does not fit the packet format.");
             Survivors = survivors;
             Gates = gates;
@@ -173,6 +176,7 @@ namespace GameZombie.Net
             Zombies = zombies;
             Drops = drops;
             Circles = circles;
+            FirstFind = pickups - finds;
             int length = 0;
             Block Add(Schema schema, int count)
             {
@@ -183,7 +187,7 @@ namespace GameZombie.Net
             Blocks = new[]
             {
                 Add(Match, 1), _survivors = Add(Survivor, survivors), _gates = Add(Gate, gates), _hands = Add(Hand, survivors), _team = Add(Team, 1),
-                _specials = Add(Special, MostSpecials), _drops = Add(Drop, drops), _boss = Add(Boss, circles > 0 ? 1 : 0), _circles = Add(Circle, circles), _marks = Add(Mark, survivors), _run = Add(Run, 1), _guns = Add(Gun, 1)
+                _specials = Add(Special, MostSpecials), _drops = Add(Drop, drops), _boss = Add(Boss, circles > 0 ? 1 : 0), _circles = Add(Circle, circles), _marks = Add(Mark, survivors), _run = Add(Run, 1)
             };
             _pickupStart = length;
             _zombieStart = _pickupStart + pickups;
@@ -197,7 +201,7 @@ namespace GameZombie.Net
             if (level.Circles.Count > MostCircles) throw new ArgumentException("The packet format has room for " + MostCircles + " circles.", nameof(level));
             int drops = 0;
             for (int id = 0; id < level.Pickups.Count; id++) if (level.Pickups[id].Kind == PickupKind.AmmoHalf) drops++;
-            return new WorldLayout(survivors, level.Gates.Count, level.Pickups.Count, zombies, drops, level.Circles.Count);
+            return new WorldLayout(survivors, level.Gates.Count, level.Pickups.Count, zombies, drops, level.Circles.Count, level.Finds.Count);
         }
 
         public int SurvivorAt(int id) => _survivors.At(id);
@@ -211,7 +215,6 @@ namespace GameZombie.Net
         public int CircleAt(int id) => _circles.At(id);
         public int MarkAt(int survivorId) => _marks.At(survivorId);
         public int RunAt => _run.Start;
-        public int GunAt(int index) => _guns.Start + GunField.First + index;
         public int PickupAt(int id) => _pickupStart + id;
         public int ZombieAt(int slot) => _zombieStart + slot * Zombie.Count;
     }

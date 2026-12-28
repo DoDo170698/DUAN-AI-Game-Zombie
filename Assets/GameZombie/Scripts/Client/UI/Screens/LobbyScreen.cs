@@ -45,14 +45,8 @@ namespace GameZombie.Client
             _above = UiKit.At(UiKit.Text(side, "t-body is-plated"), left: 0f, top: 860f);
             _go = UiKit.At(UiKit.Button(side, "", Go, "is-primary", _room.IsHost ? UiSound.Start : UiSound.Toggle), left: 0f, top: 908f, width: 510f);
             FirstFocus = _go;
-            UiKit.At(UiKit.Text(side, "t-label is-plated", UiText.PrimaryWeapon), left: 0f, top: 320f);
-            var weapon = new GzSegment(new[] { (UiText.Weapon(WeaponId.Rifle), (string)null), (UiText.Weapon(WeaponId.Shotgun), null) }, _room.Weapon == WeaponId.Shotgun ? 1 : 0, choice =>
-            {
-                _room.Weapon = choice == 1 ? WeaponId.Shotgun : WeaponId.Rifle;
-                shell.Settings.Edit(s => s.primaryWeapon = choice == 1 ? WeaponId.Shotgun : WeaponId.Rifle);
-                shell.Settings.Save();
-            });
-            side.Add(UiKit.At(weapon, left: 0f, top: 364f, width: 510f, height: 112f));
+            UiKit.At(UiKit.Text(side, "t-label is-plated", UiText.StartGear), left: 0f, top: 336f);
+            UiKit.At(UiKit.Text(side, "t-small is-second is-plated is-wrapped", UiText.StartGearNote), left: 0f, top: 380f, width: 510f);
             if (_room.IsHost && shell.OffersRuns)
             {
                 UiKit.At(UiKit.Text(side, "t-label is-plated", UiText.LobbyMode), left: 0f, top: 500f);
@@ -118,14 +112,13 @@ namespace GameZombie.Client
                     row.Add(face);
                 }
                 VisualElement who = UiKit.Block(row);
-                who.style.width = _shell.HasJobs ? 301f : 320f;
+                who.style.width = _shell.HasJobs ? 472f : 504f;
                 UiKit.Text(who, "t-button gz-name", bot ? UiText.Character(id) : UiText.Called(seat.Name) + (id == _room.Seat ? UiText.You : ""));
                 if (_shell.HasJobs) UiKit.Text(who, "t-small is-second gz-name", UiText.JobAndCard(id, JobCards.Card(_shell.Config, id, seat.SecondCard)));
                 VisualElement role = UiKit.Block(row, "gz-row");
                 role.style.width = _shell.HasJobs ? 148f : 150f;
                 if (bot) UiKit.Text(role, "t-small gz-tag", UiText.Bot);
                 else if (id == room.HostSeat) UiKit.Text(role, "t-body is-second", UiText.RoomHost);
-                UiKit.Text(row, "t-body", UiText.Weapon(seat.Weapon)).style.width = _shell.HasJobs ? 171f : 184f;
                 bool tells = !bot && id != room.HostSeat;
                 UiKit.Text(row, tells && seat.Ready ? "t-body is-bold" : "t-body is-second", !tells ? "" : seat.Ready ? "✓ " + UiText.IsReady : UiText.NotReadyYet).style.flexGrow = 1f;
                 VoiceSwitch voice = _voices[id] ??= new VoiceSwitch(_shell, _room, id);

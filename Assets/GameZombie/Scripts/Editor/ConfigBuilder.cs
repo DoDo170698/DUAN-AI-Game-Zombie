@@ -27,11 +27,9 @@ namespace GameZombie.Editor
             BuildPaths.EnsureFolder(BuildPaths.Config);
             MatchConfigAsset match = Save("CFG_Match", ScriptableObject.CreateInstance<MatchConfigAsset>(), false);
             BuildPaths.Assign(match, "_survivor", Save<SurvivorConfigAsset>("CFG_Survivor", overwrite));
-            BuildPaths.Assign(match, "_pistol", Save("CFG_Weapon_Pistol", WeaponConfigAsset.CreateDefault(WeaponId.Pistol), overwrite));
-            BuildPaths.Assign(match, "_rifle", Save("CFG_Weapon_Rifle", WeaponConfigAsset.CreateDefault(WeaponId.Rifle), overwrite));
-            BuildPaths.Assign(match, "_shotgun", Save("CFG_Weapon_Shotgun", WeaponConfigAsset.CreateDefault(WeaponId.Shotgun), overwrite));
-            BuildPaths.Assign(match, "_smg", Save("CFG_Weapon_Smg", WeaponConfigAsset.CreateDefault(WeaponId.Smg), overwrite));
-            BuildPaths.Assign(match, "_machete", Save("CFG_Weapon_Machete", WeaponConfigAsset.CreateDefault(WeaponId.Machete), overwrite));
+            foreach (WeaponId weapon in Enum.GetValues(typeof(WeaponId)))
+                BuildPaths.Assign(match, "_" + weapon.ToString().ToLowerInvariant(), Save("CFG_Weapon_" + weapon, WeaponConfigAsset.CreateDefault(weapon), overwrite));
+            BuildPaths.Assign(match, "_gear", Save<GearConfigAsset>("CFG_Gear", overwrite));
             BuildPaths.Assign(match, "_zombie", Save<ZombieConfigAsset>("CFG_Zombie_Common", overwrite));
             BuildPaths.Assign(match, "_director", Save<DirectorConfigAsset>("CFG_Director", overwrite));
             BuildPaths.Assign(match, "_holdout", Save<HoldoutConfigAsset>("CFG_Holdout", overwrite));
@@ -47,7 +45,7 @@ namespace GameZombie.Editor
             Save<HudConfigAsset>("CFG_Hud", overwrite);
             Save<BarkConfigAsset>("CFG_Barks", overwrite);
             OfferRuns();
-            OfferGuns();
+            OfferFinds();
             AssetDatabase.SaveAssets();
 
             var errors = new List<string>();
@@ -72,11 +70,11 @@ namespace GameZombie.Editor
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        /// <summary>Guns lie about as soon as both have a model.</summary>
-        public static void OfferGuns()
+        /// <summary>Guns and gear lie about as soon as all of them have a model.</summary>
+        public static void OfferFinds()
         {
             var serialized = new SerializedObject(AssetDatabase.LoadAssetAtPath<RogueliteConfigAsset>(BuildPaths.Config + "/CFG_Roguelite.asset"));
-            serialized.FindProperty("_values").FindPropertyRelative("<foundGuns>k__BackingField").boolValue = WeaponArtBuilder.HasModel(WeaponId.Smg) && WeaponArtBuilder.HasModel(WeaponId.Machete);
+            serialized.FindProperty("_values").FindPropertyRelative("<finds>k__BackingField").boolValue = LootArtBuilder.IsComplete;
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 

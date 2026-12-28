@@ -123,6 +123,7 @@ namespace GameZombie.Host
                     Number("survivor", e.ActorId);
                     Text("kind", ((PickupKind)e.Param).ToString());
                     if (e.Param == (byte)PickupKind.Gun) Text("weapon", ((WeaponId)e.Amount).ToString());
+                    if (e.Param == (byte)PickupKind.Gear) Text("gear", ((GearKind)e.Amount).ToString());
                     Number("item", e.TargetId);
                     End();
                     break;

@@ -310,6 +310,8 @@ namespace GameZombie.Editor
             BuildPaths.Assign(viewModel, "_models", PrefabBuilder.ViewModels
                 .Select(path => PrefabUtility.InstantiatePrefab(BuildPaths.Load<GameObject>(path), hands.transform)).ToArray());
 
+            BuildPaths.Assign(viewModel, "_loot", BuildPaths.Load<LootArtAsset>(LootArtBuilder.Asset));
+
             SceneKit.Zombies(runner, camera);
             CombatVfx vfx = SceneKit.Vfx(runner);
             BuildPaths.Assign(vfx, "_viewModel", viewModel);

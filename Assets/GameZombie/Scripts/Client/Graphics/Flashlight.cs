@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using GameZombie.Host;
 using GameZombie.Sim;
 using UnityEngine;
@@ -37,8 +36,6 @@ namespace GameZombie.Client
         private Light _own, _bounce, _hands, _fill;
         private Light[] _team = new Light[TeamLights];
         private int[] _carriers = new int[TeamLights];
-        /// <summary>What is thin, tall and has no box in the level. By name: the renderers of the level know nothing else about themselves.</summary>
-        private static readonly string[] s_PostNames = { "Umbrella_Market", "Radio_Field" };
         private LampLimit.Post[] _posts = Array.Empty<LampLimit.Post>();
         private float[] _teamLimit = new float[TeamLights];
         private float _teamStrength = 1f;
@@ -87,7 +84,7 @@ namespace GameZombie.Client
             Array.Sort(_bodies, (a, b) => a.SurvivorId.CompareTo(b.SurvivorId));
             _shocks = new ShockTremor[_bodies.Length];
             _runner.GameplayEventRaised += OnGameplayEvent;
-            _posts = FindPosts();
+            _posts = LampLimit.FindPosts();
             _own = Create("Flashlight", Cone, Core, Range);
             _own.shadows = LightShadows.Soft;
             _own.shadowBias = 0.4f;
@@ -136,22 +133,6 @@ namespace GameZombie.Client
         }
 
         private float Power(int survivorId) => (uint)survivorId < (uint)_shocks.Length ? _shocks[survivorId].Lamp(Calm) : 1f;
-
-        private static LampLimit.Post[] FindPosts()
-        {
-            var posts = new List<LampLimit.Post>();
-            foreach (MeshRenderer renderer in FindObjectsByType<MeshRenderer>())
-            {
-                Transform piece = renderer.transform;
-                if (Array.IndexOf(s_PostNames, piece.name) < 0) piece = piece.parent;
-                if (piece == null || Array.IndexOf(s_PostNames, piece.name) < 0) continue;
-                Bounds bounds = renderer.bounds;
-                var foot = new Vector3(piece.position.x, bounds.min.y, piece.position.z);
-                // Every level of detail is a renderer of its own.
-                if (!posts.Exists(post => (post.Foot - foot).sqrMagnitude < 0.04f)) posts.Add(new LampLimit.Post { Foot = foot, Height = bounds.size.y });
-            }
-            return posts.ToArray();
-        }
 
         private Light Create(string label, float angle, float inner, float range)
         {

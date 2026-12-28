@@ -73,7 +73,7 @@ namespace GameZombie.Editor
             return material;
         }
 
-        private static Material GlowMaterial()
+        internal static Material GlowMaterial()
         {
             Material material = LoadOrCreate(Glow, "GameZombie/Pickup Glow");
             material.SetColor("_Color", new Color32(0x7C, 0xFF, 0x9B, 0xFF));

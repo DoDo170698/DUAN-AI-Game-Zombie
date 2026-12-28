@@ -27,6 +27,7 @@ namespace GameZombie.Net
                 case GameplayEventType.ShotFired:
                 case GameplayEventType.BulletImpact:
                 case GameplayEventType.ZombieHit:
+                case GameplayEventType.ZombieBurning:
                 case GameplayEventType.SpecialPartHit:
                 case GameplayEventType.ZombieAlerted: return EventDelivery.Once;
                 default: return EventDelivery.Reliable;
@@ -121,6 +122,10 @@ namespace GameZombie.Net
                 case GameplayEventType.ShockBurst:
                 case GameplayEventType.PorterSweep: return e.TargetId >= 0;
                 case GameplayEventType.QuickWordSaid: return e.ActorId >= 0 && QuickWords.Exists((QuickWord)e.Param);
+                case GameplayEventType.GearThrown:
+                case GameplayEventType.GearLanded: return e.ActorId >= 0 && GearRules.IsThrown((GearKind)e.Param) && e.Value >= 0f;
+                case GameplayEventType.Exploded: return e.ActorId >= 0 && e.Param <= (byte)GearKind.Grenade && e.Value > 0f;
+                case GameplayEventType.ZombieBurning: return e.ActorId >= 0 && e.TargetId >= 0 && e.Value > 0f;
             }
             if (e.Type >= GameplayEventType.StageHoldStarted) return true;
             return e.Type >= GameplayEventType.BossArrived ? e.Param <= BossConfig.Stages : e.TargetId >= 0 && e.Param > 0 && e.Param <= RogueQuantizer.LastSpecial;

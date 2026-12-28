@@ -70,20 +70,22 @@ namespace GameZombie.Tests
             Assert.AreEqual(HoldAction.None, _m.S(1).Action);
         }
 
+        /// <summary>The gate rises for twenty seconds, and nobody has to wait for the last of them.</summary>
         [Test]
-        public void AC31_NobodyPassesUntilFullyOpen()
+        public void AC31_NobodyPassesUntilThereIsRoomToWalkUnderIt()
         {
             HoldGate(0, 0);
             _m.Place(1, new Vector3(0f, 0f, 18f));
             _m.Brains[1].Command.Move = Vector2.up;
-            while (_m.Sim.Gate(0).Mode != GateMode.Open)
+            while (!GateRules.LetsWalk(_m.Sim, 0))
             {
                 _m.Ticks(1);
                 Assert.Less(_m.Sim.Match.Tick, 60 * 25);
-                Assert.Less(_m.S(1).Position.z, 19.6f);
+                if (!GateRules.LetsWalk(_m.Sim, 0)) Assert.Less(_m.S(1).Position.z, 19.6f);
             }
             _m.Seconds(1f);
             Assert.Greater(_m.S(1).Position.z, 21f);
+            Assert.AreEqual(GateMode.Opening, _m.Sim.Gate(0).Mode, "It is still on its way up.");
         }
 
         [Test]

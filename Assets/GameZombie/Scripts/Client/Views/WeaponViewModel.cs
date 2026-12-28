@@ -21,12 +21,19 @@ namespace GameZombie.Client
         private const float RecoilSharpness = 45f;
         /// <summary>For so long a blade that has met somebody stands still in him. A kill stops it for killFreezeSeconds.</summary>
         private const float BiteSeconds = 0.03f;
+        private const float RaiseSeconds = 0.2f, TossSeconds = 0.42f, ScopeAim = 0.9f;
+        /// <summary>The left hand with something to throw, in camera space: ready, drawn back, let go, gone.</summary>
+        private static readonly Vector3 s_heldPlace = new Vector3(-0.17f, -0.135f, 0.42f), s_backPlace = new Vector3(-0.23f, 0.01f, 0.3f), s_letGo = new Vector3(-0.05f, 0.05f, 0.6f), s_gone = new Vector3(-0.22f, -0.42f, 0.42f);
+        private static readonly Quaternion s_heldTurn = Quaternion.LookRotation(new Vector3(0.3f, 0.32f, 0.9f), new Vector3(0.22f, 0.95f, -0.25f)),
+            s_backTurn = Quaternion.LookRotation(new Vector3(0.1f, 0.95f, 0.1f), new Vector3(0.3f, 0.2f, -0.93f)), s_goneTurn = Quaternion.LookRotation(new Vector3(0.15f, -0.45f, 0.88f), new Vector3(0.3f, 0.85f, 0.4f));
         internal static readonly BladeSwing.Arc CutArc = new BladeSwing.Arc(new Vector3(0.05f, -0.11f, 0.04f), 0.4f, 0.6f);
 
         [SerializeField] private MatchRunner _runner;
         [SerializeField] private GameFeelConfigAsset _feelAsset;
         [Tooltip("One model per WeaponId.")]
         [SerializeField] private GameObject[] _models;
+        [Tooltip("What the left hand throws, and the silencers.")]
+        [SerializeField] private LootArtAsset _loot;
 
         /// <summary>A damped spring: position, rotation in degrees.</summary>
         internal struct Spring
@@ -58,11 +65,21 @@ namespace GameZombie.Client
         private BladeSwing _cut;
         private ShockTremor _shock;
         private Stagger _stagger;
+        private GameObject[] _silencers;
+        private Transform _inHand;
+        private GearKind _inHandKind;
+        private float _raise, _toss = 1f, _boltHand;
+        private bool _wasRaised;
+
+        /// <summary>The player holds the button for throwing.</summary>
+        public bool Raising { get; set; }
+        /// <summary>The eye is at a scope: there is no gun in the picture, only what the scope shows.</summary>
+        public bool Scoped { get; private set; }
 
         public bool IsActive => _survivorId >= 0;
         public bool IsShown => _shown >= 0;
         /// <summary>Where the muzzle is in the world, as if the gun had its real size.</summary>
-        public Vector3 MuzzlePosition => IsShown ? Unproject(_rigs[_shown].Muzzle.position) : transform.position;
+        public Vector3 MuzzlePosition => !IsShown ? transform.position : Scoped ? transform.position + transform.forward * 0.7f - transform.up * 0.09f : Unproject(_rigs[_shown].Muzzle.position);
         /// <summary>Where the muzzle is drawn: small and near.</summary>
         public Vector3 DrawnMuzzle => IsShown ? _rigs[_shown].Muzzle.position : transform.position;
         public Quaternion MuzzleRotation => IsShown ? _rigs[_shown].Muzzle.rotation : transform.rotation;
@@ -113,6 +130,7 @@ namespace GameZombie.Client
                 case GameplayEventType.ReloadStarted: _emptyReload = e.Amount == 0; break;
                 case GameplayEventType.ShockArc: _shock.Start(); break;
                 case GameplayEventType.SurvivorThrown: _stagger.Throw(e.Direction, e.Value); break;
+                case GameplayEventType.GearThrown when _toss >= 1f: _toss = 0f; break;
                 case GameplayEventType.ZombieKilled when _freezeCooldown <= 0f:
                     _freezeLeft = _feel.killFreezeSeconds;
                     _freezeCooldown = _feel.killFreezeCooldown;
@@ -187,10 +205,14 @@ namespace GameZombie.Client
                 return;
             }
 
-            WeaponState weapon = self.Active == WeaponSlot.Pistol ? self.Pistol : self.Primary;
+            WeaponState weapon = self.Held;
             Show(self.Life == LifeState.Dead ? -1 : (int)weapon.Id);
             if (_shown < 0) return;
-            Animate(self, weapon, view.Config.Weapons[(int)weapon.Id], view.Config.Survivor, Mathf.Min(Time.deltaTime, 0.1f));
+            Muffle(weapon.Silenced);
+            float dt = Mathf.Min(Time.deltaTime, 0.1f);
+            HoldThrowable(self, dt);
+            Animate(self, weapon, view.Config.Weapons[(int)weapon.Id], view.Config.Survivor, dt);
+            Scoped = _aim > ScopeAim && view.Config.Weapons[(int)weapon.Id].scopeFieldOfView > 0f && !self.Reloading;
             Place();
         }
 
@@ -202,7 +224,62 @@ namespace GameZombie.Client
             ViewModelPose pose = _pose;
             pose.Position = stay * pose.Position;
             pose.Rotation = stay * pose.Rotation;
+            // Before the eye there is the glass, not the gun.
+            if (Scoped) pose.Position += Vector3.down * 4f;
             Draw(rig, pose, transform, _magnification);
+        }
+
+        /// <summary>Screws the silencer on, or shows a barrel without one.</summary>
+        private void Muffle(bool silenced)
+        {
+            _silencers ??= new GameObject[_rigs.Length];
+            GameObject silencer = _silencers[_shown];
+            if (silencer == null)
+            {
+                if (!silenced || _loot == null) return;
+                Transform loose = _loot.Loose(GearKind.Silencer, _rigs[_shown].Muzzle, gameObject.layer);
+                if (loose == null) return;
+                silencer = _silencers[_shown] = loose.gameObject;
+                // Half of it lies behind its middle; its thread goes over the end of the barrel.
+                loose.localPosition = Vector3.forward * 0.085f;
+                loose.localRotation = Quaternion.identity;
+                foreach (Renderer part in silencer.GetComponentsInChildren<Renderer>(true)) part.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            if (silencer.activeSelf != silenced) silencer.SetActive(silenced);
+        }
+
+        /// <summary>The left hand leaves the gun, shows what it is going to throw, and throws it when the button is let go.</summary>
+        private void HoldThrowable(in SurvivorState self, float dt)
+        {
+            bool raised = Raising && self.Life == LifeState.Healthy && self.Throwables > 0 && self.Action == HoldAction.None && _toss >= 1f;
+            if (raised && self.Throwable != _inHandKind || _inHand == null && raised)
+            {
+                if (_inHand != null) Destroy(_inHand.gameObject);
+                _inHandKind = self.Throwable;
+                _inHand = _loot != null ? _loot.Loose(_inHandKind, transform, gameObject.layer) : null;
+                if (_inHand != null)
+                    foreach (Renderer part in _inHand.GetComponentsInChildren<Renderer>(true)) part.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            // Letting go throws; another use of the hands only lowers it.
+            if (_wasRaised && !raised && !Raising && self.Life == LifeState.Healthy && _raise > 0.05f) _toss = 0f;
+            _wasRaised = raised;
+            _raise = Mathf.MoveTowards(_raise, raised || _toss < 0.7f ? 1f : 0f, dt / RaiseSeconds);
+            _toss = Mathf.Min(1f, _toss + dt / TossSeconds);
+        }
+
+        private void Raise(ViewModelRig rig, ref ViewModelPose pose)
+        {
+            bool shows = _raise > 0f && _inHand != null && (_toss >= 1f || _toss < 0.42f);
+            if (_inHand != null && _inHand.gameObject.activeSelf != shows) _inHand.gameObject.SetActive(shows);
+            if (_raise <= 0f) return;
+            float raise = Ease(_raise), draw = Ease(Between(_toss, 0f, 0.2f)), swing = Ease(Between(_toss, 0.2f, 0.45f)), fall = Ease(Between(_toss, 0.45f, 0.85f));
+            if (_toss >= 1f) draw = swing = fall = 0f;
+            pose.LeftAway = raise;
+            pose.LeftPlace = Vector3.Lerp(Vector3.Lerp(Vector3.Lerp(Vector3.Lerp(s_gone, s_heldPlace, raise), s_backPlace, draw), s_letGo, swing), s_gone, fall);
+            pose.LeftTurn = Quaternion.Slerp(Quaternion.Slerp(s_heldTurn, s_backTurn, draw * (1f - swing)), s_goneTurn, swing);
+            pose.Position += new Vector3(0.045f, -0.05f, -0.03f) * raise;
+            pose.Rotation = Quaternion.Euler(7f * raise, 5f * raise, -7f * raise) * pose.Rotation;
+            if (_inHand != null && !_inHand.IsChildOf(rig.transform)) rig.GiveLeft(_inHand);
         }
 
         private void Animate(in SurvivorState self, in WeaponState weapon, WeaponConfig config, SurvivorConfig body, float dt)
@@ -256,11 +333,13 @@ namespace GameZombie.Client
                 pose.Slide = Slide(rig, self, weapon, dt);
                 pose.Trigger = Mathf.Clamp01(1f - _sinceShot / 0.12f);
                 pose.Hammer = Mathf.Clamp01(1f - pose.Slide);
-                pose.MagazineShown = !rig.ShellByShell;
+                pose.MagazineShown = rig.SingleShot ? weapon.Magazine > 0 || self.Reloading : !rig.ShellByShell;
+                PullBolt(rig, ref pose);
                 pose.LeftShift = rig.AimLeftShift * aim;
                 Reload(rig, self, config, ref pose, dt);
             }
             Shove(ref pose, dt);
+            Raise(rig, ref pose);
 
             // A drawn gun comes up from below; hands that open a gate or tie a bandage take it out of the picture.
             float equip = config.equipSeconds > 0f ? Ease(self.EquipLeft / config.equipSeconds) : 0f, low = Mathf.Max(equip, Ease(_lowered));
@@ -311,6 +390,18 @@ namespace GameZombie.Client
             return Mathf.Sin(_slideLeft * Mathf.PI * 0.5f);
         }
 
+        /// <summary>After a shot the right hand goes to the bolt, pulls it with it, and comes back.</summary>
+        private void PullBolt(ViewModelRig rig, ref ViewModelPose pose)
+        {
+            if (rig.BoltReach == Vector3.zero) return;
+            _boltHand = BoltHand(_sinceShot);
+            pose.RightShift = (rig.BoltReach + Vector3.back * (rig.SlideTravel * pose.Slide)) * _boltHand;
+            pose.Trigger *= 1f - _boltHand;
+            pose.Rotation *= Quaternion.Euler(-2f * _boltHand, 0f, 9f * _boltHand);
+        }
+
+        internal static float BoltHand(float sinceShot) => Ease(Between(sinceShot, 0.06f, PumpBack)) * (1f - Ease(Between(sinceShot, PumpForward, PumpForward + 0.16f)));
+
         internal static float Pump(float sinceShot) => Ease(Between(sinceShot, PumpBack, PumpBack + 0.1f)) * (1f - Ease(Between(sinceShot, PumpHold, PumpForward)));
 
         private void Eject(WeaponId weapon)
@@ -360,13 +451,15 @@ namespace GameZombie.Client
             float gone = Ease(Between(t, 0.17f, 0.34f)) * (1f - Ease(Between(t, 0.42f, 0.62f)));
             float tug = Mathf.Sin(Between(t, 0.13f, 0.21f) * Mathf.PI), slap = Mathf.Sin(Between(t, 0.61f, 0.72f) * Mathf.PI);
             float rack = Mathf.Sin(Between(t, 0.78f, 0.9f) * Mathf.PI);
+            // A cylinder only swings out, a box has to come all the way.
+            float far = Mathf.Clamp01(rig.MagazineOut.magnitude / 0.25f);
 
             pose.Position += tilt * new Vector3(-0.035f, 0.035f, -0.02f) + new Vector3(0f, -0.012f * tug + 0.016f * slap, 0f);
             pose.Rotation *= Quaternion.Euler(-13f * tilt + 2.5f * tug - 3.5f * slap, -7f * tilt, -20f * tilt);
             pose.LeftOnMagazine = Ease(Between(t, 0.02f, 0.13f)) * (1f - Ease(Between(t, 0.7f, 0.84f)));
             pose.LeftOpen = Mathf.Sin(Between(t, 0.01f, 0.13f) * Mathf.PI) + Mathf.Sin(Between(t, 0.68f, 0.84f) * Mathf.PI);
-            pose.MagazineOffset = rig.MagazineOut * gone + new Vector3(0f, -0.035f, 0f) * Ease(Between(gone, 0f, 0.15f));
-            pose.MagazineTilt = Quaternion.Euler(-24f * gone, 0f, 14f * gone);
+            pose.MagazineOffset = rig.MagazineOut * gone + new Vector3(0f, -0.035f * far, 0f) * Ease(Between(gone, 0f, 0.15f));
+            pose.MagazineTilt = Quaternion.Euler(-24f * gone * far, 0f, 14f * gone * far);
             if (!empty) return;
             if (rig.SlideLocksOpen) pose.Slide = 1f - Ease(Between(t, 0.74f, 0.78f));
             else
@@ -417,6 +510,8 @@ namespace GameZombie.Client
             _sinceShot = 10f;
             _leftover = 0f;
             _cut = default;
+            Scoped = false;
+            if (_inHand != null) _inHand.SetParent(transform, false);
             if (_shown >= 0) _models[_shown].SetActive(true);
         }
 

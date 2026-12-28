@@ -14,7 +14,7 @@ namespace GameZombie.Tests
         private static readonly Schema[] Schemas =
         {
             WorldLayout.Match, WorldLayout.Survivor, WorldLayout.Zombie, WorldLayout.Gate, WorldLayout.Hand, WorldLayout.Team, WorldLayout.Special, WorldLayout.Drop,
-            WorldLayout.Boss, WorldLayout.Circle, WorldLayout.Mark, WorldLayout.Gun
+            WorldLayout.Boss, WorldLayout.Circle, WorldLayout.Mark
         };
 
         private static NetFixture Match(bool crowd = false, NetSettings settings = null, bool invulnerable = true) =>
@@ -60,7 +60,7 @@ namespace GameZombie.Tests
             for (int id = 0; id < truth.Pickups.Length; id++)
             {
                 PickupState expected = truth.Pickups[id], shown = view.Pickup(id);
-                Assert.AreEqual((expected.Id, expected.Kind, expected.Available, expected.Gun.Id), (shown.Id, shown.Kind, shown.Available, shown.Gun.Id));
+                Assert.AreEqual((expected.Id, expected.Kind, expected.Available, expected.Gun.Id, expected.Gear, expected.Count), (shown.Id, shown.Kind, shown.Available, shown.Gun.Id, shown.Gear, shown.Count));
                 Assert.Less(Vector3.Distance(expected.Position, shown.Position), 0.01f);
             }
         }
@@ -103,7 +103,9 @@ namespace GameZombie.Tests
             var writer = new BitWriter(data);
             for (int type = 0; type < 128; type++)
             {
-                var sent = new GameplayEvent { Type = (GameplayEventType)type, Tick = 90, ActorId = 5, TargetId = 1, Param = 1 };
+                // What is thrown has a name, and a burst has a size.
+                bool thrown = type == (int)GameplayEventType.GearThrown || type == (int)GameplayEventType.GearLanded;
+                var sent = new GameplayEvent { Type = (GameplayEventType)type, Tick = 90, ActorId = 5, TargetId = 1, Param = thrown ? (byte)GearKind.Grenade : (byte)1, Value = type >= (int)GameplayEventType.GearThrown ? 2f : 0f };
                 writer.Reset();
                 EventCodec.Write(writer, sent, 100);
                 Assert.AreEqual(type, new BitReader(data, writer.Bytes).Read(7));
@@ -114,7 +116,7 @@ namespace GameZombie.Tests
             }
 
             var packet = new InputPacket { NewestSnapshot = 1, NewestCommand = 200, SeenTick = 300, Count = 3 };
-            packet.Commands[0] = new SurvivorCommand { Buttons = (CommandButtons)0xFFF, InteractKind = (InteractKind)15, InteractTargetId = 510, Card = CardAction.Vote3, CardOffer = 15 };
+            packet.Commands[0] = new SurvivorCommand { Buttons = (CommandButtons)0x1FFF, InteractKind = (InteractKind)15, InteractTargetId = 510, Card = CardAction.Vote3, CardOffer = 15 };
             packet.Commands[1] = new SurvivorCommand { InteractKind = InteractKind.OpenCabinet, InteractTargetId = 1 };
             packet.Commands[2] = new SurvivorCommand { InteractKind = InteractKind.OpenCabinet, InteractTargetId = 1, Card = CardAction.Take1, CardOffer = 1 };
             int length = NetProtocol.Seal(data, packet.Write(data));
@@ -128,7 +130,7 @@ namespace GameZombie.Tests
                     (received.Buttons, received.InteractKind, received.InteractTargetId, received.Card, received.CardOffer));
             }
             SurvivorCommand clean = CommandSanitizer.Clean(opened.Commands[0], new SurvivorState(), 300);
-            Assert.AreEqual((InteractKind.None, (CommandButtons)0x7FF), (clean.InteractKind, clean.Buttons), "That somebody is at the keys is no business of a body.");
+            Assert.AreEqual((InteractKind.None, (CommandButtons)0x7FF | CommandButtons.Throw), (clean.InteractKind, clean.Buttons), "That somebody is at the keys is no business of a body.");
         }
 
         /// <summary>The sender stops writing events while the largest one still fits.</summary>
@@ -171,8 +173,10 @@ namespace GameZombie.Tests
             // Since the cable and the porter every value of these two means something. The next kind needs a wider field.
             Assert.AreEqual((RogueQuantizer.LastSpecial, RogueQuantizer.LastPhase), (WorldLayout.Special.Fields[SpecialField.Kind].Mask, WorldLayout.Special.Fields[SpecialField.Phase].Mask));
             Assert.IsFalse(Arrives(w => w[layout.SurvivorAt(2) + SurvivorField.Action] = 15));
-            Assert.IsFalse(Arrives(w => w[layout.SurvivorAt(2) + SurvivorField.PrimaryId] = (int)WeaponId.Machete + 1));
-            Assert.IsFalse(Arrives(w => w[layout.GunAt(1)] = (int)WeaponId.Machete + 1));
+            Assert.IsFalse(Arrives(w => w[layout.SurvivorAt(2) + SurvivorField.PrimaryId] = (int)WeaponIds.Last + 1));
+            Assert.IsFalse(Arrives(w => w[layout.SurvivorAt(2) + SurvivorField.PistolId] = (int)WeaponId.Rifle));
+            Assert.IsTrue(Arrives(w => w[layout.SurvivorAt(2) + SurvivorField.PistolId] = (int)WeaponId.Revolver));
+            Assert.IsFalse(Arrives(w => w[layout.SurvivorAt(2) + SurvivorField.Throwable] = (int)GearKind.Vest), "Nobody throws a vest.");
             // Whoever holds a key on a mate, a gate or a switch that is not there would stop the guest that looks him up.
             void Holds(HoldAction action, int last)
             {
@@ -208,7 +212,11 @@ namespace GameZombie.Tests
                          new GameplayEvent { Type = GameplayEventType.SpecialKilled, TargetId = -1, Param = 1 }, new GameplayEvent { Type = GameplayEventType.HitBlocked, TargetId = 200 },
                          new GameplayEvent { Type = GameplayEventType.ShockArc, ActorId = 1, TargetId = -1 }, new GameplayEvent { Type = GameplayEventType.ShockArc, ActorId = -1, TargetId = 3 },
                          new GameplayEvent { Type = GameplayEventType.ShockArc, ActorId = 1, TargetId = 3, Param = 6 }, new GameplayEvent { Type = GameplayEventType.ShockBurst, ActorId = -1, TargetId = -1 },
-                         new GameplayEvent { Type = GameplayEventType.PorterSweep, ActorId = -1, TargetId = -1 }, new GameplayEvent { Type = GameplayEventType.SurvivorThrown, ActorId = -1, TargetId = 3 }
+                         new GameplayEvent { Type = GameplayEventType.PorterSweep, ActorId = -1, TargetId = -1 }, new GameplayEvent { Type = GameplayEventType.SurvivorThrown, ActorId = -1, TargetId = 3 },
+                         new GameplayEvent { Type = GameplayEventType.GearThrown, Param = (byte)GearKind.Vest }, new GameplayEvent { Type = GameplayEventType.GearLanded, ActorId = -1, Param = (byte)GearKind.Grenade },
+                         new GameplayEvent { Type = GameplayEventType.GearLanded, Param = (byte)GearKind.Molotov, Value = -1f }, new GameplayEvent { Type = GameplayEventType.Exploded, Param = (byte)GearKind.Molotov, Value = 5f },
+                         new GameplayEvent { Type = GameplayEventType.Exploded, Param = (byte)GearKind.Grenade }, new GameplayEvent { Type = GameplayEventType.ZombieBurning, TargetId = -1, Value = 4f },
+                         new GameplayEvent { Type = GameplayEventType.ZombieBurning, TargetId = 3 }
                      })
                 Assert.IsFalse(Reads(wrong), wrong.Type.ToString());
             Assert.IsTrue(Reads(new GameplayEvent { Type = GameplayEventType.HitBlocked, ActorId = 2, TargetId = -1, Amount = 10 }));
@@ -240,9 +248,10 @@ namespace GameZombie.Tests
             Assert.AreEqual(usual, ConfigHash.Of(new MatchConfig(), NetFixture.CreateRogueStreet()));
             foreach (Action<MatchConfig, LevelData> change in new Action<MatchConfig, LevelData>[]
                      {
-                         (c, l) => c.Cards.cards = c.Cards.cards.Skip(1).ToArray(), (c, l) => c.Cards.blockCooldown++, (c, l) => c.Roguelite.enabled = false, (c, l) => c.Roguelite.foundGuns = !c.Roguelite.foundGuns,
+                         (c, l) => c.Cards.cards = c.Cards.cards.Skip(1).ToArray(), (c, l) => c.Cards.blockCooldown++, (c, l) => c.Roguelite.enabled = false, (c, l) => c.Roguelite.finds = !c.Roguelite.finds,
                          (c, l) => c.Roguelite.voteSeconds++, (c, l) => c.Specials.Mannequin.health++, (c, l) => c.Specials.nights = c.Specials.nights.Skip(1).ToArray(),
-                         (c, l) => l.Cabinets = l.Cabinets.Take(1).ToArray(), (c, l) => l.MannequinSpots = l.MannequinSpots.Skip(1).ToArray(), (c, l) => l.ObstacleGroups = 3
+                         (c, l) => c.Roguelite.wayGear = c.Roguelite.wayGear.Skip(1).ToArray(), (c, l) => c.Gear.grenadeDamage++, (c, l) => c.Weapons[(int)WeaponId.Revolver].damage++,
+                         (c, l) => l.AddFinds(FindKit.Way(3f, 3f)), (c, l) => l.Cabinets = l.Cabinets.Take(1).ToArray(), (c, l) => l.MannequinSpots = l.MannequinSpots.Skip(1).ToArray(), (c, l) => l.ObstacleGroups = 3
                      })
             {
                 var config = new MatchConfig();
@@ -266,23 +275,21 @@ namespace GameZombie.Tests
         public void AGunTakenByAClientLiesThereForEverybody()
         {
             LevelData level = NetFixture.CreateRogueStreet();
-            level.Pickups = Enumerable.Range(0, 4).Select(i => new PickupState
-            {
-                Id = i, Kind = i % 2 == 0 ? PickupKind.Medkit : PickupKind.AmmoBox, Position = new Vector3(1.5f + 0.4f * i, 0f, 0.4f), Available = true
-            }).Concat(Enumerable.Range(4, LevelData.DropSlots).Select(i => new PickupState { Id = i, Kind = PickupKind.AmmoHalf })).ToArray();
+            level.AddFinds(FindKit.Mat(1.5f, 0.4f), FindKit.Mat(1.9f, 0.4f));
             var match = new NetFixture(crowd: false, level: level, change: c =>
             {
-                c.Roguelite.foundGuns = true;
-                c.Roguelite.smgChance = c.Roguelite.macheteChance = 1f;
-                c.Rescue.mapMedkits = c.Rescue.mapAmmoBoxes = 1;
+                c.Roguelite.finds = true;
+                c.Roguelite.matGuns = new[] { WeaponId.Smg, WeaponId.Axe };
+                // The bots leave both to the player, also in the first moments, when nobody has joined yet.
+                c.Bot.botPickupRange = 0.01f;
             });
             TestClient client = match.Connect(1, delay: 0.05f, predicts: true);
             match.Seconds(1f);
             Assert.AreEqual(ClientState.Playing, client.Net.State);
             int me = client.Net.SurvivorId;
-            foreach (WeaponId gun in new[] { WeaponId.Smg, WeaponId.Machete })
+            foreach (WeaponId gun in new[] { WeaponId.Smg, WeaponId.Axe })
             {
-                int pickup = Enumerable.Range(0, 4).Single(i => match.Sim.Pickup(i).Kind == PickupKind.Gun && match.Sim.Pickup(i).Gun.Id == gun);
+                int pickup = Enumerable.Range(level.FirstFind, 2).Single(i => match.Sim.Pickup(i).Kind == PickupKind.Gun && match.Sim.Pickup(i).Gun.Id == gun);
                 WeaponId before = match.Sim.Survivor(me).Primary.Id;
                 Assert.AreEqual(gun, client.View.Pickup(pickup).Gun.Id);
                 client.Brain.Command.Buttons = CommandButtons.Interact;
@@ -302,8 +309,9 @@ namespace GameZombie.Tests
             }
             TestClient late = match.Connect(2, plays: false);
             match.Seconds(1f);
-            for (int i = 0; i < 4; i++) Assert.AreEqual(match.Sim.Pickup(i).Gun.Id, late.View.Pickup(i).Gun.Id);
-            Assert.AreEqual(WeaponId.Machete, late.View.Survivor(me).Primary.Id);
+            CollectionAssert.AreEquivalent(new[] { WeaponId.Machete, WeaponId.Smg }, Enumerable.Range(level.FirstFind, 2).Select(i => late.View.Pickup(i).Gun.Id));
+            for (int i = 0; i < level.Pickups.Count; i++) Assert.AreEqual(match.Sim.Pickup(i).Gun.Id, late.View.Pickup(i).Gun.Id);
+            Assert.AreEqual(WeaponId.Axe, late.View.Survivor(me).Primary.Id);
         }
 
         /// <summary>Everything that can happen to cards, special zombies and drops, seen by a client at every snapshot step.</summary>

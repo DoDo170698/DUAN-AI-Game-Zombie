@@ -239,7 +239,7 @@ namespace GameZombie.Tests
                     client.Net.Update(SimTime.TickSeconds);
                     if (client.World == null || client.View == null) continue;
                     for (int gate = 0; gate < client.View.GateCount; gate++)
-                        if (client.View.Gate(gate).Mode == GateMode.Open) client.World.GateBlockers.Remove(gate);
+                        if (GateRules.LetsWalk(client.View, gate)) client.World.GateBlockers.Remove(gate);
                 }
                 afterEach?.Invoke();
             }

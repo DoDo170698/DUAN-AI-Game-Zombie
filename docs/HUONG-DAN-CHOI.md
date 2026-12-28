@@ -2,7 +2,7 @@
 
 English: [HOW-TO-PLAY.md](HOW-TO-PLAY.md)
 
-**Windows**: chạy `GameZombie.exe`. **macOS**: mở `GameZombie`, lần đầu phải cho phép game trong Cài đặt hệ thống, cách làm nằm trong tệp
+**Windows**: chạy `DeadWayOut.exe`. **macOS**: mở `DeadWayOut`, lần đầu phải cho phép game trong Cài đặt hệ thống, cách làm nằm trong tệp
 `DOC-TRUOC-READ-FIRST.txt` đi kèm. Ai tự dựng từ mã nguồn thì chơi bằng `tools\play.cmd`.
 
 **Đọc phần 1 trong khoảng 3 phút là chơi được.** Phần 2 chỉ để tra khi cần.
@@ -24,12 +24,13 @@ Game hiện tiếng Anh thì bấm nút **Tiếng Việt** ở góc dưới bên
 
 ## Một chuyến đi
 
-1. **Cổng**: giữ **E** để mở. Tiếng động kéo cả bầy tới, nên chọn chỗ đứng trước đã.
-2. **Tủ đồ** cạnh cổng: cổng mở xong thì nhấn **E**. Một người mở là cả đội được chọn thêm thẻ, bấm **Tab** để chọn.
-3. **Cầu dao**: giữ **E** để bật điện, rồi giữ chỗ tới khi cửa phòng an toàn mở. Zombie mà đội chạy vượt qua sẽ kéo tới lúc này.
-4. **Phòng an toàn**: cả đội vào hết rồi giữ **E** để đóng cửa. Nhấn **E** vào một tấm bìa trên quầy để chọn đường, lấy thẻ bằng
+1. **Tấm bạt** gần chỗ xuất phát: lấy khẩu súng bạn thích bằng **E**. Dọc đường còn nhiều khẩu khác, đạn đặc biệt và trang bị.
+2. **Cổng**: giữ **E** để mở. Tiếng động kéo cả bầy tới, nên chọn chỗ đứng trước đã. Cổng lên tới đâu chui được tới đó: ngồi thì qua sớm, đi thẳng người thì chờ thêm vài giây.
+3. **Tủ đồ** cạnh cổng: đi lọt qua cổng được là mở được tủ, nhấn **E**. Một người mở là cả đội được chọn thêm thẻ, bấm **Tab** để chọn.
+4. **Cầu dao**: giữ **E** để bật điện, rồi giữ chỗ tới khi cửa phòng an toàn mở. Zombie mà đội chạy vượt qua sẽ kéo tới lúc này.
+5. **Phòng an toàn**: cả đội vào hết rồi giữ **E** để đóng cửa. Nhấn **E** vào một tấm bìa trên quầy để chọn đường, lấy thẻ bằng
    **1 / 2 / 3**, rồi sang chặng kế.
-5. **Chặng cuối** ở bến xe: gọi bộ đàm, hạ trùm **Bầu Sô**. Xe tới thì cả đội có 30 giây để vào vùng cứu hộ.
+6. **Chặng cuối** ở bến xe: gọi bộ đàm, hạ trùm **Bầu Sô**. Xe tới thì cả đội có 30 giây để vào vùng cứu hộ.
 
 ## Phím
 
@@ -39,8 +40,9 @@ Game hiện tiếng Anh thì bấm nút **Tiếng Việt** ở góc dưới bên
 | Shift / Ctrl / Space | Chạy / ngồi (giữ) / nhảy |
 | Chuột trái / phải | Bắn hoặc chém / ngắm (giữ) |
 | R | Nạp đạn |
-| 1 / 2 / lăn chuột | Súng chính / súng lục / đổi súng |
+| 1 / 2 / lăn chuột | Vũ khí chính / súng ngắn / đổi qua lại |
 | F | Đẩy zombie ra |
+| G (giữ rồi thả) | Ném lựu đạn, bom xăng, dây pháo |
 | E (nhấn) | Nhặt đồ, đổi vũ khí, mở tủ đồ, chọn đường |
 | E (giữ) | Cứu người gục, băng bó cho bạn, mở cổng, bật cầu dao, gọi bộ đàm, đóng cửa |
 | 4 (giữ) | Tự băng bó bằng túi cứu thương |
@@ -120,11 +122,45 @@ Mưa và kẹt xe chỉ có ở chặng 2 và 3.
 
 ## Vũ khí nhặt được
 
-Có chặng có một **Tiểu liên**, một **Mã tấu**, hoặc cả hai, nằm ở chỗ hay để đạn. Nhìn thấy trong khoảng 10 m thì có dấu hiện phía trên. Nhấn **E**
-để đổi lấy: nó thay súng chính và theo bạn sang chặng sau. Súng cũ nằm lại đó, đổi lại được.
+Bạn bắt đầu với **súng lục** và **mã tấu**. Súng tốt bày trên một tấm bạt gần chỗ xuất phát của chặng đầu; sau mỗi phòng an toàn lại có một tấm nhỏ hơn. BOT chờ bạn chọn khẩu đầu tiên rồi mới lấy phần còn lại, lâu nhất là 30 giây. Ngoài
+ra mỗi khu trên đường có vài khẩu nằm dọc tường. Chuyến nào cũng bày khác nhau. Nhìn thấy trong khoảng 10 m thì có dấu hiện phía trên. Nhấn **E** để đổi lấy: nó thay vũ khí
+chính và theo bạn sang chặng sau. Khẩu cũ nằm lại đó, đổi lại được.
 
-- **Tiểu liên**: băng 40 viên, bắn nhanh nhất. Rất mạnh ở gần, quá 10 m thì yếu dần.
-- **Mã tấu**: giữ chuột trái để chém, mỗi nhát tối đa 3 con ngay trước mặt. Không tốn đạn, gần như không ra tiếng. Cần bắn xa thì bấm **2**.
+| Vũ khí | Băng đạn | Nên biết |
+|---|---|---|
+| **Súng trường** | 30 | Dùng được ở mọi tầm |
+| **Carbin** | 30 | Giật nhẹ nhất trong các súng dài, đạn yếu hơn súng trường một chút |
+| **Tiểu liên** | 40 | Bắn nhanh nhất. Rất mạnh ở gần, quá 10 m thì yếu dần |
+| **Shotgun** | 8 | Một phát hạ vài con đứng sát nhau. Quá 8 m thì yếu dần |
+| **Súng cưa nòng** | 5 | Mạnh hơn shotgun khi sát người và đẩy lùi cả đám, xa quá mười bước thì gần như vô dụng |
+| **Súng bắn tỉa** | 5 | Giữ chuột phải để nhìn qua ống ngắm. Một viên xuyên năm con. Bắn không ngắm thì khó trúng |
+| **Trung liên** | 100 | Để giữ cổng. Đi chậm hơn 12%, nạp đạn gần 5 giây, ngồi xuống thì chụm hơn hẳn |
+| **Súng phóng lựu** | 1 | Nổ trong vòng gần 5 m. Ít đạn, và cả khu đều nghe |
+| **Nỏ** | 1 | Gần như không ra tiếng, mũi tên xuyên hai con |
+| **Mã tấu** | – | Giữ chuột trái để chém, mỗi nhát tối đa 3 con ngay trước mặt. Không tốn đạn, gần như không ra tiếng |
+| **Rìu** | – | Một nhát một con zombie thường, tối đa 2 con. Chậm hơn mã tấu |
+| **Súng ổ quay** | 6 | Thay **súng lục** ở ô số 2, đạn dự trữ không hết. Mỗi viên mạnh gấp ba, bù lại nạp đạn lâu |
+
+Nhặt **hộp đạn** thì thêm đạn dự trữ cho vũ khí chính, mỗi loại súng được một lượng riêng.
+
+## Đạn đặc biệt và trang bị
+
+Cũng nhấn **E** để lấy. Đồ dùng ngay thì có tác dụng luôn, đồ để ném thì vào túi.
+
+| Đồ | Tác dụng |
+|---|---|
+| **Đạn cháy** | Nạp hai băng vào súng (10 đến 60 viên). Trúng con nào con đó bốc cháy thêm 4 giây |
+| **Đạn nổ** | Như trên. Mỗi viên nổ nhỏ, đau cả con đứng cạnh |
+| **Đạn xuyên** | Như trên. Mạnh hơn 25% và xuyên thêm ba con |
+| **Lựu đạn** | Chạm đất một giây thì nổ, trong vòng 5,5 m |
+| **Bom xăng** | Vỡ là cháy, vũng lửa cháy 9 giây. Zombie đi qua thì bốc cháy, **người đi qua cũng bỏng** |
+| **Dây pháo** | Nổ lách tách 7 giây, zombie thường trong vòng 26 m chạy tới đó. Không gây đau |
+| **Áo giáp** | Đỡ một nửa mỗi đòn cho tới khi hỏng |
+| **Nước tăng lực** | Hồi 25 máu và chạy nhanh hơn trong 25 giây |
+| **Ống giảm thanh** | Gắn vào súng: tiếng súng chỉ còn vang xa chưa tới một phần ba |
+
+**Ném**: giữ **G** để thấy đường bay và chỗ rơi, thả ra để ném. Đổi ý thì bấm ngắm hoặc đẩy. Mỗi người mang được một loại, tối đa hai món; nhặt loại khác thì
+đổi lấy loại đó.
 
 ## Thẻ
 
@@ -240,7 +276,7 @@ Tất cả ở **Cài đặt**, không mục nào trừ điểm hay khóa phần
 
 ## Đổi phím
 
-Vào **Cài đặt**, bấm **Điều khiển** ở dòng tiêu đề. Bấm vào một trong 21 hàng rồi nhấn phím hoặc nút chuột mới; đổi ý thì nhấn **Esc**.
+Vào **Cài đặt**, bấm **Điều khiển** ở dòng tiêu đề. Bấm vào một trong 22 hàng rồi nhấn phím hoặc nút chuột mới; đổi ý thì nhấn **Esc**.
 
 - Phím mới đang dùng cho việc khác thì hai việc đổi chỗ cho nhau. Đổi xong thì mọi lời nhắc trong trận ghi phím mới.
 - Không gán được **Esc**, phím Windows, phím menu, **Print Screen**. Lăn chuột luôn là đổi súng. Phím ở menu, màn kiểu đêm và màn nghề thì cố định.
@@ -255,6 +291,7 @@ Cầm tay cầm lên là chữ trên màn hình đổi sang nút tay cầm, ch�
 | Cần trái / cần phải | Đi / nhìn | Như trong trận |
 | RT / LT | Bắn hoặc chém / ngắm (giữ) | Như trong trận |
 | RB / LB | Nạp đạn / đẩy zombie ra | Như trong trận |
+| Giữ LT rồi giữ RB | Ngắm chỗ ném, thả RB để ném | – |
 | A | Nhảy; đang ngồi thì đứng dậy | Lấy lá đang chọn |
 | B | Ngồi, nhấn lần nữa thì đứng | Đóng bảng |
 | X | Như phím E: nhấn để nhặt, mở, chọn; giữ để cứu, mở cổng, bật cầu dao | Đổi 3 lá |
@@ -287,10 +324,10 @@ Cầm tay cầm lên là chữ trên màn hình đổi sang nút tay cầm, ch�
 
 ## Tệp lưu và nâng cấp
 
-- Windows: cài đặt, hồ sơ, chuyến đang lưu và thư mục `Anh` nằm ngay cạnh `GameZombie.exe`. Chỉ khi thư mục đó không cho ghi thì game mới chuyển sang
+- Windows: cài đặt, hồ sơ, chuyến đang lưu và thư mục `Anh` nằm ngay cạnh `DeadWayOut.exe`. Chỉ khi thư mục đó không cho ghi thì game mới chuyển sang
   thư mục riêng của Windows cho người dùng (`AppData\LocalLow`) và chép tệp cũ theo.
-- macOS: tất cả nằm trong `~/Library/Application Support/Game-Zombie`, nên kéo bản mới đè lên bản cũ thì không mất gì.
-- Lên bản 5.5 thì **chuyến đang lưu của bản cũ bị bỏ**, menu báo **Bản lưu chuyến trước không dùng được nữa.** Hồ sơ, thẻ đã mở, điểm và cài đặt vẫn còn.
+- macOS: tất cả nằm trong `~/Library/Application Support/Dead Way Out`, nên kéo bản mới đè lên bản cũ thì không mất gì.
+- Lên bản 0.6.0 thì **chuyến đang lưu của bản cũ bị bỏ**, menu báo **Bản lưu chuyến trước không dùng được nữa.** Hồ sơ, thẻ đã mở, điểm và cài đặt vẫn còn.
 - Chép cả thư mục cho bạn mình thì hồ sơ và cài đặt của bạn cũng đi theo. Muốn họ bắt đầu từ đầu thì bỏ `settings.json`, `profile.json` và
   `run*.json` khỏi bản chép.
 
@@ -298,6 +335,6 @@ Cầm tay cầm lên là chữ trên màn hình đổi sang nút tay cầm, ch�
 
 Gửi tệp nhật ký, kèm **Mã chuyến** ở màn kết quả nếu có (trận nhanh thì là **Mã trận**), và mô tả ngắn: đang ở đâu, vừa làm gì. Nhật ký nằm ở:
 
-- Windows: `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Game-Zombie\Player.log`
-- macOS: `~/Library/Logs/DefaultCompany/Game-Zombie/Player.log`
+- Windows: `%USERPROFILE%\AppData\LocalLow\DeadWayOut\Dead Way Out\Player.log`
+- macOS: `~/Library/Logs/DeadWayOut/Dead Way Out/Player.log`
 - Chơi bằng `tools\play.cmd`: `Logs\play.log`

@@ -13,7 +13,7 @@ namespace GameZombie.Client
         MannequinWindup, GuardWhistle, ShowmanWaveWindup, CableCharge, CableDying, PorterWindup,
         // Something that has happened.
         KeoKeoScreech, KeoKeoSpeakerDie, HelmetDrop, MannequinCrack, GuardWhistleCut, ShowmanWave, ShowmanShort, ShowmanSpeakerBreak, ShowmanDeath, HordeHowl,
-        CableShock, CableBurst, PorterSweep, BasketBreak,
+        CableShock, CableBurst, PorterSweep, BasketBreak, Explosion, FirecrackerLoop,
         // Somebody who is about.
         HelmetBreath, KeoKeoMusic, MannequinStep, GuardStep, ShowmanStep, CableHum, PorterStep
     }
@@ -86,6 +86,8 @@ namespace GameZombie.Client
                 case HeardSound.CableBurst: return T("Điện nổ tung", "An electric burst");
                 case HeardSound.PorterSweep: return T("Đòn gánh quét qua", "The pole sweeps round");
                 case HeardSound.BasketBreak: return T("Thúng vỡ", "A basket breaks");
+                case HeardSound.Explosion: return T("Tiếng nổ lớn", "An explosion");
+                case HeardSound.FirecrackerLoop: return T("Pháo nổ lách tách", "Firecrackers crackle");
                 case HeardSound.HelmetBreath: return Special(SpecialKind.Helmet) + T(" thở phì phò", " breathes");
                 case HeardSound.KeoKeoMusic: return T("Nhạc của ", "The tune of ") + Special(SpecialKind.Speaker);
                 case HeardSound.MannequinStep: return Special(SpecialKind.Mannequin) + T(" bước lách cách", " clatters");

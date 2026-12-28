@@ -310,7 +310,7 @@ namespace GameZombie.Tests
         public void VC05_PassingVoicesOnAllocatesNothing()
         {
             var line = new DeafLine();
-            var host = new RoomHost(line, 7ul, new BotConfig(), "Lan", WeaponId.Rifle);
+            var host = new RoomHost(line, 7ul, "Lan");
             var packets = new byte[6][];
             for (int peer = 1; peer < 6; peer++)
             {

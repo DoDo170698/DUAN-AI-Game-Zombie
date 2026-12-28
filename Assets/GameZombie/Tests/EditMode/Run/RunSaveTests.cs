@@ -23,6 +23,10 @@ namespace GameZombie.Tests
             var carry = new RunCarry { RunSeed = ulong.MaxValue - 4ul, Stage = 2, Choices = 3, Elapsed = 640.1f, Kills = 512, TeamCards = CardKit.Bit(CardId.D2), TeamTurns = 1, TeamTurnsDone = 2, Team = RunCarryTests.Fresh() };
             (carry.Team[3].Cards, carry.Team[3].Newest, carry.Team[3].Health) = (CardKit.Bit(CardId.C08) | CardKit.Bit(CardId.C13), CardId.C13, 41);
             carry.Team[3].Stats = new SurvivorStats { Kills = 71, NoiseMade = 12345, WatchTicks = 90 };
+            // What was found on the way.
+            (carry.Team[3].Throwable, carry.Team[3].Throwables, carry.Team[3].Armor) = (GearKind.Molotov, 2, 65);
+            (carry.Team[3].Primary.Rounds, carry.Team[3].Primary.RoundsLeft, carry.Team[3].Primary.Silenced) = (RoundKind.Fire, 17, true);
+            carry.Team[3].Pistol = new WeaponState { Id = WeaponId.Revolver, Magazine = 4, Reserve = -1, Rounds = RoundKind.Pierce, RoundsLeft = 3 };
             return carry;
         }
 
@@ -124,10 +128,22 @@ namespace GameZombie.Tests
             Changed("health", c => c.Team[0].Health = 1000);
             Changed("dead", c => c.Team[0].Health = 0);
             Changed("medkits", c => c.Team[0].Medkits = -1);
-            Changed("gun", c => c.Team[0].Primary.Id = (WeaponId)9);
+            Changed("gun", c => c.Team[0].Primary.Id = (WeaponId)WeaponIds.Count);
             Changed("two pistols", c => c.Team[0].Primary.Id = WeaponId.Pistol);
+            Changed("a pistol and a revolver", c => c.Team[0].Primary = new WeaponState { Id = WeaponId.Revolver, Reserve = -1 });
+            Changed("two rifles", c => c.Team[0].Pistol = c.Team[0].Primary);
             Changed("magazine", c => c.Team[0].Primary.Magazine = 999);
             Changed("ammunition", c => c.Team[0].Primary.Reserve = 99999);
+            Changed("rounds without an end", c => c.Team[0].Primary.Rounds = RoundKind.Fire);
+            Changed("rounds of no kind", c => c.Team[0].Primary.RoundsLeft = 5);
+            Changed("a kind that is none", c => (c.Team[0].Primary.Rounds, c.Team[0].Primary.RoundsLeft) = (RoundKind.Pierce + 1, 5));
+            Changed("more rounds than a tin holds", c => (c.Team[0].Pistol.Rounds, c.Team[0].Pistol.RoundsLeft) = (RoundKind.Blast, _config.Gear.tinMost + 1));
+            Changed("a grenade too many", c => (c.Team[0].Throwable, c.Team[0].Throwables) = (GearKind.Grenade, _config.Gear.throwMost + 1));
+            Changed("no grenade", c => c.Team[0].Throwable = GearKind.Grenade);
+            Changed("a number of nothing", c => c.Team[0].Throwables = 1);
+            Changed("a vest to throw", c => (c.Team[0].Throwable, c.Team[0].Throwables) = (GearKind.Vest, 1));
+            Changed("vest", c => c.Team[0].Armor = _config.Gear.vestPoints + 1);
+            Changed("less than no vest", c => c.Team[0].Armor = -1);
             Changed("cards", c => c.Team[0].Cards = 1u << 31);
             Changed("a card of the team", c => c.Team[0].Cards = CardKit.Bit(CardId.D1));
             Changed("newest", c => c.Team[0].Newest = CardId.C01);

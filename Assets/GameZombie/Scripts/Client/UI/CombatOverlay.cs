@@ -11,14 +11,14 @@ namespace GameZombie.Client
         /// <summary>Flesh gives a cross, a helmet a hollow arc, a speaker a cross in a box.</summary>
         private enum Mark { Cross, Helmet, Box }
 
-        private const float WordSeconds = 1f;
+        private const float WordSeconds = 1f, ScopeAim = 0.9f;
 
         private readonly GameFeelConfig _feel;
         private readonly HudConfig _hud;
         private readonly Arc[] _arcs;
         private int _nextArc;
         private float _markerLeft, _aim, _gap, _yaw;
-        private bool _markerKill, _markerHead, _crosshair, _helmetTold, _shieldTold, _closedTold;
+        private bool _markerKill, _markerHead, _crosshair, _helmetTold, _shieldTold, _closedTold, _scoped;
         private Mark _mark;
         private readonly Label _word;
         private float _wordLeft;
@@ -76,8 +76,10 @@ namespace GameZombie.Client
             _nextArc = (_nextArc + 1) % _arcs.Length;
         }
 
-        public void Refresh(in SurvivorState self, bool own, float cameraYaw, float fieldOfView, float dt)
+        /// <param name="scope">The gun in the hands has a scope.</param>
+        public void Refresh(in SurvivorState self, bool own, bool scope, float cameraYaw, float fieldOfView, float dt)
         {
+            _scoped = scope && self.Life == LifeState.Healthy && self.AdsProgress > ScopeAim && !self.Reloading;
             _yaw = cameraYaw;
             _markerLeft -= dt;
             _wordLeft -= dt;
@@ -96,10 +98,60 @@ namespace GameZombie.Client
             Painter2D painter = context.painter2D;
             Vector2 center = contentRect.center;
             painter.lineCap = LineCap.Butt;
-            if (_crosshair) DrawCrosshair(painter, center);
+            if (_scoped) DrawScope(painter, contentRect, center);
+            else if (_crosshair) DrawCrosshair(painter, center);
             if (_markerLeft > 0f) DrawMarker(painter, center);
             foreach (Arc arc in _arcs)
                 if (arc.Left > 0f) DrawArc(painter, center, arc);
+        }
+
+        /// <summary>The picture in a scope: black around it, a soft rim, thin wires with dots, and a red point where the shot goes.</summary>
+        private static void DrawScope(Painter2D painter, Rect all, Vector2 center)
+        {
+            float radius = all.height * 0.47f;
+            painter.fillColor = Color.black;
+            painter.BeginPath();
+            painter.MoveTo(new Vector2(all.xMin, all.yMin));
+            painter.LineTo(new Vector2(all.xMax, all.yMin));
+            painter.LineTo(new Vector2(all.xMax, all.yMax));
+            painter.LineTo(new Vector2(all.xMin, all.yMax));
+            painter.ClosePath();
+            painter.MoveTo(center + new Vector2(radius, 0f));
+            painter.Arc(center, radius, 0f, 360f);
+            painter.ClosePath();
+            painter.Fill(FillRule.OddEven);
+            const int rings = 9;
+            float each = radius * 0.02f;
+            for (int i = 0; i < rings; i++)
+            {
+                float share = 1f - i / (float)rings;
+                painter.strokeColor = new Color(0f, 0f, 0f, 0.8f * share * share);
+                painter.lineWidth = each + 1f;
+                painter.BeginPath();
+                painter.Arc(center, radius - each * (i + 0.5f), 0f, 360f);
+                painter.Stroke();
+            }
+            painter.strokeColor = new Color(0f, 0f, 0f, 0.92f);
+            for (int side = 0; side < 4; side++)
+            {
+                Vector2 way = On(side * 90f, 1f);
+                painter.lineWidth = 1.6f;
+                Line(painter, center + way * (radius * 0.02f), center + way * (radius * 0.5f));
+                painter.lineWidth = 7f;
+                // Nothing hangs from above.
+                if (side != 3) Line(painter, center + way * (radius * 0.5f), center + way * radius);
+                painter.fillColor = painter.strokeColor;
+                for (int dot = 1; dot < 5 && side != 3; dot++)
+                {
+                    painter.BeginPath();
+                    painter.Arc(center + way * (radius * 0.1f * dot), 3.2f, 0f, 360f);
+                    painter.Fill();
+                }
+            }
+            painter.fillColor = new Color(0.95f, 0.13f, 0.08f, 0.95f);
+            painter.BeginPath();
+            painter.Arc(center, 2.2f, 0f, 360f);
+            painter.Fill();
         }
 
         private void DrawCrosshair(Painter2D painter, Vector2 center)

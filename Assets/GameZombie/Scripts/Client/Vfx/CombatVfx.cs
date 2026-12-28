@@ -12,9 +12,9 @@ namespace GameZombie.Client
     [Serializable]
     public sealed class CombatVfxArt
     {
-        public Material Flash, Glow, Drop, Smoke, Blood, Decal, Brass, Shell;
+        public Material Flash, Glow, Drop, Smoke, Blood, Decal, Brass, Shell, Fire;
         public Mesh Box, BrassCase, ShellCase;
-        /// <summary>FlashShapes for each WeaponId, one after the other; then, from SideFlash on, FlashShapes for any gun with the sights up.</summary>
+        /// <summary>FlashShapes for each of the first three WeaponIds, one after the other; then, from SideFlash on, FlashShapes for any gun with the sights up.</summary>
         public Mesh[] Flashes;
         public const int FlashShapes = 2, SideFlash = 3 * FlashShapes;
         public RainArt Rain;
@@ -54,6 +54,8 @@ namespace GameZombie.Client
         [Tooltip("Optional: the hit flash of zombies follows FlashScale.")]
         [SerializeField] private ZombieRenderer _zombies;
         [SerializeField] private CombatVfxArt _art;
+        [Tooltip("What flies when somebody throws or shoots something one can see.")]
+        [SerializeField] private LootArtAsset _loot;
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
@@ -70,6 +72,7 @@ namespace GameZombie.Client
         private Light _ownLamp, _ownBeam;
         private Vector3 _ownEye, _ownWay;
         private float _ownLightLeft, _ownFree, _ownLampMost, _ownBeamMost;
+        private LampLimit.Post[] _posts = Array.Empty<LampLimit.Post>();
         private ImpactDecals _bloodMarks, _bulletMarks;
         private SpentCases _cases;
         private RainView _rain;
@@ -158,6 +161,7 @@ namespace GameZombie.Client
             _bloodMarks = new ImpactDecals(BloodMarks * more, 30f * more, _art.Box, _art.Decal);
             _bulletMarks = new ImpactDecals(BulletMarks * more, 60f * more, _art.Box, _art.Decal);
             CreateSpecialPools();
+            CreateGearPools();
             _cases = new SpentCases(CaseCount * more, _art.BrassCase, _art.Brass, _art.ShellCase, _art.Shell);
         }
 
@@ -167,6 +171,7 @@ namespace GameZombie.Client
             _survivors = FindObjectsByType<SurvivorView>();
             Array.Sort(_survivors, (a, b) => a.SurvivorId.CompareTo(b.SurvivorId));
             _shots = new int[_survivors.Length];
+            _posts = LampLimit.FindPosts();
         }
 
         private void OnEnable()
@@ -191,12 +196,11 @@ namespace GameZombie.Client
             switch (e.Type)
             {
                 case GameplayEventType.ShotFired:
-                    if (e.Param != (byte)WeaponId.Machete) ShowFlash(e.ActorId, (WeaponId)e.Param, e.Direction);
+                    ShowFlash(e.ActorId, (WeaponId)e.Param, e.Direction, e.Silenced);
                     break;
                 case GameplayEventType.BulletImpact:
                     DimOwnLight(e.ActorId, e.Position);
-                    ShowTracer(Muzzle(e.ActorId), e.Position);
-                    if (e.Direction != Vector3.zero) HitWorld(e.Position, e.Direction, (WeaponId)e.Param);
+                    Impact(e);
                     break;
                 case GameplayEventType.ZombieHit:
                     DimOwnLight(e.ActorId, e.Position);
@@ -215,7 +219,7 @@ namespace GameZombie.Client
                     OnSpecialEvent(e);
                     break;
                 default:
-                    OnBossEvent(e);
+                    if (!OnGearEvent(e)) OnBossEvent(e);
                     break;
             }
         }
@@ -227,8 +231,18 @@ namespace GameZombie.Client
 
         // ------------------------------------------------------------------------------------------------ gun
 
-        private void ShowFlash(int survivorId, WeaponId weapon, Vector3 direction)
+        /// <param name="quiet">With a silencer there is no fire at the muzzle, only smoke.</param>
+        private void ShowFlash(int survivorId, WeaponId gun, Vector3 direction, bool quiet)
         {
+            // Whatever is not told apart here looks like the one it handles like. A string makes no fire at all.
+            WeaponId weapon = gun.Like();
+            if (weapon == WeaponId.Machete || gun == WeaponId.Crossbow) return;
+            if (quiet)
+            {
+                Puff(survivorId, weapon, Muzzle(survivorId) + direction * 0.18f, direction);
+                if (!IsFirstPerson(survivorId)) ThrowCase(survivorId, gun);
+                return;
+            }
             bool own = IsFirstPerson(survivorId), sights = own && _viewModel.Aim > 0.5f;
             Vector3 muzzle = Muzzle(survivorId);
             int shape = _shots[survivorId]++ % CombatVfxArt.FlashShapes;
@@ -257,6 +271,8 @@ namespace GameZombie.Client
                 _ownBeamMost = LampLimit.Strongest(_ownEye, lamps, turn, BeamAngle, BeamCore, BrightestSide, BeamStrength);
                 _ownLampMost = LampLimit.Bodies(_runner.View, survivorId, lamps, _ownWay, 360f, 350f, _ownLampMost);
                 _ownBeamMost = LampLimit.Bodies(_runner.View, survivorId, lamps, _ownWay, BeamAngle, BeamCore, _ownBeamMost);
+                _ownLampMost = LampLimit.Posts(_posts, lamps, _ownWay, 360f, 350f, _ownLampMost);
+                _ownBeamMost = LampLimit.Posts(_posts, lamps, _ownWay, BeamAngle, BeamCore, _ownBeamMost);
                 PlaceOwnLights(_ownLamp, _ownBeam, _ownEye, _ownWay, _ownFree, _ownLampMost, _ownBeamMost);
                 _ownLamp.enabled = _ownBeam.enabled = true;
             }
@@ -270,9 +286,14 @@ namespace GameZombie.Client
                 light.enabled = true;
             }
 
-            if (!own) ThrowCase(survivorId, weapon);
+            if (!own) ThrowCase(survivorId, gun);
+            Puff(survivorId, weapon, muzzle, direction);
+        }
 
+        private void Puff(int survivorId, WeaponId weapon, Vector3 muzzle, Vector3 direction)
+        {
             if (survivorId == BarehandedEyes) return;
+            bool own = IsFirstPerson(survivorId);
             // Thin wisps; in front of the player's own sights there is hardly any.
             Color grey = new Color(0.56f, 0.55f, 0.54f, own ? Mathf.Lerp(0.16f, 0.06f, _viewModel.Aim) : 0.22f);
             for (int i = weapon == WeaponId.Shotgun ? 3 : 1; i > 0; i--)
@@ -348,23 +369,28 @@ namespace GameZombie.Client
 
         private void ThrowCase(WeaponId weapon)
         {
-            if (weapon == WeaponId.Machete) return;
+            if (!LeavesCase(weapon)) return;
             Vector3 side = _viewModel.EjectDirection;
             ref readonly SurvivorState self = ref _runner.View.Survivor(_playerId);
             Vector3 speed = side * Random.Range(1.7f, 2.6f) + Vector3.up * Random.Range(0.7f, 1.3f) - _viewModel.transform.forward * Random.Range(0f, 0.5f) + self.Velocity;
-            _cases.Throw(_viewModel.EjectPosition, speed, _viewModel.MuzzleRotation, weapon == WeaponId.Shotgun);
+            _cases.Throw(_viewModel.EjectPosition, speed, _viewModel.MuzzleRotation, weapon.Like() == WeaponId.Shotgun);
         }
+
+        /// <summary>A cylinder keeps them, a shell falls out when the next goes in, and the others have none.</summary>
+        private static bool LeavesCase(WeaponId weapon) =>
+            weapon.Like() != WeaponId.Machete && weapon != WeaponId.Crossbow && weapon != WeaponId.Launcher && weapon != WeaponId.Revolver;
 
         private void ThrowCase(int survivorId, WeaponId weapon)
         {
+            if (!LeavesCase(weapon)) return;
             Transform eject = _survivors[survivorId].Body.Eject;
             Camera eye = Camera.main;
             if (eye == null || (eject.position - eye.transform.position).sqrMagnitude > CaseSight * CaseSight) return;
             Vector3 speed = eject.forward * Random.Range(1.7f, 2.6f) + Vector3.up * Random.Range(0.7f, 1.3f) + _runner.View.Survivor(survivorId).Velocity;
-            _cases.Throw(eject.position, speed, eject.rotation, weapon == WeaponId.Shotgun);
+            _cases.Throw(eject.position, speed, eject.rotation, weapon.Like() == WeaponId.Shotgun);
         }
 
-        private void ShowTracer(Vector3 from, Vector3 to)
+        private void ShowTracer(Vector3 from, Vector3 to, RoundKind rounds = RoundKind.Plain)
         {
             ref Tracer tracer = ref _tracers[_nextTracer];
             _nextTracer = (_nextTracer + 1) % TracerCount;
@@ -372,6 +398,7 @@ namespace GameZombie.Client
             tracer.To = to;
             tracer.Left = _feel.tracerSeconds;
             PlaceTracer(ref tracer);
+            tracer.Line.startColor = tracer.Line.endColor = TracerColor(rounds);
             tracer.Line.enabled = true;
         }
 
@@ -390,7 +417,7 @@ namespace GameZombie.Client
             var kind = SurfaceKind.Concrete;
             if (Physics.Raycast(point + normal * 0.05f, -normal, out RaycastHit hit, 0.12f, GameLayers.WorldMask)) _surfaces.TryGetValue(hit.collider, out kind);
             if (_coach != null && _coach.Covers(point)) kind = SurfaceKind.Metal;
-            bool pellet = weapon == WeaponId.Shotgun;
+            bool pellet = weapon.Like() == WeaponId.Shotgun;
             float size = (kind == SurfaceKind.Concrete ? 0.19f : kind == SurfaceKind.Metal ? 0.085f : kind == SurfaceKind.Wood ? 0.13f : 0.12f) * Random.Range(0.8f, 1.2f) * (pellet ? 0.75f : 1f);
             Vector3 right = kind == SurfaceKind.Wood ? Vector3.Cross(normal, Vector3.up) : Random.onUnitSphere;
             _bulletMarks.Add(point, normal, right, size, 8 + (int)kind * 2 + Random.Range(0, 2), 1f, 0f);
@@ -484,6 +511,7 @@ namespace GameZombie.Client
                 _ownLamp.enabled = _ownBeam.enabled = _ownLightLeft > 0f;
             }
             DrawSpecialEffects(dt);
+            DrawGear(dt);
             _bulletMarks.Draw(dt);
             _bloodMarks.Draw(dt);
             _cases.Draw(dt);

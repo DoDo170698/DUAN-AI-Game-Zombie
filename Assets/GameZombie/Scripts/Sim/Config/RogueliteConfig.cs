@@ -15,7 +15,7 @@ namespace GameZombie.Sim
         /// Cards make a team stronger, so more zombies come: groups, hordes and waves alike. Set by matches of six bots, who
         /// shall win about half of them.
         /// </summary>
-        [field: SerializeField] public float spawnMultiplier { get; internal set; } = 1.15f;
+        [field: SerializeField] public float spawnMultiplier { get; internal set; } = 1.3f;
         [field: SerializeField] [MayBeZero] public int rerollsPerMatch { get; internal set; } = 1;
         /// <summary>Counted from the first vote for a card of the team.</summary>
         [field: SerializeField] public float voteSeconds { get; internal set; } = 20f;
@@ -58,12 +58,38 @@ namespace GameZombie.Sim
             new JobDef { job = Job.Mechanic, first = CardId.C13, second = CardId.C14 }
         };
 
-        // Guns that lie about: at most one of each kind in a stage, in a place its seed leaves empty
-        /// <summary>Off: there are none, and nothing else changes. The editor switches it on once their models are there.</summary>
-        [field: SerializeField] public bool foundGuns { get; internal set; }
-        [field: SerializeField] [MayBeZero] public float smgChance { get; internal set; } = 0.6f;
-        [field: SerializeField] [MayBeZero] public float macheteChance { get; internal set; } = 0.5f;
-        /// <summary>Share of the most rounds it can have besides the full magazine.</summary>
+        // Guns and gear that lie about
+        /// <summary>
+        /// Everybody starts with a pistol and a machete and finds the rest. Off: everybody has a gun from the start and nothing lies
+        /// about but medkits and ammunition. The game itself has it on.
+        /// </summary>
+        [field: SerializeField] public bool finds { get; internal set; }
+        /// <summary>On the mat by the start. The first ones lie there every time a run begins, the others change.</summary>
+        public IReadOnlyList<WeaponId> matGuns { get => _matGuns; internal set => _matGuns = value?.ToArray(); }
+        [SerializeField] private WeaponId[] _matGuns = { WeaponId.Rifle, WeaponId.Shotgun, WeaponId.Carbine, WeaponId.Smg, WeaponId.Sawed };
+        public IReadOnlyList<WeaponId> matExtras { get => _matExtras; internal set => _matExtras = value?.ToArray(); }
+        [SerializeField] private WeaponId[] _matExtras =
+        {
+            WeaponId.Crossbow, WeaponId.Sniper, WeaponId.Axe, WeaponId.Revolver, WeaponId.Rifle, WeaponId.Carbine, WeaponId.Shotgun, WeaponId.Smg
+        };
+        /// <summary>So many lie there after a safe room, when everybody has something already.</summary>
+        [field: SerializeField] [MayBeZero] public int matLater { get; internal set; } = 4;
+        /// <summary>In every area between two gates.</summary>
+        [field: SerializeField] [MayBeZero] public int areaGuns { get; internal set; } = 3;
+        [field: SerializeField] [MayBeZero] public int areaGear { get; internal set; } = 5;
+        /// <summary>Along the way every kind of gun and gear comes as often as it stands here before any comes again.</summary>
+        public IReadOnlyList<WeaponId> wayGuns { get => _wayGuns; internal set => _wayGuns = value?.ToArray(); }
+        [SerializeField] private WeaponId[] _wayGuns =
+        {
+            WeaponId.Lmg, WeaponId.Sniper, WeaponId.Launcher, WeaponId.Crossbow, WeaponId.Revolver, WeaponId.Axe, WeaponId.Carbine, WeaponId.Sawed, WeaponId.Smg, WeaponId.Lmg, WeaponId.Launcher
+        };
+        public IReadOnlyList<GearKind> wayGear { get => _wayGear; internal set => _wayGear = value?.ToArray(); }
+        [SerializeField] private GearKind[] _wayGear =
+        {
+            GearKind.Grenade, GearKind.Molotov, GearKind.Firecracker, GearKind.Vest, GearKind.Drink, GearKind.FireRounds, GearKind.BlastRounds, GearKind.PierceRounds,
+            GearKind.Silencer, GearKind.Grenade, GearKind.Molotov, GearKind.Vest
+        };
+        /// <summary>Share of the most rounds a gun along the way can have besides the full magazine.</summary>
         [field: SerializeField] [MayBeZero] public float foundAmmoShare { get; internal set; } = 0.5f;
 
         // Marks, which work without cards too

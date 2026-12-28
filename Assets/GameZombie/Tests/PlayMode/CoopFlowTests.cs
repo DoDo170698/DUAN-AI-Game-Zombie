@@ -68,13 +68,14 @@ namespace GameZombie.Tests
             yield return null;
             Assert.IsTrue(_shell.Rooms.Create(localNetwork: false));
             Assert.IsInstanceOf<LobbyScreen>(_shell.Menu.Top);
-            _guest = new RoomClient(_line = UdpTransport.Join(_shell.Rooms.Session.Address), _shell.Rooms.RulesHash, "<b>Mai</b>", WeaponId.Shotgun);
+            _guest = new RoomClient(_line = UdpTransport.Join(_shell.Rooms.Session.Address), _shell.Rooms.RulesHash, "<b>Mai</b>");
             yield return Until(() => _shell.Rooms.Session.Room.People == 2, "the guest comes in", 5f);
             Assert.AreEqual("Mai", UiText.Name(1));
 
             yield return StartMatch();
             Assert.IsTrue(Match.Runner.Shared);
-            Assert.AreEqual(WeaponId.Shotgun, Match.Runner.View.Survivor(1).Primary.Id);
+            // Nobody brings a big gun along: they lie on the mat.
+            Assert.AreEqual(WeaponId.Machete, Match.Runner.View.Survivor(1).Primary.Id);
 
             _shell.OpenPause();
             yield return null;

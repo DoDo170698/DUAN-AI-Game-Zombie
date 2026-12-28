@@ -19,12 +19,11 @@ namespace GameZombie.Qa
         private IEnumerator Aimed()
         {
             yield return AtMenu();
-            WeaponId kept = Shell.Settings.Current.primaryWeapon;
             var list = new List<object>();
             _here["moments"] = list;
             foreach (WeaponId gun in new[] { WeaponId.Rifle, WeaponId.Shotgun })
             {
-                Shell.Settings.Edit(s => s.primaryWeapon = gun);
+                _gun = gun;
                 yield return Fresh(1, quietBots: true, noZombies: true);
                 HideHud();
                 for (int id = 1; id < 6; id++) SendAway(id);
@@ -42,7 +41,7 @@ namespace GameZombie.Qa
                     yield return Seconds(1f);
                 }
             }
-            Shell.Settings.Edit(s => s.primaryWeapon = kept);
+            _gun = WeaponId.Rifle;
         }
 
         /// <summary>Where the bus comes, both ways; the yard of the market; the first alley. Always along the longest free view.</summary>

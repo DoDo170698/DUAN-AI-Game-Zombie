@@ -2,7 +2,7 @@
 
 Tiếng Việt: [HUONG-DAN-CHOI.md](HUONG-DAN-CHOI.md)
 
-**Windows**: run `GameZombie.exe`. **macOS**: open `GameZombie`. The first time you have to allow it in System Settings; the file
+**Windows**: run `DeadWayOut.exe`. **macOS**: open `DeadWayOut`. The first time you have to allow it in System Settings; the file
 `DOC-TRUOC-READ-FIRST.txt` that comes with it says how. If you built the game from source, start it with `tools\play.cmd`.
 
 **Part 1 takes about 3 minutes and it's all you need to start.** Part 2 is only there for looking things up.
@@ -24,13 +24,14 @@ If the game shows up in Vietnamese, hit the **English** button in the bottom rig
 
 ## How a run goes
 
-1. **Gate**: hold **E** to open it. The noise brings the whole horde, so pick your spot first.
-2. **Locker**, right next to the gate: press **E** once the gate is open. One person opens it and the whole team gets another card. Press
+1. **The tarp** near the start: take the gun you like with **E**. There are more guns, special rounds and gear along the way.
+2. **Gate**: hold **E** to open it. The noise brings the whole horde, so pick your spot first. You can duck under it while it's still rising; standing up you fit a few seconds later.
+3. **Locker**, right next to the gate: press **E** as soon as you can walk under the gate. One person opens it and the whole team gets another card. Press
    **Tab** to pick yours.
-3. **Breaker**: hold **E** to throw it, then hold your ground until the safe room opens. Zombies you ran past catch up with you here.
-4. **Safe room**: get everyone inside, then hold **E** to close the door. Press **E** on one of the two signs on the counter to vote for a
+4. **Breaker**: hold **E** to throw it, then hold your ground until the safe room opens. Zombies you ran past catch up with you here.
+5. **Safe room**: get everyone inside, then hold **E** to close the door. Press **E** on one of the two signs on the counter to vote for a
    road, take your cards with **1 / 2 / 3**, and it's on to the next stage.
-5. **Last stage**, the bus station: call for rescue on the radio and drop the boss **Bầu Sô**. When the bus is here, the team has 30 seconds
+6. **Last stage**, the bus station: call for rescue on the radio and drop the boss **Bầu Sô**. When the bus is here, the team has 30 seconds
    to get into the rescue zone.
 
 ## Keys
@@ -41,8 +42,9 @@ If the game shows up in Vietnamese, hit the **English** button in the bottom rig
 | Shift / Ctrl / Space | Sprint / crouch (hold) / jump |
 | Left / right click | Shoot or swing / aim (hold) |
 | R | Reload |
-| 1 / 2 / mouse wheel | Primary weapon / pistol / switch weapon |
+| 1 / 2 / mouse wheel | Main weapon / sidearm / switch |
 | F | Shove zombies back |
+| G (hold, then let go) | Throw a grenade, Molotov or firecrackers |
 | E (press) | Pick things up, swap weapons, open the locker, vote for a road |
 | E (hold) | Revive, heal a friend, open the gate, throw the breaker, call for rescue, close the door |
 | 4 (hold) | Heal yourself with a medkit |
@@ -125,11 +127,45 @@ Rain and jams only happen on stages 2 and 3.
 
 ## Weapons you can find
 
-Some stages have an **SMG**, a **Machete** or both, lying around where you'd expect ammo. Within about 10 m and with a clear view, a marker shows up
-above it. Press **E** to swap: it replaces your primary weapon and comes with you to the next stage. Your old gun stays there, so you can swap back.
+You start with a **pistol** and a **machete**. Good guns are laid out on a tarp near the start of the first stage, with a smaller tarp after every safe room. The bots wait until you have picked your first gun before they take the rest, for 30 seconds at most.
+On top of that, every area has a few guns lying along its walls. No two runs are the same. Within about 10 m and with a clear view, a marker shows up above
+a gun. Press **E** to swap: it replaces your main weapon and comes with you to the next stage. Your old gun stays there, so you can swap back.
 
-- **SMG**: 40 rounds and the fastest gun you can get. Brutal up close, weaker past 10 m.
-- **Machete**: hold left click to swing. Each swing hits up to 3 zombies right in front of you. No ammo, almost no noise. Need some range? Press **2**.
+| Weapon | Rounds | Good to know |
+|---|---|---|
+| **Rifle** | 30 | Works at any range |
+| **Carbine** | 30 | The softest kick of the long guns, hits a little less hard than the rifle |
+| **SMG** | 40 | The fastest gun you can get. Brutal up close, weaker past 10 m |
+| **Shotgun** | 8 | One shot drops a few of them standing close together. Weaker past 8 m |
+| **Sawed-off** | 5 | Hits harder than the shotgun up close and throws a whole pack back. Past ten steps it does next to nothing |
+| **Sniper rifle** | 5 | Hold right click to look through the scope. One bullet goes through five of them. From the hip you'll hardly hit anything |
+| **Machine gun** | 100 | For holding a gate. You walk 12% slower and reloading takes almost 5 seconds. Crouch, and it shoots much straighter |
+| **Launcher** | 1 | Blows up everything within almost 5 m. Few shells, and the whole area hears it |
+| **Crossbow** | 1 | Almost silent, and an arrow goes through two of them |
+| **Machete** | – | Hold left click to swing. Each swing hits up to 3 zombies right in front of you. No ammo, almost no noise |
+| **Axe** | – | One blow for an ordinary zombie, up to 2 at a time. Slower than the machete |
+| **Revolver** | 6 | Replaces the **pistol** in slot 2, and its ammo never runs out. Each round hits three times as hard, but reloading takes long |
+
+An **ammo box** adds spare rounds for your main weapon, a different amount for each kind of gun.
+
+## Special rounds and gear
+
+Take these with **E** too. Some work right away, things to throw go into your pocket.
+
+| Item | What it does |
+|---|---|
+| **Incendiary rounds** | Two magazines for your gun (10 to 60 rounds). Whatever you hit burns for 4 more seconds |
+| **Explosive rounds** | Same amount. Every round is a small blast that also hurts the ones next to your target |
+| **Piercing rounds** | Same amount. 25% stronger, and they go through three more bodies |
+| **Grenade** | Goes off one second after it lands and hits everything within 5.5 m |
+| **Molotov** | Breaks and burns for 9 seconds. Zombies that walk in catch fire, and **so do people** |
+| **Firecrackers** | They crackle for 7 seconds, and ordinary zombies within 26 m run to them. They don't hurt anyone |
+| **Armor vest** | Takes half of every hit until it's worn out |
+| **Energy drink** | Heals 25 and makes you faster for 25 seconds |
+| **Silencer** | Goes on your gun: your shots carry less than a third as far |
+
+**Throwing**: hold **G** to see the arc and where it lands, let go to throw. Changed your mind? Aim or shove. You can carry one kind, two at most. Pick up
+another kind and you swap.
 
 ## Cards
 
@@ -247,7 +283,7 @@ It's all in **Settings**, and none of it costs you points or locks you out of an
 
 ## Changing keys
 
-Open **Settings** and click **Controls** in the title row. Click one of the 21 rows, then press the new key or mouse button. Changed your mind? Press **Esc**.
+Open **Settings** and click **Controls** in the title row. Click one of the 22 rows, then press the new key or mouse button. Changed your mind? Press **Esc**.
 
 - If something else already uses that key, the two swap places. Every prompt in the game shows the new key.
 - You can't use **Esc**, the Windows key, the menu key or **Print Screen**. The mouse wheel always switches weapons. The keys in menus, for the night and for the job
@@ -263,6 +299,7 @@ Pick up the gamepad and the prompts switch to its buttons. Touch the mouse or ke
 | Left stick / right stick | Move / look | Same |
 | RT / LT | Shoot or swing / aim (hold) | Same |
 | RB / LB | Reload / shove | Same |
+| Hold LT, then hold RB | Aim a throw, let go of RB to throw | – |
 | A | Jump; stand up if you're crouching | Take the selected card |
 | B | Crouch, press again to stand up | Close |
 | X | Same as E: press to pick up, open or vote, hold to revive, open the gate or throw the breaker | Redraw 3 |
@@ -298,10 +335,10 @@ Pick up the gamepad and the prompts switch to its buttons. Touch the mouse or ke
 
 ## Your files and updates
 
-- Windows: settings, profile, saved runs and the `Anh` folder are right next to `GameZombie.exe`. Only if the game isn't allowed to write there does it switch to
+- Windows: settings, profile, saved runs and the `Anh` folder are right next to `DeadWayOut.exe`. Only if the game isn't allowed to write there does it switch to
   the folder Windows keeps for you (`AppData\LocalLow`), and it copies your old files along.
-- macOS: all of it is in `~/Library/Application Support/Game-Zombie`, so you can drag a new version over the old one without losing anything.
-- Version 5.5 **drops a run saved by an older version**; the menu says **The saved run can't be used any more.** Your profile, unlocked cards, scores and settings stay.
+- macOS: all of it is in `~/Library/Application Support/Dead Way Out`, so you can drag a new version over the old one without losing anything.
+- Version 0.6.0 **drops a run saved by an older version**; the menu says **The saved run can't be used any more.** Your profile, unlocked cards, scores and settings stay.
 - If you copy the whole folder for a friend, your profile and settings go with it. If they should start fresh, leave out `settings.json`, `profile.json` and `run*.json`.
 
 ## When something breaks
@@ -309,6 +346,6 @@ Pick up the gamepad and the prompts switch to its buttons. Touch the mouse or ke
 Send us the log, the **Run code** from the results screen if there is one (in a Quick Match it's the **Match code**), and a few words about where
 you were and what you'd just done. The log is here:
 
-- Windows: `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Game-Zombie\Player.log`
-- macOS: `~/Library/Logs/DefaultCompany/Game-Zombie/Player.log`
+- Windows: `%USERPROFILE%\AppData\LocalLow\DeadWayOut\Dead Way Out\Player.log`
+- macOS: `~/Library/Logs/DeadWayOut/Dead Way Out/Player.log`
 - Started with `tools\play.cmd`: `Logs\play.log`

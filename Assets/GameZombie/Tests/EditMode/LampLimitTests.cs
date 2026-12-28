@@ -17,6 +17,7 @@ namespace GameZombie.Tests
             Assert.AreEqual(150f, Limit(new Vector3(0f, 0f, 13f)), "far away");
             Assert.AreEqual(150f, Limit(new Vector3(1.5f, 0f, 0.5f)), "beside the beam");
             Assert.AreEqual(150f, Limit(new Vector3(0f, 0f, -1.5f)), "behind");
+            Assert.AreEqual(1.4f * 0.3f * 0.3f, Limit(new Vector3(0f, 0f, 0.3f)), 0.01f, "at the shoulder it is no brighter than farther off");
         }
     }
 }

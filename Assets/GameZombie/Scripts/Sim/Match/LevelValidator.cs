@@ -25,7 +25,10 @@ namespace GameZombie.Sim
             if (level.Pickups == null) errors.Add("Pickups is missing.");
             else
                 for (int i = 0; i < level.Pickups.Count; i++)
+                {
                     if (level.Pickups[i].Id != i) errors.Add("Pickup " + i + " has id " + level.Pickups[i].Id + ".");
+                    if (level.Pickups[i].Kind >= PickupKind.Gun != i >= level.FirstFind) errors.Add("Pickup " + i + " is of kind " + level.Pickups[i].Kind + ", but the places for finds come last.");
+                }
 
             if (level.MannequinSpots == null || level.MannequinSpots.Count > byte.MaxValue)
                 errors.Add("MannequinSpots must hold at most " + byte.MaxValue + " places.");

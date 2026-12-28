@@ -58,7 +58,7 @@ namespace GameZombie.Sim
         {
             SurvivorConfig config = view.Config.Survivor;
             if (!InteractionRules.Check(view, id, candidate, candidateId, config.interactRange, out RejectReason reason) &&
-                reason != RejectReason.MedkitFull && reason != RejectReason.AmmoFull &&
+                reason != RejectReason.MedkitFull && reason != RejectReason.AmmoFull && reason != RejectReason.GearFull &&
                 (candidate != InteractKind.CloseSafeDoor || reason != RejectReason.Busy) &&
                 (candidate != InteractKind.OpenCabinet && candidate != InteractKind.ThrowSwitch || reason != RejectReason.WrongState || !InReach(view, id, candidate, candidateId))) return;
 

@@ -24,7 +24,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "Builds/Windows/GameZombie_Data"
+DATA = ROOT / "Builds/Windows/DeadWayOut_Data"
 FF = str(ROOT / ".tools/ffmpeg/bin/ffmpeg.exe")
 QUIET = ROOT / ".tmp/locks/quiet"
 PATIENCE = 420                                                       # real seconds without a picture: the moment to begin at never came
@@ -45,7 +45,7 @@ def stamp(kind, most, options):
 
 def arguments(name, options, size):
     mode = [] if "-gz-view" in options or "-gz-uitour" in options else ["-gz-walkthrough"]
-    return [ROOT / "Builds/Windows/GameZombie.exe", "-logFile", ROOT / f"Logs/film-{name}.log", *mode, "-gz-no-music", "-popupwindow",
+    return [ROOT / "Builds/Windows/DeadWayOut.exe", "-logFile", ROOT / f"Logs/film-{name}.log", *mode, "-gz-no-music", "-popupwindow",
             "-screen-width", size[0], "-screen-height", size[1], "-screen-fullscreen", 0, *options]
 
 

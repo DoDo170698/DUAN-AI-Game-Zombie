@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 namespace GameZombie.Client
 {
-    internal enum Hint { Move, Shove, Heal, Head, Reload, Revive, Voice }
+    internal enum Hint { Move, Take, Shove, Throw, Heal, Head, Reload, Revive, Voice }
 
     /// <summary>
     /// H10: each hint once per match, at the moment it helps, gone when done or after hintSeconds. The one about the microphone
@@ -13,7 +13,7 @@ namespace GameZombie.Client
     /// </summary>
     internal sealed class HintPanel : VisualElement
     {
-        private const float ScanPeriod = 0.25f, HeadDistance = 20f, ShoveDistance = 3f, LearnedDistance = 6f;
+        private const float ScanPeriod = 0.25f, HeadDistance = 20f, ShoveDistance = 3f, LearnedDistance = 6f, GunDistance = 16f;
         private const float VoiceDelay = 3f, VoiceSeconds = 8f;
         private const int HealBelow = 50;
 
@@ -49,6 +49,8 @@ namespace GameZombie.Client
             Rogue.OnEvent(e, playerId);
             if (e.ActorId != playerId) return;
             if (e.Type == GameplayEventType.Shoved) Finish(Hint.Shove);
+            else if (e.Type == GameplayEventType.PickupTaken && e.Param == (byte)PickupKind.Gun) Finish(Hint.Take);
+            else if (e.Type == GameplayEventType.GearThrown) Finish(Hint.Throw);
             else if (e.Type == GameplayEventType.ZombieAlerted && e.Param == (byte)NoiseKind.Voice) Finish(Hint.Voice);
             else if (e.Type == GameplayEventType.ReloadStarted) Finish(Hint.Reload);
             else if (e.Type == GameplayEventType.HealStarted) Finish(Hint.Heal);
@@ -122,11 +124,13 @@ namespace GameZombie.Client
 
         private bool Wanted(Hint hint, HudContext hud, in SurvivorState self)
         {
-            WeaponState gun = self.Active == WeaponSlot.Pistol ? self.Pistol : self.Primary;
+            WeaponState gun = self.Held;
             switch (hint)
             {
                 case Hint.Move: return true;
+                case Hint.Take: return GunIsNear(hud.View, self);
                 case Hint.Shove: return _nearest < ShoveDistance;
+                case Hint.Throw: return self.Throwables > 0;
                 case Hint.Heal: return self.Health <= HealBelow && self.Medkits > 0;
                 case Hint.Head: return _nearest < HeadDistance;
                 case Hint.Voice: return hud.Voice.InMatch && !hud.Voice.Broken;
@@ -137,6 +141,19 @@ namespace GameZombie.Client
                         if (i != hud.PlayerId && hud.View.Survivor(i).Life == LifeState.Downed) return true;
                     return false;
             }
+        }
+
+        /// <summary>The night begins with a blade in the hand, and the guns lie some steps away.</summary>
+        private static bool GunIsNear(IMatchView view, in SurvivorState self)
+        {
+            if (!view.Config.Weapons[(int)self.Primary.Id].IsMelee) return false;
+            for (int i = view.Level.FirstFind; i < view.PickupCount; i++)
+            {
+                ref readonly PickupState item = ref view.Pickup(i);
+                if (item.Kind == PickupKind.Gun && item.Available && !item.Gun.Id.IsSidearm() && !view.Config.Weapons[(int)item.Gun.Id].IsMelee &&
+                    (item.Position - self.Position).sqrMagnitude < GunDistance * GunDistance) return true;
+            }
+            return false;
         }
 
         private void Scan(HudContext hud)

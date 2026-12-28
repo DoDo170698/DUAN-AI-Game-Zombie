@@ -11,5 +11,7 @@ namespace GameZombie.Host
 
         /// <summary>The only mask for sight and bullets.</summary>
         public const int WorldMask = 1 << World;
+        /// <summary>What a survivor cannot stand up into.</summary>
+        public const int CeilingMask = WorldMask | 1 << GateBlocker;
     }
 }

@@ -25,10 +25,10 @@ namespace GameZombie.Client
         /// <summary>Forgets the last match.</summary>
         public void ResetState() => _known = false;
 
-        public void Show(GateMode gate, bool opened, float deltaTime)
+        public void Show(bool unlocked, bool opened, float deltaTime)
         {
             float goal = opened ? 1f : 0f;
-            bool waiting = !opened && gate == GateMode.Open, lit = waiting || opened;
+            bool waiting = !opened && unlocked, lit = waiting || opened;
             // Whoever joins later finds it the way it is, without the show.
             float swing = _known ? Mathf.MoveTowards(_swing, goal, deltaTime / SwingSeconds) : goal;
             if (_known && swing == _swing && lit == _lit && waiting == (_lamp.sharedMaterial == _lampOn)) return;

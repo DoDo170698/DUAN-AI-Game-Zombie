@@ -21,6 +21,8 @@ namespace GameZombie.Editor
             Particle("M_Vfx_Drop", Particles + "Simple Lit", "T_Vfx_Streak_BC", additive: false, softNear: 0f, softFar: 0f);
             // Not lit: a few centimetres from the muzzle light any smoke turns into white wool.
             Particle("M_Vfx_Smoke", Particles + "Unlit", "T_Vfx_Smoke_BC", additive: false, softNear: 0f, softFar: 0.35f);
+            // Flames are puffs of smoke that glow.
+            Particle("M_Vfx_Fire", Particles + "Unlit", "T_Vfx_Smoke_BC", additive: true, softNear: 0f, softFar: 0.3f, brightness: 1.9f);
             Particle("M_Vfx_Blood", Particles + "Simple Lit", "T_Vfx_Blood_BC", additive: false, softNear: 0f, softFar: 0.12f);
 
             Material decal = Load("M_Vfx_Decal", BuildPaths.Load<Shader>(BuildPaths.Root + "/Art/Shaders/Vfx/GZ_ImpactDecal.shader"));
@@ -51,6 +53,7 @@ namespace GameZombie.Editor
             Set("Drop", Material("M_Vfx_Drop"));
             Set("Smoke", Material("M_Vfx_Smoke"));
             Set("Blood", Material("M_Vfx_Blood"));
+            Set("Fire", Material("M_Vfx_Fire"));
             Set("Decal", Material("M_Vfx_Decal"));
             Set("Brass", Material("M_Vfx_CaseBrass"));
             Set("Shell", Material("M_Vfx_CaseShell"));

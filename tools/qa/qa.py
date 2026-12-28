@@ -96,27 +96,35 @@ def sha(path):
 
 
 def data_folder(copy):
-    return os.path.join(QA, copy, 'GameZombie_Data')
+    return os.path.join(QA, copy, 'DeadWayOut_Data')
 
 
 # Copy, compile, inject ---------------------------------------------------------------------------
+
+def link_or_copy(source, target):
+    """The big files of a build are never changed here, so the copy shares them with it. After the next build into that folder it needs a new copy."""
+    if os.path.getsize(source) < 8 << 20 or source.endswith('.dll'):
+        return shutil.copy2(source, target)
+    os.link(source, target)
+    return target
+
 
 def prepare(source, copy):
     source = os.path.abspath(source)
     target = os.path.join(QA, copy)
     if os.path.abspath(source) != os.path.abspath(target):
-        if not os.path.exists(os.path.join(source, 'GameZombie.exe')):
-            sys.exit('No GameZombie.exe in ' + source)
+        if not os.path.exists(os.path.join(source, 'DeadWayOut.exe')):
+            sys.exit('No DeadWayOut.exe in ' + source)
         shutil.rmtree(target, ignore_errors=True)
-        shutil.copytree(source, target, ignore=shutil.ignore_patterns('*_BackUpThisFolder*', '*_BurstDebugInformation*', 'settings.json'))
+        shutil.copytree(source, target, ignore=shutil.ignore_patterns('*_BackUpThisFolder*', '*_BurstDebugInformation*', 'settings.json', 'profile.json', 'run.json', 'Anh'), copy_function=link_or_copy)
         with open(os.path.join(target, 'qa-source.json'), 'w', encoding='utf-8') as file:
             json.dump({'source': source, 'copied': time.strftime('%Y-%m-%d %H:%M:%S'),
-                       'dlls': {name: sha(os.path.join(source, 'GameZombie_Data', 'Managed', name)) for name in GAME_DLLS if os.path.exists(os.path.join(source, 'GameZombie_Data', 'Managed', name))}}, file, indent=1)
+                       'dlls': {name: sha(os.path.join(source, 'DeadWayOut_Data', 'Managed', name)) for name in GAME_DLLS if os.path.exists(os.path.join(source, 'DeadWayOut_Data', 'Managed', name))}}, file, indent=1)
     compile_agent(copy)
     inject(copy)
     for name in GAME_DLLS:
-        same = not os.path.exists(os.path.join(source, 'GameZombie_Data', 'Managed', name)) or \
-            sha(os.path.join(source, 'GameZombie_Data', 'Managed', name)) == sha(os.path.join(data_folder(copy), 'Managed', name))
+        same = not os.path.exists(os.path.join(source, 'DeadWayOut_Data', 'Managed', name)) or \
+            sha(os.path.join(source, 'DeadWayOut_Data', 'Managed', name)) == sha(os.path.join(data_folder(copy), 'Managed', name))
         print(name, 'unchanged' if same else 'DIFFERS from the source')
 
 
@@ -309,7 +317,7 @@ class Run:
         for path in (self.log, self.report):
             if os.path.exists(path):
                 os.remove(path)
-        command = [os.path.join(QA, copy, 'GameZombie.exe'), '-logFile', self.log] + args
+        command = [os.path.join(QA, copy, 'DeadWayOut.exe'), '-logFile', self.log] + args
         # Without a graphics device the zombie renderer throws in every frame, so a run without a window still gets one.
         if headless:
             command += ['-batchmode']
@@ -769,7 +777,7 @@ def same_matches(first, second):
     return bool(both) and not different
 
 
-PSO_CACHE = os.path.join(ROOT, '.tmp', 'sys', 'DefaultCompany', 'Game-Zombie', 'dx12_pso_cache_lib.bin')
+PSO_CACHE = os.path.join(ROOT, '.tmp', 'sys', 'DeadWayOut', 'Dead Way Out', 'dx12_pso_cache_lib.bin')
 
 
 def forget(folder):
@@ -858,7 +866,7 @@ def heavy():
 
 def perf_run(view, report, quality='high', seconds=70):
     """One measured run of the untouched build, exactly as section 5.1 of the requirements wants it."""
-    exe = os.path.join(ROOT, 'Builds', 'Windows', 'GameZombie.exe')
+    exe = os.path.join(ROOT, 'Builds', 'Windows', 'DeadWayOut.exe')
     window = ['-screen-fullscreen', '0', '-screen-width', '1920', '-screen-height', '1080']
     code = subprocess.run([exe, '-logFile', report[:-5] + '.log', '-gz-perf', '-gz-view', view, '-gz-seed', '1', '-gz-duration', str(seconds), '-gz-quality', quality, '-gz-report', report] + window).returncode
     r = json.load(open(report, encoding='utf-8-sig')) if os.path.exists(report) else {}

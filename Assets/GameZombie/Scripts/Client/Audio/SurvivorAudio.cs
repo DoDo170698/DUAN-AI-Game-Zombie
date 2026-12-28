@@ -65,11 +65,26 @@ namespace GameZombie.Client
                     _audio.Pool.Play2D(AudioCue.UiMark, _audio.IsOwn(e.ActorId) ? 1f : 0.5f, e.ActorId);
                     break;
                 case GameplayEventType.Healed: _audio.PlayFor(e.TargetId, AudioCue.Healed, e.Position); break;
-                case GameplayEventType.PickupTaken:
-                    _audio.PlayFor(e.ActorId, e.Param == (byte)PickupKind.Medkit ? AudioCue.PickupMedkit : e.Param == (byte)PickupKind.Gun ? AudioCue.WeaponSwitch : AudioCue.PickupAmmo, e.Position);
-                    break;
+                case GameplayEventType.PickupTaken: _audio.PlayFor(e.ActorId, Taken((PickupKind)e.Param, (GearKind)e.Amount), e.Position); break;
             }
         }
+
+        internal static AudioCue Taken(PickupKind kind, GearKind gear) => kind switch
+        {
+            PickupKind.Medkit => AudioCue.PickupMedkit,
+            PickupKind.Gun => AudioCue.WeaponSwitch,
+            PickupKind.Gear => gear switch
+            {
+                GearKind.Grenade => AudioCue.PickupGrenade,
+                GearKind.Molotov => AudioCue.PickupBottle,
+                GearKind.Firecracker => AudioCue.PickupFirecracker,
+                GearKind.Vest => AudioCue.PickupVest,
+                GearKind.Drink => AudioCue.PickupDrink,
+                GearKind.Silencer => AudioCue.PickupSilencer,
+                _ => AudioCue.PickupRounds
+            },
+            _ => AudioCue.PickupAmmo
+        };
 
         public void Update(float dt)
         {

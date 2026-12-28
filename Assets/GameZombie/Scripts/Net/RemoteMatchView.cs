@@ -44,7 +44,7 @@ namespace GameZombie.Net
                 {
                     Id = id, Position = level.SurvivorSpawns[id].Position, PrevPosition = level.SurvivorSpawns[id].Position,
                     Yaw = level.SurvivorSpawns[id].Yaw, Health = config.Survivor.maxHealth, Active = WeaponSlot.Primary, ReviverId = -1, Grounded = true,
-                    Primary = new WeaponState { Id = WeaponId.Rifle }, Pistol = new WeaponState { Id = WeaponId.Pistol, Reserve = -1 }
+                    Primary = new WeaponState { Id = config.Roguelite.finds ? WeaponId.Machete : WeaponId.Rifle }, Pistol = new WeaponState { Id = WeaponId.Pistol, Reserve = -1 }
                 };
             _zombies = new ZombieState[layout.Zombies];
             for (int slot = 0; slot < _zombies.Length; slot++) _zombies[slot].TargetSurvivorId = -1;
@@ -58,7 +58,7 @@ namespace GameZombie.Net
             _marks = new RemoteMarks(layout.Survivors);
             _run = new RemoteRun(stage, config.Run);
             _shared = new SharedView(this);
-            MatchLayout.Of(this).ApplyGuns(_pickups, config);
+            MatchLayout.Of(this).ApplyFinds(_pickups, level, config);
         }
 
         /// <summary>
@@ -169,15 +169,10 @@ namespace GameZombie.Net
 
         private void ShowPickups(int[] values)
         {
-            int drop = 0, gun = 0;
-            for (int id = 0; id < _pickups.Length; id++)
+            int drop = 0;
+            for (int id = _layout.FirstFind; id < _pickups.Length; id++) FindNet.Unpack(values[_layout.PickupAt(id)], ref _pickups[id], Config);
+            for (int id = 0; id < _layout.FirstFind; id++)
             {
-                if (_pickups[id].Kind == PickupKind.Gun && gun < WorldLayout.MostGuns)
-                {
-                    var here = (WeaponId)values[_layout.GunAt(gun++)];
-                    // Nothing but the kind is known of what somebody left there.
-                    if (here != _pickups[id].Gun.Id) _pickups[id].Gun = new WeaponState { Id = here };
-                }
                 _pickups[id].Available = values[_layout.PickupAt(id)] != 0;
                 if (_pickups[id].Kind != PickupKind.AmmoHalf) continue;
                 int at = _layout.DropAt(drop++);
@@ -230,12 +225,14 @@ namespace GameZombie.Net
                 Primary = new WeaponState
                 {
                     Id = (WeaponId)v[at + SurvivorField.PrimaryId], Magazine = v[at + SurvivorField.PrimaryMagazine],
-                    Reserve = v[at + SurvivorField.PrimaryReserve] - 1, Cooldown = Quantize.SecondsLeft(v[at + SurvivorField.PrimaryReady], tick)
+                    Reserve = v[at + SurvivorField.PrimaryReserve] - 1, Cooldown = Quantize.SecondsLeft(v[at + SurvivorField.PrimaryReady], tick),
+                    Rounds = (RoundKind)v[at + SurvivorField.PrimaryRounds], RoundsLeft = v[at + SurvivorField.PrimaryRoundsLeft], Silenced = v[at + SurvivorField.PrimarySilenced] != 0
                 },
                 Pistol = new WeaponState
                 {
-                    Id = WeaponId.Pistol, Magazine = v[at + SurvivorField.PistolMagazine],
-                    Reserve = v[at + SurvivorField.PistolReserve] - 1, Cooldown = Quantize.SecondsLeft(v[at + SurvivorField.PistolReady], tick)
+                    Id = (WeaponId)v[at + SurvivorField.PistolId], Magazine = v[at + SurvivorField.PistolMagazine],
+                    Reserve = v[at + SurvivorField.PistolReserve] - 1, Cooldown = Quantize.SecondsLeft(v[at + SurvivorField.PistolReady], tick),
+                    Rounds = (RoundKind)v[at + SurvivorField.PistolRounds], RoundsLeft = v[at + SurvivorField.PistolRoundsLeft], Silenced = v[at + SurvivorField.PistolSilenced] != 0
                 },
                 Reloading = v[at + SurvivorField.Reloading] != 0,
                 ReloadLeft = Quantize.SecondsLeft(v[at + SurvivorField.ReloadEnd], tick), EquipLeft = Quantize.SecondsLeft(v[at + SurvivorField.EquipEnd], tick),
@@ -247,6 +244,8 @@ namespace GameZombie.Net
                 Action = (HoldAction)v[at + SurvivorField.Action], ActionTargetId = v[at + SurvivorField.ActionTarget] - 1,
                 ActionProgress = v[at + SurvivorField.ActionProgress] / 255f, ReviverId = v[at + SurvivorField.Reviver] - 1,
                 PushLeft = push,
+                Armor = v[at + SurvivorField.Armor], Throwable = (GearKind)v[at + SurvivorField.Throwable], Throwables = v[at + SurvivorField.Throwables],
+                BoostLeft = Quantize.SecondsLeft(v[at + SurvivorField.BoostEnd], tick),
                 Push = push <= 0f ? Vector3.zero
                     : new Vector3(Quantize.Velocity(v[at + SurvivorField.PushX]), Quantize.Velocity(v[at + SurvivorField.PushY]), Quantize.Velocity(v[at + SurvivorField.PushZ])),
                 Stats = new SurvivorStats

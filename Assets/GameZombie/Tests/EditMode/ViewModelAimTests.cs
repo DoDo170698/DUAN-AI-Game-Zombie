@@ -65,7 +65,8 @@ namespace GameZombie.Tests
                 Assert.That(seen.rightArm, Is.GreaterThanOrEqualTo(90f), "The trigger hand fills the picture below the target. " + numbers);
                 return;
             }
-            Assert.That(seen.handsWide, Is.LessThanOrEqualTo(40f), "Two hands on a pistol are easily too large. " + numbers);
+            // The elbows point outwards, so the sleeves reach further to the sides than the hands do.
+            Assert.That(seen.handsWide, Is.LessThanOrEqualTo(60f), "Two arms on a pistol are easily too large. " + numbers);
             Assert.That(seen.rightArm, Is.GreaterThanOrEqualTo(58f), numbers);
         }
 

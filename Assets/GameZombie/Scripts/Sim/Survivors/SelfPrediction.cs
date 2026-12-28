@@ -7,7 +7,7 @@ namespace GameZombie.Sim
     /// <summary>
     /// A client's own survivor, ahead of the host. It runs the same movement, weapon and shove code on the commands the host
     /// has not answered yet. When the host's answer differs, it starts again from that answer and repeats the open commands.
-    /// Damage, items and held actions are never predicted.
+    /// Damage, items and held actions are never predicted; of a throw only that the hands are busy after it.
     /// </summary>
     public sealed class SelfPrediction
     {
@@ -20,7 +20,7 @@ namespace GameZombie.Sim
         private struct Entry
         {
             public uint Number; public SurvivorCommand Command; public bool Predicted;
-            public SurvivorState State; public float FireBufferLeft, Bloom, ReloadScale; public bool DryFireLatched, ReloadFree;
+            public SurvivorState State; public float FireBufferLeft, Bloom, ReloadScale; public bool DryFireLatched, ReloadFree, HandRaised, HandDropped;
         }
 
         private readonly SimContext _ctx;
@@ -132,6 +132,8 @@ namespace GameZombie.Sim
             rt.FireBufferLeft = entry.Predicted ? entry.FireBufferLeft : 0f;
             rt.Bloom = entry.Predicted ? entry.Bloom : 0f;
             rt.DryFireLatched = entry.Predicted && entry.DryFireLatched;
+            rt.HandRaised = entry.Predicted ? entry.HandRaised : (entry.Command.Buttons & CommandButtons.Throw) != 0;
+            rt.HandDropped = entry.Predicted && entry.HandDropped;
             // Only the start of a reload fixes its speed. Without having seen that, what holds now is the best guess.
             rt.ReloadScale = entry.Predicted && entry.State.Reloading ? entry.ReloadScale : CardRules.ReloadScale(_ctx.View, _id, out _);
             rt.ReloadFree = entry.Predicted && entry.State.Reloading ? entry.ReloadFree : TeamCardRules.IsSpree(_ctx.View);
@@ -166,6 +168,7 @@ namespace GameZombie.Sim
             _movement.Step(_id, dt);
             _weapons.Step(_id, dt);
             _shove.Step(_id, dt);
+            if (ThrowSystem.LetsGo(self, rt)) self.EquipLeft = Mathf.Max(self.EquipLeft, _ctx.Config.Gear.throwHandsSeconds);
             rt.PreviousButtons = rt.Command.Buttons;
             rt.PreviousSelect = rt.Command.SelectWeapon;
             _ctx.Noise.Clear();
@@ -176,19 +179,26 @@ namespace GameZombie.Sim
             entry.ReloadScale = rt.ReloadScale;
             entry.ReloadFree = rt.ReloadFree;
             entry.DryFireLatched = rt.DryFireLatched;
+            entry.HandRaised = rt.HandRaised;
+            entry.HandDropped = rt.HandDropped;
             entry.Predicted = true;
         }
 
         private static bool Agrees(in SurvivorState a, in SurvivorState b) =>
             (a.Position - b.Position).sqrMagnitude <= SamePlace * SamePlace && (a.Velocity - b.Velocity).sqrMagnitude <= SameSpeed * SameSpeed &&
             a.Life == b.Life && a.Crouching == b.Crouching && a.Grounded == b.Grounded && a.Active == b.Active && a.Reloading == b.Reloading &&
-            a.Action == b.Action && a.Primary.Id == b.Primary.Id && a.Primary.Magazine == b.Primary.Magazine && a.Primary.Reserve == b.Primary.Reserve &&
-            a.Pistol.Magazine == b.Pistol.Magazine && a.Pistol.Reserve == b.Pistol.Reserve &&
+            a.Action == b.Action && SameGun(a.Primary, b.Primary) && SameGun(a.Pistol, b.Pistol) && Mathf.Abs(a.BoostLeft - b.BoostLeft) <= SameTime &&
             Mathf.Abs(a.ReloadLeft - b.ReloadLeft) <= SameTime && Mathf.Abs(a.EquipLeft - b.EquipLeft) <= SameTime &&
             Mathf.Abs(a.ShoveCooldown - b.ShoveCooldown) <= SameTime && Mathf.Abs(a.PushLeft - b.PushLeft) <= SameTime;
 
+        private static bool SameGun(in WeaponState a, in WeaponState b) =>
+            a.Id == b.Id && a.Magazine == b.Magazine && a.Reserve == b.Reserve && a.Rounds == b.Rounds && a.RoundsLeft == b.RoundsLeft && a.Silenced == b.Silenced;
+
         private static void TakeUnpredicted(ref SurvivorState self, in SurvivorState confirmed)
         {
+            self.Throwable = confirmed.Throwable;
+            self.Throwables = confirmed.Throwables;
+            self.Armor = confirmed.Armor;
             self.Health = confirmed.Health;
             self.Medkits = confirmed.Medkits;
             self.BleedoutLeft = confirmed.BleedoutLeft;

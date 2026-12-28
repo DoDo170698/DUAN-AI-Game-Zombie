@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using GameZombie.Host;
 using GameZombie.Sim;
 using UnityEngine;
@@ -16,6 +18,9 @@ namespace GameZombie.Client
             public Vector3 Foot;
             public float Height;
         }
+
+        /// <summary>What is thin, tall and has no box in the level. By name: the renderers of the level know nothing else about themselves.</summary>
+        private static readonly string[] s_PostNames = { "Umbrella_Market", "Radio_Field" };
 
         private const float Reach = 8f;
         /// <summary>Of the ways next to the middle: a street lamp may not slip through between them.</summary>
@@ -78,10 +83,27 @@ namespace GameZombie.Client
         /// </summary>
         public static float Posts(Post[] posts, Vector3 lamp, Vector3 ahead, float outerAngle, float innerAngle, float most)
         {
-            const float postLight = 1.4f, postFloor = 0.6f;
+            const float postLight = 1.4f, postFloor = 0.1f;
             float outer = Mathf.Cos(outerAngle * 0.5f * Mathf.Deg2Rad), scale = 1f / Mathf.Max(Mathf.Cos(innerAngle * 0.5f * Mathf.Deg2Rad) - outer, 0.001f);
             for (int i = 0; i < posts.Length; i++) most = Mathf.Min(most, Body(posts[i].Foot, posts[i].Height, lamp, ahead, outer, scale, postLight, postFloor));
             return most;
+        }
+
+        /// <summary>All posts of the open level.</summary>
+        public static Post[] FindPosts()
+        {
+            var posts = new List<Post>();
+            foreach (MeshRenderer renderer in UnityEngine.Object.FindObjectsByType<MeshRenderer>())
+            {
+                Transform piece = renderer.transform;
+                if (Array.IndexOf(s_PostNames, piece.name) < 0) piece = piece.parent;
+                if (piece == null || Array.IndexOf(s_PostNames, piece.name) < 0) continue;
+                Bounds bounds = renderer.bounds;
+                var foot = new Vector3(piece.position.x, bounds.min.y, piece.position.z);
+                // Every level of detail is a renderer of its own.
+                if (!posts.Exists(post => (post.Foot - foot).sqrMagnitude < 0.04f)) posts.Add(new Post { Foot = foot, Height = bounds.size.y });
+            }
+            return posts.ToArray();
         }
 
         /// <summary>How closely somebody stands who comes for the eyes: 0 from four metres on, 1 at arm's length. Only who may be in the picture.</summary>

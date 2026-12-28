@@ -10,7 +10,7 @@ namespace GameZombie.Net
     internal sealed class InputPacket
     {
         public const int MaxCommands = 15;
-        private const int ButtonBits = 12;
+        private const int ButtonBits = 13;
         private static readonly Field Angle = new Field(16, 8, 12);
 
         public uint NewestSnapshot, EarlierSnapshots, NewestCommand;

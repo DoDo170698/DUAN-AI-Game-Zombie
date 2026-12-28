@@ -19,18 +19,16 @@ namespace GameZombie.Net
         private uint _sequence;
         private double _seconds;
         private float _untilEnter;
-        private WeaponId _weapon;
         private bool _ready, _secondCard, _wishedCard, _disposed;
         private byte _wish = Enter.NoWish;
         private float _wishLeft;
 
         /// <param name="ticket">From an earlier visit; it leads back to the same seat.</param>
-        public RoomClient(ITransport line, ulong rulesHash, string name, WeaponId weapon, ulong ticket = 0ul)
+        public RoomClient(ITransport line, ulong rulesHash, string name, ulong ticket = 0ul)
         {
             _line = line ?? throw new ArgumentNullException(nameof(line));
             _rulesHash = rulesHash;
             _name = PlayerName.Clean(name);
-            _weapon = weapon;
             Ticket = ticket;
             _line.Received += Receive;
         }
@@ -51,7 +49,6 @@ namespace GameZombie.Net
         /// <summary>Gets every packet that belongs to a match.</summary>
         public NetClient Match { get; set; }
 
-        public WeaponId Weapon { get => _weapon; set => Choose(ref _weapon, value); }
         public bool Ready { get => _ready; set => Choose(ref _ready, value); }
 
         /// <summary>
@@ -96,7 +93,7 @@ namespace GameZombie.Net
             _untilEnter = State == RoomClientState.Entering || Silence > MatchSeconds + 0.5f ? EnterSeconds : Room.Phase == RoomPhase.Lobby ? LobbySeconds : MatchSeconds;
             Send(new Enter
             {
-                Version = NetProtocol.Version, RulesHash = _rulesHash, Ticket = Ticket, Stamp = Now, Name = _name, Weapon = _weapon, Ready = _ready, SecondCard = _secondCard, Wish = _wish
+                Version = NetProtocol.Version, RulesHash = _rulesHash, Ticket = Ticket, Stamp = Now, Name = _name, Ready = _ready, SecondCard = _secondCard, Wish = _wish
             }.Write(_packet));
         }
 

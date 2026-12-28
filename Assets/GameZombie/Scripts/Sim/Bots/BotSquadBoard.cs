@@ -44,6 +44,8 @@ namespace GameZombie.Sim
         public int DoorId = None;
         /// <summary>D6: the bot on its way to the loudspeaker.</summary>
         public int HornId = None;
+        /// <summary>Not before this step does the next bot throw something.</summary>
+        public uint NextToss;
         /// <summary>Any special zombie at all, also one that nobody has recognised.</summary>
         public bool SpecialsAround;
 
@@ -235,7 +237,7 @@ namespace GameZombie.Sim
                     best = distance;
                     nearest = i;
                 }
-                if (node.Interact == InteractKind.OpenGate && _view.Gate(node.TargetId).Mode != GateMode.Open) break;
+                if (node.Interact == InteractKind.OpenGate && !GateRules.LetsWalk(_view, node.TargetId)) break;
                 if (node.Interact == InteractKind.HoldBreaker && _view.Match.Phase == MatchPhase.Advancing) break;
             }
             return nearest;

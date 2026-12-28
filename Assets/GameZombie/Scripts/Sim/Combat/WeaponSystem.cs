@@ -6,7 +6,7 @@ namespace GameZombie.Sim
     internal sealed class WeaponSystem
     {
         /// <summary>What the cards make of all pellets of one shot.</summary>
-        private struct Shot { public bool BodyAsHead, Surprises; public float FalloffStart; }
+        private struct Shot { public bool BodyAsHead, Surprises, Silenced; public float FalloffStart; public RoundKind Rounds; }
 
         private readonly SimContext _ctx;
         private readonly SurvivorConfig _config;
@@ -29,6 +29,7 @@ namespace GameZombie.Sim
                 maxPenetration = Mathf.Max(maxPenetration, weapon.penetrationCount);
                 maxPellets = Mathf.Max(maxPellets, weapon.pelletsPerShot);
             }
+            maxPenetration += ctx.Config.Gear.pierceBodies;
             _piercedSlots = new int[maxPenetration + 1];
             _reached = new int[(maxPenetration + 1) * maxPellets];
         }
@@ -181,7 +182,8 @@ namespace GameZombie.Sim
             if (!held) rt.DryFireLatched = false;
             rt.FireBufferLeft = pressed ? _config.fireInputBufferSeconds : Mathf.Max(0f, rt.FireBufferLeft - dt);
 
-            if (s.Action != HoldAction.None)
+            // With something in the raised hand the other one cannot shoot.
+            if (s.Action != HoldAction.None || s.Throwables > 0 && rt.Held(CommandButtons.Throw))
             {
                 rt.FireBufferLeft = 0f;
                 return;
@@ -228,8 +230,9 @@ namespace GameZombie.Sim
             var shot = new Shot
             {
                 BodyAsHead = CardRules.BodyCountsAsHead(_ctx.View, id), Surprises = CardRules.Has(_ctx.View, id, CardId.C04),
-                FalloffStart = CardRules.FalloffStart(_ctx.View, id, config)
+                FalloffStart = CardRules.FalloffStart(_ctx.View, id, config), Silenced = weapon.Silenced, Rounds = weapon.RoundsLeft > 0 ? weapon.Rounds : RoundKind.Plain
             };
+            if (weapon.RoundsLeft > 0 && --weapon.RoundsLeft == 0) weapon.Rounds = RoundKind.Plain;
             _reachedCount = 0;
             rt.FireBufferLeft = 0f;
             weapon.Magazine--;
@@ -241,16 +244,18 @@ namespace GameZombie.Sim
             _ctx.Events.Emit(new GameplayEvent
             {
                 Type = GameplayEventType.ShotFired, ActorId = id, Position = eye, Direction = aim * Vector3.forward,
-                Param = (byte)config.id, Amount = config.pelletsPerShot
+                Param = (byte)config.id, Param2 = Told(shot), Amount = config.pelletsPerShot
             });
             _ctx.Noise.Emit(new NoiseEvent
             {
-                Position = s.Position, Radius = CardRules.ShotNoise(_ctx.View, id, config), Kind = NoiseKind.Gunshot, SourceSurvivorId = id
+                Position = s.Position, Radius = CardRules.ShotNoise(_ctx.View, id, config) * (shot.Silenced ? _ctx.Config.Gear.silencerNoiseScale : 1f),
+                Kind = NoiseKind.Gunshot, SourceSurvivorId = id
             });
 
             bool hitAny = false;
             int heads = 0;
-            for (int pellet = 0; pellet < config.pelletsPerShot; pellet++)
+            if (config.blastRadius > 0f) LaunchShell(id, eye, aim * SpreadOffset(ref rt.WeaponRandom, s.SpreadDeg), config);
+            for (int pellet = 0; pellet < config.pelletsPerShot && config.blastRadius <= 0f; pellet++)
             {
                 hitAny |= FirePellet(id, eye, aim * SpreadOffset(ref rt.WeaponRandom, s.SpreadDeg), config, pellet, shot, out bool head);
                 if (head) heads++;
@@ -297,8 +302,32 @@ namespace GameZombie.Sim
             }
         }
 
+        private static byte Told(in Shot shot) => (byte)((byte)shot.Rounds | (shot.Silenced ? GameplayEvent.SilencedShot : 0));
+
+        /// <summary>It comes to an end at the first wall or body in its way and bursts there a moment later.</summary>
+        private void LaunchShell(int id, Vector3 origin, Vector3 dir, WeaponConfig config)
+        {
+            bool hitWorld = _ctx.World.Raycast(origin, dir, config.maxRange, out WorldHit world);
+            float reach = hitWorld ? world.Distance : config.maxRange;
+            int slot = _ctx.Horde.RaycastPast(_ctx.Runtime[id].TicksBack, origin, dir, reach, _piercedSlots, 0, out _, out float dist);
+            if (slot >= 0) reach = dist;
+            // A little before the wall, or it would only burst inside it.
+            reach = Mathf.Max(0f, reach - ShellGap);
+            _ctx.Events.Emit(new GameplayEvent
+            {
+                Type = GameplayEventType.BulletImpact, ActorId = id, Position = origin + dir * reach, Direction = slot < 0 && hitWorld ? world.Normal : Vector3.zero, Param = (byte)config.id
+            });
+            _ctx.Blasts?.Launch(origin + dir * reach, reach, id, config);
+        }
+
+        private const float ShellGap = 0.2f;
+
         private bool FirePellet(int id, Vector3 origin, Vector3 dir, WeaponConfig config, int pelletIndex, in Shot shot, out bool head)
         {
+            GearConfig gear = _ctx.Config.Gear;
+            bool pierces = shot.Rounds == RoundKind.Pierce;
+            // With a charge in it a round ends at the first body: that is where it bursts.
+            int most = shot.Rounds == RoundKind.Blast ? 0 : config.penetrationCount + (pierces ? gear.pierceBodies : 0);
             head = false;
             bool hitWorld = _ctx.World.Raycast(origin, dir, config.maxRange, out WorldHit world);
             float reach = hitWorld ? world.Distance : config.maxRange;
@@ -307,7 +336,7 @@ namespace GameZombie.Sim
 
             int pierced = 0;
             float multiplier = 1f;
-            while (pierced <= config.penetrationCount)
+            while (pierced <= most)
             {
                 int slot = _ctx.Horde.RaycastPast(_ctx.Runtime[id].TicksBack, origin, dir, reach, _piercedSlots, pierced, out HitZone zone, out float dist);
                 if (slot < 0) break;
@@ -318,13 +347,14 @@ namespace GameZombie.Sim
                 DamageResult result = _damage.DamageZombie(new ZombieHandle((ushort)slot, _ctx.Horde.Get(slot).Generation), new DamageInfo
                 {
                     Source = DamageSource.Survivor, SourceId = id, Weapon = config.id, Zone = zone,
-                    Amount = PelletDamage(config, zone, dist, multiplier, cards, shot.FalloffStart), Point = point, Direction = dir
+                    Amount = PelletDamage(config, zone, dist, multiplier, pierces ? cards * gear.pierceDamageScale : cards, shot.FalloffStart), Point = point, Direction = dir, Pierces = pierces
                 });
+                if (shot.Rounds == RoundKind.Fire && result == DamageResult.Applied) _ctx.Blasts?.Ignite(slot, id, gear.burnSeconds);
                 // A helmet is no head.
                 head |= zone == HitZone.Head && result != DamageResult.Ignored;
                 _piercedSlots[pierced++] = slot;
-                multiplier *= config.penetrationDamageMultiplier;
-                if (pierced > config.penetrationCount)
+                if (!pierces) multiplier *= config.penetrationDamageMultiplier;
+                if (pierced > most)
                 {
                     end = point;
                     normal = Vector3.zero;
@@ -334,8 +364,10 @@ namespace GameZombie.Sim
             _ctx.Events.Emit(new GameplayEvent
             {
                 Type = GameplayEventType.BulletImpact, ActorId = id, Position = end, Direction = normal,
-                Param = (byte)config.id, Amount = pelletIndex
+                Param = (byte)config.id, Param2 = Told(shot), Amount = pelletIndex
             });
+            // One charge for a shot, however many pellets it has.
+            if (shot.Rounds == RoundKind.Blast && pelletIndex == 0 && (pierced > 0 || hitWorld)) _ctx.Blasts?.Pop(end - dir * ShellGap, id);
             return pierced > 0;
         }
 

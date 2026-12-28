@@ -4,7 +4,7 @@ rem
 rem Usage:   double-click, or tools\play.cmd [game arguments...]
 setlocal
 for %%I in ("%~dp0..") do set "ROOT=%%~fI"
-set "GAME_EXE=%ROOT%\Builds\Windows\GameZombie.exe"
+set "GAME_EXE=%ROOT%\Builds\Windows\DeadWayOut.exe"
 if not exist "%GAME_EXE%" (
   echo Build not found: %GAME_EXE%
   echo Run tools\full-build.cmd first.

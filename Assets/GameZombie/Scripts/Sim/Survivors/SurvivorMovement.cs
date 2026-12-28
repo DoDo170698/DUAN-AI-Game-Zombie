@@ -31,6 +31,7 @@ namespace GameZombie.Sim
             ref SurvivorState s = ref _ctx.Survivors[id];
             SurvivorRuntime rt = _ctx.Runtime[id];
             s.PrevPosition = s.Position;
+            s.BoostLeft = Mathf.Max(0f, s.BoostLeft - dt);
             rt.Sprinting = false;
             if (s.Life == LifeState.Dead)
             {
@@ -43,7 +44,7 @@ namespace GameZombie.Sim
             rt.TurnPerTick = Mathf.Max(Mathf.Abs(Mathf.DeltaAngle(s.Yaw, rt.Command.Yaw)), rt.TurnPerTick * TurnFades);
             s.Yaw = rt.Command.Yaw;
             s.Pitch = rt.Command.Pitch;
-            s.Aiming = rt.Held(CommandButtons.Aim) && _ctx.Weapon(s.Active == WeaponSlot.Pistol ? s.Pistol.Id : s.Primary.Id).meleeTargets == 0 && !s.Reloading && s.Action == HoldAction.None &&
+            s.Aiming = rt.Held(CommandButtons.Aim) && !_ctx.Weapon(s.Held.Id).IsMelee && !s.Reloading && s.Action == HoldAction.None &&
                        s.EquipLeft <= SimTime.Epsilon;
 
             bool healthy = s.Life == LifeState.Healthy;
@@ -98,7 +99,8 @@ namespace GameZombie.Sim
             if (s.Aiming) speed = Mathf.Min(speed, _config.adsMoveSpeed);
             if (move.y < -0.01f) speed *= _config.backpedalMultiplier;
             if (s.Action == HoldAction.HealSelf || s.Action == HoldAction.HealOther) speed *= _config.medkitMoveMultiplier;
-            return speed;
+            if (s.BoostLeft > SimTime.Epsilon) speed *= _ctx.Config.Gear.drinkSpeedScale;
+            return speed * _ctx.Weapon(s.Held.Id).moveScale;
         }
 
         /// <summary>The blow of the boss carries somebody on top of what he does himself. A client works it out in the same way.</summary>

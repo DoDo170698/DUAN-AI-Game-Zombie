@@ -52,7 +52,7 @@ namespace GameZombie.Sim
         public override int FilterDamage(int index, in DamageInfo info)
         {
             if (info.Zone != HitZone.Head) return info.Amount;
-            if (Data.Specials[index].Phase == SpecialPhase.Broken) return Mathf.RoundToInt(info.Amount * Config.bareHeadMultiplier);
+            if (info.Pierces || Data.Specials[index].Phase == SpecialPhase.Broken) return Mathf.RoundToInt(info.Amount * Config.bareHeadMultiplier);
             EmitPartHit(index, info);
             return 0;
         }

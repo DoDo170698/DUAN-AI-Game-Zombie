@@ -1,10 +1,13 @@
-# Game-Zombie (tên tạm)
+# Mở Đường Máu / Dead Way Out
 
 Game bắn zombie co-op góc nhìn thứ nhất, 3D, bối cảnh Việt Nam. Mỗi lượt chơi 20–30 phút,
 có yếu tố ngẫu nhiên (roguelite). Nền tảng: Windows và macOS; bản tải nằm ở trang Releases của kho, dự định lên Steam.
 
 ## Đã chốt (2026-12-25)
 
+- Tên game: **Mở Đường Máu**, tiếng Anh **Dead Way Out** (người dùng chọn ngày 2026-12-28). Tên tệp là `DeadWayOut`;
+  tên kho, thư mục, namespace `GameZombie` và mã định danh `io.github.dodo170698.gamezombie` giữ nguyên.
+- **Súng, đạn và trang bị nhặt trên bản đồ**, không chọn súng trước trận (2026-12-28). Ai cũng bắt đầu với súng lục và mã tấu.
 - Đội luôn có **6 nhân vật sống sót**. Người thật từ 1 đến 6; chỗ trống do bot điều khiển.
 - Người vào giữa trận nhận lại nhân vật từ bot. Người rời đi thì bot nhận lại nhân vật đó.
 - Chơi một mình không cần mạng: máy người chơi làm chủ phòng với 5 bot.
@@ -20,7 +23,6 @@ có yếu tố ngẫu nhiên (roguelite). Nền tảng: Windows và macOS; bản
 
 - Thư viện mạng. Nghiêng về Netcode for GameObjects 2.x (có sẵn trong Editor), nhưng phải
   đo thử 6 máy khách với 150 zombie trước khi quyết.
-- Tên game.
 
 ## Quy tắc kiến trúc
 
@@ -46,7 +48,7 @@ có yếu tố ngẫu nhiên (roguelite). Nền tảng: Windows và macOS; bản
   `tools/fetch-assets.py` và `docs/team/first-playable/asset-manifest.json`. Quy trình:
   tải → ghi sổ `THIRD_PARTY_ASSETS.md` ở gốc dự án → xử lý → đưa vào `Assets/GameZombie/Art/`.
 - Gói phải đăng nhập mới tải được thì giữ bản gốc trong `SourceArt/` (Git LFS); `fetch-assets.py` tự chép từ
-  đó. Bản exe nén, phim và ảnh cửa hàng nằm trong `Release/` (Git LFS). Lệnh clone thường không tải hai
+  đó. Phim và ảnh cửa hàng nằm trong `Release/` (Git LFS), zip của game chỉ ở trang Releases. Lệnh clone thường không tải hai
   thư mục này (`.lfsconfig`); lấy bằng `git lfs pull --include "Release/**,SourceArt/**" --exclude ""`.
 - Asset từ Fab, Asset Store, Mixamo, Sonniss và tệp dẫn xuất chỉ nằm trong
   `Assets/GameZombie/Restricted/`. Khi thư mục này đã vào lịch sử git thì kho phải để

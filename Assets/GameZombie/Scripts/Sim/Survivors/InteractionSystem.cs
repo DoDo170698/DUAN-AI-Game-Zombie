@@ -165,7 +165,14 @@ namespace GameZombie.Sim
             if (pickup.Kind == PickupKind.Gun)
             {
                 SwapGun(id, ref pickup);
-                EmitTaken(id, pickupId, (int)_ctx.Survivors[id].Primary.Id);
+                EmitTaken(id, pickupId, (int)_ctx.Survivors[id].Held.Id);
+                return;
+            }
+            if (pickup.Kind == PickupKind.Gear)
+            {
+                GearKind gear = pickup.Gear;
+                TakeGear(id, ref pickup);
+                EmitTaken(id, pickupId, (int)gear);
                 return;
             }
             _ctx.TeamCards?.OnPickup(id, pickupId);
@@ -197,20 +204,58 @@ namespace GameZombie.Sim
         {
             ref SurvivorState s = ref _ctx.Survivors[id];
             SurvivorRuntime rt = _ctx.Runtime[id];
-            (s.Primary, pickup.Gun) = (pickup.Gun, s.Primary);
+            bool sidearm = pickup.Gun.Id.IsSidearm();
+            if (sidearm) (s.Pistol, pickup.Gun) = (pickup.Gun, s.Pistol);
+            else (s.Primary, pickup.Gun) = (pickup.Gun, s.Primary);
             pickup.Gun.Cooldown = 0f;
-            s.Active = WeaponSlot.Primary;
+            s.Active = sidearm ? WeaponSlot.Pistol : WeaponSlot.Primary;
             s.Reloading = s.Aiming = false;
             s.ReloadLeft = s.AdsProgress = rt.Bloom = rt.FireBufferLeft = 0f;
-            s.EquipLeft = _ctx.Weapon(s.Primary.Id).equipSeconds;
+            s.EquipLeft = _ctx.Weapon(s.Held.Id).equipSeconds;
+        }
+
+        /// <summary>As much of it as one can carry, as if it had lain there.</summary>
+        internal void Give(int id, GearKind gear)
+        {
+            var pickup = new PickupState { Kind = PickupKind.Gear, Gear = gear, Count = _ctx.Config.Gear.throwMost, Available = true };
+            TakeGear(id, ref pickup);
+        }
+
+        /// <summary>Used at once, except what is thrown. Whoever carries another kind of that leaves it there instead.</summary>
+        private void TakeGear(int id, ref PickupState pickup)
+        {
+            GearConfig config = _ctx.Config.Gear;
+            GearKind gear = pickup.Gear;
+            ref SurvivorState s = ref _ctx.Survivors[id];
+            if (GearRules.IsThrown(gear) && s.Throwables > 0 && s.Throwable != gear)
+            {
+                (s.Throwable, s.Throwables, pickup.Gear, pickup.Count) = (gear, pickup.Count, s.Throwable, s.Throwables);
+                return;
+            }
+            pickup.Available = false;
+            if (GearRules.IsThrown(gear)) (s.Throwable, s.Throwables) = (gear, Mathf.Min(s.Throwables + pickup.Count, config.throwMost));
+            else if (gear == GearKind.Vest) s.Armor = config.vestPoints;
+            else if (gear == GearKind.Drink)
+            {
+                s.Health = Mathf.Max(s.Health, Mathf.Min(s.Health + config.drinkHealth, CardRules.MostHealth(_view, id)));
+                s.BoostLeft = config.drinkSeconds;
+            }
+            else if (GearRules.GunFor(_ctx.Config, s, gear) == WeaponSlot.Pistol) Fit(ref s.Pistol, gear);
+            else Fit(ref s.Primary, gear);
+        }
+
+        private void Fit(ref WeaponState gun, GearKind gear)
+        {
+            if (gear == GearKind.Silencer) gun.Silenced = true;
+            else (gun.Rounds, gun.RoundsLeft) = (GearRules.RoundsOf(gear), GearRules.RoundsInTin(_ctx.Config, gun.Id));
         }
 
         /// <summary>Everybody gets a share of a box of their own kind. Returns what fitted in.</summary>
         private int AddAmmo(int id, float boxes)
         {
             ref WeaponState weapon = ref _ctx.Survivors[id].Primary;
-            int box = weapon.Id == WeaponId.Shotgun ? _config.ammoBoxShotgunShells : weapon.Id == WeaponId.Smg ? _config.ammoBoxSmgRounds : _config.ammoBoxRifleRounds;
-            int amount = Mathf.Min(Mathf.FloorToInt(box * boxes + 0.5f), _ctx.Weapon(weapon.Id).reserveMax - weapon.Reserve);
+            WeaponConfig numbers = _ctx.Weapon(weapon.Id);
+            int amount = Mathf.Min(Mathf.FloorToInt(numbers.boxRounds * boxes + 0.5f), numbers.reserveMax - weapon.Reserve);
             weapon.Reserve += amount;
             return amount;
         }
@@ -231,7 +276,7 @@ namespace GameZombie.Sim
             return nearest;
         }
 
-        /// <summary>One for everybody who got something; ActorId is the one who did. Amount is the WeaponId for a gun.</summary>
+        /// <summary>One for everybody who got something; ActorId is the one who did. Amount is the WeaponId for a gun and the GearKind for gear.</summary>
         private void EmitTaken(int id, int pickupId, int amount) => _ctx.Events.Emit(new GameplayEvent
         {
             Type = GameplayEventType.PickupTaken, ActorId = id, TargetId = pickupId, Position = _ctx.Pickups[pickupId].Position,

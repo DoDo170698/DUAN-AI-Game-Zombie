@@ -70,6 +70,7 @@ namespace GameZombie.Editor
             GameObject rogue = LevelRogueBuilder.Add(level, stage.RogueParts(), stage.Second != null ? new[] { (0, new Vector3(4.7f, 0f, StageLayout.FirstJoint + 0.4f)) } : new (int, Vector3)[0]);
             if (stage.Second != null) LevelJamBuilder.Add(level, rogue.transform, stage.Level);
             LevelDress.Add(root, plan, rogue.transform, path);
+            LootPlacer.Place(level);
             Check(level, path, rogue.transform);
             EditorUtility.SetDirty(level);
             SceneKit.Save(scene, path);

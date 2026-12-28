@@ -1,7 +1,8 @@
 """One gun from a downloaded model: moving parts as separate objects, LODs, one material, sockets, lettering removed.
 
-    tools\\blender.cmd -b --factory-startup --python-exit-code 1 --python tools/blender/weapon_build.py -- <Rifle|Shotgun|Pistol> [--out <folder>]
+    tools\\blender.cmd -b --factory-startup --python-exit-code 1 --python tools/blender/weapon_build.py -- <Rifle|Shotgun|Pistol|Carbine|Sniper|Lmg|Sawed|Axe> [--out <folder>]
 
+Lmg needs the bakes of its drum and bipod first: loot_build.py bake LmgKit, loot_textures.py LmgKit.
 Output: <out>/<Name>/MS_<Name>.fbx, .json, T_<Name>_{BC,N,MOS}.png, and <out>/../previews/<Name>_{parts,close}.png.
 FBX space: metres, Y up, barrel along +Z, origin in the middle of the pistol grip. Objects are <Part>_LOD<n>, each with
 its own pivot, plus empties Socket_*. The build re-imports its own file and fails if anything moved.
@@ -103,12 +104,64 @@ WEAPONS = {
                                      ("across", 702, 716, 716, 734), ("across", 1572, 1183, 1644, 1288),
                                      ("top", 283, 1938, 314, 1996), ("even", 1076, 1149, 1145, 1197)]},
         "tris": (25000, 6000, 3000, 1500), "weight": {"Magazine": .12}},
+    "Carbine": {
+        # The gun of an animated pair of arms: everything is measured in the space of its main piece, in centimetres.
+        "name": "Weapon_Carbine", "file": "extracted/sketchfab/m4-fps-animations/scene.gltf", "frame": "Main_M4_D_0", "forward": (0, -1, 0), "scale": .01,
+        "credit": "This work is based on \"M4 - FPS Animations\" by BarcodeGames (Sketchfab), " + CC_BY,
+        "objects": ["Main_M4", "Mag1_M4", "Bolt_M4", "BoltCatch_M4", "Trigger_M4", "Safety_M4"], "grip": (-5.68, -3.0, 135.5),
+        "parts": [("Magazine", named("Mag1"), (-5.68, -18.0, 141.0)), ("Bolt", named("Bolt_M4"), (-5.68, -16.0, 147.5)),
+                  ("Trigger", named("Trigger"), (-5.55, -10.6, 141.0))],
+        "sockets": {"Socket_Eject": ((-8.0, -16.0, 147.5), (-1, 0, .35)), "Socket_Grip_L": ((-5.68, -33.0, 143.6), (0, -1, 0))},
+        "travel": {"Bolt": [0, 0, -.06], "Trigger": "rotate about local X, about 14 degrees"},
+        "tiles": {"M4_D": (0, 0)}, "grid": 1,
+        "maps": {"folder": "extracted/sketchfab/m4-fps-animations/textures", "color": "M4_D_diffuse.png", "normal": "M4_D_normal.png",
+                 "blacked": True, "occlusion": False},
+        "tris": (25000, 5000, 2500, 1300)},
+    "Sniper": {
+        "name": "Weapon_Sniper", "file": "downloads/polyhaven/bolt_action_rifle_7_62/bolt_action_rifle_7_62_2k.fbx", "forward": (1, 0, 0), "scale": 1.0,
+        "credit": "bolt_action_rifle_7_62 by Mateusz Sadek, Poly Haven (https://polyhaven.com/a/bolt_action_rifle_7_62), CC0 1.0",
+        "objects": ["bolt_action"], "without": ["bullet"], "grip": (-.375, 0.0, -.003),
+        "parts": [("Bolt", named("62_bolt_"), (-.23, 0.0, .051)), ("Trigger", named("trigger"), (-.289, 0.0, .009)),
+                  ("Magazine", inside((-.2425, -.0107, -.0425), (-.1595, .0107, .0120)), (-.2008, 0.0, .0108))],
+        "sockets": {"Socket_Eject": ((-.205, -.014, .056), (0, -1, .5)), "Socket_Grip_L": ((-.045, 0.0, .008), (1, 0, 0))},
+        "travel": {"Bolt": [0, 0, -.075], "Trigger": "rotate about local X, about 12 degrees"},
+        "tiles": {"bolt_action_rifle_7_62": (0, 0), "bolt_action_rifle_7_62_accesories": (1, 0), "bolt_action_rifle_7_62_accesories_glass": (1, 0)}, "grid": (2, 1),
+        "maps": {"folder": "downloads/polyhaven/bolt_action_rifle_7_62/textures", "color": "bolt_action_rifle_7_62_diff_2k.jpg", "occlusion": False,
+                 "normal": "bolt_action_rifle_7_62_nor_gl_2k.exr", "roughOnly": "bolt_action_rifle_7_62_rough_2k.exr", "metalOnly": "bolt_action_rifle_7_62_metal_2k.exr",
+                 "of": {"bolt_action_rifle_7_62_accesories": {
+                     "color": "bolt_action_rifle_7_62_accesories_diff_2k.png", "normal": "bolt_action_rifle_7_62_accesories_nor_gl_2k.png",
+                     "roughOnly": "bolt_action_rifle_7_62_accesories_rough_2k.png", "metalOnly": "bolt_action_rifle_7_62_accesories_metal_2k.png"}}},
+        "clean": {"bolt_action_rifle_7_62": [("around", 1636, 1372, 1722, 1482), ("around", 1712, 1378, 1842, 1524), ("around", 1716, 1726, 1756, 1762),
+                                             ("around", 120, 1552, 284, 1650), ("around", 398, 1334, 544, 1372), ("around", 490, 1456, 540, 1512),
+                                             ("around", 1688, 716, 1802, 778), ("around", 238, 1128, 292, 1184), ("around", 1914, 1806, 1970, 1874)],
+                  "bolt_action_rifle_7_62_accesories": [("around", 1876, 1536, 1932, 1602), ("around", 1948, 1816, 2036, 1914), ("around", 1384, 376, 1528, 418)]},
+        "tris": (25000, 8000, 3000, 1500), "weight": {"Trigger": .5}},
+    "Axe": {
+        "name": "Weapon_Axe", "file": "downloads/polyhaven/hatchet/hatchet_2k.fbx", "forward": (0, 0, 1), "up": (0, 1, 0), "scale": 1.6,
+        "credit": "hatchet by James Ray Cock and Ulan Cabanilla, Poly Haven (https://polyhaven.com/a/hatchet), CC0 1.0",
+        "objects": ["hatchet"], "grip": (0.0, 0.0, -.004), "parts": [],
+        "sockets": {"Socket_Edge": ((0.0, -.077, .170), (0, -1, 0)), "Socket_Tip": ((0.0, -.045, .2269), (0, 0, 1)), "Socket_TrailA": ((0.0, -.070, .120), (0, -1, 0)),
+                    "Socket_TrailB": ((0.0, -.070, .222), (0, -1, 0)), "Socket_Grip_R": ((0.0, 0.0, -.004), (0, 0, 1)), "Socket_Eject": ((0.0, -.077, .170), (0, -1, 0))},
+        "travel": {}, "tiles": {"hatchet": (0, 0)}, "grid": 1,
+        "maps": {"folder": "downloads/polyhaven/hatchet/textures", "color": "hatchet_diff_2k.jpg", "normal": "hatchet_nor_gl_2k.exr",
+                 "roughOnly": "hatchet_rough_2k.exr", "metalOnly": "hatchet_metal_2k.exr", "occlusion": False},
+        "clean": {"hatchet": [("around", 992, 1938, 1052, 2008)]},
+        "tris": (25000, 3000, 1200, 500)},
 }
+# The same pump gun in its worn paint, with barrel and stock sawn off. The third model of the pack has no shell and no bones, so
+# this one takes the second and wears the sheet of the third; both are laid out alike.
+WEAPONS["Sawed"] = {**WEAPONS["Shotgun"], "name": "Weapon_Sawed", "maps": {**WEAPONS["Shotgun"]["maps"], "of": {"remington_02_mat": {
+    "normal": "remington_03_mat_normal.png", "color": "remington_03_mat_baseColor.jpeg", "rough": "remington_03_mat_metallicRoughness.png"}}},
+    "cut": [(-.052, 1, (.322, .375, 2.2, "remington_02_mat")), (.578, -1, (.859, .238, 2.2, "remington_02_mat"))],
+    "bore": (.0082, .5784, (.195, .850, "remington_02_mat")), "tris": (25000, 4500, 2300, 1200)}
+# The rifle as a machine gun: longer barrel, drum and bipod (loot_build.py, LmgKit), dark furniture.
+WEAPONS["Lmg"] = {**WEAPONS["Rifle"], "name": "Weapon_Lmg", "parts": [("-", named("mag30rds"), (0, 0, 0))] + WEAPONS["Rifle"]["parts"][1:], "kit": "LmgKit",
+    "tiles": {**WEAPONS["Rifle"]["tiles"], "LmgKit": (1, 1)}, "stain": {"M_AKM_furniture": (.36, .40, .42)}, "tris": (30000, 9000, 3400, 1700)}
 
 
 def game_matrix(spec):
     """Source axes -> right-handed Y up, +Z forward (Unity mirrors X on import), metres, origin at the grip."""
-    f, up = Vector(spec["forward"]), Vector((0, 0, 1))
+    f, up = Vector(spec["forward"]), Vector(spec.get("up", (0, 0, 1)))
     turn = Matrix((up.cross(f), up, f)).to_4x4()
     return turn @ Matrix.Scale(spec["scale"], 4) @ Matrix.Translation(-Vector(spec["grip"]))
 
@@ -117,10 +170,11 @@ def collect(spec):
     """Every wanted source triangle as arrays, tagged with part and material."""
     found = lib.import_model(os.path.join(STAGING, spec["file"]))
     tris = {"co": [], "n": [], "uv": [], "mat": [], "part": []}
-    for ob in [o for o in bpy.data.objects if o.type == "MESH" and any(k in o.name for k in spec["objects"])]:
+    frame = bpy.data.objects[spec["frame"]].matrix_world.inverted() if "frame" in spec else Matrix()
+    for ob in [o for o in bpy.data.objects if o.type == "MESH" and any(k in o.name for k in spec["objects"]) and not any(k in o.name for k in spec.get("without", ()))]:
         me = ob.data
         shift = next((Vector(v) for k, v in spec.get("move", {}).items() if k in ob.name), Vector())
-        world, turn = Matrix.Translation(shift) @ ob.matrix_world, ob.matrix_world.to_3x3().inverted().transposed()
+        world, turn = Matrix.Translation(shift) @ frame @ ob.matrix_world, (frame @ ob.matrix_world).to_3x3().inverted().transposed()
         co = [world @ v.co for v in me.vertices]
         names = [g.name for g in ob.vertex_groups]
         owner = {}
@@ -133,6 +187,8 @@ def collect(spec):
         me.calc_loop_triangles()
         uv, normals = me.uv_layers[0].data, me.corner_normals
         for t in me.loop_triangles:
+            if owner[t.polygon_index] == "-":  # left out
+                continue
             tris["co"].append([co[v] for v in t.vertices])
             tris["n"].append([(turn @ normals[l].vector).normalized() for l in t.loops])
             tris["uv"].append([tuple(uv[l].uv) for l in t.loops])
@@ -160,6 +216,101 @@ def to_game_space(weapon, tris, to_game):
     return out
 
 
+def add(tris, corners, normal, uvs, mat, part="Body"):
+    tris["co"].append([Vector(c) for c in corners])
+    tris["n"].append([Vector(normal)] * 3)
+    tris["uv"].append([tuple(u) for u in uvs])
+    tris["mat"].append(mat)
+    tris["part"].append(part)
+
+
+def cut(tris, at, keep, cap):
+    """Takes away what lies on one side of the plane z = at and closes the hole with flat faces. keep: 1 for what lies in
+    front of the plane, -1 for what lies behind it. cap: middle of a plain piece of a sheet, UV units per metre, its material."""
+    out, rim = {k: [] for k in tris}, []
+    for i, co in enumerate(tris["co"]):
+        d = [keep * (c.z - at) for c in co]
+        if max(d) <= 0:
+            continue
+        corners = [(co[k], Vector(tris["n"][i][k]), Vector(tris["uv"][i][k])) for k in range(3)]
+        poly, edge = corners, []
+        if min(d) < 0:
+            poly = []
+            for k in range(3):
+                a, b, da, db = corners[k], corners[(k + 1) % 3], d[k], d[(k + 1) % 3]
+                if da >= 0:
+                    poly.append(a)
+                if da * db < 0:
+                    poly.append(tuple(x.lerp(y, da / (da - db)) for x, y in zip(a, b)))
+                    edge.append(poly[-1][0])
+        for k in range(1, len(poly) - 1):
+            three = (poly[0], poly[k], poly[k + 1])
+            out["co"].append([c.copy() for c, _, _ in three])
+            out["n"].append([n.normalized() for _, n, _ in three])
+            out["uv"].append([tuple(u) for _, _, u in three])
+            out["mat"].append(tris["mat"][i])
+            out["part"].append(tris["part"][i])
+        if len(edge) == 2:
+            rim.append(edge)
+    # Every closed line of the cut gets its own fan.
+    key, loop = (lambda c: (round(c.x, 5), round(c.y, 5))), {}
+
+    def root(a):
+        while loop.setdefault(a, a) != a:
+            a = loop[a]
+        return a
+    for a, b in rim:
+        loop[root(key(a))] = root(key(b))
+    lines = {}
+    for a, b in rim:
+        lines.setdefault(root(key(a)), []).append((a, b))
+    u, v, scale, mat = cap
+    for line in lines.values():
+        middle = sum((a + b for a, b in line), Vector()) / (2 * len(line))
+        if max((a - middle).length for a, _ in line) < .002:
+            continue
+        for a, b in line:
+            three = [middle, a, b]
+            if (a - middle).cross(b - middle).z * -keep < 0:
+                three = [middle, b, a]
+            add(out, three, (0, 0, -keep), [((c.x - middle.x) * scale + u, (c.y - middle.y) * scale + v) for c in three], mat)
+    return out
+
+
+def add_bore(tris, radius, z, patch):
+    """A dark disc in the middle of the sawn barrel."""
+    ends = [c for t in tris["co"] for c in t if abs(c.z - (z - .0004)) < .0002]
+    top = max(c.y for c in ends)
+    ends = [c for c in ends if c.y > top - .021]
+    x, y = (min(c.x for c in ends) + max(c.x for c in ends)) / 2, (min(c.y for c in ends) + top) / 2
+    ring = [Vector((x + radius * math.cos(a), y + radius * math.sin(a), z)) for a in np.arange(20) * 2 * math.pi / 20]
+    for k in range(20):
+        add(tris, (Vector((x, y, z)), ring[k], ring[(k + 1) % 20]), (0, 0, 1), [patch[:2]] * 3, patch[2])
+
+
+def add_kit(tris, item):
+    """Parts modelled in this project (loot_build.py): already in the space of the gun, with a sheet of their own."""
+    path = os.path.join(ROOT, ".tmp", "asset-work", "weapons2", item + ".blend")
+    with bpy.data.libraries.load(path) as (source, target):
+        target.objects = [n for n in source.objects if n.endswith("_LOD0")]
+    for ob in target.objects:
+        me, part = ob.data, ob.name.split("_LOD")[0]
+        me.calc_loop_triangles()
+        uv, normals = me.uv_layers[0].data, me.corner_normals
+        for t in me.loop_triangles:
+            tris["co"].append([me.vertices[v].co + ob.location for v in t.vertices])
+            tris["n"].append([normals[l].vector.copy() for l in t.loops])
+            tris["uv"].append([tuple(uv[l].uv) for l in t.loops])
+            tris["mat"].append(item)
+            tris["part"].append(part)
+        bpy.data.objects.remove(ob)
+
+
+def grid(spec):
+    g = spec["grid"]
+    return g if isinstance(g, tuple) else (g, g)
+
+
 def build_part(name, tris, picked, to_game, pivot, spec):
     """LOD0 mesh of one part, in its own pivot space, coincident vertices merged, source normals kept."""
     index, co, faces, normals, uvs, seen = {}, [], [], [], [], set()
@@ -179,7 +330,7 @@ def build_part(name, tris, picked, to_game, pivot, spec):
         faces.append(ids)
         normals += [turn @ n for n in tris["n"][t]]
         x, y = spec["tiles"][tris["mat"][t]]
-        uvs += [((u + x) / spec["grid"], (v + y) / spec["grid"]) for u, v in tris["uv"][t]]
+        uvs += [((u + x) / grid(spec)[0], (v + y) / grid(spec)[1]) for u, v in tris["uv"][t]]
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(c) for c in co], [], faces)
     me.uv_layers.new(name="UVMap").data.foreach_set("uv", [x for c in uvs for x in c])
@@ -296,14 +447,40 @@ def clean(a, light, how, *box):
     a[y0:y1, x0:x1] = np.where(keep, old, np.clip(new, 0, 1))
 
 
+def blacked(color):
+    """Metal and roughness for a source that has only a dark picture: worn edges are its lighter places."""
+    tone = color.mean(2)
+    low, high = np.percentile(tone, (55, 99.5))
+    worn = np.clip((tone - low) / max(high - low, 1e-3), 0, 1)
+    grain = np.random.default_rng(3).standard_normal(tone.shape).astype(np.float32)
+    return .56 - .22 * worn + .02 * smooth(grain[..., None], 2)[..., 0], .22 + .62 * worn
+
+
 def textures(spec, folder, name):
-    maps, base = spec["maps"], os.path.join(STAGING, spec["maps"]["folder"])
+    base = os.path.join(STAGING, spec["maps"]["folder"])
     sizes = {}
     sheets = {}
     for m, (x, y) in spec["tiles"].items():
+        if any(m != other and place == (x, y) and other in sheets for other, place in spec["tiles"].items()):
+            continue  # shares the sheet of another one
+        maps = {**spec["maps"], **spec["maps"].get("of", {}).get(m, {})}
+        if m == spec.get("kit"):
+            made = os.path.join(ROOT, ".tmp", "asset-work", "weapons2", "Weapon_" + m, "T_Weapon_" + m + "_%s.png")
+            image = bpy.data.images.load(made % "MOS")
+            image.colorspace_settings.name, image.alpha_mode = "Non-Color", "CHANNEL_PACKED"
+            packed = atlas.read_image(image).astype(np.float32)
+            sheets[m] = (load(made % "BC"), load(made % "N"), np.dstack([packed[..., 0], packed[..., 1], packed[..., 3]]))
+            sizes[m] = packed.shape[0]
+            continue
         color = load(os.path.join(base, maps["color"].format(m=m)))
         normal = load(os.path.join(base, maps["normal"].format(m=m)))
-        if "rough" in maps:
+        if m in spec.get("stain", {}):
+            grey = color.mean(2, keepdims=True)
+            color = np.clip((color * .45 + grey * .55) * spec["stain"][m] * 2, 0, 1)
+        if maps.get("blacked"):
+            rough, metal = blacked(color)
+            color = np.clip(color * 1.7 + .018, 0, 1)
+        elif "rough" in maps:
             packed = load(os.path.join(base, maps["rough"].format(m=m)))
             occlusion, rough, metal = (packed[..., k] for k in range(3))
         else:
@@ -322,10 +499,12 @@ def textures(spec, folder, name):
         sizes[m] = color.shape[0]
         sheets[m] = (color, normal, mos)
     tile = max(sizes.values())
-    side = tile * spec["grid"]
-    out = [np.zeros((side, side, 3), np.float32) for _ in range(3)]
+    wide, high = (tile * k for k in grid(spec))
+    out = [np.zeros((high, wide, 3), np.float32) for _ in range(3)]
     out[1][:] = (.5, .5, 1)
     for m, (x, y) in spec["tiles"].items():
+        if m not in sheets:
+            continue
         for k in range(3):
             out[k][y * tile:(y + 1) * tile, x * tile:(x + 1) * tile] = fit(sheets[m][k], tile)
     n = out[1] * 2 - 1
@@ -336,8 +515,8 @@ def textures(spec, folder, name):
         file = f"T_{name}_{suffix}.png"
         atlas.write_png(os.path.join(folder, file), pixels)
         files.append(file)
-    return {"size": side, "maps": files, "sourceSizes": sizes, "mosChannels": "R metallic, G AO, B empty, A smoothness",
-            "normal": "OpenGL (+Y)", "aoInSource": maps["occlusion"]}
+    return {"size": [wide, high], "maps": files, "sourceSizes": sizes, "mosChannels": "R metallic, G AO, B empty, A smoothness",
+            "normal": "OpenGL (+Y)", "aoInSource": spec["maps"]["occlusion"]}
 
 
 def check(path, report):
@@ -480,15 +659,23 @@ def main():
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
     to_game = game_matrix(spec)
+    names = ["Body"] + [n for n, _, _ in spec["parts"] if n != "-"] + (["Magazine"] if "kit" in spec else [])
     pivots = {n: to_game @ Vector(at) for n, _, at in spec["parts"]}
     pivots["Body"] = Vector()
     material = bpy.data.materials.new(f"M_{name}")
     source_total = len(tris["co"])
     tris = to_game_space(args.weapon, tris, to_game)
+    for at, keep, cap in spec.get("cut", ()):
+        tris = cut(tris, at, keep, cap)
+    if "bore" in spec:
+        add_bore(tris, *spec["bore"])
+    if "kit" in spec:
+        add_kit(tris, spec["kit"])
+        pivots["Magazine"] = Vector((0, .05, .158))
     parts, everything = [], []
     weight = spec.get("weight", {})
     weighted = sum(weight.get(x, 1.0) for x in tris["part"])
-    for part in ["Body"] + [n for n, _, _ in spec["parts"]]:
+    for part in names:
         picked = [i for i, x in enumerate(tris["part"]) if x == part]
         if not picked:
             raise SystemExit(f"Part {part} is empty")

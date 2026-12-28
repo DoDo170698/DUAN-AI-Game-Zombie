@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 namespace GameZombie.Client
 {
     /// <summary>What a shot goes along with or looks at. Level: nothing, its numbers are places in the level.</summary>
-    internal enum FilmSubject { Level, Player, Team, Front, Special, Boss, Horde, Downed, Event }
+    internal enum FilmSubject { Level, Player, Team, Front, Special, Boss, Horde, Downed, Event, Mat }
 
     internal readonly struct FilmFocus
     {
@@ -21,7 +21,7 @@ namespace GameZombie.Client
 
         private FilmFocus(FilmSubject subject, int id, SpecialKind kind) => (Subject, Id, Kind) = (subject, id, kind);
 
-        /// <param name="text">"team", "front", "boss", "horde", "downed", "event", "player:3", "special" or "special:Speaker"; nothing is the level.</param>
+        /// <param name="text">"team", "front", "boss", "horde", "downed", "event", "mat" (the guns near the start), "player:3", "special" or "special:Speaker"; nothing is the level.</param>
         public static FilmFocus Parse(string text)
         {
             if (string.IsNullOrEmpty(text)) return default;

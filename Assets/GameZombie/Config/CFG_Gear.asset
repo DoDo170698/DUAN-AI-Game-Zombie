@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 592176481dd0e994eb67346793d2b305, type: 3}
+  m_Name: CFG_Gear
+  m_EditorClassIdentifier: GameZombie.Host::GameZombie.Host.GearConfigAsset
+  _values:
+    <throwMost>k__BackingField: 2
+    <throwSpeed>k__BackingField: 15
+    <throwLift>k__BackingField: 3.5
+    <throwGravity>k__BackingField: 15
+    <throwHandsSeconds>k__BackingField: 0.55
+    <grenadeFuse>k__BackingField: 0.35
+    <grenadeRadius>k__BackingField: 5.5
+    <grenadeDamage>k__BackingField: 300
+    <blastEdgeShare>k__BackingField: 0.35
+    <blastBossShare>k__BackingField: 0.5
+    <blastKnockback>k__BackingField: 1.8
+    <blastStunSeconds>k__BackingField: 1.2
+    <blastNoiseRadius>k__BackingField: 55
+    <shellSpeed>k__BackingField: 60
+    <fireRadius>k__BackingField: 3.2
+    <fireSeconds>k__BackingField: 9
+    <burnSeconds>k__BackingField: 4
+    <burnDamagePerSecond>k__BackingField: 40
+    <crackerSeconds>k__BackingField: 7
+    <crackerRadius>k__BackingField: 26
+    <crackerBlindRange>k__BackingField: 2.5
+    <tinMagazines>k__BackingField: 2
+    <tinLeast>k__BackingField: 10
+    <tinMost>k__BackingField: 60
+    <blastRoundRadius>k__BackingField: 1.8
+    <blastRoundDamage>k__BackingField: 55
+    <pierceBodies>k__BackingField: 3
+    <pierceDamageScale>k__BackingField: 1.25
+    <vestPoints>k__BackingField: 100
+    <vestShare>k__BackingField: 0.5
+    <drinkHealth>k__BackingField: 25
+    <drinkSeconds>k__BackingField: 25
+    <drinkSpeedScale>k__BackingField: 1.18
+    <silencerNoiseScale>k__BackingField: 0.3

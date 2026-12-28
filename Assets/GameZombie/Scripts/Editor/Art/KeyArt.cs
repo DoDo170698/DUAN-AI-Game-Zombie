@@ -201,6 +201,7 @@ namespace GameZombie.Editor
         private static void MuzzleFlash(Transform muzzle, WeaponId weapon, int turn)
         {
             const string vfx = BuildPaths.Root + "/Art/VFX/";
+            weapon = weapon.Like();
             int kind = (int)(weapon == WeaponId.Smg ? WeaponId.Rifle : weapon) * CombatVfxArt.FlashShapes + turn % CombatVfxArt.FlashShapes;
             var flash = new GameObject("Key Art Flash");
             flash.transform.SetPositionAndRotation(muzzle.position, muzzle.rotation * Quaternion.Euler(0f, 0f, 70f * turn));

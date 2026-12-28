@@ -1,3 +1,4 @@
+using GameZombie.Sim;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -14,7 +15,8 @@ namespace GameZombie.Client
         // Not won yet.
         Lock,
         // What lies on the ground to be picked up.
-        Gun, Blade
+        Gun, Blade, Shotgun, Sniper, Launcher, Bow, Pistol, Axe,
+        Grenade, Bottle, Crackers, Vest, Can, Silencer, Flame, Burst, Pierce
     }
 
     /// <summary>The icon set of 04-ui-spec.md section 2.4, drawn on a 24 x 24 grid.</summary>
@@ -34,6 +36,46 @@ namespace GameZombie.Client
             pickingMode = PickingMode.Ignore;
             generateVisualContent += Draw;
         }
+
+        public static Icon Of(WeaponId gun)
+        {
+            switch (gun)
+            {
+                case WeaponId.Pistol:
+                case WeaponId.Revolver: return Icon.Pistol;
+                case WeaponId.Shotgun:
+                case WeaponId.Sawed: return Icon.Shotgun;
+                case WeaponId.Sniper: return Icon.Sniper;
+                case WeaponId.Launcher: return Icon.Launcher;
+                case WeaponId.Crossbow: return Icon.Bow;
+                case WeaponId.Machete: return Icon.Blade;
+                case WeaponId.Axe: return Icon.Axe;
+                default: return Icon.Gun;
+            }
+        }
+
+        public static Icon Of(GearKind gear)
+        {
+            switch (gear)
+            {
+                case GearKind.FireRounds: return Icon.Flame;
+                case GearKind.BlastRounds: return Icon.Burst;
+                case GearKind.PierceRounds: return Icon.Pierce;
+                case GearKind.Grenade: return Icon.Grenade;
+                case GearKind.Molotov: return Icon.Bottle;
+                case GearKind.Firecracker: return Icon.Crackers;
+                case GearKind.Vest: return Icon.Vest;
+                case GearKind.Drink: return Icon.Can;
+                case GearKind.Silencer: return Icon.Silencer;
+                default: return Icon.None;
+            }
+        }
+
+        /// <summary>Of the rounds in a gun. None for the usual ones.</summary>
+        public static Icon Of(RoundKind rounds) => Of((GearKind)rounds);
+
+        public static Icon Of(in PickupState item) =>
+            item.Kind == PickupKind.Medkit ? Icon.Medkit : item.Kind == PickupKind.Gun ? Of(item.Gun.Id) : item.Kind == PickupKind.Gear ? Of(item.Gear) : Icon.Ammo;
 
         /// <param name="progress">How far the shutter of the gate is up, or how many of its three waves the microphone shows.</param>
         /// <param name="angle">Only the arrow uses it: degrees clockwise from straight up.</param>
@@ -150,7 +192,8 @@ namespace GameZombie.Client
                     for (int i = 0; i < Mathf.RoundToInt(_progress * 3f); i++) Arc(p, 7.5f, 8f, 9.5f + i * 3.5f, -35f, 35f);
                     break;
                 default:
-                    DrawRogue(p, unit);
+                    if (_icon >= Icon.Gun) DrawFind(p, unit);
+                    else DrawRogue(p, unit);
                     break;
             }
             if (!_crossed) return;
@@ -320,26 +363,122 @@ namespace GameZombie.Client
                         else p.Fill();
                     }
                     break;
+            }
+        }
+
+        /// <summary>What lies on the ground. The long guns go along the top to the muzzle on the right and back past the grip and the stock.</summary>
+        private void DrawFind(Painter2D p, float unit)
+        {
+            switch (_icon)
+            {
                 case Icon.Gun:
-                    // Along the top to the muzzle and back past the magazine, the grip and the stock.
-                    Cut(p, unit, P(1f, 7.5f), P(16.5f, 7.5f), P(16.5f, 8.8f), P(23f, 8.8f), P(23f, 11f), P(16.5f, 11f), P(16.5f, 12.8f), P(14.8f, 12.8f), P(13.6f, 21f),
-                        P(10.2f, 21f), P(11f, 12.8f), P(8.6f, 12.8f), P(7.4f, 18f), P(4.4f, 18f), P(5.4f, 12.4f), P(1f, 14.5f));
+                    Cut(p, unit, 1f, 7.5f, 16.5f, 7.5f, 16.5f, 8.8f, 23f, 8.8f, 23f, 11f, 16.5f, 11f, 16.5f, 12.8f, 14.8f, 12.8f, 13.6f, 21f,
+                        10.2f, 21f, 11f, 12.8f, 8.6f, 12.8f, 7.4f, 18f, 4.4f, 18f, 5.4f, 12.4f, 1f, 14.5f);
+                    break;
+                case Icon.Shotgun:
+                    Cut(p, unit, 1f, 9.6f, 7f, 8f, 23f, 8f, 23f, 10.2f, 20.5f, 10.2f, 20.5f, 12.8f, 11.5f, 12.8f, 10f, 11.8f, 8.6f, 12.2f, 7.2f, 17f, 4.4f, 17f, 5.2f, 12.6f, 1f, 15f);
+                    break;
+                case Icon.Sniper:
+                    Cut(p, unit, 1f, 11f, 7f, 10f, 23.4f, 10f, 23.4f, 11.8f, 14.5f, 11.8f, 14.5f, 14f, 11f, 14f, 9.8f, 13.2f, 8.4f, 13.4f, 7f, 18.5f, 4.4f, 18.5f, 5.2f, 13.6f, 1f, 16.5f);
+                    Cut(p, unit, 7f, 4.6f, 17f, 4.6f, 17f, 7.6f, 13.6f, 7.6f, 13.6f, 9.4f, 10.4f, 9.4f, 10.4f, 7.6f, 7f, 7.6f);
+                    break;
+                case Icon.Launcher:
+                    Cut(p, unit, 1f, 10.2f, 7f, 9f, 9f, 6.4f, 23f, 6.4f, 23f, 12.2f, 9.6f, 12.2f, 8.6f, 13.2f, 7.2f, 18.8f, 4.2f, 18.8f, 5.2f, 13f, 1f, 15.4f);
+                    break;
+                case Icon.Bow:
+                    // Seen from above.
+                    Cut(p, unit, 10.6f, 3f, 12f, 1f, 13.4f, 3f, 13.4f, 22.5f, 10.6f, 22.5f);
+                    Cut(p, unit, 12f, 5f, 18f, 6.6f, 23f, 11.6f, 20.8f, 12.6f, 16.6f, 9.4f, 12f, 8.4f, 7.4f, 9.4f, 3.2f, 12.6f, 1f, 11.6f, 6f, 6.6f);
+                    break;
+                case Icon.Pistol:
+                    Cut(p, unit, 2f, 5.6f, 21.5f, 5.6f, 21.5f, 10.4f, 13.8f, 10.4f, 12.6f, 13.8f, 10.2f, 13.8f, 8.8f, 21f, 3.6f, 21f, 5f, 11.4f, 2f, 9.8f);
                     break;
                 case Icon.Blade:
                     // The handle at the lower left; the blade is widest near the tip.
-                    Cut(p, unit, P(1.5f, 19.8f), P(6.8f, 14.5f), P(8f, 14.6f), P(18f, 3f), P(22.5f, 1.5f), P(22.8f, 7f), P(11f, 17.6f), P(9.8f, 17.4f), P(4.2f, 22.5f));
+                    Cut(p, unit, 1.5f, 19.8f, 6.8f, 14.5f, 8f, 14.6f, 18f, 3f, 22.5f, 1.5f, 22.8f, 7f, 11f, 17.6f, 9.8f, 17.4f, 4.2f, 22.5f);
+                    break;
+                case Icon.Axe:
+                    Cut(p, unit, 2.6f, 20.4f, 14.6f, 5.6f, 16.8f, 7.4f, 4.8f, 22.2f);
+                    Cut(p, unit, 11.4f, 4.6f, 14.4f, 1.4f, 18.6f, 4.4f, 22.8f, 5.4f, 22.4f, 10.6f, 19f, 14.4f, 17.4f, 10f);
+                    break;
+                case Icon.Grenade:
+                    // With a wooden stick.
+                    Cut(p, unit, 2f, 19.8f, 10.8f, 11f, 13f, 13.2f, 4.2f, 22f);
+                    Cut(p, unit, 9.4f, 8.8f, 16.4f, 1.8f, 22.2f, 7.6f, 15.2f, 14.6f);
+                    break;
+                case Icon.Bottle:
+                    Cut(p, unit, 10f, 7.4f, 14f, 7.4f, 14f, 10f, 17f, 13f, 17f, 22.4f, 7f, 22.4f, 7f, 13f, 10f, 10f);
+                    Cut(p, unit, 12f, 0.6f, 14.8f, 3.6f, 13.4f, 5.8f, 10.6f, 5.8f, 9.4f, 3.4f);
+                    break;
+                case Icon.Crackers:
+                    for (int i = 0; i < 4; i++)
+                    {
+                        float y = 2f + i * 5.2f;
+                        Cut(p, unit, 11.2f, y, 11.2f, y + 3f, 4f, y + 5f, 4f, y + 2f);
+                        Cut(p, unit, 12.8f, y, 20f, y + 2f, 20f, y + 5f, 12.8f, y + 3f);
+                    }
+                    break;
+                case Icon.Vest:
+                    Cut(p, unit, 5f, 2.4f, 9f, 2.4f, 9.8f, 6.6f, 14.2f, 6.6f, 15f, 2.4f, 19f, 2.4f, 21.6f, 8.6f, 19.6f, 11f, 19.6f, 21.6f, 4.4f, 21.6f, 4.4f, 11f, 2.4f, 8.6f);
+                    p.strokeColor = Palette.Ink;
+                    p.lineWidth = 1.6f * unit;
+                    Lines(p, false, P(7f, 15f), P(17f, 15f));
+                    break;
+                case Icon.Can:
+                    Cut(p, unit, 7.4f, 1.8f, 16.6f, 1.8f, 18f, 4f, 18f, 20f, 16.6f, 22.2f, 7.4f, 22.2f, 6f, 20f, 6f, 4f);
+                    p.fillColor = Palette.Ink;
+                    Lines(p, true, P(13.4f, 6f), P(8.8f, 13.4f), P(11.6f, 13.4f), P(10.4f, 18.6f));
+                    Lines(p, true, P(13.4f, 6f), P(12.4f, 11f), P(15.4f, 11f), P(10.4f, 18.6f));
+                    break;
+                case Icon.Silencer:
+                    Cut(p, unit, 1.4f, 8f, 17f, 8f, 17f, 10f, 22.6f, 10f, 22.6f, 14f, 17f, 14f, 17f, 16f, 1.4f, 16f);
+                    p.strokeColor = Palette.Ink;
+                    p.lineWidth = 1.4f * unit;
+                    for (int i = 0; i < 3; i++) Lines(p, false, P(5f + i * 4f, 9.4f), P(5f + i * 4f, 14.6f));
+                    break;
+                case Icon.Flame:
+                    p.strokeColor = Palette.Ink;
+                    p.lineWidth = 3.5f * unit;
+                    p.BeginPath();
+                    p.MoveTo(P(12.6f, 0.8f));
+                    p.BezierCurveTo(P(19f, 6f), P(20.6f, 11f), P(19.4f, 15.6f));
+                    p.BezierCurveTo(P(18.2f, 20.4f), P(14.8f, 22.8f), P(12f, 22.8f));
+                    p.BezierCurveTo(P(7.6f, 22.8f), P(4.4f, 19.6f), P(4.4f, 15.2f));
+                    p.BezierCurveTo(P(4.4f, 11.2f), P(7.2f, 9.4f), P(8.2f, 6f));
+                    p.QuadraticCurveTo(P(10f, 8.4f), P(11.4f, 9.2f));
+                    p.QuadraticCurveTo(P(13.8f, 5.6f), P(12.6f, 0.8f));
+                    p.ClosePath();
+                    p.Stroke();
+                    p.Fill();
+                    break;
+                case Icon.Burst:
+                    var burst = new float[32];
+                    for (int i = 0; i < 16; i++)
+                    {
+                        float angle = (i * 22.5f - 90f) * Mathf.Deg2Rad, reach = i % 2 == 1 ? 5.2f : i % 4 == 0 ? 11.4f : 8.8f;
+                        (burst[i * 2], burst[i * 2 + 1]) = (12f + Mathf.Cos(angle) * reach, 12f + Mathf.Sin(angle) * reach);
+                    }
+                    Cut(p, unit, burst);
+                    break;
+                case Icon.Pierce:
+                    // An arrow through a plate.
+                    Cut(p, unit, 9f, 1.6f, 12.4f, 1.6f, 12.4f, 7.6f, 9f, 7.6f);
+                    Cut(p, unit, 9f, 16.4f, 12.4f, 16.4f, 12.4f, 22.4f, 9f, 22.4f);
+                    Cut(p, unit, 1f, 10.4f, 14.6f, 10.4f, 14.6f, 6.4f, 23f, 12f, 14.6f, 17.6f, 14.6f, 13.6f, 1f, 13.6f);
                     break;
             }
         }
 
         /// <summary>A shape with a dark edge, for a sign that has no plate behind it.</summary>
-        private static void Cut(Painter2D p, float unit, params Vector2[] corners)
+        /// <param name="corners">x and y of each corner on the grid.</param>
+        private void Cut(Painter2D p, float unit, params float[] corners)
         {
+            p.fillColor = _color;
             p.strokeColor = Palette.Ink;
             p.lineWidth = 3.5f * unit;
             p.BeginPath();
-            p.MoveTo(corners[0]);
-            for (int i = 1; i < corners.Length; i++) p.LineTo(corners[i]);
+            p.MoveTo(P(corners[0], corners[1]));
+            for (int i = 2; i < corners.Length; i += 2) p.LineTo(P(corners[i], corners[i + 1]));
             p.ClosePath();
             p.Stroke();
             p.Fill();

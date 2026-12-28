@@ -1,4 +1,4 @@
-"""Ký bản dựng trong Builds/macOS rồi nén thành Release/GameZombie-<phiên bản>-macOS.zip, mở lại và kiểm từng tệp.
+"""Ký bản dựng trong Builds/macOS rồi nén thành Release/DeadWayOut-<phiên bản>-macOS.zip, mở lại và kiểm từng tệp.
 
     python -X utf8 -I tools/pack-mac.py             ký rồi nén
     python -X utf8 -I tools/pack-mac.py --signed    chỉ nén, khi app đã được ký ở nơi khác (ví dụ bằng tài khoản Apple Developer trên máy Mac)
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD, SIGN = ROOT / "Builds/macOS", ROOT / ".tools/rcodesign/rcodesign.exe"
-APP = BUILD / "GameZombie.app"
+APP = BUILD / "DeadWayOut.app"
 SKIP = ("_BackUpThisFolder_", "_DoNotShip")  # ký hiệu gỡ lỗi của Unity
 # macOS hiện những lời này khi hỏi quyền. Thiếu lời cho micro thì nó tắt luôn game.
 ASKS = {
@@ -29,21 +29,21 @@ ASKS = {
 RIGHTS = ("com.apple.security.cs.allow-jit", "com.apple.security.cs.allow-unsigned-executable-memory",
           "com.apple.security.cs.disable-executable-page-protection", "com.apple.security.cs.disable-library-validation",
           "com.apple.security.device.audio-input")
-FIRST = """GAME-ZOMBIE {version} - macOS 12 trở lên, máy Apple Silicon hoặc Intel
+FIRST = """MỞ ĐƯỜNG MÁU / DEAD WAY OUT {version} - macOS 12 trở lên, máy Apple Silicon hoặc Intel
 
 LẦN MỞ ĐẦU TIÊN
 Game chưa đăng ký với Apple nên macOS chặn ở lần mở đầu. Chỉ phải làm một lần:
 
-1. Kéo GameZombie vào thư mục Ứng dụng (Applications).
-2. Bấm đúp GameZombie. Máy báo chưa xác minh được: bấm Xong (Done), đừng bấm Chuyển vào Thùng rác.
+1. Kéo DeadWayOut vào thư mục Ứng dụng (Applications).
+2. Bấm đúp DeadWayOut. Máy báo chưa xác minh được: bấm Xong (Done), đừng bấm Chuyển vào Thùng rác.
 3. Mở Cài đặt hệ thống > Quyền riêng tư & Bảo mật, kéo xuống mục Bảo mật, bấm Vẫn mở (Open Anyway) và nhập mật khẩu máy.
-   macOS 14 trở về trước: giữ Control và bấm vào GameZombie, chọn Mở (Open), rồi bấm Mở lần nữa.
+   macOS 14 trở về trước: giữ Control và bấm vào DeadWayOut, chọn Mở (Open), rồi bấm Mở lần nữa.
 
 Không thấy nút Vẫn mở, hoặc máy báo "bị hỏng" (damaged): mở Terminal, dán dòng này rồi nhấn Enter, sau đó mở lại game.
 
-    xattr -dr com.apple.quarantine /Applications/GameZombie.app
+    xattr -dr com.apple.quarantine /Applications/DeadWayOut.app
 
-Cài đặt, hồ sơ và ảnh nằm ở ~/Library/Application Support/Game-Zombie
+Cài đặt, hồ sơ và ảnh nằm ở ~/Library/Application Support/Dead Way Out
 Cách chơi: HUONG-DAN-CHOI.md
 
 
@@ -52,16 +52,16 @@ ENGLISH - macOS 12 or later, Apple silicon or Intel
 OPENING IT THE FIRST TIME
 The game is not registered with Apple, so macOS blocks it once:
 
-1. Drag GameZombie into Applications.
+1. Drag DeadWayOut into Applications.
 2. Double-click it. macOS says it could not be verified: click Done, not Move to Trash.
 3. Open System Settings > Privacy & Security, scroll down to Security, click Open Anyway and enter your password.
-   On macOS 14 and earlier: Control-click GameZombie, choose Open, then click Open again.
+   On macOS 14 and earlier: Control-click DeadWayOut, choose Open, then click Open again.
 
 If there is no Open Anyway button, or macOS says the game is damaged, paste this line into Terminal, press Enter and open the game again:
 
-    xattr -dr com.apple.quarantine /Applications/GameZombie.app
+    xattr -dr com.apple.quarantine /Applications/DeadWayOut.app
 
-Settings, profile and pictures are kept in ~/Library/Application Support/Game-Zombie
+Settings, profile and pictures are kept in ~/Library/Application Support/Dead Way Out
 How to play: HOW-TO-PLAY.md
 """
 
@@ -86,7 +86,7 @@ def describe(version):
     if not re.fullmatch(r"[A-Za-z0-9.-]+", info["CFBundleIdentifier"]) or "template" in info["CFBundleIdentifier"]:
         sys.exit(f"Tên định danh lạ: {info['CFBundleIdentifier']}")
     info.update(ASKS["en"], CFBundleVersion=version, CFBundleShortVersionString=version, CFBundleDevelopmentRegion="en",
-                CFBundleGetInfoString=f"Game-Zombie {version}")
+                CFBundleGetInfoString=f"Dead Way Out {version}")
     path.write_bytes(plistlib.dumps(info))
     for language, words in ASKS.items():
         folder = APP / f"Contents/Resources/{language}.lproj"
@@ -148,7 +148,7 @@ def main():
     count = sealed()
 
     files = [p for p in sorted(BUILD.rglob("*")) if p.is_file() and not any(word in p.relative_to(BUILD).parts[0] for word in SKIP)]
-    target = ROOT / f"Release/GameZombie-{version}-macOS.zip"
+    target = ROOT / f"Release/DeadWayOut-{version}-macOS.zip"
     target.parent.mkdir(exist_ok=True)
     part, sizes, runs = target.with_suffix(".part"), {}, []
     with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as packed:
@@ -169,7 +169,7 @@ def main():
             if code:
                 runs.append(name)
 
-        top = f"GameZombie-{version}/"
+        top = f"DeadWayOut-{version}/"
         add(top + "DOC-TRUOC-READ-FIRST.txt", FIRST.format(version=version).encode("utf-8"))
         for path in [ROOT / "docs/HUONG-DAN-CHOI.md", ROOT / "docs/HOW-TO-PLAY.md"]:
             add(top + path.name, path=path)
@@ -179,7 +179,7 @@ def main():
         bad = packed.testzip()  # giải nén hết và đối chiếu CRC của từng tệp
         same = {i.filename: i.file_size for i in packed.infolist()} == sizes
         can_run = {i.filename for i in packed.infolist() if i.external_attr >> 16 & 0o111} == set(runs)
-    if bad or not same or not can_run or f"{top}GameZombie.app/Contents/MacOS/{info['CFBundleExecutable']}" not in runs:
+    if bad or not same or not can_run or f"{top}DeadWayOut.app/Contents/MacOS/{info['CFBundleExecutable']}" not in runs:
         sys.exit(f"Tệp nén hỏng: {bad}")
     part.replace(target)
     print(f"{target.relative_to(ROOT)}: {len(sizes)} tệp, {sum(sizes.values()) / 1e6:.0f} MB nén còn {target.stat().st_size / 1e6:.0f} MB, "

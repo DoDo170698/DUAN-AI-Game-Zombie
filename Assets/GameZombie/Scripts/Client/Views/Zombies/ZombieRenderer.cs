@@ -128,7 +128,7 @@ namespace GameZombie.Client
             _props?.DropLoad(e.TargetId, e.Direction);
             GameFeelConfig feel = _feelAsset.Values;
             _animator.Flinch(e);
-            _animator.Kill(e.TargetId, e.Direction, e.Param2 == (byte)WeaponId.Shotgun ? feel.corpseImpulseShotgun : feel.corpseImpulse,
+            _animator.Kill(e.TargetId, e.Direction, ((WeaponId)e.Param2).Like() == WeaponId.Shotgun ? feel.corpseImpulseShotgun : feel.corpseImpulse,
                 e.ActorId >= 0 && _runner.View.Survivor(e.ActorId).IsHuman);
         }
 

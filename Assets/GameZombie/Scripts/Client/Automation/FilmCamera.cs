@@ -146,7 +146,7 @@ namespace GameZombie.Client
                 case GameplayEventType.ZombieAlerted: case GameplayEventType.ZombieAttack: case GameplayEventType.ShotFired: case GameplayEventType.BulletImpact:
                 case GameplayEventType.DryFire: case GameplayEventType.ReloadStarted: case GameplayEventType.ReloadFinished: case GameplayEventType.WeaponSwitched:
                 case GameplayEventType.SurvivorDamaged: case GameplayEventType.CommandRejected: case GameplayEventType.SpawnDeferred: case GameplayEventType.BrainChanged:
-                case GameplayEventType.SpecialPartHit: case GameplayEventType.MarkPlaced: case GameplayEventType.HitBlocked: return false;
+                case GameplayEventType.SpecialPartHit: case GameplayEventType.MarkPlaced: case GameplayEventType.HitBlocked: case GameplayEventType.ZombieBurning: return false;
                 default: return true;
             }
         }
@@ -362,6 +362,18 @@ namespace GameZombie.Client
                 case FilmSubject.Event:
                     place = _eventPlace;
                     return true;
+                case FilmSubject.Mat:
+                    int guns = 0;
+                    place = Vector3.zero;
+                    foreach (FindSpot spot in view.Level.Finds)
+                    {
+                        if (!spot.OnMat) continue;
+                        place += spot.Position;
+                        yaw = spot.Yaw;
+                        guns++;
+                    }
+                    if (guns > 0) place /= guns;
+                    return guns > 0;
                 default: return false;
             }
         }

@@ -290,10 +290,9 @@ namespace GameZombie.Sim
 
         public float FireRange(IMatchView view, in SurvivorState self)
         {
-            WeaponId weapon = self.Active == WeaponSlot.Pistol ? self.Pistol.Id : self.Primary.Id;
+            WeaponId weapon = self.Held.Id;
             if (view.Config.Weapons[(int)weapon].IsMelee) return _config.botBladeKeepRange;
-            float range = weapon == WeaponId.Rifle ? _config.botFireRangeRifle : weapon == WeaponId.Smg ? _config.botFireRangeSmg
-                : weapon == WeaponId.Shotgun ? _config.botFireRangeShotgun : _config.botFireRangePistol;
+            float range = BotFinds.FireRange(_config, weapon);
             return CardRules.Has(view, _id, CardId.C05) ? range * _config.botMuffledRangeScale : range;
         }
 
@@ -344,7 +343,7 @@ namespace GameZombie.Sim
             LookToward(yaw, pitch, dt);
             // On the way somewhere the lamp would only hold it up.
             if (_target == _lit) return standing ? CommandButtons.Aim : CommandButtons.None;
-            WeaponState weapon = self.Active == WeaponSlot.Pistol ? self.Pistol : self.Primary;
+            WeaponState weapon = self.Held;
             WeaponConfig config = view.Config.Weapons[(int)weapon.Id];
             if (config.IsMelee)
                 return !covers && _reactionLeft <= 0f && self.EquipLeft <= 0f && weapon.Cooldown <= SimTime.TickSeconds && Mathf.Abs(Mathf.DeltaAngle(Yaw, yaw)) <= BladeAimTolerance &&
@@ -352,6 +351,8 @@ namespace GameZombie.Sim
 
             bool sights = standing && distance > AdsMinDistance;
             CommandButtons buttons = sights ? CommandButtons.Aim : CommandButtons.None;
+            // Through a scope or not at all.
+            if (!sights && config.scopeFieldOfView > 0f && distance > AdsMinDistance) return buttons;
             float tolerance = distance < CloseRange ? CloseAimTolerance : AimTolerance;
             bool onTarget = Mathf.Abs(Mathf.DeltaAngle(Yaw, yaw)) <= tolerance && Mathf.Abs(Pitch - pitch) <= tolerance;
             if (!onTarget || _reactionLeft > 0f || _pauseLeft > 0f || (sights && self.AdsProgress < 0.95f)) return buttons;
@@ -378,7 +379,7 @@ namespace GameZombie.Sim
         {
             _shotsSeen = self.Stats.ShotsFired;
             NewError(ref random);
-            WeaponId weapon = self.Active == WeaponSlot.Pistol ? self.Pistol.Id : self.Primary.Id;
+            WeaponId weapon = self.Held.Id.Like();
             if (weapon == WeaponId.Pistol) _pauseLeft = _config.botPistolInterval;
             if (weapon != WeaponId.Rifle && weapon != WeaponId.Smg || --_burstLeft > 0) return;
             _pauseLeft = random.Range(_config.botBurstPauseMin, _config.botBurstPauseMax);

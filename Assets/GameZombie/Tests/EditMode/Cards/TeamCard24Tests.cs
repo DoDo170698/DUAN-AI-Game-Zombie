@@ -145,7 +145,8 @@ namespace GameZombie.Tests
         [Test]
         public void D4_TheBellNamesTheSideAndTheTime()
         {
-            var m = new NetFixture(3, crowd: false);
+            // Nothing hides anybody on this street. In this match the side they were told of can still be used when their time has come.
+            var m = new NetFixture(9, crowd: false);
             m.Sim.Context.Cards.Give(0, CardId.D4);
             m.KeepHistory = false;
             var log = new List<GameplayEvent>();

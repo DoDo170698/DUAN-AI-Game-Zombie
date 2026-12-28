@@ -279,8 +279,8 @@ namespace GameZombie.Client
             float force = weapon == null || weapon.damage <= 0 ? 1f : Mathf.Clamp((float)e.Amount / weapon.damage, 0.5f, 1.4f);
             // The slow ones are heavy, the fast ones light.
             force *= body.Kind == SpecialKind.Speaker ? 0.7f : IsPlain(body) ? 0.85f + 0.15f * body.Variant : 0.9f;
-            _flinch.Hit(ref body.Flinch, e.Direction, e.Position - body.Position, Ahead(body), (HitZone)e.Param, (WeaponId)e.Param2, force);
-            if (weapon == null || weapon.meleeKnockback <= 0f && (WeaponId)e.Param2 != WeaponId.Shotgun) return;
+            _flinch.Hit(ref body.Flinch, e.Direction, e.Position - body.Position, Ahead(body), (HitZone)e.Param, ((WeaponId)e.Param2).Like(), force);
+            if (weapon == null || weapon.meleeKnockback <= 0f && ((WeaponId)e.Param2).Like() != WeaponId.Shotgun) return;
             (body.Push, body.PushLeft) = (e.Direction, PushSeconds);
         }
 

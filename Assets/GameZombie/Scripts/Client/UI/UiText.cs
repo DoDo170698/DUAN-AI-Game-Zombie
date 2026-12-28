@@ -4,7 +4,7 @@ using GameZombie.Sim;
 namespace GameZombie.Client
 {
     /// <summary>
-    /// Every string the player reads, Vietnamese and English (04-ui-spec.md section 6). The name of the game comes from Application.productName.
+    /// Every string the player reads, Vietnamese and English (04-ui-spec.md section 6).
     /// Constant is only what is the same in both languages.
     /// </summary>
     internal static partial class UiText
@@ -12,7 +12,13 @@ namespace GameZombie.Client
         // Menu and shared
         public const string Infinite = "∞";
         public static string Play => T("Chơi", "Play");
-        public static string PrimaryWeapon => T("Súng chính", "Primary weapon");
+        /// <summary>Application.productName has the English one: it names files and folders.</summary>
+        public static string GameName => T("Mở Đường Máu", "Dead Way Out");
+        public static string GameTitle => GameName.ToUpperInvariant();
+        public static string OtherTitle => T("DEAD WAY OUT", "MỞ ĐƯỜNG MÁU");
+        public static string StartGear => T("Trang bị đầu đêm", "What you start with");
+        public static string StartGearNote => T("Súng lục và mã tấu. Súng, đạn, lựu đạn và áo giáp nằm dọc đường, ai nhặt trước thì được.",
+            "A pistol and a machete. Guns, ammo, grenades and vests lie along the way: first come, first served.");
         public static string Settings => T("Cài đặt", "Settings");
         public static string Credits => T("Ghi công", "Credits");
         public static string Quit => T("Thoát", "Quit");
@@ -23,8 +29,6 @@ namespace GameZombie.Client
         public static string Off => T("Tắt", "Off");
         public static string Cancel => T("Hủy", "Cancel");
         public static string Ok => T("Đồng ý", "OK");
-        public static string RifleInfo(int magazine) => T("Tự động · " + magazine + " viên mỗi băng", "Full auto · " + magazine + "-round mag");
-        public static string ShotgunInfo(int magazine) => T("Từng phát · " + magazine + " viên mỗi băng", "Single shot · " + magazine + "-round mag");
         public static string Version(string version) => T("Phiên bản ", "Version ") + version;
         public static string Count(int count) => "×" + count;
 
@@ -36,12 +40,68 @@ namespace GameZombie.Client
         public static string Character(int id) => SurvivorNames[id];
         /// <summary>Only in a room, where it is worth knowing.</summary>
         public static bool IsBot(int id) => Room != null && Room.Seats[id].Holder != SeatHolder.Person;
-        public static string Weapon(WeaponId weapon) =>
-            weapon == WeaponId.Pistol ? T("Súng lục", "Pistol") : weapon == WeaponId.Rifle ? T("Súng trường", "Rifle") : weapon == WeaponId.Smg ? T("Tiểu liên", "SMG")
-                : weapon == WeaponId.Machete ? T("Mã tấu", "Machete") : "Shotgun";
-        /// <summary>The own one stays behind, so the sentence names what comes and not what goes.</summary>
-        private static string Take(WeaponId gun) =>
-            T("Đổi lấy " + (gun == WeaponId.Shotgun ? Weapon(gun) : Weapon(gun).ToLowerInvariant()), "Swap for the " + (gun == WeaponId.Smg ? Weapon(gun) : Weapon(gun).ToLowerInvariant()));
+        public static string Weapon(WeaponId weapon)
+        {
+            switch (weapon)
+            {
+                case WeaponId.Pistol: return T("Súng lục", "Pistol");
+                case WeaponId.Rifle: return T("Súng trường", "Rifle");
+                case WeaponId.Smg: return T("Tiểu liên", "SMG");
+                case WeaponId.Machete: return T("Mã tấu", "Machete");
+                case WeaponId.Carbine: return T("Carbin", "Carbine");
+                case WeaponId.Sniper: return T("Súng bắn tỉa", "Sniper rifle");
+                case WeaponId.Lmg: return T("Trung liên", "Machine gun");
+                case WeaponId.Sawed: return T("Súng cưa nòng", "Sawed-off");
+                case WeaponId.Launcher: return T("Súng phóng lựu", "Launcher");
+                case WeaponId.Crossbow: return T("Nỏ", "Crossbow");
+                case WeaponId.Axe: return T("Rìu", "Axe");
+                case WeaponId.Revolver: return T("Súng ổ quay", "Revolver");
+                default: return "Shotgun";
+            }
+        }
+        /// <summary>In the middle of a sentence. Shotgun is a foreign word in Vietnamese and SMG is short for something.</summary>
+        private static string Named(WeaponId gun) => gun == WeaponId.Smg && English || gun == WeaponId.Shotgun && !English ? Weapon(gun) : Weapon(gun).ToLowerInvariant();
+
+        /// <summary>The own one stays behind, and the sentence says which.</summary>
+        /// <param name="own">What it takes the place of. Null when nobody knows.</param>
+        private static string Take(in WeaponState gun, WeaponId? own) =>
+            (own.HasValue ? T("Lấy " + Named(gun.Id) + ", để lại " + Named(own.Value), "Take the " + Named(gun.Id) + ", leave the " + Named(own.Value))
+                : T("Lấy " + Named(gun.Id), "Take the " + Named(gun.Id))) + (gun.Magazine == 0 && gun.Reserve == 0 ? T(" (hết đạn)", " (empty)") : "");
+
+        public static string Gear(GearKind gear)
+        {
+            switch (gear)
+            {
+                case GearKind.FireRounds: return T("Đạn cháy", "Incendiary rounds");
+                case GearKind.BlastRounds: return T("Đạn nổ", "Explosive rounds");
+                case GearKind.PierceRounds: return T("Đạn xuyên", "Piercing rounds");
+                case GearKind.Grenade: return T("Lựu đạn", "Grenade");
+                case GearKind.Molotov: return T("Bom xăng", "Molotov");
+                case GearKind.Firecracker: return T("Dây pháo", "Firecrackers");
+                case GearKind.Vest: return T("Áo giáp", "Armor vest");
+                case GearKind.Drink: return T("Nước tăng lực", "Energy drink");
+                case GearKind.Silencer: return T("Ống giảm thanh", "Silencer");
+                default: return "";
+            }
+        }
+
+        private static string Take(GearKind gear, IMatchView view, int playerId)
+        {
+            string name = Gear(gear).ToLowerInvariant();
+            if (gear == GearKind.Vest) return T("Mặc áo giáp", "Put on the vest");
+            if (gear == GearKind.Drink) return T("Uống ", "Have the ") + name;
+            if (GearRules.IsThrown(gear))
+                return playerId >= 0 && view.Survivor(playerId).Throwables > 0 && view.Survivor(playerId).Throwable != gear
+                    ? T("Đổi ", "Swap ") + Gear(view.Survivor(playerId).Throwable).ToLowerInvariant() + T(" lấy ", " for ") + name : T("Nhặt ", "Take the ") + name;
+            WeaponSlot slot = playerId < 0 ? WeaponSlot.None : GearRules.GunFor(view.Config, view.Survivor(playerId), gear);
+            string gun = slot == WeaponSlot.None ? "" : T(" cho ", gear == GearKind.Silencer ? " to the " : " into the ") + Named(slot == WeaponSlot.Pistol ? view.Survivor(playerId).Pistol.Id : view.Survivor(playerId).Primary.Id);
+            return (gear == GearKind.Silencer ? T("Gắn ", "Fit the ") : T("Nạp ", "Load the ")) + name + gun;
+        }
+
+        /// <summary>Why it stays where it lies.</summary>
+        public static string GearFull(GearKind gear) => GearRules.IsThrown(gear) ? RejectMedkitFull : gear == GearKind.Vest ? T("Áo giáp còn nguyên", "Your vest is still good")
+            : gear == GearKind.Drink ? T("Bạn đang khỏe", "You're fine already") : T("Súng đang cầm không dùng được", "No use for your guns");
+        public static string NeedsNoAmmo => T("Bạn chưa có súng cần đạn này", "You have no gun for this ammo");
         public static string Blade => T("Cận chiến", "Melee");
 
         // HUD
@@ -89,16 +149,27 @@ namespace GameZombie.Client
             }
         }
 
+        private static string Take(in PickupState item, IMatchView view, int playerId)
+        {
+            switch (item.Kind)
+            {
+                case PickupKind.Medkit: return T("Nhặt túi cứu thương", "Take the medkit");
+                case PickupKind.Gear: return Take(item.Gear, view, playerId);
+                case PickupKind.Gun:
+                    return Take(item.Gun, playerId < 0 ? (WeaponId?)null : item.Gun.Id.IsSidearm() ? view.Survivor(playerId).Pistol.Id : view.Survivor(playerId).Primary.Id);
+                default: return T("Nhặt hộp đạn", "Take the ammo box");
+            }
+        }
+
         /// <summary>The sentence only; the key and "Giữ" are drawn around it.</summary>
-        public static string Prompt(InteractKind kind, int targetId, IMatchView view)
+        /// <param name="playerId">Who reads it, below zero for nobody in particular.</param>
+        public static string Prompt(InteractKind kind, int targetId, IMatchView view, int playerId = -1)
         {
             switch (kind)
             {
                 case InteractKind.Revive: return T("Cứu ", "Revive ") + Name(targetId);
                 case InteractKind.HealOther: return T("Băng bó cho ", "Heal ") + Name(targetId);
-                case InteractKind.Pickup: return (view.Pickup(targetId).Kind == PickupKind.Medkit ? T("Nhặt túi cứu thương", "Take the medkit")
-                    : view.Pickup(targetId).Kind == PickupKind.Gun ? Take(view.Pickup(targetId).Gun.Id) : T("Nhặt hộp đạn", "Take the ammo box")) +
-                    (TeamCardRules.CallsZombies(view, targetId) ? CallsZombies : "");
+                case InteractKind.Pickup: return Take(view.Pickup(targetId), view, playerId) + (TeamCardRules.CallsZombies(view, targetId) ? CallsZombies : "");
                 case InteractKind.StartHorn: return StartHorn;
                 case InteractKind.OpenGate: return T("Mở cổng", "Open the gate");
                 case InteractKind.CallRescue: return T("Gọi cứu hộ", "Call for rescue") + LongerStand(view);
@@ -145,6 +216,7 @@ namespace GameZombie.Client
                 case RejectReason.Busy: return kind == InteractKind.Revive ? T("Đã có người cứu", "Someone is on it") : null;
                 case RejectReason.MedkitFull: return RejectMedkitFull;
                 case RejectReason.AmmoFull: return RejectAmmoFull;
+                case RejectReason.GearFull: return T("Bạn chưa cần món này", "You don't need this now");
                 case RejectReason.HoldsBreath: return T("Thẻ " + Card(CardId.C06) + ": không thổi còi được", Card(CardId.C06) + ": you can't whistle");
                 default: return null;
             }

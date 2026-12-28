@@ -30,14 +30,14 @@ namespace GameZombie.Tests
             public TestRoom(string name = "Lan")
             {
                 Line.Other = peer => _lines.TryGetValue(peer, out Wire line) ? line : null;
-                Host = new RoomHost(Line, 7ul, new BotConfig(), name, WeaponId.Rifle);
+                Host = new RoomHost(Line, 7ul, name);
             }
 
-            public Player Enter(string name, WeaponId weapon = WeaponId.Rifle, ulong ticket = 0ul, ulong rules = 7ul)
+            public Player Enter(string name, ulong ticket = 0ul, ulong rules = 7ul)
             {
                 var player = new Player { Line = new Wire { Other = _ => Line } };
                 Attach(player);
-                player.Room = new RoomClient(player.Line, rules, name, weapon, ticket);
+                player.Room = new RoomClient(player.Line, rules, name, ticket);
                 Players.Add(player);
                 return player;
             }
@@ -57,12 +57,11 @@ namespace GameZombie.Tests
                 player.Room.Match.SetLocalBrain(player.Brain = new ScriptedBrain { Human = true });
             }
 
-            public WeaponId[] StartMatch()
+            public void StartMatch()
             {
-                WeaponId[] guns = Host.StartMatch();
+                Host.StartMatch();
                 Stage = new NetFixture(crowd: false, invulnerable: !Mortal);
                 Host.OpenMatch(Stage.Sim, Stage.Sim.SetBrain);
-                return guns;
             }
 
             public void Run(float seconds, Action afterEach = null)
@@ -131,25 +130,28 @@ namespace GameZombie.Tests
         public void PlayersMeetInTheLobbyAndTheirChoicesReachTheMatch()
         {
             var room = new TestRoom("Hùng");
-            Player first = room.Enter("Hùng", WeaponId.Shotgun), second = room.Enter("Mai<b>");
+            Player first = room.Enter("Hùng"), second = room.Enter("Mai<b>");
             room.Run(1f);
             Assert.AreEqual(RoomClientState.Inside, first.Room.State);
             Assert.AreEqual(3, room.Host.State.People);
             CollectionAssert.AreEqual(new[] { "Hùng", "Hùng 2", "Mai" }, room.Seats.Take(3).Select(seat => seat.Name));
             Assert.AreEqual((1, 2), (first.Room.Seat, second.Room.Seat));
-            Assert.AreEqual(WeaponId.Shotgun, second.Room.Room.Seats[1].Weapon, "Everybody sees the gun of the others.");
             Assert.IsFalse(room.Seats[2].Ready);
             second.Room.Ready = true;
-            second.Room.Weapon = WeaponId.Shotgun;
-            room.Host.SetWeapon(WeaponId.Shotgun);
+            first.Room.Choose(1, true);
+            Assert.IsTrue(room.Host.Choose(0, true));
             room.Run(0.1f);
             Assert.IsTrue(first.Room.Room.Seats[2].Ready);
+            CollectionAssert.AreEqual(new[] { true, true, false }, second.Room.Room.Seats.Take(3).Select(seat => seat.SecondCard), "Everybody sees the card of the others.");
 
-            WeaponId[] guns = room.StartMatch();
-            CollectionAssert.AreEqual(new[] { WeaponId.Shotgun, WeaponId.Shotgun, WeaponId.Shotgun, WeaponId.Rifle, WeaponId.Rifle, WeaponId.Rifle }, guns);
-            var match = new MatchFixture(new MatchSetup { Primaries = guns });
-            for (int id = 0; id < 6; id++) Assert.AreEqual(guns[id], match.S(id).Primary.Id);
-            Assert.Throws<ArgumentException>(() => new MatchFixture(new MatchSetup { Primaries = new WeaponId[5] }));
+            room.StartMatch();
+            var config = new MatchConfig();
+            config.Roguelite.jobs = true;
+            CardId[] cards = Enumerable.Range(0, 6).Select(id => JobCards.Card(config, id, room.Seats[id].SecondCard)).ToArray();
+            CollectionAssert.AreEqual(new[] { CardId.C08, CardId.C07, CardId.C09, CardId.C12, CardId.C01, CardId.C13 }, cards);
+            var match = new MatchFixture(new MatchSetup { StartCards = Array.ConvertAll(cards, card => new StartCard { Card = card }) }, beforeStart: m => m.Config.Roguelite.jobs = true);
+            CollectionAssert.AreEqual(cards.Select(CardKit.Bit), Enumerable.Range(0, 6).Select(id => match.Hand(id).Owned));
+            Assert.Throws<ArgumentException>(() => new MatchFixture(new MatchSetup { StartCards = new StartCard[5] }));
             room.Run(0.1f);
             Assert.AreEqual((RoomPhase.Match, 1), (first.Room.Room.Phase, (int)first.Room.Room.Round));
         }
@@ -456,7 +458,7 @@ namespace GameZombie.Tests
         public void ARoomIsFoundEnteredAndClosedOverUdp()
         {
             UdpTransport socket = UdpTransport.Host(0, out int port);
-            using var host = new RoomHost(socket, 7ul, new BotConfig(), "Lan", WeaponId.Rifle);
+            using var host = new RoomHost(socket, 7ul, "Lan");
             socket.AnswerStranger = host.AnswerQuery;
             using var finder = new RoomFinder(7ul, port, broadcasts: false);
             using var other = new RoomFinder(8ul, port, broadcasts: false);
@@ -466,7 +468,7 @@ namespace GameZombie.Tests
             Assert.IsTrue(other.Rooms.Single().OtherVersion);
             Assert.AreEqual(0, socket.PeerCount, "Looking for a room leaves no trace at the host.");
 
-            using var client = new RoomClient(UdpTransport.Join(found.Address), 7ul, "Mai", WeaponId.Rifle);
+            using var client = new RoomClient(UdpTransport.Join(found.Address), 7ul, "Mai");
             Pump(1f, () => host.Update(0.01f), () => client.Update(0.01f), () => finder.Update(0.05f));
             Assert.AreEqual(RoomClientState.Inside, client.State);
             Assert.AreEqual(2, found.People);
@@ -481,14 +483,14 @@ namespace GameZombie.Tests
         [Test]
         public void AMatchInARoomRunsOverUdpWithABadLine()
         {
-            using var host = new RoomHost(new PoorLine(UdpTransport.Host(0, out int port), 0.03f, 0.05f, 0.01f, 1), 7ul, new BotConfig(), "Lan", WeaponId.Rifle);
+            using var host = new RoomHost(new PoorLine(UdpTransport.Host(0, out int port), 0.03f, 0.05f, 0.01f, 1), 7ul, "Lan");
             var stage = new NetFixture(crowd: false);
             var lines = new List<MeteredLine>();
             var rooms = new List<RoomClient>();
             for (int i = 0; i < 5; i++)
             {
                 lines.Add(new MeteredLine(new PoorLine(UdpTransport.Join("127.0.0.1:" + port), 0.03f, 0.05f, 0.01f, i + 2)));
-                rooms.Add(new RoomClient(lines[i], 7ul, "Bạn", WeaponId.Rifle));
+                rooms.Add(new RoomClient(lines[i], 7ul, "Bạn"));
             }
             void Run(float seconds)
             {
@@ -540,7 +542,7 @@ namespace GameZombie.Tests
         public void AStrangerCostsTheHostNothing()
         {
             using UdpTransport host = UdpTransport.Host(0, out int port);
-            var room = new RoomHost(host, 7ul, new BotConfig(), "Lan", WeaponId.Rifle);
+            var room = new RoomHost(host, 7ul, "Lan");
             host.AnswerStranger = room.AnswerQuery;
             int arrived = 0;
             host.Received += (peer, packet, length) => arrived++;

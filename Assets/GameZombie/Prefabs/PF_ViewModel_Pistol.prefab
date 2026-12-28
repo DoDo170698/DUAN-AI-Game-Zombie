@@ -1161,7 +1161,7 @@ MonoBehaviour:
     - {x: -0.38785163, y: -0.61102384, z: 0.102425806, w: 0.6824441}
     - {x: -0.00962334, y: -0.03193093, z: -0.25337568, w: 0.96679294}
     - {x: 0.9644559, y: -0.26411518, z: 0.00045781693, w: -0.0082327975}
-    ToElbow: {x: -0.16, y: -0.86, z: -0.48}
+    ToElbow: {x: -0.45, y: -0.62, z: -0.64}
     ToShoulder: {x: -0.35, y: -0.35, z: -0.87}
   _right:
     Upper: {fileID: 5215123779600049548}
@@ -1218,7 +1218,7 @@ MonoBehaviour:
     - {x: -0.3878515, y: 0.6110239, z: -0.10242601, w: 0.6824441}
     - {x: -0.009623935, y: 0.031931855, z: 0.2533755, w: 0.966793}
     - {x: 0.96445584, y: 0.2641154, z: -0.0004572039, w: -0.008233213}
-    ToElbow: {x: 0.08, y: -0.87, z: -0.48}
+    ToElbow: {x: 0.4, y: -0.6, z: -0.69}
     ToShoulder: {x: 0.2, y: 0, z: -1}
   _slideTravel: 0.035
   _triggerDegrees: -12
@@ -1241,6 +1241,9 @@ MonoBehaviour:
   _slideLocksOpen: 1
   _pumpAction: 0
   _oneHanded: 0
+  _boltReach: {x: 0, y: 0, z: 0}
+  _slideFolds: 0
+  _singleShot: 0
 --- !u!1 &4669193932239861938
 GameObject:
   m_ObjectHideFlags: 0

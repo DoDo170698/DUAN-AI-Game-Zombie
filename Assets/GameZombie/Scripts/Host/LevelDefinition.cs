@@ -26,6 +26,8 @@ namespace GameZombie.Host
         public RouteNode[] Route = new RouteNode[0];
         public GateDef[] Gates = new GateDef[0];
         public PickupState[] Pickups = new PickupState[0];
+        /// <summary>Places where guns and gear may lie. What lies there follows from the seed.</summary>
+        public FindSpot[] Finds = new FindSpot[0];
         public Vector3[] RegionAnchors = new Vector3[0];
         public Vector3 RadioPosition, RescueZoneCenter;
         public SpawnPose[] HoldoutPoints = new SpawnPose[0];
@@ -96,7 +98,8 @@ namespace GameZombie.Host
             ZombieSpawns = (ZombieSpawnPoint[])ZombieSpawns.Clone(),
             Route = (RouteNode[])Route.Clone(),
             Gates = (GateDef[])Gates.Clone(),
-            Pickups = WithDropSlots(jammed ? Pickups.Concat(JamBoxes).ToArray() : Pickups),
+            Pickups = WithPlaces(jammed ? Pickups.Concat(JamBoxes).ToArray() : Pickups, Finds),
+            Finds = (FindSpot[])Finds.Clone(),
             JamBoxes = jammed ? JamBoxes.Length : 0,
             RegionAnchors = (Vector3[])RegionAnchors.Clone(),
             RadioPosition = RadioPosition,
@@ -110,12 +113,15 @@ namespace GameZombie.Host
             GuardPaths = (GuardPath[])GuardPaths.Clone()
         };
 
-        // Things that zombies drop appear in these. A scene never holds any itself.
-        private static PickupState[] WithDropSlots(PickupState[] placed)
+        // Things that zombies drop appear in the first of these, and what is found lies in the others. A scene never holds any itself.
+        private static PickupState[] WithPlaces(PickupState[] placed, FindSpot[] finds)
         {
-            var all = new PickupState[placed.Length + LevelData.DropSlots];
+            int firstFind = placed.Length + LevelData.DropSlots;
+            var all = new PickupState[firstFind + finds.Length];
             placed.CopyTo(all, 0);
-            for (int id = placed.Length; id < all.Length; id++) all[id] = new PickupState { Id = id, Kind = PickupKind.AmmoHalf };
+            for (int id = placed.Length; id < firstFind; id++) all[id] = new PickupState { Id = id, Kind = PickupKind.AmmoHalf };
+            for (int i = 0; i < finds.Length; i++)
+                all[firstFind + i] = new PickupState { Id = firstFind + i, Kind = PickupKind.Gun, Position = finds[i].Position, Available = true };
             return all;
         }
     }

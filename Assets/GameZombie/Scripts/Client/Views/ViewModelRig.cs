@@ -25,6 +25,13 @@ namespace GameZombie.Client
         public float RightHold, LeftHold;
         /// <summary>From the right wrist to the elbow, in camera space; zero = as the model wants it. First person only.</summary>
         public Vector3 RightToElbow;
+        /// <summary>Moves the right hand off its hold, in the space of the gun: to the bolt and back.</summary>
+        public Vector3 RightShift;
+        /// <summary>1 = the left hand is somewhere else altogether, with something to throw: where, and turned with the knuckles
+        /// along +Z and the thumb along +Y, both in camera space. First person only.</summary>
+        public float LeftAway;
+        public Vector3 LeftPlace;
+        public Quaternion LeftTurn;
 
         public static ViewModelPose At(Vector3 position, Quaternion rotation) => new ViewModelPose
             { Position = position, Rotation = rotation, MagazineTilt = Quaternion.identity, MagazineShown = true, RightHold = 1f, LeftHold = 1f };
@@ -52,6 +59,8 @@ namespace GameZombie.Client
             [NonSerialized] public Vector3 UpperPosition;
             [NonSerialized] public Quaternion UpperRotation, ElbowRotation, ForearmRotation;
             [NonSerialized] public float UpperLength, LowerLength;
+            /// <summary>From the bone of the hand to a frame with the knuckles along +Z and the thumb along +Y.</summary>
+            [NonSerialized] public Quaternion Frame;
         }
 
         [SerializeField] internal Transform _muzzle, _eject, _slide, _trigger, _hammer, _magazine, _magazineGrip;
@@ -82,8 +91,16 @@ namespace GameZombie.Client
         [SerializeField] internal bool _shellByShell, _slideLocksOpen, _pumpAction;
         [Tooltip("A blade: only the right hand holds it, there is no magazine, and a shot is a blow (BladeSwing).")]
         [SerializeField] internal bool _oneHanded;
+        [Tooltip("The right hand leaves the grip by this much to pull the bolt after each shot. Zero for a gun that needs no hand for it.")]
+        [SerializeField] internal Vector3 _boltReach;
+        [Tooltip("The slide is the string of a crossbow: drawn it is a V, and sliding it forward folds it flat.")]
+        [SerializeField] internal bool _slideFolds;
+        [Tooltip("One round at a time: what the magazine part shows is gone while the gun is empty.")]
+        [SerializeField] internal bool _singleShot;
 
         private const float MostPull = 0.07f;
+        /// <summary>What a fist holds, in the frame of the hand.</summary>
+        private static readonly Vector3 s_inFist = new Vector3(0.036f, 0.004f, 0.082f);
 
         private Vector3 _slideRest, _magazineRest;
         private Quaternion _triggerRest, _hammerRest, _magazineRestRotation;
@@ -107,6 +124,19 @@ namespace GameZombie.Client
         public bool SlideLocksOpen => _slideLocksOpen;
         public bool PumpAction => _pumpAction;
         public bool OneHanded => _oneHanded;
+        public bool SingleShot => _singleShot;
+        public float SlideTravel => _slideTravel;
+        public Vector3 BoltReach => _boltReach;
+
+        /// <summary>Puts something small into the left hand, its own +Y along the thumb.</summary>
+        public void GiveLeft(Transform thing)
+        {
+            Prepare();
+            Quaternion frame = _left.Hand.rotation * _left.Frame;
+            thing.SetParent(_left.Hand, true);
+            thing.SetPositionAndRotation(_left.Hand.position + frame * s_inFist * transform.lossyScale.x, frame);
+            thing.localScale = Vector3.one;
+        }
         public Vector3 RightToElbow => _right.ToElbow;
 
         /// <summary>How many times larger than the world a camera with this vertical angle draws the gun. aim: 0 = hip, 1 = sights.</summary>
@@ -126,10 +156,23 @@ namespace GameZombie.Client
                 Restore(_left);
                 Restore(_right);
             }
-            Reach(_right, _right.Grip.position, _right.Grip.rotation, -1f, view.rotation, pose.RightHold, pose.RightToElbow == Vector3.zero ? _right.ToElbow : pose.RightToElbow);
+            Reach(_right, _right.Grip.position + transform.TransformVector(pose.RightShift), _right.Grip.rotation, -1f, view.rotation, pose.RightHold, pose.RightToElbow == Vector3.zero ? _right.ToElbow : pose.RightToElbow);
             if (_oneHanded)
             {
+                if (_arms != null)
+                {
+                    _left.Upper.localScale = pose.LeftAway > 0f ? Vector3.one : Vector3.zero;
+                    if (pose.LeftAway > 0f)
+                        Reach(_left, view.TransformPoint(pose.LeftPlace), view.rotation * pose.LeftTurn * Quaternion.Inverse(_left.Frame), 1f, view.rotation, 1f, _left.ToElbow);
+                }
                 for (int i = 0; i < _left.Fingers.Length; i++) _left.Fingers[i].localRotation = _left.Open[i];
+            }
+            else if (pose.LeftAway > 0f)
+            {
+                float away = pose.LeftAway;
+                Reach(_left, Vector3.Lerp(_left.Grip.position, view.TransformPoint(pose.LeftPlace), away),
+                    Quaternion.Slerp(_left.Grip.rotation, view.rotation * pose.LeftTurn * Quaternion.Inverse(_left.Frame), away), 1f, view.rotation, 1f, _left.ToElbow);
+                for (int i = 0; i < _left.Fingers.Length; i++) _left.Fingers[i].localRotation = Quaternion.Slerp(_left.Closed[i], _left.OnMagazine[i], away);
             }
             else
             {
@@ -156,6 +199,7 @@ namespace GameZombie.Client
         private void MoveParts(in ViewModelPose pose)
         {
             if (_slide != null) _slide.localPosition = _slideRest + Vector3.back * (_slideTravel * pose.Slide);
+            if (_slideFolds) _slide.localScale = new Vector3(1f, 1f, 1f - 0.96f * pose.Slide);
             if (_trigger != null) _trigger.localRotation = _triggerRest * Quaternion.Euler(_triggerDegrees * pose.Trigger, 0f, 0f);
             if (_hammer != null) _hammer.localRotation = _hammerRest * Quaternion.Euler(_hammerDegrees * pose.Hammer, 0f, 0f);
             if (_magazine == null) return;
@@ -183,12 +227,23 @@ namespace GameZombie.Client
         private void Remember(Arm arm)
         {
             float scale = transform.lossyScale.x;
+            // The left arm of a blade is saved without a size.
+            Vector3 size = arm.Upper.localScale;
+            arm.Upper.localScale = Vector3.one;
             arm.UpperPosition = arm.Upper.localPosition;
             arm.UpperRotation = arm.Upper.localRotation;
             arm.ElbowRotation = arm.Elbow.localRotation;
             arm.ForearmRotation = arm.Forearm.localRotation;
             arm.UpperLength = Vector3.Distance(arm.Upper.position, arm.Elbow.position) / scale;
             arm.LowerLength = Vector3.Distance(arm.Elbow.position, arm.Hand.position) / scale;
+            arm.Frame = Quaternion.identity;
+            if (arm.Fingers.Length >= 15)
+            {
+                // The middle finger and the thumb say how the hand lies.
+                Vector3 ahead = arm.Fingers[3].position - arm.Hand.position, thumb = arm.Fingers[12].position - arm.Hand.position;
+                if (Vector3.Cross(ahead, thumb).sqrMagnitude > 1e-12f) arm.Frame = Quaternion.Inverse(arm.Hand.rotation) * Quaternion.LookRotation(ahead, thumb);
+            }
+            arm.Upper.localScale = size;
         }
 
         private static void Restore(Arm arm)

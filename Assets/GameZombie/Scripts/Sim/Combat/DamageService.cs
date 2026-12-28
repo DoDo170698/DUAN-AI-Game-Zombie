@@ -44,6 +44,12 @@ namespace GameZombie.Sim
         private DamageResult Hurt(int survivorId, in DamageInfo info, int amount)
         {
             ref SurvivorState s = ref _ctx.Survivors[survivorId];
+            if (s.Armor > 0 && info.Source != DamageSource.Debug)
+            {
+                int kept = Mathf.Min(s.Armor, Mathf.FloorToInt(amount * _ctx.Config.Gear.vestShare));
+                s.Armor -= kept;
+                amount -= kept;
+            }
             int lost = Mathf.Min(amount, s.Health);
             s.Health -= lost;
             _ctx.Runtime[survivorId].DamageSinceDirectorUpdate += lost;
@@ -94,6 +100,7 @@ namespace GameZombie.Sim
                     if (special && CardRules.Has(_ctx.View, info.SourceId, CardId.C12)) _ctx.Cards.DropAmmo(position);
                 }
             }
+            if (info.Burns && !killed) return result;
             _ctx.Events.Emit(new GameplayEvent
             {
                 Type = killed ? GameplayEventType.ZombieKilled : GameplayEventType.ZombieHit,

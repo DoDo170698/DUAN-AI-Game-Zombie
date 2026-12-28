@@ -50,6 +50,16 @@ namespace GameZombie.Client
             }
         }
 
+        /// <summary>For a game that has a new name. Does nothing when there is a folder of the new name already.</summary>
+        internal static void Rename(string from, string to)
+        {
+            try
+            {
+                if (Directory.Exists(from) && !Directory.Exists(to)) Directory.Move(from, to);
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException) { }
+        }
+
         private static void TakeAlong(string from, string to)
         {
             try

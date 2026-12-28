@@ -15,7 +15,7 @@ Sáu điểm chặn trước khi công khai:
 
 | # | Điểm chặn | Ai gỡ | Mục |
 |---|---|---|---|
-| 1 | Chưa có tên game; `companyName` còn là `DefaultCompany` | Người dùng chọn tên, Claude sửa | 1, 5.2 |
+| 1 | Xong 28/12/2026: tên là **Mở Đường Máu** (tiếng Anh: **Dead Way Out**). Còn lại: tra nhãn hiệu trước khi bán | Người dùng nhờ người tra | 1, 5.2 |
 | 2 | Chưa mời bạn bè qua Steam được: nối thẳng bằng địa chỉ IP, không xuyên NAT, chưa mã hóa | Claude, khi có App ID | 5.4 |
 | 3 | Lời hứa "không gửi gì ra ngoài" mới kiểm trên máy phát triển, với exe 5.3. Chưa bắt gói trên máy sạch, chưa đo bản 5.5 | Claude | 4 |
 | 4 | Giấy phép cần người xác nhận: 5 gói âm thanh, khuôn mặt Rocketbox, giọng AI | Người dùng | 7.1 |

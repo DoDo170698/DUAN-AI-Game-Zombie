@@ -5,14 +5,14 @@ using UnityEngine.UIElements;
 namespace GameZombie.Client
 {
     /// <summary>
-    /// A thin gun on a dark floor is easily walked past. Whoever is near and has it in sight sees a small sign over it, until he
-    /// stands there and the prompt takes over.
+    /// What lies on a dark floor is easily walked past. Whoever is near a gun or gear and has it in sight sees a small sign over it,
+    /// until he stands there and the prompt takes over. An empty gun has a faint one.
     /// </summary>
     internal sealed partial class MarkerLayer
     {
-        private const float GunSignSize = 30f, GunSignLift = 30f, GunSignRange = 10f, GunSignFade = 2f;
+        private const float GunSignSize = 30f, GunSignLift = 30f, GunSignRange = 12f, GunSignFade = 2f, EmptyShare = 0.45f;
 
-        private readonly GzIcon[] _guns = new GzIcon[4];
+        private readonly GzIcon[] _guns = new GzIcon[14];
 
         private void CreateGuns()
         {
@@ -29,16 +29,17 @@ namespace GameZombie.Client
             for (int i = 0; i < hud.View.PickupCount && count < _guns.Length && hud.Watched.AdsProgress <= 0.5f; i++)
             {
                 ref readonly PickupState pickup = ref hud.View.Pickup(i);
-                if (pickup.Kind != PickupKind.Gun || !pickup.Available) continue;
+                if (pickup.Kind != PickupKind.Gun && pickup.Kind != PickupKind.Gear || !pickup.Available) continue;
                 float distance = Vector3.Distance(pickup.Position, hud.Watched.Position);
                 Vector3 at = pickup.Position + Vector3.up * OverItem;
                 if (distance >= GunSignRange || hud.Metres(at) <= AtHandMetres || IsMarked(hud.View, i) || !InSight(hud, at, MarkKind.Pickup)) continue;
                 Vector2 position = Project(hud.Camera, at, out bool behind);
                 if (behind) continue;
                 GzIcon sign = _guns[count++];
-                sign.Set(pickup.Gun.Id == WeaponId.Machete ? Icon.Blade : Icon.Gun, Palette.Text);
+                bool empty = pickup.Kind == PickupKind.Gun && pickup.Gun.Magazine == 0 && pickup.Gun.Reserve == 0;
+                sign.Set(GzIcon.Of(pickup), pickup.Kind == PickupKind.Gear ? Palette.Warn : Palette.Text);
                 sign.style.translate = new Translate(position.x - GunSignSize * 0.5f, position.y - GunSignSize * 0.5f - GunSignLift);
-                sign.style.opacity = Mathf.InverseLerp(GunSignRange, GunSignRange - GunSignFade, distance);
+                sign.style.opacity = Mathf.InverseLerp(GunSignRange, GunSignRange - GunSignFade, distance) * (empty ? EmptyShare : 1f);
                 UiKit.Show(sign, true);
             }
             for (; count < _guns.Length; count++) UiKit.Show(_guns[count], false);

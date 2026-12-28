@@ -162,5 +162,15 @@ namespace GameZombie.Tests
             off.OpenGate(0);
             Assert.IsFalse(MarkerLayer.CanBeOpened(off.Sim, 0));
         }
+
+        [TestCase(0.47f, false)]
+        [TestCase(0.48f, true)]
+        public void ACabinetIsMarkedAsSoonAsThereIsRoomToWalkUnderItsGate(float progress, bool marked)
+        {
+            MatchFixture match = CardKit.Calm();
+            match.Sim.Context.Gates[0].Mode = GateMode.Opening;
+            match.Sim.Context.Gates[0].Progress = progress;
+            Assert.AreEqual(marked, MarkerLayer.CanBeOpened(match.Sim, 0));
+        }
     }
 }

@@ -9,10 +9,10 @@ namespace GameZombie.Editor
 {
     public static class PlayerBuilder
     {
-        public static void BuildWindows() => Build("Builds/Windows/GameZombie.exe", BuildOptions.None);
+        public static void BuildWindows() => Build("Builds/Windows/DeadWayOut.exe", BuildOptions.None);
 
         /// <summary>For reading profiler counters, such as GC allocation per frame, that a release player does not have.</summary>
-        public static void BuildWindowsDevelopment() => Build("Builds/WindowsDev/GameZombie.exe", BuildOptions.Development);
+        public static void BuildWindowsDevelopment() => Build("Builds/WindowsDev/DeadWayOut.exe", BuildOptions.Development);
 
         /// <summary>
         /// One app for Intel and Apple processors. Needs "Mac Build Support (Mono)" in the Editor and a start with -buildTarget OSXUniversal, see
@@ -26,7 +26,7 @@ namespace GameZombie.Editor
             if (architecture == null) throw new InvalidOperationException("The macOS module has no setting for the architecture any more.");
             architecture.SetValue(null, Enum.Parse(architecture.PropertyType, "x64ARM64"));
             ProjectSetup.ApplyMac();
-            Build("Builds/macOS/GameZombie.app", BuildOptions.None, BuildTarget.StandaloneOSX);
+            Build("Builds/macOS/DeadWayOut.app", BuildOptions.None, BuildTarget.StandaloneOSX);
         }
 
         private static void Build(string output, BuildOptions options, BuildTarget target = BuildTarget.StandaloneWindows64)

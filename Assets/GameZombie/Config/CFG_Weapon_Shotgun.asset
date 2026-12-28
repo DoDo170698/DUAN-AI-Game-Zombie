@@ -47,3 +47,5 @@ MonoBehaviour:
     <penetrationCount>k__BackingField: 1
     <penetrationDamageMultiplier>k__BackingField: 0.6
     <noiseRadius>k__BackingField: 50
+    <moveScale>k__BackingField: 1
+    <boxRounds>k__BackingField: 24

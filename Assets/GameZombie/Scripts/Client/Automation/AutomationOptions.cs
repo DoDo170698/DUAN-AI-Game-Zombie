@@ -31,6 +31,8 @@ namespace GameZombie.Client
         public RouteMark? Road { get; private set; }
         /// <summary>This kind of special zombie comes again and again, and no other. None: what the night brings.</summary>
         public SpecialKind Special { get; private set; }
+        /// <summary>What the player has picked up when the match begins. A walkthrough also throws it.</summary>
+        public GearKind Gear { get; private set; }
         /// <summary>With a walkthrough of a stage or a run: the bots play, and the camera looks through the eyes of survivor 0.</summary>
         internal bool RidesAlong => Walkthrough && (Stage > 0 || AutoPlay);
         /// <summary>Plays menu, match, results and replay with a virtual keyboard and takes a picture of every screen.</summary>
@@ -118,6 +120,7 @@ namespace GameZombie.Client
                     case "-gz-quality": options.Quality = Tier(Value(args, ref i)); break;
                     case "-gz-view": options.View = Value(args, ref i); break;
                     case "-gz-weapon": options.Weapon = (WeaponId)Enum.Parse(typeof(WeaponId), Value(args, ref i), ignoreCase: true); break;
+                    case "-gz-gear": options.Gear = (GearKind)Enum.Parse(typeof(GearKind), Value(args, ref i), ignoreCase: true); break;
                     case "-gz-voice": options.Voice = Loudness(Value(args, ref i)); break;
                     case "-gz-voice-wav": options.VoiceWav = Sound(Value(args, ref i)); break;
                     case "-gz-voice-log": options.VoiceLog = Value(args, ref i); break;
