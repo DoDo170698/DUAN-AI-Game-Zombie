@@ -27,7 +27,7 @@ FACES = {"non-bao-hiem": 34.5, "keo-keo": 37.1, "ma-no-canh": 43.3, "ong-gac": 1
 FROM_STORE = {"hem": "1-hem", "mua": "2-dien", "giu-cong": "4-giu-cong", "bai-giu-xe": "9-bai-giu-xe", "xe-toi": "8-xe-toi", "sau-nguoi": "11-chan-dung", "duong": "7-duong"}
 PEOPLE = ("Tam", "Hanh", "Khoa", "Bay", "Linh", "Vinh")
 # Đoạn không có chữ trong phim: bắt đầu, dài bao nhiêu giây
-MOVES = [(28.8, 1.1), (1.9, 1.2), (23.9, 1.0), (57.55, 1.15), (58.8, 1.7), (0.4, 1.4)]
+MOVES = [(30.9, 1.3), (1.9, 1.2), (23.9, 1.0), (57.55, 1.15), (58.8, 1.7), (0.4, 1.4)]
 
 
 def frame(film, second):

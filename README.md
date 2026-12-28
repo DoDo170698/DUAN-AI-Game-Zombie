@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="docs/images/bia-vi.jpg" alt="Game-Zombie. Cả phố đang nghe. Co-op zombie góc nhìn thứ nhất, 1–6 người">
+  <img src="docs/images/bia-vi.jpg" alt="Mở Đường Máu. Cả phố đang nghe. Co-op zombie góc nhìn thứ nhất, 1–6 người">
 </p>
 
 <p align="center"><b>Tiếng Việt</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/GameZombie-0.5.5-Windows.zip"><img src="docs/images/tai-windows-vi.png" width="300" alt="Tải cho Windows"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-Windows.zip"><img src="docs/images/tai-windows-vi.png" width="300" alt="Tải cho Windows"></a>
   &nbsp;
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/GameZombie-0.5.5-macOS.zip"><img src="docs/images/tai-macos-vi.png" width="300" alt="Tải cho macOS"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-macOS.zip"><img src="docs/images/tai-macos-vi.png" width="300" alt="Tải cho macOS"></a>
 </p>
 
 <p align="center">
-  Bản 0.5.5 · <a href="#tải-và-cài">Cách cài</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/phim-gioi-thieu-vi.mp4">Phim giới thiệu, 72 giây</a> · <a href="docs/HUONG-DAN-CHOI.md">Hướng dẫn chơi</a>
+  Bản 0.6.0 · <a href="#tải-và-cài">Cách cài</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/phim-gioi-thieu-vi.mp4">Phim giới thiệu, 72 giây</a> · <a href="docs/HUONG-DAN-CHOI.md">Hướng dẫn chơi</a>
 </p>
 
-# Game-Zombie
+# Mở Đường Máu
 
 Mất điện, cửa cuốn đã kéo kín, chuyến xe cuối chạy đêm nay. Xác sống lần theo tiếng động, mà việc gì phải làm để thoát ra cũng gây tiếng động.
 
-Game-Zombie là game bắn zombie co-op góc nhìn thứ nhất, diễn ra trong một khu phố Việt Nam ngày nay. Sáu người sống sót băng qua bốn chặng trong một đêm để kịp chuyến xe. Bạn chơi một mình cùng năm BOT, hoặc rủ tối đa năm người bạn.
+**Mở Đường Máu** (tên tiếng Anh: Dead Way Out) là game bắn zombie co-op góc nhìn thứ nhất, diễn ra trong một khu phố Việt Nam ngày nay. Sáu người sống sót băng qua bốn chặng trong một đêm để kịp chuyến xe. Bạn chơi một mình cùng năm BOT, hoặc rủ tối đa năm người bạn.
 
 <p align="center"><img src="docs/images/trong-game.webp" width="800" alt="Vài giây trong game: cả đội bắn trong hẻm, chợ đêm, Ông Gác thổi còi, trùm Bầu Sô và dàn loa"></p>
 
@@ -37,8 +37,8 @@ Game-Zombie là game bắn zombie co-op góc nhìn thứ nhất, diễn ra trong
 
 | Máy | Tệp | Dung lượng |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [GameZombie-0.5.5-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/GameZombie-0.5.5-Windows.zip) | 1,28 GB |
-| macOS 12 trở lên (Apple Silicon và Intel) | [GameZombie-0.5.5-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/GameZombie-0.5.5-macOS.zip) | 1,30 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.0-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-Windows.zip) | 1,54 GB |
+| macOS 12 trở lên (Apple Silicon và Intel) | [DeadWayOut-0.6.0-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-macOS.zip) | 1,55 GB |
 
 Mọi bản đều có ở trang [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases). Bấm vào mà GitHub báo 404 nghĩa là kho còn để riêng tư: hãy đăng nhập bằng tài khoản GitHub đã được chủ kho mời.
 
@@ -46,27 +46,27 @@ Mọi bản đều có ở trang [Releases](https://github.com/DoDo170698/DUAN-A
 
 1. Tải tệp Windows ở trên.
 2. Bấm chuột phải vào tệp zip, chọn **Giải nén tất cả** (Extract All). Đừng chạy game ngay bên trong tệp zip.
-3. Mở thư mục `GameZombie-0.5.5` vừa giải nén, chạy **GameZombie.exe**.
+3. Mở thư mục `DeadWayOut-0.6.0` vừa giải nén, chạy **DeadWayOut.exe**.
 4. Nếu Windows báo đã bảo vệ máy của bạn, bấm **Thông tin thêm** (More info), rồi **Vẫn chạy** (Run anyway). Game chưa mua chữ ký số nên Windows chưa nhận ra.
 
 ### macOS
 
 1. Tải tệp macOS ở trên, bấm đúp để giải nén.
-2. Kéo **GameZombie** vào thư mục **Ứng dụng** (Applications).
+2. Kéo **DeadWayOut** vào thư mục **Ứng dụng** (Applications).
 3. Bấm đúp để mở. Game chưa đăng ký với Apple nên lần đầu máy sẽ chặn. Bấm **Xong** (Done), đừng bấm **Chuyển vào Thùng rác** (Move to Trash).
 
-   <img src="docs/images/macos-lan-dau.png" width="230" alt="Hộp thoại của macOS: GameZombie Not Opened, với hai nút Move to Trash và Done">
+   <img src="docs/images/macos-lan-dau.png" width="230" alt="Hộp thoại của macOS: DeadWayOut Not Opened, với hai nút Move to Trash và Done">
 
 4. Mở **Cài đặt hệ thống › Quyền riêng tư & Bảo mật** (System Settings › Privacy & Security), kéo xuống mục **Bảo mật**, bấm **Vẫn mở** (Open Anyway) và nhập mật khẩu máy. Từ lần sau chỉ cần bấm đúp.
 
-   <img src="docs/images/macos-van-mo.png" width="520" alt="Mục Security trong System Settings: dòng GameZombie was blocked to protect your Mac và nút Open Anyway">
+   <img src="docs/images/macos-van-mo.png" width="520" alt="Mục Security trong System Settings: dòng DeadWayOut was blocked to protect your Mac và nút Open Anyway">
 
    macOS 14 trở về trước có cách ngắn hơn: giữ **Control** và bấm vào game, chọn **Mở** (Open), rồi bấm **Mở** lần nữa.
 
 Không thấy nút **Vẫn mở**, hoặc máy báo game "bị hỏng" (damaged)? Mở **Terminal**, dán dòng này, nhấn Enter rồi mở lại game:
 
 ```
-xattr -dr com.apple.quarantine /Applications/GameZombie.app
+xattr -dr com.apple.quarantine /Applications/DeadWayOut.app
 ```
 
 macOS hỏi thêm quyền **micro** khi bạn bật micro trong game, và quyền **mạng cục bộ** khi bạn chơi cùng bạn bè. Từ chối cả hai thì vẫn chơi một mình bình thường.
@@ -77,21 +77,21 @@ macOS hỏi thêm quyền **micro** khi bạn bật micro trong game, và quyề
 
 | | Windows | macOS |
 |---|---|---|
-| Cài đặt, hồ sơ, bản lưu, ảnh nằm ở | Ngay cạnh `GameZombie.exe` | `~/Library/Application Support/Game-Zombie` |
+| Cài đặt, hồ sơ, bản lưu, ảnh nằm ở | Ngay cạnh `DeadWayOut.exe` | `~/Library/Application Support/Dead Way Out` |
 | Lên bản mới | Giải nén ra thư mục mới, chép `settings.json`, `profile.json`, `run*.json` và thư mục `Anh` sang | Kéo bản mới đè lên bản cũ |
-| Gỡ game | Xóa thư mục game | Xóa GameZombie khỏi Ứng dụng, rồi xóa thư mục ở dòng đầu |
+| Gỡ game | Xóa thư mục game | Xóa DeadWayOut khỏi Ứng dụng, rồi xóa thư mục ở dòng đầu |
 
 <details>
 <summary>Kiểm tra tệp tải về có nguyên vẹn không (SHA-256)</summary>
 
 | Tệp | SHA-256 |
 |---|---|
-| Windows | `1329c9bc17736153f37504aa8a8fea27c818caac3164d71373fb16975f8b4627` |
-| macOS | `ed5755a8f959d4565533c54a309c28620d54fa9955c69c145f5fab48c252b9eb` |
+| Windows | `c69e323490d203411be739aa5e75495384cb1ba155fa02da491df1061618e441` |
+| macOS | `39e83fac065c1a139f5e691f7290c90101e97f3fcc5f7ab2089261c0817b4034` |
 
-Windows, trong Command Prompt: `certutil -hashfile GameZombie-0.5.5-Windows.zip SHA256`
+Windows, trong Command Prompt: `certutil -hashfile DeadWayOut-0.6.0-Windows.zip SHA256`
 
-macOS, trong Terminal: `shasum -a 256 GameZombie-0.5.5-macOS.zip`
+macOS, trong Terminal: `shasum -a 256 DeadWayOut-0.6.0-macOS.zip`
 
 </details>
 
@@ -140,6 +140,27 @@ Mỗi nghề có sẵn một lá thẻ riêng, chết cũng không mất. Thắn
 | Bảo vệ | **Cứ Để Tôi**: hạ zombie đặc biệt thì nó rơi đạn | **Đèn Soi**: soi đèn cho zombie đặc biệt chậm lại |
 | Tiểu thương | **Giọng Vàng**: thổi còi là zombie quanh đó đuổi theo bạn | **Ném Vung**: ném nắp vung kêu vang để dụ zombie |
 | Thợ máy | **Thợ Khóa**: mở cổng, gọi bộ đàm nhanh | **Năm Viên Cuối**: năm viên cuối băng trúng thân như trúng đầu |
+
+## Súng nằm trên đường, tự tìm mà dùng
+
+<p align="center"><img src="docs/images/do-nhat.jpg" width="800" alt="Súng bày trên tấm bạt gần chỗ xuất phát"></p>
+
+Ai cũng bắt đầu với súng lục và mã tấu. Súng tốt bày trên tấm bạt gần chỗ xuất phát, và rải khắp các khu trên đường, mỗi chuyến một khác. BOT đợi bạn chọn trước rồi mới lấy phần còn lại. Nhấn **E** để đổi. Khẩu cũ nằm lại đúng chỗ đó, nên đổi nhầm thì đổi lại được.
+
+| Nhặt được | Hợp khi nào |
+|---|---|
+| **Súng trường**, **Carbin** | Dùng được ở mọi tầm. Carbin giật nhẹ hơn, đạn yếu hơn một chút |
+| **Tiểu liên** | Bầy đông ở gần |
+| **Shotgun**, **Súng cưa nòng** | Sát người. Súng cưa nòng mạnh hơn, nhưng xa quá mười bước thì gần như vô dụng |
+| **Súng bắn tỉa** | Có ống ngắm, một viên xuyên cả hàng |
+| **Trung liên** | Băng 100 viên để giữ cổng. Nặng, nạp đạn lâu |
+| **Súng phóng lựu** | Nổ cả đám, mỗi lần một viên |
+| **Nỏ** | Gần như không ra tiếng, hạ lén từng con |
+| **Rìu** | Một nhát một con, không tốn đạn |
+| **Súng ổ quay** | Thay súng lục: sáu viên, viên nào cũng nặng đòn |
+| **Đạn cháy**, **Đạn nổ**, **Đạn xuyên** | Nạp vào súng đang dùng, hết thì súng về đạn thường |
+| **Lựu đạn**, **Bom xăng**, **Dây pháo** | Giữ **G** để ngắm rồi thả. Dây pháo không gây đau, nó dụ zombie đi chỗ khác |
+| **Áo giáp**, **Nước tăng lực**, **Ống giảm thanh** | Đỡ nửa đòn. Hồi máu và chạy nhanh. Bắn êm hơn nhiều |
 
 ## Biết mình đang bắn ai
 
@@ -228,8 +249,9 @@ Vào game chọn **Chuyến đi**, bấm **Enter** để đi kiểu Dạo Đêm,
 | **Shift** / **Ctrl** / **Space** | Chạy / ngồi / nhảy | | **E** (giữ) | Cứu người, mở cổng, bật cầu dao |
 | **Chuột trái** / **phải** | Bắn / ngắm | | **4** (giữ) | Tự băng bó |
 | **R** | Nạp đạn | | **Tab** | Bảng thẻ |
-| **1** / **2** | Súng chính / súng lục | | **Q** (giữ) | Câu nói nhanh |
+| **1** / **2** | Vũ khí chính / súng ngắn | | **Q** (giữ) | Câu nói nhanh |
 | **F** | Đẩy zombie ra | | **T** | Thổi còi |
+| **G** (giữ, thả) | Ném lựu đạn, bom xăng, dây pháo | | **Nút giữa chuột** | Chỉ mục tiêu cho đội |
 | **V** (giữ) | Nói qua micro | | **Esc** | Tạm dừng, Cài đặt |
 
 Đổi phím ở **Cài đặt › Điều khiển**. Cắm tay cầm vào là dùng được, chữ trên màn hình tự đổi theo nút. Trên máy Mac các phím giống hệt, phím ngồi là **Control**.
@@ -279,8 +301,8 @@ Bấm nút **Tiếng Việt** ở góc dưới bên phải menu, hoặc đổi �
 <summary>Bạn bè không thấy phòng</summary>
 
 - Hai máy phải ở cùng mạng, hoặc cùng một mạng ảo (VPN), và dùng cùng một phiên bản game.
-- Windows: cho `GameZombie.exe` qua tường lửa ở mạng riêng.
-- macOS: bật GameZombie trong **Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ**.
+- Windows: cho `DeadWayOut.exe` qua tường lửa ở mạng riêng.
+- macOS: bật Dead Way Out trong **Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ**.
 
 </details>
 
@@ -304,14 +326,14 @@ Không. Game không có tài khoản, quảng cáo hay thống kê, và không g
 
 Mô tả ngắn: đang ở đâu, vừa làm gì, kèm **Mã chuyến** ở màn kết quả nếu có. Gửi thêm tệp nhật ký:
 
-- Windows: `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Game-Zombie\Player.log`
-- macOS: `~/Library/Logs/DefaultCompany/Game-Zombie/Player.log`
+- Windows: `%USERPROFILE%\AppData\LocalLow\DeadWayOut\Dead Way Out\Player.log`
+- macOS: `~/Library/Logs/DeadWayOut/Dead Way Out/Player.log`
 
 </details>
 
 ## Tình trạng
 
-Bản Windows 0.5.5 chơi được trọn vẹn từ đầu tới cuối, một mình hoặc nhiều người. Tên game còn là tên tạm. Những chỗ biết là chưa hoàn thiện: bản macOS chưa chơi thử trên máy Mac thật, tay cầm chưa thử với máy thật, và chơi khác mạng còn phải nhờ mạng ảo.
+Bản Windows 0.6.0 chơi được trọn vẹn từ đầu tới cuối, một mình hoặc nhiều người. Những chỗ biết là chưa hoàn thiện: bản macOS chưa chơi thử trên máy Mac thật, tay cầm chưa thử với máy thật, và chơi khác mạng còn phải nhờ mạng ảo.
 
 ## Cho người phát triển
 

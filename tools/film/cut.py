@@ -549,6 +549,14 @@ def store(path, name=None):
     for one in plan["pictures"]:
         if name and name != one["name"]:
             continue
+        if "still" in one:                                               # from the tour of the interface: there is nothing to choose
+            if (still := ROOT / take(plan, one["take"], False) / one["still"]).exists():
+                with Image.open(still) as picture:
+                    picture.convert("RGB").save(out / f"{one['name']}.png")
+                    picture.convert("RGB").save(out / f"{one['name']}.jpg", quality=95, subsampling=0)
+            else:
+                missing.append(one["name"])
+            continue
         for place in [one, *one.get("or", [])]:
             place = {**one, **place}                                     # another moment of the same take needs no name
             try:

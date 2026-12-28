@@ -279,3 +279,56 @@ Lỗi thấy ở 5.3:
 | L-47 | Thấp | 92/521 dây phơi và 146/645 tay đỡ dây điện treo trước tường không có ban công | Đang sửa trong lượt dựng cảnh lần chót |
 | L-48 | Thấp | 16 tấm chữ trên tường bị vỏ xe hoặc gương cắt tóc che | Đang sửa trong lượt dựng cảnh lần chót |
 | L-49 | Thấp | Mọi nhà mang số "7/12" (739 biển trên 9 cảnh); 182/245 nhà có hai số khác nhau, 44 nhà hai biển đè lên nhau | Đã đưa lead tệp ảnh sửa một ô: `.tmp/qa/t/sign/T_Env_Signs_BC.png` |
+
+## 10. Bản 0.6.0 "Mở Đường Máu / Dead Way Out" (28/12/2026)
+
+Ba thay đổi lớn: 13 vũ khí, 3 loại đạn và 6 món đồ nhặt trên bản đồ thay cho màn chọn súng; cửa cuốn đi qua được ngay khi thân vừa lọt; tên mới.
+
+### 10.1 Bài kiểm tự động
+
+| Phần | Kết quả |
+|---|---|
+| EditMode trong Unity, 2.290 bài, mã lúc 16:53 | 2.289 đạt, 1 hỏng: `RogueNetTests.AGunTakenByAClientLiesThereForEverybody`. Lỗi của bài kiểm (bot lấy súng trước khi máy khách vào phòng), đã sửa |
+| EditMode ngoài Unity, mã cuối với ba số độ khó mới, 2.292 bài | 1.875 đạt, 3 hỏng, 414 bài cần engine nên không chạy ở đây. Ba bài hỏng là do bài kiểm ghi cứng ngòi nổ 1 giây hoặc chỉ đúng với một số seed; đã sửa, hai lớp đó đạt 41/41 |
+| PlayMode | Chạy ngay trong bản exe cuối, bốn lớp chính: **84/84 đạt**, 0 lỗi trong nhật ký, 332 giây (phòng chơi chung 6/6, cửa cuốn 4/4, giao diện 69/69, chuyến đi nhiều chặng 5/5). Mục canh ngôn ngữ nêu 8 dòng có dấu tiếng Việt trong bản tiếng Anh, đều là tên riêng (Bầu Sô, cô Mận, tên người chơi thử) và tên tiếng Việt của game in nhỏ dưới tên tiếng Anh, không phải lỗi. Các lớp còn lại (đo hiệu năng, vật cản, so hai lần chạy) chưa chạy lại với bản này |
+
+### 10.2 Độ khó với kho đồ mới
+
+Sáu bot đi hết chuyến trên hình học cảnh thật, mã và cấu hình hôm nay (`.tmp/qa/t/walk60/can-bang.sh`).
+
+| Đêm | 0.5.5 (160 chuyến) | Đồ mới, số zombie cũ | Đồ mới, số chốt |
+|---|---|---|---|
+| Dạo Đêm | 74 % | 92 % (37/40) | 72 % (29/40) |
+| Đêm Thường | 44 % | 70 % (28/40) | 40 % (16/40) |
+| Thức Trắng | không đo | 21 % (5/24) | 9 % (3/32), đo khi `runChorusScale` còn là 1,15 |
+
+- Bỏ hết đồ dọc đường thì Đêm Thường về 50 % (12/24): chính đồ nhặt làm đội mạnh lên, không phải súng lúc đầu.
+- Đã chỉnh: `Roguelite.spawnMultiplier` 1,15 → 1,3; `Boss.runChorusScale` 1,04 → 1,2; `Gear.grenadeFuse` 1 → 0,35 giây, vì bầy đang chạy đã ra khỏi tầm trước khi lựu đạn nổ. Số zombie sống cùng lúc không đổi, nên tải máy không đổi.
+- Không chuyến nào kẹt. Mỗi chuyến bot nhặt khoảng 5,7 áo, 5,4 bom xăng, 5,3 lựu đạn, 2,6 dây pháo, 7,7 hộp đạn đặc biệt, và bắn 10 loại súng. Súng phóng lựu và ổ quay bot không lấy, để lại cho người chơi.
+
+### 10.3 Trên exe
+
+Bản Windows cuối, dựng xong lúc 19:18 ngày 28/12 (2.396 MB). Lượt `arsenal` (game thật, phím và chuột thật, 130 giây): **35 đạt, 0 hỏng, nhật ký không có lỗi**. Đã xem cả 16 ảnh của lượt này.
+
+- Cả sáu người bắt đầu với mã tấu và súng lục.
+- Mọi món nằm trong màn đều đi bộ tới được, hiện đúng tên và nhặt được bằng **E**.
+- Tám vũ khí mới cầm, ngắm, bắn trúng, nạp đạn được; súng bắn tỉa có ống ngắm.
+- Lựu đạn, bom xăng, dây pháo ngắm và ném được bằng **G**.
+- Cửa cuốn đang lên: ngồi chui qua sau 9,7 giây, khi mới hở 1,45 m; đứng đi qua sau 13,3 giây, khi hở 2,0 m. Cửa mở hết mất 20 giây.
+- Chữ trên màn hình không bị cắt khi mang đủ áo giáp, đồ ném và đạn đặc biệt.
+
+Lượt đầu, trên bản dựng 17:30, có 4 mục hỏng. Một là lỗi thật: lựu đạn nổ chậm nên bầy đang chạy đã ra khỏi tầm, sửa bằng ngòi 0,35 giây. Ba mục còn lại là cách kiểm sai (so tên có chữ hoa, đếm phát trúng thay vì số con bị hạ).
+
+### 10.4 Lỗi thấy khi xem hình, đã sửa trong bản cuối
+
+| Mã | Lỗi | Cách sửa |
+|---|---|---|
+| L-50 | Ở chặng đầu, tấm bạt bày súng nằm đè lên hai thau trái cây (cả 9 cảnh chặng). Bộ đặt đồ chỉ nhìn vật có khối va chạm, mà thau thì không có | `LootPlacer` đọc cả hình của mọi vật trong cảnh. Đã đặt lại ở 10 cảnh và chụp hình từng cảnh: bạt trống, mỗi khu 10–12 chỗ dọc đường |
+| L-51 | BOT lấy hết súng trên bạt sau 10 giây, người chơi chưa kịp xem | BOT chờ tới khi mọi người chơi gần đó có súng, lâu nhất 30 giây (`botMatDelay`). Hai bài kiểm mới |
+| L-52 | Đi sát cột dù ở chợ thì cột cháy trắng vì đèn pin và chớp súng | Đèn giảm tiếp ở gần dưới nửa mét; chớp súng của người chơi cũng tính cột |
+
+### 10.5 Chưa kiểm
+
+- Âm thanh mới chỉ đo bằng máy, chưa có người nghe.
+- Bản macOS chưa chạy trên máy Mac thật.
+- Chưa đo lại tốc độ khung hình với đồ mới. Số zombie tối đa cùng lúc không đổi.

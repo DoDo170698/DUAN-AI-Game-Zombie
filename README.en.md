@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="docs/images/bia-en.jpg" alt="Game-Zombie. The street is listening. First-person co-op zombies for 1 to 6 players">
+  <img src="docs/images/bia-en.jpg" alt="Dead Way Out. The street is listening. First-person co-op zombies for 1 to 6 players">
 </p>
 
 <p align="center"><a href="README.md">Tiếng Việt</a> · <b>English</b></p>
 
 <p align="center">
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/GameZombie-0.5.5-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
   &nbsp;
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/GameZombie-0.5.5-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
 </p>
 
 <p align="center">
-  Version 0.5.5 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
+  Version 0.6.0 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
 </p>
 
-# Game-Zombie
+# Dead Way Out
 
 The power is out, the shutters are down, and the last bus leaves tonight. The dead follow noise, and everything you need to do to get out makes noise.
 
-Game-Zombie is a first-person co-op zombie shooter set in a present-day Vietnamese neighborhood. Six survivors cross four stages in one night to catch the bus. Play alone with five bots, or with up to five friends.
+**Dead Way Out** (Vietnamese title: Mở Đường Máu) is a first-person co-op zombie shooter set in a present-day Vietnamese neighborhood. Six survivors cross four stages in one night to catch the bus. Play alone with five bots, or with up to five friends.
 
 <p align="center"><img src="docs/images/trong-game.webp" width="800" alt="A few seconds of the game: the team firing in an alley, the night market, the Watchman blowing his whistle, the boss Bầu Sô and his speakers"></p>
 
@@ -37,8 +37,8 @@ Game-Zombie is a first-person co-op zombie shooter set in a present-day Vietname
 
 | Your computer | File | Size |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [GameZombie-0.5.5-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/GameZombie-0.5.5-Windows.zip) | 1.28 GB |
-| macOS 12 or later (Apple silicon and Intel) | [GameZombie-0.5.5-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.5.5/GameZombie-0.5.5-macOS.zip) | 1.30 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.0-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-Windows.zip) | 1.54 GB |
+| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.6.0-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.0/DeadWayOut-0.6.0-macOS.zip) | 1.55 GB |
 
 Every version is on the [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases) page. If GitHub answers with a 404, the repository is still private: sign in with a GitHub account that its owner has invited.
 
@@ -46,27 +46,27 @@ Every version is on the [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zo
 
 1. Download the Windows file above.
 2. Right-click the zip and choose **Extract All**. Don't start the game from inside the zip.
-3. Open the new folder `GameZombie-0.5.5` and run **GameZombie.exe**.
+3. Open the new folder `DeadWayOut-0.6.0` and run **DeadWayOut.exe**.
 4. If Windows says it protected your PC, click **More info**, then **Run anyway**. The game has no paid code signature, so Windows doesn't know it yet.
 
 ### macOS
 
 1. Download the macOS file above and double-click it to unpack it.
-2. Drag **GameZombie** into **Applications**.
+2. Drag **DeadWayOut** into **Applications**.
 3. Double-click it. The game isn't registered with Apple, so macOS blocks it the first time. Click **Done**, not **Move to Trash**.
 
-   <img src="docs/images/macos-lan-dau.png" width="230" alt="The macOS dialog: GameZombie Not Opened, with the buttons Move to Trash and Done">
+   <img src="docs/images/macos-lan-dau.png" width="230" alt="The macOS dialog: DeadWayOut Not Opened, with the buttons Move to Trash and Done">
 
 4. Open **System Settings › Privacy & Security**, scroll down to **Security**, click **Open Anyway** and enter your password. From then on a double-click is enough.
 
-   <img src="docs/images/macos-van-mo.png" width="520" alt="The Security section of System Settings: GameZombie was blocked to protect your Mac, and the Open Anyway button">
+   <img src="docs/images/macos-van-mo.png" width="520" alt="The Security section of System Settings: DeadWayOut was blocked to protect your Mac, and the Open Anyway button">
 
    On macOS 14 and earlier there's a shorter way: **Control-click** the game, choose **Open**, then click **Open** again.
 
 No **Open Anyway** button, or macOS says the game is damaged? Open **Terminal**, paste this line, press Enter and open the game again:
 
 ```
-xattr -dr com.apple.quarantine /Applications/GameZombie.app
+xattr -dr com.apple.quarantine /Applications/DeadWayOut.app
 ```
 
 macOS also asks about the **microphone** when you turn it on in the game, and about your **local network** when you play with friends. Say no to both and you can still play alone.
@@ -77,21 +77,21 @@ macOS also asks about the **microphone** when you turn it on in the game, and ab
 
 | | Windows | macOS |
 |---|---|---|
-| Settings, profile, saved run and pictures are in | The folder of `GameZombie.exe` | `~/Library/Application Support/Game-Zombie` |
+| Settings, profile, saved run and pictures are in | The folder of `DeadWayOut.exe` | `~/Library/Application Support/Dead Way Out` |
 | New version | Unpack it into a new folder, then copy `settings.json`, `profile.json`, `run*.json` and the `Anh` folder over | Drag the new version over the old one |
-| Uninstall | Delete the game's folder | Delete GameZombie from Applications, then the folder in the first row |
+| Uninstall | Delete the game's folder | Delete DeadWayOut from Applications, then the folder in the first row |
 
 <details>
 <summary>Check that a download is intact (SHA-256)</summary>
 
 | File | SHA-256 |
 |---|---|
-| Windows | `1329c9bc17736153f37504aa8a8fea27c818caac3164d71373fb16975f8b4627` |
-| macOS | `ed5755a8f959d4565533c54a309c28620d54fa9955c69c145f5fab48c252b9eb` |
+| Windows | `c69e323490d203411be739aa5e75495384cb1ba155fa02da491df1061618e441` |
+| macOS | `39e83fac065c1a139f5e691f7290c90101e97f3fcc5f7ab2089261c0817b4034` |
 
-Windows, in Command Prompt: `certutil -hashfile GameZombie-0.5.5-Windows.zip SHA256`
+Windows, in Command Prompt: `certutil -hashfile DeadWayOut-0.6.0-Windows.zip SHA256`
 
-macOS, in Terminal: `shasum -a 256 GameZombie-0.5.5-macOS.zip`
+macOS, in Terminal: `shasum -a 256 DeadWayOut-0.6.0-macOS.zip`
 
 </details>
 
@@ -140,6 +140,27 @@ Every job comes with a card of its own, and you keep it even if you die. Win a r
 | Guard | **Leave It to Me**: special zombies you kill drop ammo | **Searchlight**: a lamp that slows special zombies |
 | Vendor | **Golden Voice**: whistle and the zombies around you come after you | **Pot Lid Toss**: throw a ringing pot lid to lure zombies away |
 | Mechanic | **Locksmith**: open gates and call for rescue faster | **Last Five**: body hits with the last five rounds count as headshots |
+
+## Guns lie along the way. Go and find them
+
+<p align="center"><img src="docs/images/do-nhat.jpg" width="800" alt="Guns laid out on a tarp near the start"></p>
+
+Everyone starts with a pistol and a machete. Good guns are laid out on a tarp near the start, and more are scattered through every area, different on every run. The bots let you choose first and take what is left. Press **E** to swap. Your old gun stays right there, so you can always swap back.
+
+| You find | Good for |
+|---|---|
+| **Rifle**, **Carbine** | Any range. The carbine kicks less and hits a little softer |
+| **SMG** | A crowd close by |
+| **Shotgun**, **Sawed-off** | Arm's length. The sawed-off hits harder, but past ten steps it does next to nothing |
+| **Sniper rifle** | It has a scope, and one bullet goes through a whole line |
+| **Machine gun** | 100 rounds to hold a gate. Heavy, and slow to reload |
+| **Launcher** | Blows up a whole pack, one shell at a time |
+| **Crossbow** | Almost silent, for taking them out one by one |
+| **Axe** | One blow, one zombie, no ammo |
+| **Revolver** | Replaces your pistol: six rounds that all hurt |
+| **Incendiary**, **explosive** and **piercing rounds** | They go into the gun you're using. When they run out, it's back to normal ammo |
+| **Grenade**, **Molotov**, **Firecrackers** | Hold **G** to aim, let go to throw. Firecrackers don't hurt anyone, they lure zombies away |
+| **Armor vest**, **Energy drink**, **Silencer** | Takes half of every hit. Heals you and makes you faster. Makes your gun much quieter |
 
 ## Know what you're shooting
 
@@ -228,8 +249,9 @@ Pick **Full Run**, press **Enter** for a Night Stroll, pick a job, then follow t
 | **Shift** / **Ctrl** / **Space** | Sprint / crouch / jump | | **E** (hold) | Revive, open a gate, throw a breaker |
 | **Left** / **right click** | Shoot / aim | | **4** (hold) | Heal yourself |
 | **R** | Reload | | **Tab** | Your cards |
-| **1** / **2** | Primary / pistol | | **Q** (hold) | Quick phrases |
+| **1** / **2** | Main weapon / sidearm | | **Q** (hold) | Quick phrases |
 | **F** | Shove zombies back | | **T** | Whistle |
+| **G** (hold, let go) | Throw a grenade, Molotov or firecrackers | | **Middle click** | Mark a target for the team |
 | **V** (hold) | Talk | | **Esc** | Pause, Settings |
 
 Change keys in **Settings › Controls**. Got a gamepad? Plug it in, and the text on screen switches to its buttons. The keys are the same on a Mac, with **Control** to crouch.
@@ -279,8 +301,8 @@ Hit the **English** button in the bottom right corner of the main menu, or chang
 <summary>My friends don't see my room</summary>
 
 - Both computers have to be on the same network, or the same virtual network (VPN), with the same version of the game.
-- Windows: let `GameZombie.exe` through the firewall on private networks.
-- macOS: switch GameZombie on in **System Settings › Privacy & Security › Local Network**.
+- Windows: let `DeadWayOut.exe` through the firewall on private networks.
+- macOS: switch Dead Way Out on in **System Settings › Privacy & Security › Local Network**.
 
 </details>
 
@@ -304,14 +326,14 @@ No. There are no accounts, ads or statistics, and nothing is recorded. Your voic
 
 Say where you were and what you had just done, and add the run code from the results screen if there is one. Attach the log:
 
-- Windows: `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Game-Zombie\Player.log`
-- macOS: `~/Library/Logs/DefaultCompany/Game-Zombie/Player.log`
+- Windows: `%USERPROFILE%\AppData\LocalLow\DeadWayOut\Dead Way Out\Player.log`
+- macOS: `~/Library/Logs/DeadWayOut/Dead Way Out/Player.log`
 
 </details>
 
 ## Where it stands
 
-On Windows, version 0.5.5 can be played from start to finish, alone or together. The name is a working title. Known gaps: the macOS version hasn't been played on a real Mac yet, gamepads haven't been tried with real hardware yet, and playing across the internet still needs a virtual network.
+On Windows, version 0.6.0 can be played from start to finish, alone or together. Known gaps: the macOS version hasn't been played on a real Mac yet, gamepads haven't been tried with real hardware yet, and playing across the internet still needs a virtual network.
 
 ## For developers
 

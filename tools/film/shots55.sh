@@ -79,6 +79,8 @@ one hud-hem  -  16 mat      $ALLEY
 one hud-baixe - 26 mat-som  -gz-stage 2 -gz-road ketxe -gz-seed 20
 one hud-trum -  30 mat-trum -gz-stage 4 -gz-seed 3
 # 0.6: guns and gear from the ground.
+one thebai   - 600 tour     R-02-own                                                     # a picture: three cards, each with its price
+one thebai-en - 600 tour    R-02-own -gz-language en
 one bat      -  19 bat      -gz-view room -gz-stage 1 -gz-seed 13 -gz-no-hud             # the tarp at the start; for a player the bots leave it alone
 one lmg      -  30 mat      -gz-seed 5 -gz-weapon Lmg -gz-no-hud
 one phong    -  30 mat      -gz-seed 5 -gz-weapon Launcher -gz-no-hud                    # shells into the horde

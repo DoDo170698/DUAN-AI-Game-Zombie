@@ -2,6 +2,8 @@
 
   python -I tools/qa/qa.py prepare <build-folder> <copy>     copy a build to .tmp/qa/<copy>, compile tools/qa/agent into it
   python -I tools/qa/qa.py agent <copy>                      only compile the agent again
+  python -I tools/qa/qa.py agent <copy> Assets/GameZombie/Tests/PlayMode     the same with the PlayMode tests in it, which then run inside the player:
+                        suite <copy> tests --extra "-gz-language vi -qa-test GateWalk|RunFlow"
   python -I tools/qa/qa.py rules-of-today <copy> <new copy> [folder of a patch]  the same build with GameZombie.Sim compiled from Assets/, to measure rules before the next build
   python -I tools/qa/qa.py code-of-today <copy> <new copy> [folder of a patch]   the same with Host and Client too: tries the interface before the next build
   python -I tools/qa/qa.py twin <copy> <new copy>            the same build in a folder of another name, for example with spaces and accents
@@ -1651,7 +1653,8 @@ def main():
         name = options.name or ('suite' if len(rest) < 2 else scenarios.replace(',', '-'))
         if options.size != '1920x1080':
             extra += ['-qa-sizes', options.size]  # only the size it was started with, as a player with a small screen has it
-        run = agent_run(copy, scenarios, name, options.limit or 3000, extra, size).wait()
+        # The PlayMode tests press the buttons of a player: with a switch of the automated modes the menu has no runs and nothing is kept.
+        run = agent_run(copy, scenarios, name, options.limit or 3000, extra, size, **({'flags': ()} if scenarios == 'tests' else {})).wait()
         good = show(run)
         data = run.result()
         if data and 'replay' in data['scenarios']:
