@@ -5,13 +5,13 @@
 <p align="center"><a href="README.md">Tiếng Việt</a> · <b>English</b></p>
 
 <p align="center">
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
+  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
   &nbsp;
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
+  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
 </p>
 
 <p align="center">
-  Version 0.6.2 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
+  Version 0.6.2 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
 </p>
 
 # Dead Way Out
@@ -37,10 +37,10 @@ The power is out, the shutters are down, and the last bus leaves tonight. The de
 
 | Your computer | File | Size |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.2-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip) | 1.54 GB |
-| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.6.2-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip) | 1.56 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.2-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip) | 1.54 GB |
+| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.6.2-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip) | 1.56 GB |
 
-Every version is on the [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases) page. If GitHub answers with a 404, the repository is still private: sign in with a GitHub account that its owner has invited.
+Every version is on the [Releases](https://github.com/DoDo170698/Game-MoDuongMau/releases) page.
 
 ### Windows
 
@@ -343,4 +343,4 @@ Built with Unity 6000.6.6f1, URP and C#. How to open the project, build the Wind
 
 - Third-party models, textures, sounds and fonts, with their authors and licences: [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md). In the game they're under **Credits**, and the full licence texts are in the `Licenses` folder that comes with it.
 - Use of AI: the Vietnamese voices were generated before release with a text-to-speech model (Supertonic 3) using its built-in voices; nobody's voice was cloned. The text, the music, some sounds, models and textures, and the code were made with the help of an AI assistant. No image generator was used, and nothing is generated while you play.
-- This repository is private for now. Some licences still have to be confirmed before a public release, so please don't repost the game or its assets anywhere else.
+- Some licences still have to be confirmed, so please don't repost the game or its assets anywhere else.

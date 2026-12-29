@@ -5,13 +5,13 @@
 <p align="center"><b>Tiếng Việt</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip"><img src="docs/images/tai-windows-vi.png" width="300" alt="Tải cho Windows"></a>
+  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip"><img src="docs/images/tai-windows-vi.png" width="300" alt="Tải cho Windows"></a>
   &nbsp;
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip"><img src="docs/images/tai-macos-vi.png" width="300" alt="Tải cho macOS"></a>
+  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip"><img src="docs/images/tai-macos-vi.png" width="300" alt="Tải cho macOS"></a>
 </p>
 
 <p align="center">
-  Bản 0.6.2 · <a href="#tải-và-cài">Cách cài</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/phim-gioi-thieu-vi.mp4">Phim giới thiệu, 72 giây</a> · <a href="docs/HUONG-DAN-CHOI.md">Hướng dẫn chơi</a>
+  Bản 0.6.2 · <a href="#tải-và-cài">Cách cài</a> · <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/phim-gioi-thieu-vi.mp4">Phim giới thiệu, 72 giây</a> · <a href="docs/HUONG-DAN-CHOI.md">Hướng dẫn chơi</a>
 </p>
 
 # Mở Đường Máu
@@ -37,10 +37,10 @@ Mất điện, cửa cuốn đã kéo kín, chuyến xe cuối chạy đêm nay.
 
 | Máy | Tệp | Dung lượng |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.2-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip) | 1,54 GB |
-| macOS 12 trở lên (Apple Silicon và Intel) | [DeadWayOut-0.6.2-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip) | 1,56 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.2-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip) | 1,54 GB |
+| macOS 12 trở lên (Apple Silicon và Intel) | [DeadWayOut-0.6.2-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip) | 1,56 GB |
 
-Mọi bản đều có ở trang [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases). Bấm vào mà GitHub báo 404 nghĩa là kho còn để riêng tư: hãy đăng nhập bằng tài khoản GitHub đã được chủ kho mời.
+Mọi bản đều có ở trang [Releases](https://github.com/DoDo170698/Game-MoDuongMau/releases).
 
 ### Windows
 
@@ -343,4 +343,4 @@ Dựng bằng Unity 6000.6.6f1, URP, C#. Cách mở dự án, dựng bản Windo
 
 - Mô hình, kết cấu, âm thanh và phông chữ của bên thứ ba, kèm tác giả và giấy phép: [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md). Trong game xem ở màn **Ghi công**, toàn văn giấy phép nằm trong thư mục `Licenses` đi kèm.
 - Khai báo AI: giọng nói tiếng Việt do máy đọc tạo sẵn (Supertonic 3, giọng có sẵn của mô hình, không nhái giọng ai). Chữ, nhạc, một phần âm thanh, mô hình, kết cấu và mã nguồn làm cùng trợ lý AI. Không dùng AI vẽ ảnh, và không có gì được tạo trong lúc chơi.
-- Kho này đang để riêng tư. Một số giấy phép còn chờ xác nhận trước khi phát hành công khai, nên đừng đăng lại tệp game hay asset ở nơi khác.
+- Một số giấy phép còn chờ xác nhận, nên đừng đăng lại tệp game hay asset ở nơi khác.

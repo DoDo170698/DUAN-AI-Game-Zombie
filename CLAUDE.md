@@ -58,7 +58,7 @@ có yếu tố ngẫu nhiên (roguelite). Nền tảng: Windows và macOS; bản
 
 ## Công cụ
 
-- Kho: `https://github.com/DoDo170698/DUAN-AI-Game-Zombie` (riêng tư), nhánh `main`, tệp lớn qua Git LFS.
+- Kho: `https://github.com/DoDo170698/Game-MoDuongMau` (công khai, đổi tên ngày 2026-12-29), nhánh `main`, tệp lớn qua Git LFS.
 - Máy mới: làm theo `docs/PHAT-TRIEN.md` (README là trang giới thiệu cho người chơi). Unity nằm chỗ khác thì đặt biến môi trường `UNITY_EXE`. Blender, ffmpeg, 7-Zip và
   uv bản portable tải bằng `python -I tools/get-tools.py`, đúng phiên bản và mã băm ghi bên dưới.
 - Trước khi dựng, `python -X utf8 -I tools/check-light.py .` cho biết cảnh nào phải nướng sáng lại.

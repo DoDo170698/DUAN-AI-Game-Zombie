@@ -1,6 +1,6 @@
 # Phim và ảnh cửa hàng
 
-Muốn chơi thì tải ở [trang Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/latest): có đủ bản Windows và macOS. [Cách cài từng bước](../README.md#tải-và-cài).
+Muốn chơi thì tải ở [trang Releases](https://github.com/DoDo170698/Game-MoDuongMau/releases/latest): có đủ bản Windows và macOS. [Cách cài từng bước](../README.md#tải-và-cài).
 
 Thư mục này giữ:
 

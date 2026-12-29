@@ -13,7 +13,7 @@ Cần Windows 10 hoặc 11, ổ trống ít nhất 30 GB.
 
    ```
    git lfs install
-   git clone https://github.com/DoDo170698/DUAN-AI-Game-Zombie.git
+   git clone https://github.com/DoDo170698/Game-MoDuongMau.git
    ```
 
 3. Mở dự án: `tools\open-unity.cmd`. Lần đầu Unity nhập lại toàn bộ tệp, đo được 42 phút trên ổ cứng quay; các lần sau nhanh. Unity có thể tự sửa `Assets/Settings/UniversalRenderPipelineGlobalSettings.asset` ở lần mở đầu, thay đổi đó bỏ đi được.
