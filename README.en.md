@@ -5,13 +5,13 @@
 <p align="center"><a href="README.md">Tiếng Việt</a> · <b>English</b></p>
 
 <p align="center">
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
   &nbsp;
-  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
+  <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
 </p>
 
 <p align="center">
-  Version 0.6.1 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
+  Version 0.6.2 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
 </p>
 
 # Dead Way Out
@@ -37,8 +37,8 @@ The power is out, the shutters are down, and the last bus leaves tonight. The de
 
 | Your computer | File | Size |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.1-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-Windows.zip) | 1.54 GB |
-| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.6.1-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.1/DeadWayOut-0.6.1-macOS.zip) | 1.55 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.2-Windows.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip) | 1.54 GB |
+| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.6.2-macOS.zip](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip) | 1.56 GB |
 
 Every version is on the [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zombie/releases) page. If GitHub answers with a 404, the repository is still private: sign in with a GitHub account that its owner has invited.
 
@@ -46,7 +46,7 @@ Every version is on the [Releases](https://github.com/DoDo170698/DUAN-AI-Game-Zo
 
 1. Download the Windows file above.
 2. Right-click the zip and choose **Extract All**. Don't start the game from inside the zip.
-3. Open the new folder `DeadWayOut-0.6.1` and run **DeadWayOut.exe**.
+3. Open the new folder `DeadWayOut-0.6.2` and run **DeadWayOut.exe**.
 4. If Windows says it protected your PC, click **More info**, then **Run anyway**. The game has no paid code signature, so Windows doesn't know it yet.
 
 ### macOS
@@ -86,12 +86,12 @@ macOS also asks about the **microphone** when you turn it on in the game, and ab
 
 | File | SHA-256 |
 |---|---|
-| Windows | `95c10fd5644a0d60ad0660c7df76f628913312600f14103b14be54cd98b19dce` |
-| macOS | `95e645b0044770692128856a7b733815def132b61152233e0672ec610141d71f` |
+| Windows | `72805798455bce66e101f884ec5f70a75151d78cfa51d37d6f60e49302ed0b76` |
+| macOS | `8c47e6397265b81c67dafd89faacbae6188bd426c9ea0f0cee2c8735c1c6b02c` |
 
-Windows, in Command Prompt: `certutil -hashfile DeadWayOut-0.6.1-Windows.zip SHA256`
+Windows, in Command Prompt: `certutil -hashfile DeadWayOut-0.6.2-Windows.zip SHA256`
 
-macOS, in Terminal: `shasum -a 256 DeadWayOut-0.6.1-macOS.zip`
+macOS, in Terminal: `shasum -a 256 DeadWayOut-0.6.2-macOS.zip`
 
 </details>
 
@@ -105,7 +105,7 @@ macOS, in Terminal: `shasum -a 256 DeadWayOut-0.6.1-macOS.zip`
 | Graphics | GeForce GTX 1660 SUPER 6 GB or equivalent, DirectX 12 | Metal support |
 | Storage | 3 GB, SSD recommended | 3 GB |
 
-Measured on a GTX 1660 SUPER at 1920×1080, High, with 150 zombies around you: 129 to 169 frames per second on average, 78 to 114 in the heaviest moments. On a slower machine, lower **Graphics** in Settings. The macOS column is an estimate; the speed hasn't been measured on a player's Mac yet.
+Measured on a GTX 1660 SUPER at 1920×1080, High, with 150 zombies around you: 107 to 166 frames per second on average depending on the scene, 45 to 108 in the heaviest moments. On a slower machine, lower **Graphics** in Settings. The macOS column is an estimate; the speed hasn't been measured on a player's Mac yet.
 
 ## Noise is the rule
 
@@ -333,7 +333,7 @@ Say where you were and what you had just done, and add the run code from the res
 
 ## Where it stands
 
-On Windows, version 0.6.1 can be played from start to finish, alone or together. Known gaps: the macOS version hasn't been played on a real Mac yet, gamepads haven't been tried with real hardware yet, and playing across the internet still needs a virtual network.
+On Windows, version 0.6.2 can be played from start to finish, alone or together. Known gaps: the macOS version hasn't been played on a real Mac yet, gamepads haven't been tried with real hardware yet, and playing across the internet still needs a virtual network.
 
 ## For developers
 

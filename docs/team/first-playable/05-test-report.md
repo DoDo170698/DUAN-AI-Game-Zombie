@@ -387,9 +387,11 @@ Mỗi ô là trung bình / 1 % thấp nhất, trong ngoặc là phần CPU mà c
 - `tools/check-light.py`: cả 11 cảnh vẫn dùng được ánh sáng đã nướng.
 - Trên bản Windows cuối: `bus` 8 đạt, 0 hỏng; `jobs` tiếng Việt 1280×800 và tiếng Anh 1280×720, mỗi lượt 26 đạt, 0 hỏng. Nhật ký không có lỗi. Đã xem ảnh xe vào bến và bảng kết quả của cả hai thứ tiếng.
 - Trên bản dựng ngay trước đó (sau nó chỉ đổi chữ thẻ nghề và kính góc xe): `dress` 4 đạt, 0 hỏng và `jam` 5 đạt, 0 hỏng, đều trên `Stage_P04_P06`.
+- Bản macOS dựng từ cùng mã nguồn lúc 09:57 ngày 29/12: Unity trả mã 0, 6 tệp máy đều có cả Intel lẫn Apple Silicon, 252 mục trong chữ ký đều khớp.
+- Cảnh xe vào bến trong hai phim và ảnh README quay lại bằng bản này, trong một trận 6 BOT thắng.
 
 ### 12.3 Chưa kiểm
 
 - Bộ PlayMode chạy lần cuối ở 0.6.0 (96/96), chưa chạy lại cho 0.6.1 và 0.6.2.
-- Chưa dựng bản macOS cho 0.6.2. Bản macOS nào cũng chưa chạy trên máy Mac thật.
+- Bản macOS nào cũng chưa chạy trên máy Mac thật.
 - Âm thanh và tay cầm thật chưa có người thử.
