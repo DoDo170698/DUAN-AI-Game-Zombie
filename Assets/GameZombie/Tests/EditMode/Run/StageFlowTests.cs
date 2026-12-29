@@ -373,6 +373,15 @@ namespace GameZombie.Tests
             Assert.AreEqual((5, 5, crowded.early + 2), quiet);
             Assert.AreEqual((3, 6), (familiar.medkits, familiar.boxes));
 
+            // As few places as the stages have: two before the first gate, three behind it.
+            level.Pickups = new[] { 5f, 12f, 25f, 30f, 35f }.Select((z, i) => new PickupState { Id = i, Kind = PickupKind.Medkit, Available = true, Position = new Vector3(i, 0f, z) }).ToArray();
+            for (ulong seed = 1; seed <= 100; seed++)
+            {
+                bool[] Lie(RouteMark mark, byte stage) => MatchLayout.Choose(seed, level, config, new StagePlan { Index = stage, Mark = mark }).PickupActive;
+                Assert.AreEqual(3, Lie(RouteMark.Familiar, 2).Count(active => active), "seed " + seed);
+                Assert.IsTrue(Lie(RouteMark.Quiet, 2).All(active => active), "All that was promised lies there, seed " + seed);
+            }
+
             config.Run.rainChance = config.Run.jamChance = 0f;
             StageRules Rules(byte stage, byte choices) => new StageRules(new RunCarry { RunSeed = 7, Stage = stage, Choices = choices }, config.Run);
             StageRules[] all = { Rules(1, 0), Rules(1, 1), Rules(2, 0), Rules(2, 2) };

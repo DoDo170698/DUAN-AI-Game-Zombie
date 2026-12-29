@@ -819,7 +819,8 @@ namespace GameZombie.Qa
             Hurt(id, 1000);
             for (int i = 0; i < 60 && View.Survivor(id).Life != LifeState.Dead; i++)
             {
-                Hurt(id, 1);
+                // One point at a time is slower than a bot that comes to help.
+                Hurt(id, 1000);
                 yield return null;
             }
         }
@@ -1061,18 +1062,30 @@ namespace GameZombie.Qa
 
         private IEnumerator WalkTo(string text, Key key = Key.DownArrow)
         {
-            for (int i = 0; i < 12 && Focused() != text; i++) yield return Press(key);
-#if QA_NEXT
-            // Since build 5.1 two buttons share a row at the bottom of the main menu.
-            if (Focused() == text || !(Shell.Menu.Top is MainMenuScreen)) yield break;
+            var trail = new List<string>();
+            // The spaces of a button that keep a number with its unit are no difference.
+            bool There()
+            {
+                trail.Add(Plain(Focused()));
+                return trail[trail.Count - 1] == Plain(text);
+            }
             for (int i = 0; i < 12; i++)
             {
+                if (There()) yield break;
+                yield return Press(key);
+            }
+            if (There()) yield break;
+#if QA_NEXT
+            // Since build 5.1 two buttons share a row at the bottom of the main menu.
+            for (int i = 0; i < 12 && Shell.Menu.Top is MainMenuScreen; i++)
+            {
                 yield return Press(Key.RightArrow);
-                if (Focused() == text) yield break;
+                if (There()) yield break;
                 yield return Press(Key.LeftArrow);
                 yield return Press(key == Key.UpArrow ? Key.DownArrow : Key.UpArrow);
             }
 #endif
+            Debug.Log("QA: no way to \"" + Plain(text) + "\" on " + Shell.Menu.Top?.GetType().Name + ", only to " + string.Join(" | ", trail));
         }
 
         /// <summary>Down to a row of the settings, whatever stands above it.</summary>

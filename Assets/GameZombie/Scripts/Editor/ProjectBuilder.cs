@@ -1,5 +1,7 @@
+using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
@@ -56,6 +58,19 @@ namespace GameZombie.Editor
             PlayerBuilder.BuildWindows();
         }
 
+        /// <summary>Several entry points in one start of the editor: GZ_RUN holds them with commas, "RescueBusBuilder.Build,StageBuilder.BuildSome".</summary>
+        public static void RunSeveral()
+        {
+            foreach (string name in (Environment.GetEnvironmentVariable("GZ_RUN") ?? "").Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                int dot = name.LastIndexOf('.');
+                MethodInfo method = Type.GetType(nameof(GameZombie) + "." + nameof(Editor) + "." + name.Substring(0, Math.Max(0, dot)))?.GetMethod(name.Substring(dot + 1), Type.EmptyTypes);
+                if (method == null || !method.IsStatic) throw new ArgumentException("No such entry point: " + name);
+                Debug.Log("RunSeveral: " + name);
+                method.Invoke(null, null);
+            }
+        }
+
         /// <summary>The menus and the loading screen show the baked levels, so their pictures come after the light. A failure keeps the old pictures.</summary>
         private static void RenderBackdrops()
         {
@@ -73,10 +88,10 @@ namespace GameZombie.Editor
 
         private static int Pictures() => Directory.Exists(KeyArt.Folder) ? Directory.GetFiles(KeyArt.Folder, "*.png").Length : 0;
 
-        private static void Try(System.Action render)
+        private static void Try(Action render)
         {
             try { render(); }
-            catch (System.Exception exception) { Debug.LogError("Pictures for the menus were not rendered: " + exception); }
+            catch (Exception exception) { Debug.LogError("Pictures for the menus were not rendered: " + exception); }
         }
     }
 }

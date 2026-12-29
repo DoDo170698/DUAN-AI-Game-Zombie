@@ -45,8 +45,8 @@ namespace GameZombie.Net
     /// <summary>A packet is one kind byte, the content and four bytes of checksum. The transport only has to carry bytes.</summary>
     public static class NetProtocol
     {
-        /// <summary>Raise it with every change of the packet format.</summary>
-        public const ushort Version = 13;
+        /// <summary>Raise it with every change of the packet format, or of what every machine works out for itself from the seed (MatchLayout).</summary>
+        public const ushort Version = 14;
         internal const uint Magic = 0x5A4D3247u;
         internal const int ChecksumBytes = 4;
         internal const int MaxPacketBytes = 4096;

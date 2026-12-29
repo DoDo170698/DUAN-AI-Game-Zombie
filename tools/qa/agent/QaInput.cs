@@ -214,11 +214,12 @@ namespace GameZombie.Qa
             return mask;
         }
 
-        private bool HasPath(Vector3 from, Vector3 to, out float length)
+        /// <param name="mask">Where one may walk; nothing: wherever the gates of this moment let one through.</param>
+        private bool HasPath(Vector3 from, Vector3 to, out float length, int mask = 0)
         {
             length = 0f;
             _path ??= new NavMeshPath();
-            int mask = GateMask();
+            if (mask == 0) mask = GateMask();
             if (!NavMesh.SamplePosition(from, out NavMeshHit a, 2f, mask) || !NavMesh.SamplePosition(to, out NavMeshHit b, 2f, mask)) return false;
             if (!NavMesh.CalculatePath(a.position, b.position, mask, _path) || _path.status != NavMeshPathStatus.PathComplete) return false;
             Vector3[] corners = _path.corners;
@@ -389,9 +390,10 @@ namespace GameZombie.Qa
         /// <summary>Roughly where the glyphs are, because a label is often wider than its text.</summary>
         private static Rect Ink(Label label)
         {
-            Rect world = label.worldBound;
+            // Without the padding: the text of a cell that begins 40 px behind its edge touches nothing before that edge.
+            Rect world = label.LocalToWorld(label.contentRect);
             Vector2 size = label.MeasureTextSize(label.text, label.contentRect.width, VisualElement.MeasureMode.AtMost, 0f, VisualElement.MeasureMode.Undefined);
-            float scale = label.contentRect.width > 0f ? world.width / Mathf.Max(1f, label.layout.width) : 1f;
+            float scale = label.contentRect.width > 0f ? world.width / label.contentRect.width : 1f;
             size *= scale;
             float left = world.xMin;
             TextAnchor anchor = label.resolvedStyle.unityTextAlign;

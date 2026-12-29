@@ -69,8 +69,9 @@ namespace GameZombie.Editor
             EditorUtility.SetDirty(paint);
             Material glass = EnvKit.LoadOrCreate("M_Env_" + Glass, "Universal Render Pipeline/Lit");
             glass.CopyPropertiesFromMaterial(EnvKit.Material(EnvMaterials.WindowWarm));
-            // The lamps inside are on, so one sees from the far end of the yard that somebody is there.
-            EnvKit.Glow(glass, EnvLevelArt.Warm, 0.42f);
+            // The lamps inside are on, so one sees from the far end of the yard that somebody is there. That is what CoachWindows shows;
+            // this is the glass round the corners beside the windscreen, which catches just a little of it.
+            EnvKit.Glow(glass, EnvLevelArt.Warm, 0.008f);
             EditorUtility.SetDirty(glass);
         }
 
@@ -127,6 +128,7 @@ namespace GameZombie.Editor
             GameObject bus = Put(body, "Bus_Coach", Vector3.zero, Quaternion.Euler(0f, -90f, 0f), Vector3.one);
             EnvLevelArt.Swap(bus, "MetalBlue", Body);
             EnvLevelArt.Swap(bus, "GlassDark", Glass);
+            CoachWindows.Add(body);
 
             Quaternion down = Quaternion.Euler(Slope, 0f, 0f);
             lenses = Array.ConvertAll(new[] { -0.92f, 0.92f }, x =>

@@ -17,7 +17,7 @@ namespace GameZombie.Qa
     {
         /// <summary>People and places keep their names, and the switch for the language is found by whoever cannot read the language of the moment.</summary>
         private static readonly string[] NamesThatStay =
-            { "Tâm", "Hạnh", "Khoa", "Bảy", "Linh", "Vinh", "Bầu Sô", "Mận", "Chợ Khuya", "Ngôn ngữ", "Tiếng Việt" };
+            { "Tâm", "Hạnh", "Khoa", "Bảy", "Linh", "Vinh", "Bầu Sô", "Mận", "Chợ Khuya", "Ngôn ngữ", "Tiếng Việt", "Mở Đường Máu" };
         private static readonly Regex VietnameseLetters = new Regex("[\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF]");
         private static readonly Regex EnglishWords = new Regex(@"\b(the|your|you|with|and|press|hold|team|night|stage|card|cards|zombies|health|ammo|reload|switch|wait|open|close|back|settings|play|quit|loading|room|join)\b", RegexOptions.IgnoreCase);
         /// <summary>The keys of a new game as a sentence or a sign says them. Digits are left to the signs: a text is full of other numbers.</summary>
@@ -74,7 +74,8 @@ namespace GameZombie.Qa
             }
         }
 
-        private static bool IsVietnamese(string text) => VietnameseLetters.IsMatch(NamesThatStay.Aggregate(text, (rest, name) => rest.Replace(name, "")));
+        private static bool IsVietnamese(string text) =>
+            VietnameseLetters.IsMatch(NamesThatStay.Aggregate(text, (rest, name) => Regex.Replace(rest, Regex.Escape(name), "", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)));
 
 #if QA_KEYS
         /// <summary>What may stand on a sign in a match and in the pause menu, which lists all of them.</summary>

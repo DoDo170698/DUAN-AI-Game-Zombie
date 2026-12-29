@@ -338,7 +338,7 @@ Pick up the gamepad and the prompts switch to its buttons. Touch the mouse or ke
 - Windows: settings, profile, saved runs and the `Anh` folder are right next to `DeadWayOut.exe`. Only if the game isn't allowed to write there does it switch to
   the folder Windows keeps for you (`AppData\LocalLow`), and it copies your old files along.
 - macOS: all of it is in `~/Library/Application Support/Dead Way Out`, so you can drag a new version over the old one without losing anything.
-- A run saved in 0.6.0 goes on in 0.6.1. One saved **before 0.6.0 is dropped**; the menu says **The saved run can't be used any more.** Your profile, unlocked cards, scores and settings always stay.
+- A run saved in 0.6.0 or later goes on in the new version. One saved **before 0.6.0 is dropped**; the menu says **The saved run can't be used any more.** Your profile, unlocked cards, scores and settings always stay.
 - If you copy the whole folder for a friend, your profile and settings go with it. If they should start fresh, leave out `settings.json`, `profile.json` and `run*.json`.
 
 ## When something breaks

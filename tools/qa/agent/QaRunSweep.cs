@@ -421,14 +421,15 @@ namespace GameZombie.Qa
         }
 
         /// <summary>A place to stand from which a hand reaches a thing.</summary>
-        private bool Reach(Vector3 thing, float hand)
+        private bool Reach(Vector3 thing, float hand, int mask = 0)
         {
+            if (mask == 0) mask = GateMask();
             Vector3 start = View.Level.SurvivorSpawns[0].Position;
             for (int i = 0; i < 24; i++)
                 for (float distance = 0.5f; distance <= hand; distance += 0.3f)
                 {
                     Vector3 at = new Vector3(thing.x, start.y, thing.z) + Quaternion.Euler(0f, i * 15f, 0f) * Vector3.forward * distance;
-                    if (NavMesh.SamplePosition(at, out NavMeshHit hit, 0.3f, GateMask()) && Flat(hit.position, thing) <= hand && HasPath(start, hit.position, out _)) return true;
+                    if (NavMesh.SamplePosition(at, out NavMeshHit hit, 0.3f, mask) && Flat(hit.position, thing) <= hand && HasPath(start, hit.position, out _, mask)) return true;
                 }
             return false;
         }

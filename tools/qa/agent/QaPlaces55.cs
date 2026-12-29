@@ -79,7 +79,8 @@ namespace GameZombie.Qa
                         bool lies = false;
                         for (int i = 0; i < View.PickupCount && !lies; i++) lies = View.Pickup(i).Available && View.Pickup(i).Kind == PickupKind.AmmoBox && Flat(View.Pickup(i).Position, box.Position) < 0.4f;
                         if (!lies) found.Add("no box at " + box.Position);
-                        else if (!Reach(box.Position, 1.7f)) found.Add("nobody can stand at the box at " + box.Position);
+                        // Many lie behind the first gate, which is still shut here: what counts is the way once it is open.
+                        else if (!Reach(box.Position, 1.7f, UnityEngine.AI.NavMesh.AllAreas)) found.Add("nobody can stand at the box at " + box.Position);
                     }
                     yield return DoorsAndWays(found);
                     wrong.AddRange(found.Select(f => DoorNames(doors.Key) + ": " + f));
@@ -136,6 +137,9 @@ namespace GameZombie.Qa
         /// <summary>A match on its own up to the bus and beyond, in the level of the first builds, whose yard the last stage has as well.</summary>
         private IEnumerator RescueCoachComes()
         {
+            yield return Until(() => Shell != null && !Shell.IsLoading, LoadTimeout, "the game");
+            // With the boss it comes when he is dead, and not by the clock.
+            Changes.Apply(Shell.Config, "Boss.enabled=0");
             yield return Fresh(5, quietBots: true, noZombies: true);
             for (int gate = 0; gate < View.GateCount; gate++) OpenAtOnce(gate);
             yield return Settled();

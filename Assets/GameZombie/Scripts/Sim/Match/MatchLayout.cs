@@ -106,14 +106,15 @@ namespace GameZombie.Sim
                 Take(open, here[dice.Range(0, here.Count)]);
                 count--;
             }
-            for (; count > 0 && open.Count > 0; count--) Take(open, open[dice.Range(0, open.Count)]);
-            // A promise of the road: these lie before the first gate, as far as there is room.
-            for (; early > 0; early--)
+            // A promise of the road comes before what may lie anywhere: before the first gate while there is room, then in the next area.
+            for (; early > 0 && open.Count > 0; early--)
             {
-                List<int> here = open.FindAll(id => RegionOf(level, level.Pickups[id].Position) == 0);
-                if (here.Count == 0) break;
+                int first = level.Gates.Count;
+                foreach (int id in open) first = Math.Min(first, RegionOf(level, level.Pickups[id].Position));
+                List<int> here = open.FindAll(id => RegionOf(level, level.Pickups[id].Position) == first);
                 Take(open, here[dice.Range(0, here.Count)]);
             }
+            for (; count > 0 && open.Count > 0; count--) Take(open, open[dice.Range(0, open.Count)]);
         }
 
         /// <summary>

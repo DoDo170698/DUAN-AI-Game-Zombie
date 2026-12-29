@@ -343,3 +343,53 @@ Bấm chuột phải để ngắm, bấm lại để thôi, không phải giữ 
 - Lượt `arsenal` đầu có một mục hỏng do cách kiểm: nhắm vào một điểm cố định nên mũi tên duy nhất của nỏ lọt giữa hai zombie. Nay nhắm vào một con.
 - Bản macOS dựng từ cùng mã nguồn lúc 22:39: có đủ mã mới, mọi thư viện có cả Intel lẫn Apple Silicon, 252 mục trong chữ ký đều khớp. Chưa mở trên máy Mac thật.
 - Chưa chạy lại bộ PlayMode cho 0.6.1.
+
+## 12. Bản 0.6.2: sửa các lỗi nhỏ còn lại (29/12/2026)
+
+Danh sách lấy từ 32 mục hỏng của đợt kiểm 0.5.5 trên exe. Mỗi mục được truy tới chỗ gây ra trong code trước khi sửa.
+
+| Mã | Lỗi thấy được | Nguyên nhân | Cách sửa |
+|---|---|---|---|
+| L-53 | Kính xe cứu hộ là những mảng vàng phẳng | Mỗi tấm kính chỉ có một màu sáng | Hình nội thất riêng cho từng ô kính, dựng bằng `tools/blender/coach_inside.py`: hai dãy ghế, rèm, giá hành lý, bác tài, biển "CỨU HỘ". `CoachWindows` đặt hình cách mặt kính 1 cm, sau gạt nước và khung |
+| L-54 | Cửa sổ sáng đèn của nhà ngoài phố bị tối trong bản 0.6.0 và 0.6.1 | Vật liệu đặt cờ `None`; shader của URP chỉ giữ phát sáng khi có cờ của đèn, nên tắt lúc đọc tệp | `LitPicture` đặt cờ `RealtimeEmissive`, dùng chung cho kính xe. Lỗi này thấy lúc làm L-53, chưa có trong danh sách |
+| L-55 | Đường yên tĩnh ở chặng 3 có 4 túi cứu thương thay vì 5 | Hai túi hứa thêm được chọn sau cùng, khi khu trước cổng đã hết chỗ | `MatchLayout` chọn phần đã hứa trước, hết chỗ thì sang khu kế tiếp. 100 seed trong bài kiểm mới |
+| L-56 | BOT đứng lọt trong két chai ở cửa đầu của `Stage_P04_P06` | Góc trống dành cho đội chỉ khai cho `Stage_P04_P02` | Khai cho mọi chặng bắt đầu bằng P04, dựng lại cảnh đó |
+| L-57 | Chữ mở khóa thẻ nghề có thể rơi thêm một dòng và tràn ô ở cửa sổ 1280×800 | Ô chữ rộng đúng bằng câu chữ, nên lệch chưa tới 1 px cũng xuống dòng | Ô chữ rộng hết khung, câu ngắt dòng cố định |
+| L-58 | Chữ "Stranded" chạm biểu tượng ở bảng kết quả tiếng Anh, 1280×720 | Cột tình trạng hẹp | Thêm 20 px cho cột đó, bớt ở hai cột khác |
+| L-59 | Thẻ ai cũng có bị đóng dấu "mới" sau khi lên từ hồ sơ rất cũ | Hồ sơ cũ không ghi các thẻ khởi đầu | Khi đọc hồ sơ, thẻ khởi đầu luôn coi là đã xem |
+
+Ba mục là báo động giả của chính bài kiểm, game không sai, nay đã sửa bài kiểm: hộp đạn ở đường kẹt xe "không tới được" (bài kiểm hỏi lúc cổng đầu còn đóng), "được mời nhập xác khác" (bài kiểm chỉ làm nhân vật gục nên bot cứu dậy) và "hai chữ chạm nhau" ở bảng kết quả (bài kiểm không tính phần đệm 40 px của ô). Lượt `jobs` trước đây luôn dừng giữa chừng vì tìm nút "Trận nhanh" trong khi menu lúc đó chỉ có nút "Chơi"; nay chạy hết.
+
+Giao thức mạng lên 14 vì cách xếp túi cứu thương được mỗi máy tự tính: **0.6.2 không vào chung phòng với 0.6.1**. Chuyến đang lưu từ 0.6.0 trở lên vẫn chơi tiếp được.
+
+### 12.1 Tốc độ khung hình
+
+Đo trên bản Windows cuối (dựng xong lúc 01:16 ngày 29/12), GTX 1660 SUPER, i5-11400F, 1920×1080, mức đồ họa Cao, tỉ lệ dựng hình 0,86, luôn có 150 zombie và 6 nhân vật. Mỗi lượt đo 60 giây. Mốc AC-29: trung bình từ 60 fps, 1 % thấp nhất từ 45 fps, ba lượt hợp lệ cho mỗi góc.
+
+Mỗi ô là trung bình / 1 % thấp nhất, trong ngoặc là phần CPU mà chương trình khác chiếm.
+
+| Góc nhìn | Lượt | Lượt | Lượt | 0.5.5, lượt thấp nhất, máy rảnh |
+|---|---|---|---|---|
+| Chợ nhìn rộng | 118,3 / 65,9 (18 %) | 119,2 / 63,8 (15 %) | 106,9 / 45,0 (26 %) | 129 / 78 |
+| Bầy zombie áp sát | 147,4 / 107,6 (10 %) | 140,2 / 75,9 (17 %) | 145,9 / 101,5 (11 %) | 139 / 114 |
+| Trận cố thủ có trùm | 165,5 / 85,0 (15 %) | 164,3 / 89,8 (14 %) | 160,3 / 81,3 (16 %) | 169 / 111 |
+
+**AC-29: đạt ở cả ba góc.** Đây là số hợp lệ đầu tiên kể từ khi có đồ nhặt trên bản đồ.
+
+- Máy không rảnh hẳn trong lúc đo. Theo luật đo, lượt đạt luôn được tính vì máy bận chỉ làm số thấp đi; lượt dưới mốc chỉ tính khi chương trình khác dùng không quá 10 % CPU. Có hai lượt dưới mốc bị loại theo luật này: bầy áp sát 130,3 / 31,5 và chợ nhìn rộng 111,1 / 39,9, lúc chương trình khác chiếm tới 73 % và 59 % CPU trong vài giây.
+- Trừ lượt chợ thứ ba, tám lượt hợp lệ còn lại chỉ có 0 đến 15 khung hình chậm hơn 16,7 ms trong 7.000–9.900 khung hình.
+- Lượt chợ thấp nhất vừa đúng mốc (45,0) cũng là lượt bị chiếm CPU nhiều nhất. Muốn so chính xác với 0.5.5 thì phải đo lại lúc máy rảnh.
+- Tải vẽ gần như không đổi: chợ nhìn rộng 7.173 lệnh vẽ (0.5.5: 7.111). `settings.json` và `profile.json` của người chơi không đổi sau khi đo.
+
+### 12.2 Đã kiểm
+
+- Biên dịch mọi phần: 0 lỗi. EditMode ngoài Unity, bốn lớp dính tới chỗ sửa (chặng, sơ đồ trận, hồ sơ, nghề): 60 đạt, 0 hỏng. Hai lớp có bài mới: đường yên tĩnh giữ đúng lời hứa trên 100 seed, và thẻ ai cũng có không bị gọi là mới.
+- `tools/check-light.py`: cả 11 cảnh vẫn dùng được ánh sáng đã nướng.
+- Trên bản Windows cuối: `bus` 8 đạt, 0 hỏng; `jobs` tiếng Việt 1280×800 và tiếng Anh 1280×720, mỗi lượt 26 đạt, 0 hỏng. Nhật ký không có lỗi. Đã xem ảnh xe vào bến và bảng kết quả của cả hai thứ tiếng.
+- Trên bản dựng ngay trước đó (sau nó chỉ đổi chữ thẻ nghề và kính góc xe): `dress` 4 đạt, 0 hỏng và `jam` 5 đạt, 0 hỏng, đều trên `Stage_P04_P06`.
+
+### 12.3 Chưa kiểm
+
+- Bộ PlayMode chạy lần cuối ở 0.6.0 (96/96), chưa chạy lại cho 0.6.1 và 0.6.2.
+- Chưa dựng bản macOS cho 0.6.2. Bản macOS nào cũng chưa chạy trên máy Mac thật.
+- Âm thanh và tay cầm thật chưa có người thử.

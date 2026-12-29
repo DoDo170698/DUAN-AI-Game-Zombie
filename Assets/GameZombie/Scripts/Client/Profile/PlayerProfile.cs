@@ -159,7 +159,8 @@ namespace GameZombie.Client
             };
             (profile.progress.Revives, profile.progress.HurtKills) = (Later(head, "revives"), Later(head, "hurtKills"));
             (profile.progress.DownedKills, profile.progress.WatchSeconds) = (Later(head, "downedKills"), Later(head, "watchSeconds"));
-            profile.cardsSeen = (uint)Math.Min(uint.MaxValue, Number(head, nameof(cardsSeen), startingCards));
+            // Whatever an older version has written there: a card that everybody has is not called new.
+            profile.cardsSeen = startingCards | (uint)Math.Min(uint.MaxValue, Number(head, nameof(cardsSeen), startingCards));
             int read = 0;
             foreach (Match match in Regex.Matches(days, @"\{[^{}]*\}"))
             {

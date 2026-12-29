@@ -70,8 +70,8 @@ namespace GameZombie.Editor
             Pools(level, site.Pools);
             Vector3 rescue = level.GetComponent<LevelDefinition>().RescueZoneCenter;
             site.Gate(rescue.x + RescueBusTrack.GateWest, rescue.x + RescueBusTrack.GateEast, rescue.z + RescueBusTrack.Wall);
-            // The team waits at this corner.
-            if (stage == "Stage_P04_P02") site.Keep.Add((new Vector3(-5f, 0f, 27.8f), 0.6f));
+            // The team waits at this corner of the first piece, whatever the second one is.
+            if (stage.StartsWith("Stage_P04_", StringComparison.Ordinal)) site.Keep.Add((new Vector3(-5f, 0f, 27.8f), 0.6f));
             DressSheet sheet = Plan(site, stage, Parts, (part, problem) => Debug.LogError($"LevelDress {stage} {part}: {problem}"));
             Transform root = LevelBuilder.Child(level, "Dress");
             string asset = EnvKit.Generated + "/" + stage + "_Dress.asset";
@@ -111,25 +111,7 @@ namespace GameZombie.Editor
                 EnvKit.Material(name).renderQueue--;
             }
             else if (name == "DressPaper") EnvKit.Cutout(name, name);
-            else if (name == "DressWindow")
-            {
-                Material glow = EnvKit.Material("StreetGlow"), panes = EnvKit.LoadOrCreate("M_Env_" + name, glow.shader.name);
-                panes.CopyPropertiesFromMaterial(glow);
-                var rooms = BuildPaths.Load<Texture2D>(EnvKit.Surfaces + "T_Env_DressWindow_BC.png");
-                panes.SetTexture("_BaseMap", rooms);
-                panes.SetTexture("_EmissionMap", rooms);
-                panes.SetColor("_BaseColor", Color.white * 0.25f);
-                panes.SetColor("_EmissionColor", Color.white * 1.25f);
-                // Without a flag that says so, the shader switches the glow off again when the file is read.
-                panes.EnableKeyword("_EMISSION");
-                panes.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
-                panes.enableInstancing = true;
-                // Neutral ones: the relief of the shop signs has no business here.
-                var mask = BuildPaths.Load<Texture2D>(EnvKit.Surfaces + "T_Env_DressPaper_MOS.png");
-                panes.SetTexture("_BumpMap", BuildPaths.Load<Texture2D>(EnvKit.Surfaces + "T_Env_DressPaper_N.png"));
-                panes.SetTexture("_MetallicGlossMap", mask);
-                panes.SetTexture("_OcclusionMap", mask);
-            }
+            else if (name == "DressWindow") return LitPicture.Material(name, 1.25f);
             return EnvKit.Material(name);
         }
 

@@ -18,7 +18,7 @@ namespace GameZombie.Client
         /// <summary>The team did not get to the end of its last road.</summary>
         private const float LostRoad = 0.5f;
         private const float RowHeight = 72f;
-        private static readonly float[] Widths = { 380f, 260f, 130f, 110f, 110f, 210f };
+        private static readonly float[] Widths = { 370f, 260f, 120f, 110f, 110f, 230f };
         /// <summary>A full hand may use the left part of the column behind it, whose numbers stand at the right.</summary>
         private const float HandWidth = 304f;
 

@@ -125,6 +125,14 @@ namespace GameZombie.Tests
         }
 
         [Test]
+        public void WhatEverybodyHasIsNeverCalledNew()
+        {
+            // As an older version may have left it: only the cards that he had to earn.
+            Store().Edit(p => p.cardsSeen = CardKit.Bit(CardId.C02));
+            Assert.AreEqual(RunVariantTests.NewPool | CardKit.Bit(CardId.C02), Store().Current.cardsSeen);
+        }
+
+        [Test]
         public void RP15_AFileThatIsNoProfileIsKeptAndThePlayerBeginsAnew()
         {
             Store().Edit(Fill);

@@ -327,7 +327,7 @@ Cầm tay cầm lên là chữ trên màn hình đổi sang nút tay cầm, ch�
 - Windows: cài đặt, hồ sơ, chuyến đang lưu và thư mục `Anh` nằm ngay cạnh `DeadWayOut.exe`. Chỉ khi thư mục đó không cho ghi thì game mới chuyển sang
   thư mục riêng của Windows cho người dùng (`AppData\LocalLow`) và chép tệp cũ theo.
 - macOS: tất cả nằm trong `~/Library/Application Support/Dead Way Out`, nên kéo bản mới đè lên bản cũ thì không mất gì.
-- Từ 0.6.0 lên 0.6.1 thì chuyến đang lưu chơi tiếp được. Từ bản cũ hơn 0.6.0 thì **chuyến đang lưu bị bỏ**, menu báo **Bản lưu chuyến trước không dùng được nữa.** Hồ sơ, thẻ đã mở, điểm và cài đặt luôn còn.
+- Chuyến lưu từ 0.6.0 trở lên thì bản mới chơi tiếp được. Từ bản cũ hơn 0.6.0 thì **chuyến đang lưu bị bỏ**, menu báo **Bản lưu chuyến trước không dùng được nữa.** Hồ sơ, thẻ đã mở, điểm và cài đặt luôn còn.
 - Chép cả thư mục cho bạn mình thì hồ sơ và cài đặt của bạn cũng đi theo. Muốn họ bắt đầu từ đầu thì bỏ `settings.json`, `profile.json` và
   `run*.json` khỏi bản chép.
 

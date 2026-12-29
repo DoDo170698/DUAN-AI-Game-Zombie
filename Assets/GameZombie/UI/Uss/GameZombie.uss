@@ -298,6 +298,8 @@
 /* Over the picture of the card; its name and sentence stay readable. */
 .gz-job__lock { position: absolute; left: 30px; right: 30px; top: 92px; height: 190px; padding: 0 6px; align-items: center; justify-content: center; border-width: 2px; border-color: var(--c-line); border-radius: 4px; background-color: rgba(14, 20, 24, 0.98); }
 .gz-compact .gz-job__lock { top: 76px; height: 182px; }
+/* As wide as the plate: one that is only as wide as its text breaks the line for a fraction of a pixel. */
+.gz-job__lock > Label { align-self: stretch; }
 .gz-job__lock.is-loud { border-color: var(--c-warn); }
 .gz-root .gz-job__lock.is-loud Label { color: var(--c-warn); }
 .gz-root .gz-job__new { position: absolute; right: 8px; top: -14px; padding: 0 14px; border-radius: 4px; background-color: var(--c-warn); color: var(--c-ink); rotate: 4deg; }

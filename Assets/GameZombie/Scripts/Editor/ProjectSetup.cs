@@ -21,7 +21,7 @@ namespace GameZombie.Editor
             // Both name folders on the player's disk, the second the window too. In the game the title comes from UiText.
             PlayerSettings.companyName = "DeadWayOut";
             PlayerSettings.productName = "Dead Way Out";
-            PlayerSettings.bundleVersion = "0.6.1";
+            PlayerSettings.bundleVersion = "0.6.2";
             PlayerSettings.runInBackground = true;
             PlayerSettings.enableFrameTimingStats = true;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);

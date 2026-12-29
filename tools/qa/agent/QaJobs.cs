@@ -150,10 +150,10 @@ namespace GameZombie.Qa
             Check("JOBS", "Esc goes back to the menu", Shell.Menu.Top is MainMenuScreen, Shell.Menu.Top?.GetType().Name);
 
             // With the keys to Linh, whose second card is locked.
-            yield return WalkTo(UiText.Single);
+            yield return WalkTo(PlayButton);
             yield return Press(Key.Enter);
             yield return Seconds(0.4f);
-            Check("JOBS", "\"" + UiText.Single + "\" asks for the job, and Enter would take the first card of the last one", JobPage != null && JobShown == 0 && OnThePage == JobChoices[0], new Map { ["page"] = Shell.Menu.Top?.GetType().Name, ["focus"] = Focused() });
+            Check("JOBS", "\"" + PlayButton + "\" asks for the job, and Enter would take the first card of the last one", JobPage != null && JobShown == 0 && OnThePage == JobChoices[0], new Map { ["page"] = Shell.Menu.Top?.GetType().Name, ["focus"] = Focused() });
             yield return Press(Key.LeftArrow);
             bool row = OnThePage == JobRows[0];
             for (int i = 0; i < 4; i++) yield return Press(Key.DownArrow);
@@ -183,7 +183,7 @@ namespace GameZombie.Qa
             // With the mouse to Hạnh.
             _notClickable.Clear();
             yield return ToTheMenu();
-            yield return ClickOn(UiText.Single);
+            yield return ClickOn(PlayButton);
             yield return Seconds(0.4f);
             yield return ClickOn(UiText.JobName(1));
             yield return Seconds(0.2f);

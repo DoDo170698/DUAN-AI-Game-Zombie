@@ -20,7 +20,8 @@ namespace GameZombie.Client
         public static string ChangeJob => T("Đổi nghề hoặc thẻ", "Change job or card");
         public static string JobHeldBy(string player) => Called(player) + T(" đã chọn", " has it");
         public static string JobCardStays => T("Thẻ nghề theo bạn cả chuyến. Chết cũng không mất.", "You keep your job card all run, even if you die.");
-        public static string JobCardLocked(int id) => T("Thắng một chuyến làm " + LowJob(id) + " để" + Nb + "mở", "Win a run as the " + LowJob(id) + " to" + Nb + "unlock" + Nb + "it");
+        /// <summary>In two lines of its own: broken by its width, it needed a third one in a window of 1280 x 800.</summary>
+        public static string JobCardLocked(int id) => T("Thắng một chuyến\nlàm " + LowJob(id) + " để" + Nb + "mở", "Win a run as the\n" + LowJob(id) + " to" + Nb + "unlock" + Nb + "it");
         public static string JobIsTaken => T("Nghề này có người rồi. Chọn nghề khác nhé.", "Somebody has this job. Pick another one.");
         public static string JobAndCard(int id, CardId card) => JobName(id) + " · " + Card(card);
         /// <summary>In the list of what a run has opened.</summary>
