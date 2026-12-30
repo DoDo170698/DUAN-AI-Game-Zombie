@@ -439,6 +439,7 @@ Mỗi ô là trung bình / 1 % thấp nhất, trong ngoặc là phần CPU mà c
 | L-77 | Đèn lồng giấy sáng đều một màu như nhựa, cả phần gỗ cũng sáng | Ảnh phát sáng chính là ảnh màu của giấy | `tools/blender/hq_lantern_glow.py` tính ánh sáng của bóng đèn lên mặt trong tờ giấy: sáng cạnh bóng, sẫm dần về hai đầu, nan tre tối |
 | L-78 | Gỗ và băng đạn của súng trường đỏ như nhựa | Mẫu gốc gần như chỉ có một màu đỏ, vân gỗ quá mờ | `tools/blender/_seasoned.py`: vân rõ hơn, màu gỗ đánh vec-ni và nhựa bakelite cũ |
 | L-79 | Tóc đen, nón lá và vai áo của zombie ngả xanh, kể cả trong phòng sáng đèn | `GZ_ZombieLit` có một viền sáng lạnh cố định, thêm từ trước để dễ thấy zombie trong tối; `GzLampBody` trừ phần của đèn theo từng kênh màu nên phần còn lại dư màu xanh | Viền lấy màu của ánh sáng quanh nó; phần còn lại giữ đúng sắc mà lưới ánh sáng ghi được |
+| L-80 | Bản macOS đầu tiên của 0.7 báo dựng xong nhưng thiếu 2 trong 22 biến thể của `GameZombie/BodyLit`, là shader vẽ người sống sót | Máy hết bộ nhớ giữa chừng nên trình biên dịch shader bị ngắt; Unity chỉ ghi lỗi vào nhật ký rồi vẫn báo thành công | `PlayerBuilder` đọc lại lời báo của lần dựng, có dòng `Shader error in` thì coi là dựng hỏng. Dựng lại thì đủ 22 biến thể |
 
 ### 13.3 Cảnh dựng và ánh sáng
 
@@ -491,13 +492,14 @@ Cả ba góc đều trên mốc 60 / 45, nhưng mỗi góc mới đo **một lư
 - Trên bản Windows: mỗi chặng trong 14 chặng được mở, thả 100 zombie, chụp một ảnh; nhật ký 0 lỗi (bản dựng trước: 3.114, xem L-74). Đã xem từng ảnh.
 - Cả 13 vũ khí cầm trên tay và phố treo đèn lồng đã được xem trên ảnh chụp trong Editor.
 - `settings.json` và `profile.json` của người chơi trong `Builds/Windows` không đổi sau khi dựng và kiểm.
+- Bản macOS dựng trên Windows: 0 lỗi shader, mỗi shader của game có đủ biến thể như bản Windows, mọi tệp trong app khớp chữ ký. Tệp zip của cả hai bản mở lại được, từng tệp khớp mã kiểm.
 
 ### 13.6 Chưa kiểm
 
 - Mã phòng giữa hai nhà thật. Hai bộ định tuyến đều thuộc loại khó (NAT đối xứng) thì không nối thẳng được; game báo **Không nối được hai máy** và chỉ cách khác.
 - Chơi hết một chuyến bằng tay người trên bản 0.7. Các trận thử là BOT chơi hoặc bài kiểm bấm phím.
 - Bộ PlayMode chạy lần cuối ở 0.6.0, chưa chạy lại cho 0.7.
-- Bản macOS của 0.7 chưa dựng; chưa bản nào chạy trên máy Mac thật.
+- Chưa bản macOS nào chạy trên máy Mac thật.
 - Âm thanh khu Karaoke và tay cầm thật chưa có người thử.
 - Hai phim giới thiệu, ảnh cửa hàng và một phần ảnh README vẫn quay từ bản 0.6.2. Sáu ảnh README đã quay lại bằng bản này: hẻm, phòng an toàn, mưa, bãi giữ xe, karaoke, cúp điện.
 - Còn một món chưa vừa mắt: tủ ngăn kéo (`DrawerCabinet`) đặt trong hẻm đã nhuộm màu gỗ cũ (L-71) nhưng mặt gỗ vẫn quá sạch.

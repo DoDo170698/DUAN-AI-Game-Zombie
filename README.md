@@ -37,8 +37,8 @@ Mất điện, cửa cuốn đã kéo kín, chuyến xe cuối chạy đêm nay.
 
 | Máy | Tệp | Dung lượng |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [DeadWayOut-0.7.0-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-Windows.zip) | 1,54 GB |
-| macOS 12 trở lên (Apple Silicon và Intel) | [DeadWayOut-0.7.0-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-macOS.zip) | 1,56 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.7.0-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-Windows.zip) | 1,92 GB |
+| macOS 12 trở lên (Apple Silicon và Intel) | [DeadWayOut-0.7.0-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-macOS.zip) | 1,94 GB |
 
 Trang [Releases](https://github.com/DoDo170698/Game-MoDuongMau/releases) có bản mới nhất, hai phim giới thiệu và danh sách những gì vừa đổi.
 
@@ -86,8 +86,8 @@ macOS hỏi thêm quyền **micro** khi bạn bật micro trong game, và quyề
 
 | Tệp | SHA-256 |
 |---|---|
-| Windows | `72805798455bce66e101f884ec5f70a75151d78cfa51d37d6f60e49302ed0b76` |
-| macOS | `8c47e6397265b81c67dafd89faacbae6188bd426c9ea0f0cee2c8735c1c6b02c` |
+| Windows | `828ef6efaa2531c54bd17d0a8bdd89e7e805eba927a0bed1d1f96c9a023960a5` |
+| macOS | `3baeaa5822276da4955309ae66f090ec099e159a8fc833738584ec56c7eaaff5` |
 
 Windows, trong Command Prompt: `certutil -hashfile DeadWayOut-0.7.0-Windows.zip SHA256`
 
@@ -103,7 +103,7 @@ macOS, trong Terminal: `shasum -a 256 DeadWayOut-0.7.0-macOS.zip`
 | Bộ xử lý | Intel Core i5-11400F hoặc tương đương | Apple Silicon (M1 trở lên) hoặc Intel |
 | Bộ nhớ | 16 GB RAM | 16 GB RAM |
 | Đồ họa | GeForce GTX 1660 SUPER 6 GB hoặc tương đương, DirectX 12 | Có hỗ trợ Metal |
-| Ổ trống | 4 GB, nên dùng SSD | 4 GB |
+| Ổ trống | 5 GB, nên dùng SSD | 5 GB |
 
 Đo trên GTX 1660 SUPER, 1920×1080, mức Cao, giữa 150 zombie: trung bình 85–115 khung hình mỗi giây tùy cảnh, những lúc nặng nhất còn 49–66. Máy yếu hơn thì hạ **Mức đồ họa** trong Cài đặt. Cấu hình macOS là ước lượng, chưa đo tốc độ trên máy Mac của người chơi.
 

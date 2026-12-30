@@ -37,8 +37,8 @@ The power is out, the shutters are down, and the last bus leaves tonight. The de
 
 | Your computer | File | Size |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [DeadWayOut-0.7.0-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-Windows.zip) | 1.54 GB |
-| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.7.0-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-macOS.zip) | 1.56 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.7.0-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-Windows.zip) | 1.92 GB |
+| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.7.0-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-macOS.zip) | 1.94 GB |
 
 The [Releases](https://github.com/DoDo170698/Game-MoDuongMau/releases) page has the newest version, both trailers and the list of changes.
 
@@ -86,8 +86,8 @@ macOS also asks about the **microphone** when you turn it on in the game, and ab
 
 | File | SHA-256 |
 |---|---|
-| Windows | `72805798455bce66e101f884ec5f70a75151d78cfa51d37d6f60e49302ed0b76` |
-| macOS | `8c47e6397265b81c67dafd89faacbae6188bd426c9ea0f0cee2c8735c1c6b02c` |
+| Windows | `828ef6efaa2531c54bd17d0a8bdd89e7e805eba927a0bed1d1f96c9a023960a5` |
+| macOS | `3baeaa5822276da4955309ae66f090ec099e159a8fc833738584ec56c7eaaff5` |
 
 Windows, in Command Prompt: `certutil -hashfile DeadWayOut-0.7.0-Windows.zip SHA256`
 
@@ -103,7 +103,7 @@ macOS, in Terminal: `shasum -a 256 DeadWayOut-0.7.0-macOS.zip`
 | Processor | Intel Core i5-11400F or equivalent | Apple silicon (M1 or later) or Intel |
 | Memory | 16 GB RAM | 16 GB RAM |
 | Graphics | GeForce GTX 1660 SUPER 6 GB or equivalent, DirectX 12 | Metal support |
-| Storage | 4 GB, SSD recommended | 4 GB |
+| Storage | 5 GB, SSD recommended | 5 GB |
 
 Measured on a GTX 1660 SUPER at 1920×1080, High, with 150 zombies around you: 85 to 115 frames per second on average depending on the scene, 49 to 66 in the heaviest moments. On a slower machine, lower **Graphics** in Settings. The macOS column is an estimate; the speed hasn't been measured on a player's Mac yet.
 
