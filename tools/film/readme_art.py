@@ -146,6 +146,7 @@ def main():
             save(frame(FILMS[language], second), f"{name}-{language}.jpg", 1280 if name == "bau-so" else 640)
         save(frame(FILMS[language], 12.6), f"nghe-{language}.jpg", 960)
     save(frame(FILMS["vi"], 58.95), "san-dau.jpg", 960)
+    save(frame(FILMS["en"], 46.92), "duong-en.jpg", 960)
     for name, store in FROM_STORE.items():
         save(Image.open(ROOT / f"Release/anh-cua-hang/{store}.jpg").convert("RGB"), f"{name}.jpg", 960)
     for name in PEOPLE:

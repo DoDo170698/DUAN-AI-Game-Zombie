@@ -74,6 +74,8 @@ namespace GameZombie.Client
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = -1;
             AutomationOptions options = AutomationOptions.FromCommandLine();
+            // No shell stands behind a view, and the shell is what listens to -gz-language elsewhere.
+            if (options.Language.HasValue) UiText.English = options.Language == GameLanguage.En;
             string viewName = options.View ?? PerfViewPoint.Default;
             _view = PerfViewPoint.Find(viewName);
             if (_view == null)

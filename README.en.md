@@ -193,7 +193,7 @@ A fairground showman, blind, who hunts by sound. Make noise to lure him into a r
 
 ## A different way every night
 
-<p align="center"><img src="docs/images/duong.jpg" width="800" alt="Two cardboard signs on the safe room counter: Heavy Rain and Traffic Jam"></p>
+<p align="center"><img src="docs/images/duong-en.jpg" width="800" alt="Two cardboard signs on the safe room counter: Heavy Rain and Traffic Jam"></p>
 
 Go from safe room to safe room through **Crooked Alley, Market Yard, Boarding Row, Food Street, Bike Parking and Alley Karaoke**, and finally the **Bus Station**. Each stage before the station joins two of these places, in one of ten ways. Cover, supplies and special zombies change from run to run.
 
