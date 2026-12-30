@@ -552,7 +552,6 @@ def store(path, name=None):
         if "still" in one:                                               # from the tour of the interface: there is nothing to choose
             if (still := ROOT / take(plan, one["take"], False) / one["still"]).exists():
                 with Image.open(still) as picture:
-                    picture.convert("RGB").save(out / f"{one['name']}.png")
                     picture.convert("RGB").save(out / f"{one['name']}.jpg", quality=95, subsampling=0)
             else:
                 missing.append(one["name"])
@@ -577,7 +576,6 @@ def store(path, name=None):
         picture, gamma = some[best], min(MOST_LIFT, max(1, math.log(max(float(light[best].mean()), 4) / 255) / math.log(BRIGHT / 255)))
         if gamma > 1.02:
             picture = (255 * (np.arange(256) / 255) ** (1 / gamma) + .5).astype(np.uint8)[picture]
-        Image.fromarray(picture).save(out / f"{one['name']}.png")
         Image.fromarray(picture).save(out / f"{one['name']}.jpg", quality=95, subsampling=0)
         sheet, font = Image.new("RGB", (4 * 484, 3 * 274), (24, 24, 28)), ImageFont.truetype(str(ROOT / BIG), 30)
         draw = ImageDraw.Draw(sheet)

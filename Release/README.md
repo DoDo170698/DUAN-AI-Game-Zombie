@@ -6,7 +6,7 @@ Thư mục này giữ:
 
 | Tệp | Nội dung |
 |---|---|
-| `anh-cua-hang/` | 11 ảnh cho trang cửa hàng, mỗi ảnh có PNG và JPG |
+| `anh-cua-hang/` | 13 ảnh JPG 1920 × 1080 cho trang cửa hàng |
 
 Tệp ở đây nằm trong Git LFS và lệnh clone thường không tải về. Bấm vào tệp trên trang GitHub để tải từng tệp, hoặc lấy hết bằng:
 

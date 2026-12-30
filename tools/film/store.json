@@ -5,8 +5,9 @@
    "name": "1-hem",
    "hud": true,
    "take": "hud-hem",
-   "at": 7.0,
-   "shows": "Hẻm Gấp qua mắt người chơi: đèn súng rọi dọc hẻm, bầy đang tới, đủ HUD"
+   "at": 9.3,
+   "pick": 8,
+   "shows": "Hẻm Gấp qua mắt người chơi: ngắm bắn trong hẻm, zombie đang tới, đủ HUD"
   },
   {
    "name": "2-dien",
@@ -27,29 +28,15 @@
    "name": "3-bauso",
    "hud": true,
    "take": "hud-trum",
-   "at": 3.0,
-   "shows": "Bầu Sô ở Bến Xe, thanh máu trùm và đồng hồ chờ xe",
-   "or": [
-    {
-     "take": "trum",
-     "at": "shot:trum-vao+1.4"
-    }
-   ]
+   "at": 7.2,
+   "shows": "Bầu Sô ở Bến Xe: vòng đèn có điện, loa đang hở, cả thanh máu trùm"
   },
   {
    "name": "4-giu-cong",
    "hud": false,
-   "take": "bay",
-   "at": "shot:bay-giu#2+2",
-   "shows": "Cả đội dàn hàng giữ cổng, bầy tràn tới trong hẻm",
-   "or": [
-    {
-     "at": "shot:bay-giu+3"
-    },
-    {
-     "at": "shot:bay-mat+1.4"
-    }
-   ]
+   "take": "hem",
+   "at": "shot:hem-truoc#2+6.0",
+   "shows": "Y tá, bảo vệ và bác sĩ nép góc tường, chĩa súng ra hẻm"
   },
   {
    "name": "5-mic",
@@ -87,22 +74,20 @@
   {
    "name": "9-bai-giu-xe",
    "hud": false,
-   "take": "baixe",
-   "at": "shot:bx-bien+3.0",
-   "shows": "Dự bị: Bãi Giữ Xe với biển hiệu và dãy xe máy"
+   "take": "ketxe",
+   "at": "shot:bx-bien+2.2",
+   "shows": "Cả đội chạy vào Bãi Giữ Xe, dưới tấm biển sắt"
   },
   {
    "name": "10-ganh",
    "hud": false,
    "take": "ganh",
-   "at": "SurvivorThrown+0.15",
-   "shows": "Dự bị: Gánh quét đòn gánh, người bay lên",
+   "at": "SpecialPartBroken+0.03",
+   "pick": 6,
+   "shows": "Gánh giữa chợ đêm: một thúng vừa bị bắn vỡ, rau củ văng ra",
    "or": [
     {
-     "at": "shot:ganh-quet+1.2"
-    },
-    {
-     "at": "shot:ganh-ngang#2+1.0"
+     "at": "shot:ganh-ngang+1.5"
     }
    ]
   },
@@ -110,32 +95,24 @@
    "name": "11-chan-dung",
    "hud": false,
    "take": "hem",
-   "at": "shot:chan-dung+1.8",
-   "shows": "Dự bị: chân dung cả đội dưới đèn đường"
+   "at": "shot:chan-dung+0.1",
+   "pick": 3,
+   "shows": "Sáu người trong phòng an toàn, trước lúc ra hẻm"
   },
   {
    "name": "12-karaoke",
    "hud": false,
    "take": "karaoke",
-   "at": "shot:kr-hanh-lang+2.2",
-   "shows": "Karaoke Ngõ Nhỏ: hành lang hẹp đèn tím, cả đội chặn bầy dồn tới",
-   "or": [
-    {
-     "at": "shot:kr-lung+1.5"
-    }
-   ]
+   "at": "shot:kr-hanh-lang+3.9",
+   "pick": 5,
+   "shows": "Karaoke Ngõ Nhỏ: hành lang hẹp đèn tím, cả đội chặn bầy dồn tới"
   },
   {
    "name": "13-cup-dien",
    "hud": false,
    "take": "cupdien",
-   "at": "shot:cd-bay+1.6",
-   "shows": "Cúp Điện: cả khu tắt đèn, chỉ còn trăng và đèn súng",
-   "or": [
-    {
-     "at": "shot:cd-lung+2"
-    }
-   ]
+   "at": "shot:cd-truoc#3+2.2",
+   "shows": "Cúp Điện: Gánh lặng lẽ đi theo sau cả đội trong con hẻm chỉ còn trăng"
   }
  ]
 }

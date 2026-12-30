@@ -54,7 +54,7 @@ one trum     1  55 trum     -gz-stage 4 -gz-seed 3                              
 one hem      1  56 hem      $ALLEY                                                       # the empty alley, the six
 one bay      1  45 bay      $ALLEY                                                       # the horde at the gate
 one ganh     1  36 ganh     -gz-stage 2 -gz-seed 27 -gz-special porter                   # Gánh, Sân Chợ
-one xe55     1  60 xe55     -gz-stage 4 -gz-seed 3 -gz-difficulty 0                      # the coach comes; with the rules of 0.6 seed 5 is lost
+one xe55     1  60 xe55     -gz-stage 4 -gz-seed 5 -gz-difficulty 0                      # the coach comes; with the rules of 0.7 seeds 3, 4 and 8 are lost
 one baixe    1  60 baixe    -gz-stage 2 -gz-road ketxe -gz-seed 10 -gz-special guard     # Bãi Giữ Xe, Ông Gác, the jam
 one sung     1  30 mat      -gz-seed 5 -gz-weapon Shotgun -gz-no-hud                     # through the eyes: zombies reel
 one the      1  11 the      -gz-seed 3                                                   # cards, then the wheel of words
@@ -77,6 +77,7 @@ one giong-en -  24 giong    -gz-seed 5 -gz-voice 230 -gz-language en
 one nghe-en  - 420 tour     $JOBS -gz-language en
 # Pictures for the shop with the HUD, through the eyes of somebody in the team.
 one hud-hem  -  16 mat      $ALLEY
+one sung-hem -  16 mat      $ALLEY -gz-no-hud                                         # the same without the signs, for the film
 one hud-baixe - 26 mat-som  -gz-stage 2 -gz-road ketxe -gz-seed 10
 one hud-trum -  30 mat-trum -gz-stage 4 -gz-seed 3
 # 0.6: guns and gear from the ground.

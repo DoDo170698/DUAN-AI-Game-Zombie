@@ -501,5 +501,4 @@ Cả ba góc đều trên mốc 60 / 45, nhưng mỗi góc mới đo **một lư
 - Bộ PlayMode chạy lần cuối ở 0.6.0, chưa chạy lại cho 0.7.
 - Chưa bản macOS nào chạy trên máy Mac thật.
 - Âm thanh khu Karaoke và tay cầm thật chưa có người thử.
-- Hai phim giới thiệu, ảnh cửa hàng và một phần ảnh README vẫn quay từ bản 0.6.2. Sáu ảnh README đã quay lại bằng bản này: hẻm, phòng an toàn, mưa, bãi giữ xe, karaoke, cúp điện.
 - Còn một món chưa vừa mắt: tủ ngăn kéo (`DrawerCabinet`) đặt trong hẻm đã nhuộm màu gỗ cũ (L-71) nhưng mặt gỗ vẫn quá sạch.

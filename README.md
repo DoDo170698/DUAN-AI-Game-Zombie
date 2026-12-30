@@ -20,7 +20,7 @@ Mất điện, cửa cuốn đã kéo kín, chuyến xe cuối chạy đêm nay.
 
 **Mở Đường Máu** (tên tiếng Anh: Dead Way Out) là game bắn zombie co-op góc nhìn thứ nhất, diễn ra trong một khu phố Việt Nam ngày nay. Sáu người sống sót băng qua bốn chặng trong một đêm để kịp chuyến xe. Bạn chơi một mình cùng năm BOT, hoặc rủ tối đa năm người bạn.
 
-<p align="center"><img src="docs/images/trong-game.webp" width="800" alt="Vài giây trong game: cả đội bắn trong hẻm, chợ đêm, Ông Gác thổi còi, trùm Bầu Sô và dàn loa"></p>
+<p align="center"><img src="docs/images/trong-game.webp" width="800" alt="Vài giây trong game: ngắm bắn trong hẻm, bầy zombie ở quán karaoke và bãi giữ xe, trùm Bầu Sô với dàn loa, Câu Điện nạp điện"></p>
 
 <table>
   <tr><td><b>Thể loại</b></td><td>Bắn súng co-op, roguelite: đường đi, đồ nhặt và thẻ bài mỗi chuyến một khác</td></tr>
@@ -119,6 +119,8 @@ macOS, trong Terminal: `shasum -a 256 DeadWayOut-0.7.0-macOS.zip`
 
 ## Sáu người sống sót
 
+<p align="center"><img src="docs/images/giu-cong.jpg" width="800" alt="Thợ máy, bảo vệ, y tá và bác sĩ giữ một góc hẻm"></p>
+
 <table>
   <tr>
     <td align="center"><img src="docs/images/nguoi-tam.jpg" width="104" alt="Tâm"><br><b>Tâm</b><br>Công nhân</td>
@@ -215,7 +217,7 @@ Từ chặng 2, cả đội bỏ phiếu chọn một trong hai đường. Tấm
   </tr>
   <tr>
     <td width="50%"><img src="docs/images/mua.jpg" alt="Câu Điện nạp điện giữa hẻm mưa"></td>
-    <td width="50%"><img src="docs/images/bai-giu-xe.jpg" alt="Cổng bãi giữ xe ban đêm"></td>
+    <td width="50%"><img src="docs/images/bai-giu-xe.jpg" alt="Cả đội chạy qua cổng bãi giữ xe ban đêm"></td>
   </tr>
   <tr>
     <td><img src="docs/images/sau-nguoi.jpg" alt="Sáu người trong phòng an toàn"></td>

@@ -20,7 +20,7 @@ The power is out, the shutters are down, and the last bus leaves tonight. The de
 
 **Dead Way Out** (Vietnamese title: Mở Đường Máu) is a first-person co-op zombie shooter set in a present-day Vietnamese neighborhood. Six survivors cross four stages in one night to catch the bus. Play alone with five bots, or with up to five friends.
 
-<p align="center"><img src="docs/images/trong-game.webp" width="800" alt="A few seconds of the game: the team firing in an alley, the night market, the Watchman blowing his whistle, the boss Bầu Sô and his speakers"></p>
+<p align="center"><img src="docs/images/trong-game.webp" width="800" alt="A few seconds of the game: aiming down an alley, the horde in the karaoke house and the parking lot, the boss Bầu Sô and his speakers, a Live Wire charging up"></p>
 
 <table>
   <tr><td><b>Genre</b></td><td>Co-op shooter, roguelite: roads, supplies and cards change from run to run</td></tr>
@@ -119,6 +119,8 @@ Measured on a GTX 1660 SUPER at 1920×1080, High, with 150 zombies around you: 8
 
 ## Six survivors
 
+<p align="center"><img src="docs/images/giu-cong.jpg" width="800" alt="The mechanic, the guard, the nurse and the doctor holding a corner of the alley"></p>
+
 <table>
   <tr>
     <td align="center"><img src="docs/images/nguoi-tam.jpg" width="104" alt="Tâm"><br><b>Tâm</b><br>Worker</td>
@@ -215,7 +217,7 @@ From stage 2 on, the team votes for one of two roads. Each sign says what gets h
   </tr>
   <tr>
     <td width="50%"><img src="docs/images/mua.jpg" alt="A Live Wire charging up in the rain"></td>
-    <td width="50%"><img src="docs/images/bai-giu-xe.jpg" alt="The gate of the bike parking lot at night"></td>
+    <td width="50%"><img src="docs/images/bai-giu-xe.jpg" alt="The team running through the gate of the bike parking lot at night"></td>
   </tr>
   <tr>
     <td><img src="docs/images/sau-nguoi.jpg" alt="Six survivors in a safe room"></td>

@@ -3,7 +3,7 @@
     python -X utf8 -I tools/film/readme_art.py
 
 Cần Pillow (tools/requirements.txt), ffmpeg (tools/get-tools.py) ảnh thật (git lfs pull --include "Release/**" --exclude "") và hai phim tải ở trang Releases vào Release
-Các mốc giây ứng với hai phim của bản 0.5.5. Phim mới thì xem lại từng mốc.
+Các mốc giây ứng với hai phim của bản 0.7.0. Phim mới thì xem lại từng mốc.
 """
 import io
 import subprocess
@@ -23,11 +23,11 @@ WORDS = {
     "en": {"title": "DEAD WAY OUT", "line": "The street is listening.", "small": "First-person co-op zombies for 1 to 6 players", "windows": "Download for Windows", "macos": "Download for macOS"},
 }
 # Con nào ở giây nào trong phim; tên và cách hạ đã có sẵn trong hình.
-FACES = {"non-bao-hiem": 34.5, "keo-keo": 37.1, "ma-no-canh": 43.3, "ong-gac": 19.8, "cau-dien": 38.6, "ganh": 42.3, "bau-so": 56.6}
+FACES = {"non-bao-hiem": 34.7, "keo-keo": 36.25, "ma-no-canh": 43.6, "ong-gac": 19.5, "cau-dien": 38.1, "ganh": 42.1, "bau-so": 56.0}
 FROM_STORE = {"hem": "1-hem", "mua": "2-dien", "giu-cong": "4-giu-cong", "bai-giu-xe": "9-bai-giu-xe", "xe-toi": "8-xe-toi", "sau-nguoi": "11-chan-dung", "duong": "7-duong"}
 PEOPLE = ("Tam", "Hanh", "Khoa", "Bay", "Linh", "Vinh")
 # Đoạn không có chữ trong phim: bắt đầu, dài bao nhiêu giây
-MOVES = [(30.9, 1.3), (1.9, 1.2), (23.9, 1.0), (57.55, 1.15), (58.8, 1.7), (0.4, 1.4)]
+MOVES = [(27.8, 1.5), (3.2, 1.3), (23.8, 1.15), (57.55, 1.15), (58.85, 1.7), (0.3, 1.4)]
 
 
 def frame(film, second):
@@ -145,7 +145,7 @@ def main():
         for name, second in FACES.items():
             save(frame(FILMS[language], second), f"{name}-{language}.jpg", 1280 if name == "bau-so" else 640)
         save(frame(FILMS[language], 12.6), f"nghe-{language}.jpg", 960)
-    save(frame(FILMS["vi"], 59.2), "san-dau.jpg", 960)
+    save(frame(FILMS["vi"], 58.95), "san-dau.jpg", 960)
     for name, store in FROM_STORE.items():
         save(Image.open(ROOT / f"Release/anh-cua-hang/{store}.jpg").convert("RGB"), f"{name}.jpg", 960)
     for name in PEOPLE:
