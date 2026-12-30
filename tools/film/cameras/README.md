@@ -3,10 +3,12 @@
     LOOK=1 bash tools/film/shots55.sh                  12 cảnh đầu, nhỏ và nhanh; duyệt ở .tmp/film/look-<tên>/stills_1.jpg (ba khung mỗi cảnh máy)
     bash tools/film/shots55.sh                         quay thật 12 cảnh đầu, đủ dựng phim; FIRST=99 quay hết danh sách
     bash tools/film/shots55.sh hem the-en hud-trum     chỉ các cảnh này; cảnh không có số chỉ quay khi gọi tên
+    WANT=0.7.0 bash tools/film/shots55.sh dien ganh karaoke hem nghe the bat baixe giong sung-hem cuu bomxang non keo nom thebai duong mua ketxe cupdien trum xe55
+                                                       đủ cảnh cho phim 0.7 (45 phút trên máy phát triển); bản tiếng Anh thêm the-en duong-en giong-en nghe-en thebai-en
     SCOUT="13 15 20" bash tools/film/shots55.sh hem    không quay: mỗi hạt giống một dòng, việc gì xảy ra lúc nào
-    python -X utf8 -I tools/film/cut.py .tmp/trailer/trailer-55.json plan          chưa dựng: cảnh cắt nào lấy phim nào, chỗ nào không khớp
-    python -X utf8 -I tools/film/cut.py .tmp/trailer/trailer-55.json look check    dựng thử từ các cảnh nhỏ
-    python -X utf8 -I tools/film/cut.py .tmp/trailer/trailer-55.json check         dựng thật; bản tiếng Anh: trailer-55-en.json
+    python -X utf8 -I tools/film/cut.py tools/film/trailer.json plan               chưa dựng: cảnh cắt nào lấy phim nào, chỗ nào không khớp
+    python -X utf8 -I tools/film/cut.py tools/film/trailer.json look check         dựng thử từ các cảnh nhỏ
+    python -X utf8 -I tools/film/cut.py tools/film/trailer.json check              dựng thật ra .tmp/trailer; bản tiếng Anh: trailer-en.json
     python -X utf8 -I tools/film/cut.py store tools/film/store.json                ảnh cửa hàng 1920x1080
 
 Mỗi cảnh tự xin suất nặng (`.tmp/turn.sh film`). Cảnh đã có, cùng bản dựng và cùng tùy chọn, thì bỏ qua. Khung thô bị xóa ngay sau khi nén.

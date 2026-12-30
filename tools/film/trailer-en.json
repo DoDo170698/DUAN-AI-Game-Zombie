@@ -1,0 +1,62 @@
+{
+ "base": "tools/film/trailer.json",
+ "out": ".tmp/trailer/trailer-70-en.mp4",
+ "films": {
+  "the": [
+   "the-en",
+   "the"
+  ],
+  "duong": [
+   "duong-en",
+   "duong"
+  ],
+  "giong": [
+   "giong-en",
+   "giong"
+  ],
+  "nghe": [
+   "nghe-en",
+   "nghe"
+  ],
+  "thebai": [
+   "thebai-en",
+   "thebai"
+  ]
+ },
+ "words": {
+  "“Bà con cài then lại.”": "“Bolt your doors, neighbors.”",
+  "“Ngoài hẻm đông lắm, mà chẳng ai nói câu nào.”": "“The alley is full, and nobody is saying a word.”",
+  "Sáu người.": "Six people.",
+  "Sáu nghề.": "Six jobs.",
+  "“Nói nhỏ. Hắn nghe đó.”": "“Quiet. It can hear us.”",
+  "ÔNG GÁC": "WATCHMAN",
+  "Đừng để ông thổi còi": "Don't let him blow the whistle",
+  "Zombie nghe được mic của bạn.": "The zombies can hear your mic.",
+  "NÓN BẢO HIỂM": "HELMETHEAD",
+  "Đẩy rớt nón, bắn đầu": "Knock the helmet off first",
+  "KẸO KÉO": "TAFFY MAN",
+  "Bắn vỡ loa, cả bầy choáng": "Break the speaker, stun the horde",
+  "CÂU ĐIỆN": "LIVE WIRE",
+  "Hắn nạp điện thì tản ra": "When he charges, spread out",
+  "GÁNH": "SHOULDER POLE",
+  "Bắn vỡ hai thúng trước": "Break both baskets first",
+  "MA-NƠ-CANH": "MANNEQUIN",
+  "Phải có người nhìn nó": "Somebody has to watch it",
+  "Thẻ nào cũng có giá.": "Every card has a price.",
+  "Chọn đường mà đi.": "Pick your road.",
+  "Mưa lớn.": "Heavy rain.",
+  "Kẹt xe.": "Traffic jam.",
+  "Gọi xe. Rồi ráng mà giữ.": "Call the bus. Then hold on.",
+  "BẦU SÔ": "BẦU SÔ",
+  "Hắn mù, đi theo tiếng ồn": "Blind. He follows the noise.",
+  "Xe tới!": "The bus is here!",
+  "MỞ ĐƯỜNG MÁU": "DEAD WAY OUT",
+  "Co-op 1–6 người": "Co-op for 1–6 players",
+  "“Thở nhẹ vậy, Bầu cũng nghe mà cưng.”": "“Breathe as softly as you like, darling. Bầu still hears.”",
+  "Đang phát triển": "In development",
+  "Súng đạn nhặt dọc đường.": "Find your guns on the way.",
+  "KARAOKE NGÕ NHỎ": "ALLEY KARAOKE",
+  "Bật loa phòng này, lẻn lối kia": "Turn on a speaker, slip past them",
+  "Cúp điện.": "Blackout."
+ }
+}

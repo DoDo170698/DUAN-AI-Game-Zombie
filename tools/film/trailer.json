@@ -1,0 +1,800 @@
+{
+ "out": ".tmp/trailer/trailer-70.mp4",
+ "parts": "70",
+ "bpm": 96,
+ "game": -4,
+ "length": [
+  60,
+  75
+ ],
+ "thumb": 1.8,
+ "films": {},
+ "cuts": [
+  {
+   "film": "dien",
+   "in": "ShockArc-0.9",
+   "beats": 3,
+   "or": [
+    {
+     "in": "shot:dien-giat+0.6"
+    },
+    {
+     "film": "trum",
+     "in": "shot:trum-song#2+0.4"
+    }
+   ]
+  },
+  {
+   "film": "ganh",
+   "in": "shot:ganh-truoc+4.55",
+   "beats": 2,
+   "or": [
+    {
+     "in": "shot:ganh-ngang+2.6"
+    }
+   ]
+  },
+  {
+   "film": "karaoke",
+   "in": "shot:kr-hanh-lang+3.9",
+   "beats": 3,
+   "tail": 0.25,
+   "or": [
+    {
+     "film": "baixe",
+     "in": "shot:gac-truoc+1.7"
+    }
+   ]
+  },
+  {
+   "film": "hem",
+   "in": "shot:hem-vang+1.5",
+   "beats": 8,
+   "gain": -3,
+   "text": [
+    {
+     "say": "“Bà con cài then lại.”",
+     "small": true,
+     "size": 46,
+     "side": "centre",
+     "y": 900,
+     "at": 0.05,
+     "for": 1.6
+    },
+    {
+     "say": "“Ngoài hẻm đông lắm, mà chẳng ai nói câu nào.”",
+     "small": true,
+     "size": 46,
+     "side": "centre",
+     "y": 900,
+     "at": 1.65,
+     "for": 3.3
+    }
+   ]
+  },
+  {
+   "film": "hem",
+   "in": "shot:chan-dung+0.05",
+   "beats": 4,
+   "gain": -3,
+   "text": [
+    {
+     "say": "Sáu người.",
+     "side": "centre",
+     "y": 850,
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "pictures": [
+    "nghe/R-01-jobs.png",
+    "nghe/R-01-jobs-nurse.png",
+    "nghe/R-01-jobs-doctor.png",
+    "nghe/R-01-jobs-guard.png",
+    "nghe/R-01-jobs-vendor.png",
+    "nghe/R-01-jobs-mechanic.png"
+   ],
+   "beats": 4,
+   "zoom": [
+    1.07,
+    1.13
+   ],
+   "centre": [
+    0.49,
+    0.34
+   ],
+   "shade": 256,
+   "text": [
+    {
+     "say": "Sáu nghề.",
+     "side": "centre",
+     "y": 912,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "film": "the",
+   "in": 7.3,
+   "beats": 3,
+   "zoom": [
+    1.12,
+    1.2
+   ],
+   "gain": -8,
+   "shade": 256,
+   "text": [
+    {
+     "say": "“Nói nhỏ. Hắn nghe đó.”",
+     "small": true,
+     "size": 46,
+     "side": "centre",
+     "y": 930,
+     "at": 0.1
+    }
+   ],
+   "or": [
+    {
+     "film": "hem",
+     "in": "shot:hem-truoc+1.5",
+     "zoom": [
+      1,
+      1
+     ],
+     "shade": 0
+    }
+   ]
+  },
+  {
+   "film": "bat",
+   "in": "shot:bat-ngang+1.2",
+   "beats": 3,
+   "gain": -4,
+   "text": [
+    {
+     "say": "Súng đạn nhặt dọc đường.",
+     "side": "centre",
+     "y": 130,
+     "at": 0.1
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:bat-tren+0.8"
+    },
+    {
+     "film": "baixe",
+     "in": "shot:bx-bien+2.6",
+     "beats": 3,
+     "text": []
+    }
+   ],
+   "zoom": [
+    1.4,
+    1.46
+   ],
+   "centre": [
+    0.437,
+    0.35
+   ]
+  },
+  {
+   "film": "baixe",
+   "in": "shot:gac-coi+0.1",
+   "beats": 4,
+   "signs": [
+    {
+     "name": "ÔNG GÁC",
+     "line": "Đừng để ông thổi còi"
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:gac-truoc+0.1"
+    }
+   ]
+  },
+  {
+   "film": "giong",
+   "in": 6.0,
+   "beats": 4,
+   "zoom": [
+    1.35,
+    1.5
+   ],
+   "centre": [
+    0,
+    1
+   ],
+   "shade": -256,
+   "gain": -4,
+   "text": [
+    {
+     "say": "Zombie nghe được mic của bạn.",
+     "side": "centre",
+     "y": 96,
+     "at": 0.12
+    }
+   ]
+  },
+  {
+   "film": "baixe",
+   "in": "shot:gac-truoc+1.7",
+   "beats": 2,
+   "tail": 0.5,
+   "or": [
+    {
+     "in": "shot:gac-truoc+1.2"
+    }
+   ]
+  },
+  {
+   "film": "karaoke",
+   "in": "shot:kr-hanh-lang+0.2",
+   "beats": 4,
+   "flash": true,
+   "signs": [
+    {
+     "name": "KARAOKE NGÕ NHỎ",
+     "line": "Bật loa phòng này, lẻn lối kia",
+     "at": -0.3
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:kr-lung+1.0"
+    },
+    {
+     "film": "bay",
+     "in": "shot:bay-mat+0.6",
+     "signs": []
+    }
+   ]
+  },
+  {
+   "film": "sung-hem",
+   "in": 7.5,
+   "beats": 4,
+   "flash": true,
+   "or": [
+    {
+     "film": "lmg",
+     "in": 14.0,
+     "flash": true
+    }
+   ]
+  },
+  {
+   "film": "cuu",
+   "in": "shot:cuu-dat#2+0.2",
+   "beats": 2,
+   "or": [
+    {
+     "film": "sung",
+     "in": 19.0
+    }
+   ]
+  },
+  {
+   "film": "bomxang",
+   "in": 14.95,
+   "beats": 2,
+   "tail": 0.3,
+   "or": [
+    {
+     "film": "bay",
+     "in": "shot:bay-cong+1.0"
+    }
+   ]
+  },
+  {
+   "film": "non",
+   "in": "shot:non-mat+2.5",
+   "beats": 4,
+   "flash": true,
+   "signs": [
+    {
+     "name": "NÓN BẢO HIỂM",
+     "line": "Đẩy rớt nón, bắn đầu"
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:non-truoc+1.5"
+    },
+    {
+     "film": "sung",
+     "in": 11.0,
+     "signs": []
+    }
+   ]
+  },
+  {
+   "film": "keo",
+   "in": "shot:keo-lung+0.4",
+   "beats": 4,
+   "signs": [
+    {
+     "name": "KẸO KÉO",
+     "line": "Bắn vỡ loa, cả bầy choáng"
+    }
+   ],
+   "or": [
+    {
+     "film": "dien",
+     "in": "shot:dien-thap+1.0",
+     "signs": []
+    }
+   ]
+  },
+  {
+   "film": "dien",
+   "in": "shot:dien-truoc+3.1",
+   "beats": 3,
+   "signs": [
+    {
+     "name": "CÂU ĐIỆN",
+     "line": "Hắn nạp điện thì tản ra",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "film": "dien",
+   "in": "ShockBurst+0.02",
+   "beats": 1,
+   "signs": [
+    {
+     "name": "CÂU ĐIỆN",
+     "line": "Hắn nạp điện thì tản ra",
+     "at": -1.0
+    }
+   ]
+  },
+  {
+   "film": "ganh",
+   "in": "shot:ganh-ngang+1.8",
+   "beats": 4,
+   "signs": [
+    {
+     "name": "GÁNH",
+     "line": "Bắn vỡ hai thúng trước"
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:ganh-ngang+0.6"
+    }
+   ]
+  },
+  {
+   "film": "nom",
+   "in": "shot:nom-xa+0.7",
+   "beats": 4,
+   "signs": [
+    {
+     "name": "MA-NƠ-CANH",
+     "line": "Phải có người nhìn nó"
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:nom-mat+0.1"
+    }
+   ]
+  },
+  {
+   "pictures": [
+    "thebai/R-02-own.png"
+   ],
+   "beats": 3,
+   "zoom": [
+    1.25,
+    1.5
+   ],
+   "centre": [
+    0.5,
+    1.0
+   ],
+   "text": [
+    {
+     "say": "Thẻ nào cũng có giá.",
+     "side": "centre",
+     "y": 170,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "film": "duong",
+   "in": 3.0,
+   "beats": 3,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "gain": -6,
+   "shade": 256,
+   "text": [
+    {
+     "say": "Chọn đường mà đi.",
+     "side": "centre",
+     "y": 912,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "film": "mua",
+   "in": "shot:mua-lung#2+0.2",
+   "beats": 2,
+   "text": [
+    {
+     "say": "Mưa lớn.",
+     "side": "centre",
+     "y": 850,
+     "at": 0.05
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:mua-chan+1.0"
+    },
+    {
+     "film": "dien",
+     "in": "shot:dien-mua+1.0"
+    }
+   ]
+  },
+  {
+   "film": "ketxe",
+   "in": "shot:bx-lung+0.2",
+   "beats": 2,
+   "text": [
+    {
+     "say": "Kẹt xe.",
+     "side": "centre",
+     "y": 850,
+     "at": 0.05
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:bx-bien+1.9"
+    }
+   ]
+  },
+  {
+   "film": "cupdien",
+   "in": "shot:cd-truoc#3+1.7",
+   "beats": 2,
+   "text": [
+    {
+     "say": "Cúp điện.",
+     "side": "centre",
+     "y": 850,
+     "at": 0.05
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:cd-truoc+1.5"
+    },
+    {
+     "in": "shot:cd-lung+1.5"
+    }
+   ]
+  },
+  {
+   "film": "trum",
+   "in": "shot:trum-dai+0.5",
+   "beats": 4,
+   "text": [
+    {
+     "say": "Gọi xe. Rồi ráng mà giữ.",
+     "side": "centre",
+     "y": 850
+    }
+   ]
+  },
+  {
+   "film": "trum",
+   "in": "shot:trum-vao+0.6",
+   "beats": 4,
+   "flash": true,
+   "signs": [
+    {
+     "name": "BẦU SÔ",
+     "line": "Hắn mù, đi theo tiếng ồn",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "film": "trum",
+   "in": "shot:trum-mat+0.6",
+   "beats": 2,
+   "or": [
+    {
+     "in": "shot:trum-vong+1.0"
+    }
+   ]
+  },
+  {
+   "film": "trum",
+   "in": "shot:trum-song+0.4",
+   "beats": 3,
+   "flash": true,
+   "tail": 0.4,
+   "or": [
+    {
+     "in": "shot:trum-san+1.5"
+    }
+   ]
+  },
+  {
+   "film": "trum",
+   "in": "shot:trum-doi+1.0",
+   "beats": 3,
+   "or": [
+    {
+     "in": "shot:trum-san+1.0"
+    }
+   ]
+  },
+  {
+   "film": "xe55",
+   "in": "shot:xe-cong+1.4",
+   "beats": 2,
+   "flash": true,
+   "or": [
+    {
+     "in": "shot:xe-lung+3.0"
+    }
+   ]
+  },
+  {
+   "film": "xe55",
+   "in": "shot:xe-vao+0.4",
+   "beats": 3,
+   "text": [
+    {
+     "say": "Xe tới!",
+     "side": "centre",
+     "y": 850,
+     "at": 0.15
+    }
+   ],
+   "or": [
+    {
+     "in": "shot:xe-tren+1.0"
+    }
+   ]
+  },
+  {
+   "film": "xe55",
+   "in": "shot:xe-doi+2.5",
+   "beats": 3,
+   "fade_out": 0.35,
+   "tail": 1.0,
+   "or": [
+    {
+     "in": "shot:xe-den+0.6"
+    }
+   ]
+  },
+  {
+   "plate": 400,
+   "beats": 8,
+   "y": 300,
+   "fade_out": 0.9,
+   "text": [
+    {
+     "say": "MỞ ĐƯỜNG MÁU",
+     "side": "centre",
+     "y": 540,
+     "size": 132,
+     "at": 0.35
+    },
+    {
+     "say": "Co-op 1–6 người",
+     "side": "centre",
+     "y": 700,
+     "size": 72,
+     "at": 0.8
+    },
+    {
+     "say": "“Thở nhẹ vậy, Bầu cũng nghe mà cưng.”",
+     "small": true,
+     "side": "centre",
+     "y": 852,
+     "size": 38,
+     "colour": "B9C2C4",
+     "at": 1.5
+    },
+    {
+     "say": "Đang phát triển",
+     "small": true,
+     "side": "centre",
+     "y": 948,
+     "size": 34,
+     "colour": "7E888B",
+     "at": 0.8
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "MUS_Stinger_Horde",
+   "at": 0,
+   "from": 3.3,
+   "beats": 4.7,
+   "gain": 1,
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  {
+   "file": "MUS_HordeDrums_Loop",
+   "at": 1.5,
+   "from": 1.5,
+   "beats": 6.5,
+   "gain": 0,
+   "fade_out": 0.08
+  },
+  {
+   "file": "MUS_HordeStrings_Loop",
+   "at": 3,
+   "from": 7,
+   "beats": 5,
+   "gain": -1,
+   "fade_out": 0.08
+  },
+  {
+   "file": "MUS_Explore_Loop",
+   "at": 8,
+   "from": 0,
+   "beats": 31,
+   "gain": 3,
+   "fade_in": 0.4,
+   "fade_out": 0.5
+  },
+  {
+   "file": "MUS_Tension_Loop",
+   "at": 24,
+   "from": 8,
+   "beats": 16,
+   "gain": 0,
+   "fade_in": 2.5,
+   "fade_out": 0.3
+  },
+  {
+   "file": "MUS_Stinger_Horde",
+   "at": 35.2,
+   "from": 0,
+   "beats": 8,
+   "gain": 0
+  },
+  {
+   "file": "MUS_HordeDrums_Loop",
+   "at": 40,
+   "from": 0,
+   "beats": 32,
+   "gain": 0,
+   "fade_out": 0.3
+  },
+  {
+   "file": "MUS_HordeStrings_Loop",
+   "at": 44,
+   "from": 4,
+   "beats": 28,
+   "gain": -1,
+   "fade_out": 0.3
+  },
+  {
+   "file": "MUS_Explore_Loop",
+   "at": 72,
+   "from": 32,
+   "beats": 12,
+   "gain": 4,
+   "fade_in": 0.1,
+   "fade_out": 0.3
+  },
+  {
+   "file": "MUS_HordeDrums_Loop",
+   "at": 72,
+   "from": 32,
+   "beats": 12,
+   "gain": -7,
+   "fade_out": 0.1
+  },
+  {
+   "file": "MUS_Boss_L1",
+   "at": 84,
+   "from": 0,
+   "beats": 16,
+   "gain": 0,
+   "fade_out": 0.4
+  },
+  {
+   "file": "MUS_Boss_L2",
+   "at": 88,
+   "from": 4,
+   "beats": 12,
+   "gain": -1,
+   "fade_out": 0.4
+  },
+  {
+   "file": "MUS_Boss_L3",
+   "at": 92,
+   "from": 8,
+   "beats": 8,
+   "gain": -1,
+   "fade_out": 0.4
+  },
+  {
+   "file": "MUS_Stinger_Rescue",
+   "at": 100,
+   "from": 0,
+   "beats": 8,
+   "gain": 1
+  },
+  {
+   "file": "MUS_Victory",
+   "at": 107.5,
+   "from": 0,
+   "beats": 8.5,
+   "gain": 0,
+   "fade_out": 1.2
+  },
+  {
+   "file": "Assets/GameZombie/Audio/Voice/Ward/VO_Ward_Announce_03.wav",
+   "at": 8.1,
+   "beats": 8,
+   "gain": 2
+  },
+  {
+   "file": "Assets/GameZombie/Audio/Voice/S1/VO_S1_QuickQuiet_02.wav",
+   "at": 24.2,
+   "beats": 2,
+   "gain": 1
+  },
+  {
+   "file": "Assets/GameZombie/Audio/Voice/S6/VO_S6_QuickGo_02.wav",
+   "at": 34.3,
+   "beats": 2.2,
+   "gain": 2
+  },
+  {
+   "file": "Assets/GameZombie/Audio/Voice/S4/VO_S4_HordeComing_02.wav",
+   "at": 40.6,
+   "beats": 3,
+   "gain": 1
+  },
+  {
+   "file": "Assets/GameZombie/Audio/Voice/Radio/VO_Radio_RadioAnswer_01.wav",
+   "at": 84.3,
+   "beats": 3.7,
+   "gain": 3
+  },
+  {
+   "file": "Assets/GameZombie/Audio/Voice/Showman/VO_Showman_Greeting_01.wav",
+   "at": 88.4,
+   "beats": 7,
+   "gain": 4
+  },
+  {
+   "file": "Assets/GameZombie/Audio/Voice/Radio/VO_Radio_RadioNear_01.wav",
+   "at": 100.2,
+   "beats": 4.2,
+   "gain": 3
+  },
+  {
+   "file": "Assets/GameZombie/Audio/Voice/Showman/VO_Showman_Taunt_01.wav",
+   "at": 110.3,
+   "beats": 5,
+   "gain": 3
+  }
+ ]
+}
