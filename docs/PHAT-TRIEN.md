@@ -50,7 +50,7 @@ Bản macOS dựng được ngay trên Windows, một app cho cả Apple Silicon
 3. Trên GitHub mở **Releases › Draft a new release**, gõ tag mới (ví dụ `v0.7.1`), kéo hai tệp zip và hai phim trong thư mục `Release` vào, bấm **Publish release**.
 4. Trong `README.md` và `README.en.md`, sửa số phiên bản, đường dẫn tải, dung lượng và mã SHA-256 (lệnh nén in ra), rồi commit và push.
 
-Tệp zip và phim của bản mới không đưa vào git: Git LFS miễn phí chỉ có 10 GB, và thứ gì đã vào đó thì xóa tệp cũng không lấy lại được chỗ. Trang Releases không tính vào giới hạn đó, mỗi tệp tối đa 2 GB, xóa bản cũ lúc nào cũng được.
+Tệp zip và phim của bản mới không đưa vào git: Git LFS miễn phí chỉ có 10 GB, và thứ gì đã vào đó thì xóa tệp cũng không lấy lại được chỗ. Trang Releases không tính vào giới hạn đó, mỗi tệp tối đa 2 GB, xóa bản cũ lúc nào cũng được. Đo ngày 31/12/2026: đã dùng khoảng 9 GB, trong đó bản mới nhất cần 5,4 GB, còn 3,5 GB là tệp của các đời trước nằm lại trong lịch sử; muốn lấy lại phần đó phải xóa kho rồi tạo lại. Trước khi thêm nhiều đồ họa mới thì xem mức dùng ở **Settings › Billing and licensing** của tài khoản GitHub.
 
 ## Khi cần làm lại đồ họa, âm thanh hoặc phim
 

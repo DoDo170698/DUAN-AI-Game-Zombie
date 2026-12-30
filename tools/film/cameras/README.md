@@ -4,7 +4,7 @@
     bash tools/film/shots55.sh                         quay thật 12 cảnh đầu, đủ dựng phim; FIRST=99 quay hết danh sách
     bash tools/film/shots55.sh hem the-en hud-trum     chỉ các cảnh này; cảnh không có số chỉ quay khi gọi tên
     WANT=0.7.0 bash tools/film/shots55.sh dien ganh karaoke hem nghe the bat baixe giong sung-hem cuu bomxang non keo nom thebai duong mua ketxe cupdien trum xe55
-                                                       đủ cảnh cho phim 0.7 (45 phút trên máy phát triển); bản tiếng Anh thêm the-en duong-en giong-en nghe-en thebai-en
+                                                       đủ cảnh cho phim 0.7 (khoảng 1 giờ trên máy phát triển); bản tiếng Anh thêm the-en duong-en giong-en nghe-en thebai-en
     SCOUT="13 15 20" bash tools/film/shots55.sh hem    không quay: mỗi hạt giống một dòng, việc gì xảy ra lúc nào
     python -X utf8 -I tools/film/cut.py tools/film/trailer.json plan               chưa dựng: cảnh cắt nào lấy phim nào, chỗ nào không khớp
     python -X utf8 -I tools/film/cut.py tools/film/trailer.json look check         dựng thử từ các cảnh nhỏ
