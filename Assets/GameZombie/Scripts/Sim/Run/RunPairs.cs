@@ -39,6 +39,8 @@ namespace GameZombie.Sim
         /// <summary>
         /// Never P01 beside P07 (both narrow) nor P02 beside P05 (both wide). No first stage has the market: the third one
         /// always does. P04 and P06 do not open a run either: both are slow to cross, and a team without cards meets the later waves.
+        /// P07 is a house and only comes after a wide piece. With P05 it opens a run: every first stage has P05, so later on there
+        /// would always be a pair with less that the team knows, and nobody would ever see this one.
         /// </summary>
         public static readonly IReadOnlyList<RoutePair> All = new[]
         {
@@ -49,7 +51,9 @@ namespace GameZombie.Sim
             new RoutePair(RoutePiece.P06, RoutePiece.P02),
             new RoutePair(RoutePiece.P04, RoutePiece.P06),
             new RoutePair(RoutePiece.P05, RoutePiece.P04, opens: true),
-            new RoutePair(RoutePiece.P05, RoutePiece.P01, opens: true)
+            new RoutePair(RoutePiece.P05, RoutePiece.P01, opens: true),
+            new RoutePair(RoutePiece.P02, RoutePiece.P07),
+            new RoutePair(RoutePiece.P05, RoutePiece.P07, opens: true)
         };
 
         /// <summary>

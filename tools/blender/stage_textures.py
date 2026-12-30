@@ -45,12 +45,12 @@ class Card:
             self.d.line((0, y, self.w, y), fill=mix(a, b, (y / self.h - y0) / (y1 - y0)))
 
     def rect(self, x0, y0, x1, y1, c, r=0, line=None, lw=0):
-        self.d.rounded_rectangle((x0 * self.w, y0 * self.h, x1 * self.w, y1 * self.h), r * self.h, fill=rgb(c) if c else None, outline=rgb(line) if line else None, width=lw * Q)
+        self.d.rounded_rectangle((x0 * self.w, y0 * self.h, x1 * self.w, y1 * self.h), r * self.h, fill=rgb(c) if c else None, outline=rgb(line) if line else None, width=int(lw * Q))
 
     def oval(self, x, y, rx, ry, c, line=None, lw=0):
         """rx, ry are both in label heights, so rx = ry is a circle."""
         x, y = x * self.w, y * self.h
-        self.d.ellipse((x - rx * self.h, y - ry * self.h, x + rx * self.h, y + ry * self.h), fill=rgb(c) if c else None, outline=rgb(line) if line else None, width=lw * Q)
+        self.d.ellipse((x - rx * self.h, y - ry * self.h, x + rx * self.h, y + ry * self.h), fill=rgb(c) if c else None, outline=rgb(line) if line else None, width=int(lw * Q))
 
     def poly(self, pts, c):
         self.d.polygon(self.px(*pts), fill=rgb(c))

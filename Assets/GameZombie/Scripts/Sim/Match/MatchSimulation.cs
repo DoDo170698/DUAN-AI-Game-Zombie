@@ -91,6 +91,7 @@ namespace GameZombie.Sim
             if (stage != null) _stage = new StageFlow(_ctx, _gates, SetBrain, setup.HumanSurvivorId);
             if (BossSystem.ComesTo(this)) _ctx.Boss = new BossSystem(_ctx, Damage);
             _ctx.TeamCards = new TeamCards(_ctx);
+            _ctx.Karaoke = new KaraokeSystem(_ctx);
             _flow = new MatchFlow(_ctx, this, _stage);
             _interactions = new InteractionSystem(_ctx, this, _life, _gates, _flow);
             if (setup.Debug.HoldZombieCount) _filler = new DebugHordeFiller(_ctx);
@@ -124,6 +125,7 @@ namespace GameZombie.Sim
         public IRunView Run => (IRunView)_stage ?? NoRun.Instance;
         public IMarkView Marks => _marks;
         public IBossView Boss => (IBossView)_ctx.Boss ?? NoBoss.Instance;
+        public IKaraokeView Karaoke => (IKaraokeView)_ctx.Karaoke ?? NoKaraoke.Instance;
         /// <summary>For the next stage; null before this one is cleared.</summary>
         internal RunCarry Carry => _stage?.Result;
         internal StageFlow Stage => _stage;
@@ -200,6 +202,7 @@ namespace GameZombie.Sim
             _words.Tick(dt);
             _marks.Tick(dt);
             _lamps.Tick(dt);
+            _ctx.Karaoke.Tick(dt);
             _flow.EmitNoise();
             _filler?.EmitNoise();
             _ctx.Boss?.Tick(dt);

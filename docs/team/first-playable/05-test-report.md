@@ -395,3 +395,109 @@ Mỗi ô là trung bình / 1 % thấp nhất, trong ngoặc là phần CPU mà c
 - Bộ PlayMode chạy lần cuối ở 0.6.0 (96/96), chưa chạy lại cho 0.6.1 và 0.6.2.
 - Bản macOS nào cũng chưa chạy trên máy Mac thật.
 - Âm thanh và tay cầm thật chưa có người thử.
+
+## 13. Bản 0.7.0: mã phòng, Karaoke Ngõ Nhỏ, Cúp Điện, đồ họa mới (29–30/12/2026)
+
+### 13.1 Có gì mới
+
+| Phần | Nội dung |
+|---|---|
+| Chơi khác mạng | Mã phòng 8 ký tự, không cần VPN, không cần tài khoản. Hai máy tìm nhau qua STUN (Cloudflare, Google) và hộp thư ntfy.sh rồi nối thẳng với nhau bằng UDP |
+| Mã hóa | Mọi gói tin và tiếng nói: X25519, HKDF-SHA256, ChaCha20-Poly1305 |
+| Đổi chủ phòng | Chủ phòng thoát hoặc rớt mạng thì người kế nhiệm mở lại phòng cùng mã, chơi tiếp từ đầu chặng |
+| Khu mới | Karaoke Ngõ Nhỏ (P07): 200 mẫu riêng, 8 dàn loa bật được để dụ zombie, hai chặng `Stage_P02_P07` và `Stage_P05_P07` |
+| Đường mới | Cúp Điện: ba chặng ban đêm không có điện, chỉ còn trăng và đèn pin; trạm điện ở xa bật lại được |
+| Đồ vật | 251 mẫu mới từ 168 món miễn phí, cho dùng thương mại; danh sách ở `ASSET_MANIFEST.csv`, giấy phép ở `LICENSES.md`. Mỗi chặng có khoảng 1.500 món (0.6.2: khoảng 1.100). Màn trận nhanh `Level_M1`, trước chưa có lớp trang trí này, nay dùng chung |
+| Tường, mặt đường | 10 bản quét đúng cỡ thật thay bản cũ bị kéo giãn; mặt đường ướt, vũng nước, khói bụi quanh đèn |
+| Sáu nhân vật | Lưới mới (LOD0 khoảng 22–24 nghìn tam giác, trước 7–10 nghìn), quần áo có nếp, tóc có sợi, mỗi người một bộ đồ mang |
+| Zombie | Vẽ lại bốn thân và bảy con đặc biệt, miệng há, áo rách; zombie thường có thể mang ba lô, bao, túi chéo, tạp dề |
+| Bóng đổ từ đèn đường | Người và zombie đứng gần đèn đường nay đổ bóng thật lên đường, tường, đồ vật và lên nhau; bóng sắc ở chân, mờ dần ra xa. Trước chỉ có một vệt tròn mờ dưới chân, vì đèn đường là ánh sáng nướng sẵn. Mức Vừa: 2 đèn cùng lúc, Cao: 3, Rất cao: 4, Thấp: không có |
+| Ánh đèn trên người | Đèn đường nay chiếu lên người, zombie, súng và tay đúng từ phía nó treo, có viền sáng khi đèn ở sau lưng. Trước chỉ có ánh sáng chung quanh nên thân người trông phẳng |
+| Màu phim | Cân bằng trắng nghiêng về lạnh, bớt một phần năm sắc cam: tường, đường và da không còn cùng ngả màu mù tạt dưới đèn natri |
+
+### 13.2 Lỗi tìm ra và đã sửa trong lúc ghép
+
+| Mã | Lỗi | Nguyên nhân | Cách sửa |
+|---|---|---|---|
+| L-60 | Trời mưa: `NullReferenceException` mỗi khung hình ở lớp khói bụi | Camera vẽ bản đồ mái nhà cho mưa chỉ có chiều sâu, không có ảnh màu | `StreetAirFeature` và `StreetMirrorFeature` bỏ qua camera chỉ có chiều sâu |
+| L-61 | Không dựng được hai cảnh karaoke: `Kr_Cabinet has no slot KrNeonPink` | Phòng cháy đổi màu cả những mặt mà mẫu không có | `KaraokeArt.Put` chỉ đổi mặt có thật |
+| L-62 | Khoảng 580 món mới mỗi cảnh được đặt nhưng không vẽ ra | Lưới gộp không có khung bao nên camera tưởng nó nằm ngoài hình | `LevelDress` đặt khung bao cho lưới gộp |
+| L-63 | Ảnh pháp tuyến của đồ mới nặng 560 MB | Quy tắc cỡ ảnh chỉ chạy lúc nhập lần đầu | Hạ còn 2048 cả trong quy tắc lẫn trong `.meta` |
+| L-64 | Chữ neon, tivi, dải LED của khu Karaoke đen thui | Vật liệu đặt cờ phát sáng `None` nên URP tắt phát sáng khi đọc tệp (cùng lỗi với L-54) | `KrKit` đặt cờ `RealtimeEmissive` |
+| L-65 | Phòng karaoke chỉ sáng trần, sàn và ghế gần đen; phòng cháy đen hẳn | Đèn hắt khe trần chiếm hết ánh sáng; tranh tường cháy gần đen tuyệt đối | Các đèn khác sáng gấp đôi, thêm 11 đèn mềm rọi xuống, tường cháy đổi sang màu bồ hóng |
+| L-66 | Phòng hát có quầy hàng chợ, phố ít xe máy | Bộ đặt đồ chọn theo diện tích, không theo công năng phòng | Phòng hát không nhận hàng chợ; xe máy được đặt trước các đồ khác |
+| L-67 | Xe máy đổ giữa đường vẫn là mẫu cũ | Bộ thay đồ bỏ qua mọi món nằm nghiêng | `HqSwap.Lying` đặt xe mới nằm đúng tư thế do sức nặng của nó, điểm thấp nhất chạm đất |
+| L-68 | Lưới gộp của 14 cảnh nặng 730 MB trong Git LFS | Tệp `_Dress.asset` lưu dạng chữ | `DressMeshes` cho Unity lưu dạng nhị phân, còn khoảng một nửa |
+| L-69 | Màn trận nhanh chỉ nhận 171 món, trong khi các chặng có khoảng 1.500 | Danh sách tường chỉ có sau khi dựng khối, mà lớp trang trí được đưa một bản vẽ mới tinh chưa có tường | `LevelBuilder.PlanM1WithWalls` đưa bản vẽ đã có tường |
+| L-70 | Hai ảnh nền menu dính hình nộm màu hồng | Công cụ chụp thử `EnvShots` để lại hình nộm trong cảnh đang mở, `KeyArt` mở lại cùng cảnh đó thì Unity không đọc lại từ đĩa | `EnvShots.Capture` chụp xong thì mở cảnh trống |
+| L-71 | Tủ ngăn kéo gỗ dán màu sáng lạc giữa đồ cũ | Mẫu gốc là nội thất mới | Nhuộm sang màu gỗ cũ ngay trên ảnh vật liệu, ghi vào `tools/blender/hq_table.py` để dựng lại vẫn ra màu đó |
+| L-72 | Người đứng ngược sáng đen kịt, chỉ còn cái bóng | Ánh sáng quanh người lưu ở dạng một dải sóng hài, đèn mạnh sau lưng thì phần âm của nó trừ luôn ánh trời ở phía khuất | `GzLampBody` trả lại phần bị trừ và cộng một phần mười ánh đèn hắt lại từ mặt đường |
+| L-73 | Ảnh chụp trong Editor dính mảng tường của cảnh mở ngay trước đó | Bộ vẽ thường trú của URP chỉ bỏ cảnh cũ ở khung hình kế tiếp, công cụ thì mở cảnh rồi chụp ngay | `SceneKit.OpenForPicture` khởi động lại bộ vẽ đó trước khi mở cảnh; bảy công cụ chụp ảnh đều dùng. Trong game không có lỗi này |
+| L-74 | Hai chặng karaoke: `NullReferenceException` mỗi khung hình, đèn màu chạy theo nhạc không hiện | `CombatVfx` chỉ tìm chỗ đứng của mắt khi trời mưa, phòng karaoke hỏi chỗ đó cả lúc tạnh | Tìm mắt trước khi vẽ mưa lẫn đèn karaoke; chưa có camera thì bỏ qua |
+| L-75 | Đầu ruồi súng trường cháy trắng khi zombie áp sát | Đèn pin đặt cách mắt 0,3 m nên chỉ cách đầu ruồi nửa mét; lúc đám đông tới gần chùm sáng nở rộng và rọi thẳng vào đó | `GZ_HandheldLit` coi mọi chùm sáng cách súng ít nhất một mét |
+| L-76 | Bài thử phòng theo mã dừng giữa chừng | Lỗi của bài thử: máy chủ phòng vào trận ngay khi có người, máy khách chưa kịp xem phòng chờ; hàm ghi tình trạng lại hỏi phần mô phỏng mà máy khách không có | Chủ phòng chờ máy khách báo đã xem xong; `QaCore.Describe` chạy được trên máy khách |
+| L-77 | Đèn lồng giấy sáng đều một màu như nhựa, cả phần gỗ cũng sáng | Ảnh phát sáng chính là ảnh màu của giấy | `tools/blender/hq_lantern_glow.py` tính ánh sáng của bóng đèn lên mặt trong tờ giấy: sáng cạnh bóng, sẫm dần về hai đầu, nan tre tối |
+| L-78 | Gỗ và băng đạn của súng trường đỏ như nhựa | Mẫu gốc gần như chỉ có một màu đỏ, vân gỗ quá mờ | `tools/blender/_seasoned.py`: vân rõ hơn, màu gỗ đánh vec-ni và nhựa bakelite cũ |
+| L-79 | Tóc đen, nón lá và vai áo của zombie ngả xanh, kể cả trong phòng sáng đèn | `GZ_ZombieLit` có một viền sáng lạnh cố định, thêm từ trước để dễ thấy zombie trong tối; `GzLampBody` trừ phần của đèn theo từng kênh màu nên phần còn lại dư màu xanh | Viền lấy màu của ánh sáng quanh nó; phần còn lại giữ đúng sắc mà lưới ánh sáng ghi được |
+
+### 13.3 Cảnh dựng và ánh sáng
+
+- 14 cảnh chặng, trong đó 5 cảnh mới: `Stage_P02_P07`, `Stage_P05_P07` (karaoke), `Stage_P02_P01_Dark`, `Stage_P04_P06_Dark`, `Stage_P04_P02_Dark` (cúp điện).
+- Nướng sáng trên GTX 1660 SUPER: cảnh karaoke 16 phút, mỗi cảnh cúp điện 3,4 phút. Cảnh cũ không phải nướng lại vì đồ mới nằm ngoài phần nướng.
+- Đo độ tối dọc đường ở ba cảnh cúp điện, không bật đèn pin: 52 chỗ đứng, 1 chỗ người cách 15 m chỉ lộ 31 % thân (mốc 33 %), các chỗ còn lại nhìn rõ. Không chỗ nào quá nửa khung hình đen.
+
+### 13.4 Tốc độ khung hình
+
+Đo trên bản Windows dựng xong lúc 18:43 ngày 30/12, GTX 1660 SUPER, i5-11400F, 1920×1080, mức đồ họa Cao, tỉ lệ dựng hình 0,86.
+
+**Từng con phố**, khoảng 95 zombie quanh người chơi (`kiem-07.sh pho`). Mốc: trung bình từ 60 fps, 1 % thấp nhất từ 45 fps.
+
+| Phố | Trung bình | 1 % thấp nhất |
+|---|---|---|
+| `Stage_P01_P02` | 93 | 35 |
+| `Stage_P01_P05` | 94 | 62 |
+| `Stage_P02_P01` | 100 | 78 |
+| `Stage_P02_P01_Dark` | 106 | 51 |
+| `Stage_P02_P07` | 100 | 74 |
+| `Stage_P03` | 107 | 68 |
+| `Stage_P04_P02` | 90 | 68 |
+| `Stage_P04_P02_Dark` | 97 | 74 |
+| `Stage_P04_P06` | 88 | 54 |
+| `Stage_P04_P06_Dark` | 90 | 58 |
+| `Stage_P05_P01` | 91 | 58 |
+| `Stage_P05_P04` | 91 | 69 |
+| `Stage_P05_P07` | 93 | 63 |
+| `Stage_P06_P02` | 91 | 60 |
+
+13 trong 14 phố đạt cả hai mốc. `Stage_P01_P02` trung bình 93 fps nhưng 1 % thấp nhất chỉ 35. Đây là phố đầu tiên được mở sau khi bật game; ở bản dựng ngay trước đó cùng phố này được 46. Chưa tìm nguyên nhân; nghi là lúc nạp lần đầu.
+
+**AC-29**, ba góc nặng nhất với 150 zombie, 70 giây mỗi góc (`tools/perf-gate.py`):
+
+| Góc | 0.7.0: trung bình / 1 % thấp nhất (CPU chương trình khác dùng) | 0.6.2 (ba lượt) |
+|---|---|---|
+| Chợ nhìn rộng | 85,0 / 49,3 (28 %) | 107–119 / 45–66 |
+| Bầy zombie áp sát | 95,8 / 65,4 (25 %) | 140–147 / 76–108 |
+| Trận cố thủ có trùm | 114,9 / 66,4 (24 %) | 160–166 / 81–90 |
+
+Cả ba góc đều trên mốc 60 / 45, nhưng mỗi góc mới đo **một lượt**; `tools/perf-gate.py` đòi ba lượt nên AC-29 của 0.7.0 chưa được chấm. So với 0.6.2, trung bình chậm hơn khoảng 20–35 %. Nhiều khả năng do bóng đổ từ đèn đường, nhân vật nhiều chi tiết hơn và khoảng 400 món đồ thêm ở mỗi cảnh; chưa tắt riêng từng thứ để đo. Lúc đo, chương trình khác dùng 24–28 % CPU (lần đo 0.6.2: 10–26 %).
+
+### 13.5 Đã kiểm
+
+- Biên dịch mọi phần: 0 lỗi, 0 cảnh báo mới. EditMode ngoài Unity, cả bộ 2.483 bài: 2.035 đạt, 1 hỏng, 1 bỏ qua, 446 bài cần Unity nên không chạy. Bài hỏng là `LoadingPictureTests`, vì lúc đó chưa có ảnh chờ của khu Karaoke; có ảnh rồi chạy lại riêng bài này thì đạt.
+- `tools/check-light.py`: cả 14 chặng và `Level_M1` đều dùng được ánh sáng đã nướng.
+- Sổ giấy phép: `tools/asset-library.py` và `tools/check-ledger.py` đều đạt (372 món của người khác, 294 món có mặt trong game, 117 dòng ghi công).
+- Mạng, ngoài Unity: 569 bài đạt. Hai chương trình qua Internet thật (STUN của Cloudflare và Google, ntfy.sh) vào phòng sau 3,8 đến 5,3 giây; chủ phòng rớt thì người kia mở lại phòng sau 21 giây.
+- Trên bản Windows: hai bản chạy trên cùng máy, qua hộp thư Internet thật. Chủ phòng 7 điểm đạt, máy khách 15 điểm đạt, 0 lỗi: gõ mã rồi vào phòng chờ sau 3,5 giây, vào trận, chủ phòng bị treo thì máy khách làm chủ phòng mới và đội chơi lại từ đầu chặng, chủ cũ được báo **Phòng đã có chủ mới** và chọn sang phòng đó hay ở lại.
+- Trên bản Windows: mỗi chặng trong 14 chặng được mở, thả 100 zombie, chụp một ảnh; nhật ký 0 lỗi (bản dựng trước: 3.114, xem L-74). Đã xem từng ảnh.
+- Cả 13 vũ khí cầm trên tay và phố treo đèn lồng đã được xem trên ảnh chụp trong Editor.
+- `settings.json` và `profile.json` của người chơi trong `Builds/Windows` không đổi sau khi dựng và kiểm.
+
+### 13.6 Chưa kiểm
+
+- Mã phòng giữa hai nhà thật. Hai bộ định tuyến đều thuộc loại khó (NAT đối xứng) thì không nối thẳng được; game báo **Không nối được hai máy** và chỉ cách khác.
+- Chơi hết một chuyến bằng tay người trên bản 0.7. Các trận thử là BOT chơi hoặc bài kiểm bấm phím.
+- Bộ PlayMode chạy lần cuối ở 0.6.0, chưa chạy lại cho 0.7.
+- Bản macOS của 0.7 chưa dựng; chưa bản nào chạy trên máy Mac thật.
+- Âm thanh khu Karaoke và tay cầm thật chưa có người thử.
+- Hai phim giới thiệu, ảnh cửa hàng và một phần ảnh README vẫn quay từ bản 0.6.2. Sáu ảnh README đã quay lại bằng bản này: hẻm, phòng an toàn, mưa, bãi giữ xe, karaoke, cúp điện.
+- Còn một món chưa vừa mắt: tủ ngăn kéo (`DrawerCabinet`) đặt trong hẻm đã nhuộm màu gỗ cũ (L-71) nhưng mặt gỗ vẫn quá sạch.

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Pole transformer - Free 3D Model
+* source:	https://sketchfab.com/3d-models/pole-transformer-free-3d-model-63ebe45426574170aed7f7d0c786d3a4
+* author:	Horrd (https://sketchfab.com/horrd)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Pole transformer - Free 3D Model" (https://sketchfab.com/3d-models/pole-transformer-free-3d-model-63ebe45426574170aed7f7d0c786d3a4) by Horrd (https://sketchfab.com/horrd) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

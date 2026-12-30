@@ -134,7 +134,7 @@ namespace GameZombie.Sim
                 if (id == skipA || id == skipB || _ctx.Survivors[id].Life == LifeState.Dead ||
                     CardRules.IsHiddenFrom(_ctx.View, id, _data.States[slot].Position)) continue;
                 if (!_regions.Connected(_data.Minds[slot].Region, _regions.OfSurvivor(id))) continue;
-                float range = CardRules.SeenFrom(_ctx.View, id, _config.visionRange);
+                float range = CardRules.SeenFrom(_ctx.View, id, RunBlackout.SightRange(_ctx.View));
                 if ((_ctx.Survivors[id].Position - _data.States[slot].Position).sqrMagnitude > range * range) continue;
                 float score = Score(slot, id);
                 if (score >= bestScore) continue;
@@ -156,7 +156,7 @@ namespace GameZombie.Sim
             if (!_regions.Connected(_data.Minds[slot].Region, _regions.OfSurvivor(survivorId))) return false;
             Vector3 offset = _ctx.Survivors[survivorId].Position - state.Position;
             float distance = offset.magnitude;
-            if (distance > CardRules.SeenFrom(_ctx.View, survivorId, _config.visionRange)) return false;
+            if (distance > CardRules.SeenFrom(_ctx.View, survivorId, RunBlackout.SightRange(_ctx.View))) return false;
             if (!ignoreAngle && distance > _config.proximityDetectRange)
             {
                 offset.y = 0f;

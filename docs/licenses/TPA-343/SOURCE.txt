@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 26ea9ec0a08bd942b9a35aba87d8a181c4218b3bf3609ea816e5aa7c442efcf3, 27776073 byte).
+Trang nguồn: https://sketchfab.com/3d-models/washing-machine-a27aa928a6664473a0ebfbe2c7f72b23
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

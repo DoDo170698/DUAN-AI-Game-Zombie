@@ -49,7 +49,8 @@ MonoBehaviour:
   - {fileID: 7833122117494664109}
   - {fileID: -6733349037959734526}
   - {fileID: 4800638897255242794}
-  m_RendererFeatureMap: ad6b866f10d7b46c021bb18bb9568ea22a5cd265a44b9f42l
+  - {fileID: 1801000552067653214}
+  m_RendererFeatureMap: ad6b866f10d7b46c021bb18bb9568ea22a5cd265a44b9f425e5e46c27570fe18l
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -78,6 +79,27 @@ MonoBehaviour:
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
   m_TileOnlyMode: 0
+--- !u!114 &1801000552067653214
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 885c4db3500b62f4f89c1e9b8bc974e7, type: 3}
+  m_Name: Street Air
+  m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.StreetAirFeature
+  m_Active: 1
+  _shader: {fileID: 4800000, guid: 860de1cbef824794686c3c8b0e9b7c11, type: 3}
+  _gather: {fileID: 7200000, guid: de9d4cc095f27f04295f14968f800154, type: 3}
+  _cells: {x: 160, y: 90, z: 48}
+  _haze: 0.012
+  _lamps: 16
+  _castShader: {fileID: 4800000, guid: ba67c3e83660b9d4d80766a6a49192da, type: 3}
+  _casts: 3
+  _castSize: 1024
 --- !u!114 &4800638897255242794
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -92,6 +114,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.StreetMirrorFeature
   m_Active: 1
   _shader: {fileID: 4800000, guid: 32f1fd77f9a045b8b8a38b7f3c642c46, type: 3}
+  _depth: {fileID: 7200000, guid: b2e2fd25cbb62d740b6d96984a058efa, type: 3}
   _steps: 32
 --- !u!114 &7833122117494664109
 MonoBehaviour:

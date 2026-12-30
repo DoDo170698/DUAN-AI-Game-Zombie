@@ -9,7 +9,7 @@ namespace GameZombie.Client
     /// <summary>coop-network/04-ui-spec.md section 3: the six seats, and on the right what the player decides.</summary>
     internal sealed class LobbyScreen : GzScreen
     {
-        private const float NewsSeconds = 4f, CopiedSeconds = 2f, BetweenNotes = 10f;
+        private const float NewsSeconds = 4f, BetweenNotes = 10f;
         private const string Note = "t-small is-second is-plated";
 
         /// <summary>By seat, for the host. The rows are made anew whenever something changes; these stay the same, and with them the focus.</summary>
@@ -19,8 +19,9 @@ namespace GameZombie.Client
         private readonly RoomSession _room;
         private readonly VisualElement _rows;
         private readonly Label _title, _news, _above;
-        private readonly GzButton _go, _copy;
+        private readonly GzButton _go;
         private readonly NightPart _night;
+        private readonly InvitePart _invite;
         private IVisualElementScheduledItem _newsEnd;
 
         public LobbyScreen(GameShell shell)
@@ -58,12 +59,7 @@ namespace GameZombie.Client
                 side.Add(UiKit.At(mode, left: 0f, top: 544f, width: 510f, height: 112f));
             }
             _night = new NightPart(notes, side, shell, _room.IsHost, Decide);
-            if (_room.Address != null)
-            {
-                UiKit.At(UiKit.Text(side, "t-label is-plated", _room.Address), left: 0f, top: 170f);
-                _copy = UiKit.At(UiKit.Button(side, UiText.CopyAddress, Copy), left: 0f, top: 214f, width: 510f);
-                if (_room.IsHost) UiKit.At(UiKit.Text(side, "t-small is-second is-plated", UiText.SameNetworkOnly), left: 0f, top: 275f);
-            }
+            side.Add(_invite = UiKit.At(new InvitePart(_room), left: 0f, top: 0f, width: 510f));
             UiKit.At(UiKit.Button(this, UiText.LeaveRoom, Leave, sound: UiSound.Back), left: 120f, top: 920f, width: 280f);
             if (shell.HasJobs) UiKit.At(UiKit.Button(this, UiText.ChangeJob, () => shell.Menu.Open(new JobScreen(shell))), left: 424f, top: 920f, width: 360f);
             _room.Changed += Refresh;
@@ -89,6 +85,7 @@ namespace GameZombie.Client
         public override void OnFrame()
         {
             foreach (VoiceSwitch voice in _voices) voice?.Refresh();
+            _invite.Refresh();
         }
 
         private void Refresh()
@@ -168,13 +165,6 @@ namespace GameZombie.Client
             else _shell.Menu.Open(new ConfirmDialog(UiText.StartAnyway(waiting), null, UiText.WaitMore, UiText.Start, _shell.Menu, _shell.Rooms.StartMatch, danger: false));
         }
 
-        private void Copy()
-        {
-            GUIUtility.systemCopyBuffer = _room.Address;
-            _copy.Title = UiText.Copied;
-            schedule.Execute(() => _copy.Title = UiText.CopyAddress).ExecuteLater((long)(CopiedSeconds * 1000f));
-        }
-
         public override bool OnEscape()
         {
             UiSoundEvent.Send(this, UiSound.Back);
@@ -184,8 +174,8 @@ namespace GameZombie.Client
 
         private void Leave()
         {
-            if (!_room.IsHost || _room.Room.People < 2) Close();
-            else _shell.Menu.Open(new ConfirmDialog(UiText.CloseRoomAsk, UiText.CloseRoomNote, UiText.Stay, UiText.CloseRoom, _shell.Menu, Close));
+            if (!_room.IsHost || !(_room.Host.Heir is string heir)) Close();
+            else _shell.Menu.Open(new ConfirmDialog(UiText.LeaveRoomAsk, UiText.LeavesRoomTo(heir), UiText.Stay, UiText.LeaveRoom, _shell.Menu, Close));
         }
 
         private void Close()

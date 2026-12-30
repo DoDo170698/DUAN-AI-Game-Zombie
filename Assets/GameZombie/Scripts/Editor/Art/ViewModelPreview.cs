@@ -113,7 +113,7 @@ namespace GameZombie.Editor
             Directory.CreateDirectory(Folder);
             MatchConfig config = BuildPaths.Load<MatchConfigAsset>(ConfigBuilder.MatchAsset).CreateMatchConfig();
             GameFeelConfig feel = BuildPaths.Load<GameFeelConfigAsset>(ConfigBuilder.FeelAsset).Values;
-            EditorSceneManager.OpenScene(BuildPaths.LevelScene, OpenSceneMode.Single);
+            SceneKit.OpenForPicture(BuildPaths.LevelScene);
             SpawnPose start = UnityEngine.Object.FindAnyObjectByType<LevelDefinition>().SurvivorSpawns[0];
             Camera eye = Camera.main;
             foreach (Transform child in eye.transform) child.gameObject.SetActive(false);

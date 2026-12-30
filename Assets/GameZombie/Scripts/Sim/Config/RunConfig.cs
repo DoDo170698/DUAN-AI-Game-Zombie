@@ -120,6 +120,8 @@ namespace GameZombie.Sim
         [field: SerializeField] public float quietNoiseScale { get; internal set; } = 1.3f;
         [field: SerializeField] [MayBeZero] public int quietGuards { get; internal set; } = 2;
         [field: SerializeField] [MayBeZero] public int quietMedkits { get; internal set; } = 2;
+        /// <summary>So many of the usual number of zombies come while the team is in a piece that is a house: nobody can step back there.</summary>
+        [field: SerializeField] public float houseCrowdScale { get; internal set; } = 0.8f;
 
         /// <summary>Easy, usual and hard. The usual one is the game as all other numbers say, so it changes none of them.</summary>
         /// <summary>For whoever has asked for more time, on top of what the difficulty gives.</summary>
@@ -140,6 +142,15 @@ namespace GameZombie.Sim
         [field: SerializeField] [MayBeZero] public float jamChance { get; internal set; } = 0.35f;
         /// <summary>In the boxes and on the beds of what stands there. A level has two places for them.</summary>
         [field: SerializeField] [MayBeZero] public int jamAmmoBoxes { get; internal set; } = 2;
+        /// <summary>
+        /// How often the power is out on one of the two roads into the second and third stage, whenever one of them can go dark: it
+        /// needs a scene of its own and has neither rain nor a jam. That is about every second time. Zero: never.
+        /// </summary>
+        [field: SerializeField] [MayBeZero] public float darkChance { get; internal set; } = 0.8f;
+        /// <summary>One bit for every pair of <see cref="RunBlackout.Pairs"/> whose dark scene is in the game. The build sets it.</summary>
+        [field: SerializeField] [MayBeZero] public int darkPairs { get; internal set; }
+        /// <summary>How far a zombie sees there, in place of <see cref="ZombieConfig.visionRange"/>.</summary>
+        [field: SerializeField] public float darkVisionRange { get; internal set; } = 15f;
         /// <summary>
         /// Whether the stages come from the whole list of <see cref="RunPairs"/>. Without it every run goes where it went before
         /// there was one: the same first and second stage, and one fork.
@@ -172,6 +183,8 @@ namespace GameZombie.Sim
             ConfigValidator.Ordered(path + ".safeAmmoShare", safeAmmoShare, 1f, errors);
             ConfigValidator.Ordered(path + ".rainChance", rainChance, 1f, errors);
             ConfigValidator.Ordered(path + ".jamChance", jamChance, 1f, errors);
+            ConfigValidator.Ordered(path + ".darkChance", darkChance, 1f, errors);
+            if ((darkPairs & ~RunBlackout.All) != 0) errors.Add(path + ".darkPairs names a pair that has no dark scene.");
             ConfigValidator.Ordered(path + ".returnAmmoShare", returnAmmoShare, 1f, errors);
             if (difficulties.Count != RunVariant.Difficulties) errors.Add(path + ".difficulties must hold " + RunVariant.Difficulties + " entries.");
             else if (!difficulties[RunVariant.Normal].ChangesNothing) errors.Add(path + ".difficulties[" + RunVariant.Normal + "] is the usual night and must change nothing.");

@@ -1230,6 +1230,58 @@ MonoBehaviour:
     Loop: 0
     PitchSpread: 0.04
     Spread: 0
+  - Cue: 209
+    Clips:
+    - {fileID: 8300000, guid: 1790ed5ef80b7fb4788bf16b08261ed4, type: 3}
+    Bus: 6
+    Group: 8
+    MinDistance: 1
+    MaxDistance: 8
+    Volume: 0.6
+    Priority: 40
+    Loop: 1
+    PitchSpread: 0
+    Spread: 0
+  - Cue: 210
+    Clips:
+    - {fileID: 8300000, guid: 8eb1221e8d4014f4b87cb1c4c55ce4de, type: 3}
+    - {fileID: 8300000, guid: d09fa4e72d7c47144b7ee1abc3bcd34b, type: 3}
+    - {fileID: 8300000, guid: 8d487f8dd909e6545af53bbe90e1ef4b, type: 3}
+    Bus: 6
+    Group: 8
+    MinDistance: 18
+    MaxDistance: 90
+    Volume: 0.7
+    Priority: 120
+    Loop: 0
+    PitchSpread: 0.05
+    Spread: 0
+  - Cue: 211
+    Clips:
+    - {fileID: 8300000, guid: ff3837ab5adc623448aaa6bce4305500, type: 3}
+    Bus: 6
+    Group: 8
+    MinDistance: 2.5
+    MaxDistance: 24
+    Volume: 0.6
+    Priority: 160
+    Loop: 1
+    PitchSpread: 0
+    Spread: 0
+  - Cue: 212
+    Clips:
+    - {fileID: 8300000, guid: 93181c6483188804eb15af2cfbc658bf, type: 3}
+    - {fileID: 8300000, guid: 9a4210cc8307afa4d893125eaa64ced7, type: 3}
+    - {fileID: 8300000, guid: af443a49a3ab3d145810f827f5b437aa, type: 3}
+    Bus: 5
+    Group: 9
+    MinDistance: 10
+    MaxDistance: 80
+    Volume: 0.85
+    Priority: 14
+    Loop: 0
+    PitchSpread: 0
+    Spread: 0
   - Cue: 144
     Clips:
     - {fileID: 8300000, guid: d5d9fe149d13bfbccfb6ba0e71e97fd3, type: 3}

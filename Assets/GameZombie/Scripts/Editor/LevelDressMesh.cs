@@ -126,6 +126,17 @@ namespace GameZombie.Editor
             if (under) Quad(f.At(a, y, d), f.At(a, y, c), f.At(b, y, c), f.At(b, y, d), Cell(cell, sx, sz));
         }
 
+        /// <summary>A box that is wider above than below, about the middle of the frame: half its width and half its depth at both heights. It has no underside either.</summary>
+        public void Tub(DressFrame f, float y0, float x0, float z0, float y1, float x1, float z1, string cell, string top)
+        {
+            Rect front = Cell(cell, x1 * 2f, y1 - y0), side = Cell(cell, z1 * 2f, y1 - y0);
+            Quad(f.At(x0, y0, z0), f.At(x1, y1, z1), f.At(-x1, y1, z1), f.At(-x0, y0, z0), front);
+            Quad(f.At(-x0, y0, -z0), f.At(-x1, y1, -z1), f.At(x1, y1, -z1), f.At(x0, y0, -z0), front);
+            Quad(f.At(-x0, y0, z0), f.At(-x1, y1, z1), f.At(-x1, y1, -z1), f.At(-x0, y0, -z0), side);
+            Quad(f.At(x0, y0, -z0), f.At(x1, y1, -z1), f.At(x1, y1, z1), f.At(x0, y0, z0), side);
+            Quad(f.At(-x1, y1, -z1), f.At(-x1, y1, z1), f.At(x1, y1, z1), f.At(x1, y1, -z1), Cell(top, x1 * 2f, z1 * 2f));
+        }
+
         /// <summary>Turned on a lathe about the up axis of the frame: pairs of radius and height from the foot to the top. Bands have hard edges between them.</summary>
         public void Lathe(DressFrame f, int around, string cell, params float[] profile)
         {
@@ -202,6 +213,16 @@ namespace GameZombie.Editor
                     Triangles.Add(a + k); Triangles.Add(b + k + 1); Triangles.Add(b + k);
                 }
             }
+        }
+
+        /// <summary>All triangles of another mesh as well.</summary>
+        public void Add(DressMesh other)
+        {
+            int first = Points.Count;
+            Points.AddRange(other.Points);
+            Normals.AddRange(other.Normals);
+            Uvs.AddRange(other.Uvs);
+            foreach (int corner in other.Triangles) Triangles.Add(first + corner);
         }
 
         public void Bar(Vector3 from, Vector3 to, float radius, int sides, string cell) => Tube(new[] { from, to }, radius, sides, cell);

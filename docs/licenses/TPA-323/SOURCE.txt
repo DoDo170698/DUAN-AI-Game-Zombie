@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 8e9036b7e929a20cdfda78e41d454e1fa70e20f3f0725d9b09bb195cb30f429c, 1054465 byte).
+Trang nguồn: https://sketchfab.com/3d-models/livistona-palm-low-poly-cbe3dc17ef094e369e895ef8599d3910
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

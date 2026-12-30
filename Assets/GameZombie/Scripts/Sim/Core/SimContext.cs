@@ -26,6 +26,8 @@ namespace GameZombie.Sim
         public BossSystem Boss;
         /// <summary>Null where <see cref="Cards"/> is.</summary>
         public BlastSystem Blasts;
+        /// <summary>Null where <see cref="Cards"/> is.</summary>
+        public KaraokeSystem Karaoke;
 
         public MatchState Match;
         /// <summary>Set once, when the stand begins: so many waves of it are zombies the team ran past, and so many of its first wave are there.</summary>

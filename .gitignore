@@ -52,6 +52,7 @@ crashlytics-build.properties
 __pycache__/
 *.pyc
 
-# New versions go to the Releases page on GitHub, not into Git LFS: two of them would fill the free 10 GB
+# New versions and films go to the Releases page on GitHub, not into Git LFS, where nothing can be deleted again: only 10 GB are free
 /Release/*.zip
+/Release/*.mp4
 /Release/*.part

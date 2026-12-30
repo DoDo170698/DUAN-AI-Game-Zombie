@@ -59,8 +59,8 @@ namespace GameZombie.Client
 
         private sealed class Board : VisualElement
         {
-            private static readonly string[] MarkClasses = { "gz-route-familiar", "gz-route-crowded", "gz-route-quiet", "gz-route-rain", "gz-route-jam" };
-            private static readonly string[] RewardClasses = { "gz-route-ammo", "gz-route-cards", "gz-route-medkits", "gz-route-hush", "gz-route-ammo" };
+            private static readonly string[] MarkClasses = { "gz-route-familiar", "gz-route-crowded", "gz-route-quiet", "gz-route-rain", "gz-route-jam", "gz-route-dark" };
+            private static readonly string[] RewardClasses = { "gz-route-ammo", "gz-route-cards", "gz-route-medkits", "gz-route-hush", "gz-route-ammo", "gz-route-rare" };
 
             private readonly VisualElement _mark, _reward;
             private readonly Label _name, _place, _risk, _gain, _votes;

@@ -41,5 +41,20 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/GameZombie/Scenes/Stage_P05_P01.unity
     guid: b6130b0e2968bc64aa4c879cfbb4e48d
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P02_P07.unity
+    guid: 54991be35dfe4ef41b306e9e6d1e0e53
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P05_P07.unity
+    guid: 62777db6811293e45b4d2c32fb7047be
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P02_P01_Dark.unity
+    guid: f7c3be7eb81365247b3d33fed738ba6b
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P04_P06_Dark.unity
+    guid: 54a078707f81558458fe8a06941bd110
+  - enabled: 1
+    path: Assets/GameZombie/Scenes/Stage_P04_P02_Dark.unity
+    guid: 3cb49d5ed6140324d9cab67870f4839a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

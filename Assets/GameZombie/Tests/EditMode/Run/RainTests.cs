@@ -110,6 +110,7 @@ namespace GameZombie.Tests
         public void ARoadCanBeAskedFor([Values(1, 2)] int stage)
         {
             var config = new MatchConfig();
+            config.Run.darkPairs = RunBlackout.All;
             foreach (RouteMark road in Enum.GetValues(typeof(RouteMark)))
             for (ulong seed = 1; seed <= 40; seed++)
             {
@@ -128,6 +129,7 @@ namespace GameZombie.Tests
             var config = new MatchConfig();
             Assert.Throws<ArgumentException>(() => RunShortcut.To(1, 0, WeaponId.Rifle, config, RunVariant.Usual, RouteMark.Quiet));
             Assert.Throws<ArgumentException>(() => RunShortcut.To(1, 3, WeaponId.Rifle, config, RunVariant.Usual, RouteMark.Rain));
+            Assert.Throws<ArgumentException>(() => RunShortcut.To(1, 1, WeaponId.Rifle, config, RunVariant.Usual, RouteMark.Blackout), "No dark scene, no dark road.");
             Assert.AreEqual(1ul, RunShortcut.To(1, 0, WeaponId.Rifle, config, RunVariant.Usual, RouteMark.Familiar).RunSeed);
         }
     }

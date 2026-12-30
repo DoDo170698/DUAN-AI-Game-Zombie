@@ -1,0 +1,391 @@
+{
+ "pages": [
+  {
+   "material": "M_Env_HqVehicles",
+   "letter": "B",
+   "baseMap": "T_Env_HqVehicles_BC_B.jpg"
+  },
+  {
+   "material": "M_Env_HqVehicles",
+   "letter": "C",
+   "baseMap": "T_Env_HqVehicles_BC_C.jpg"
+  },
+  {
+   "material": "M_Env_HqStreetB",
+   "letter": "B",
+   "baseMap": "T_Env_HqStreetB_BC_B.jpg"
+  },
+  {
+   "material": "M_Env_HqStreetA",
+   "letter": "B",
+   "baseMap": "T_Env_HqStreetA_BC_B.jpg"
+  },
+  {
+   "material": "M_Env_HqHomeC",
+   "letter": "B",
+   "baseMap": "T_Env_HqHomeC_BC_B.jpg"
+  },
+  {
+   "material": "M_Env_HqStreetC",
+   "letter": "B",
+   "baseMap": "T_Env_HqStreetC_BC_B.jpg"
+  },
+  {
+   "material": "M_Env_HqHomeA",
+   "letter": "B",
+   "baseMap": "T_Env_HqHomeA_BC_B.jpg"
+  },
+  {
+   "material": "M_Env_HqMarket",
+   "letter": "B",
+   "baseMap": "T_Env_HqMarket_BC_B.jpg"
+  },
+  {
+   "material": "M_Env_HqGreen",
+   "letter": "B",
+   "baseMap": "T_Env_HqGreen_BC_B.png"
+  }
+ ],
+ "dyes": [
+  {
+   "piece": "Hq_AlarmClock01",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_AnthuriumBotany01_1",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_AnthuriumBotany01_2",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_AnthuriumBotany01_3",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_AnthuriumBotany01_4",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_Barrel02",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_Barrel03",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_Boombox",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_BusAbandoned",
+   "letters": "BC"
+  },
+  {
+   "piece": "Hq_CalatheaOrbifolia01_1",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_CalatheaOrbifolia01_2",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_CalatheaOrbifolia01_3",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_CementBag",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_CeramicVase01",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_ConcreteRoadBarrier",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_CoveredCar",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_FanStanding",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_FlipFlops",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_FoodCart",
+   "letters": "BC"
+  },
+  {
+   "piece": "Hq_FridgeOld",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_GardenHoseWallMounted01",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_HandTruck",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_HousePlant_2",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_HousePlant_3",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_HousePlant_4",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_HousePlant_5",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_HousePlant_6",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_HousePlant_7",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_HousePlant_8",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_HousePlant_9",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_IndustrialPasticContainer",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_LanternPaper",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_LanternRound",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_MetalJerrycan",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_MetalToolChest",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_MetalToolbox",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_MetalTrashCan_1",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_ModularStreetSeating",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_MotorbikeCub",
+   "letters": "BC"
+  },
+  {
+   "piece": "Hq_OldBedFrame",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_OldMilitaryCompressor",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_OldMilitaryCrate_1",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_OldMilitaryCrate_2",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PachiraAquatica01_1",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PachiraAquatica01_2",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PachiraAquatica01_3",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PachiraAquatica01_4",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PaintedWoodenCabinet",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PaintedWoodenCabinet02",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PaintedWoodenChair01",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PaintedWoodenChair02",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PaintedWoodenStool",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PeriwinklePlant_1",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PeriwinklePlant_2",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PeriwinklePlant_3",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PeriwinklePlant_4",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PeriwinklePlant_5",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PeriwinklePlant_6",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PlanterPotClay",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PlasticBasin",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PlasticBottleGallon",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PlasticContainer",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PlasticJerrycan",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PlasticThermos",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PortableGenerator",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PottedPlant01",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PottedPlant02",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_PottedPlant04",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_RiceCooker",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_RubberBoots_1",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_RubberBoots_2",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_ScooterOld",
+   "letters": "BC"
+  },
+  {
+   "piece": "Hq_SmallLpgTank",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_ThrowPillows01_1",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_ThrowPillows01_2",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_ToolCart",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_UtilityBox01",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_UtilityBox02",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_VintageSuitcase_1",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_VintageSuitcase_2",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_WateringCanMetal01",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_WickerBasket02",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_WoodenBookshelfWorn",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_WoodenCrate01",
+   "letters": "B"
+  },
+  {
+   "piece": "Hq_WoodenStool01",
+   "letters": "B"
+  }
+ ]
+}

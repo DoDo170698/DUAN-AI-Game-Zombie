@@ -112,6 +112,30 @@
    "take": "hem",
    "at": "shot:chan-dung+1.8",
    "shows": "Dự bị: chân dung cả đội dưới đèn đường"
+  },
+  {
+   "name": "12-karaoke",
+   "hud": false,
+   "take": "karaoke",
+   "at": "shot:kr-hanh-lang+2.2",
+   "shows": "Karaoke Ngõ Nhỏ: hành lang hẹp đèn tím, cả đội chặn bầy dồn tới",
+   "or": [
+    {
+     "at": "shot:kr-lung+1.5"
+    }
+   ]
+  },
+  {
+   "name": "13-cup-dien",
+   "hud": false,
+   "take": "cupdien",
+   "at": "shot:cd-bay+1.6",
+   "shows": "Cúp Điện: cả khu tắt đèn, chỉ còn trăng và đèn súng",
+   "or": [
+    {
+     "at": "shot:cd-lung+2"
+    }
+   ]
   }
  ]
 }

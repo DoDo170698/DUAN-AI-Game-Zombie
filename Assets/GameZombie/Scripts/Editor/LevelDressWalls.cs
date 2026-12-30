@@ -18,7 +18,7 @@ namespace GameZombie.Editor
         internal static Func<string, (Vector3 Min, Vector3 Max)> Size;
 
         /// <summary>A stretch of wall that one scene fills. Its frame has x to the right as one looks out of the wall, and z towards the street.</summary>
-        private sealed class Spot
+        private sealed partial class Spot
         {
             public DressWall Wall;
             public DressSheet Sheet;
@@ -27,13 +27,16 @@ namespace GameZombie.Editor
             public DressFrame F;
             public DressMesh Mesh, Paper, Dirt;
             public DressPart Part;
-            public float Room => Farthest - Back;
+            public float Room => (Deep > 0f ? Deep : Farthest) - Back;
 
             /// <summary>A piece of the kit with its back at the wall. False if it is too deep.</summary>
-            public bool Put(string piece, float x, float yaw = 0f, float scale = 1f, float lift = 0f, float half = 0f, float gap = 0.005f, float lean = 0f)
+            /// <param name="half">What stands out more to its sides is pressed: a handlebar that is turned.</param>
+            /// <param name="across">Its sides are along x and not along z.</param>
+            public bool Put(string piece, float x, float yaw = 0f, float scale = 1f, float lift = 0f, float half = 0f, float gap = 0.005f, float lean = 0f, bool across = false, int skip = 0)
             {
                 (Vector3 min, Vector3 max) = Size(piece);
-                if (half > 0f) (min.z, max.z) = (-half, half);
+                if (half > 0f && across) (min.x, max.x) = (-half, half);
+                else if (half > 0f) (min.z, max.z) = (-half, half);
                 float c = Mathf.Cos(yaw * Mathf.Deg2Rad), s = Mathf.Sin(yaw * Mathf.Deg2Rad), near = float.MaxValue, far = float.MinValue;
                 foreach (float px in new[] { min.x, max.x })
                 foreach (float pz in new[] { min.z, max.z })
@@ -43,7 +46,7 @@ namespace GameZombie.Editor
                     far = Mathf.Max(far, z);
                 }
                 if (far - near + gap > Room + 0.012f) return false;
-                Sheet.Pieces.Add(new DressPiece { Part = Part, Piece = piece, Position = F.At(x, lift, gap - near), Yaw = Wall.Yaw + yaw, Lean = lean, Scale = Vector3.one * scale, HalfDepth = half });
+                Sheet.Pieces.Add(new DressPiece { Part = Part, Piece = piece, Position = F.At(x, lift, gap - near), Yaw = Wall.Yaw + yaw, Lean = lean, Scale = Vector3.one * scale, HalfDepth = half, Across = across, Skip = skip });
                 if (lift < 0.02f) Shadow(x + (min.x + max.x) * 0.5f * scale * c, (far - near) * 0.5f + gap, (max.x - min.x) * scale * Mathf.Abs(c) + (max.z - min.z) * scale * Mathf.Abs(s), far - near);
                 return true;
             }
@@ -64,6 +67,13 @@ namespace GameZombie.Editor
 
         internal static void Run(DressSite site, string stage, DressSheet sheet)
         {
+            // Where the library has put nothing, everything is as it was.
+            foreach (DressStood old in site.Stood.Where(o => !o.Done)) Back(site, sheet, old);
+            Run(site, stage, sheet, null);
+        }
+
+        private static void Run(DressSite site, string stage, DressSheet sheet, List<DressStood> told)
+        {
             foreach (Zone zone in site.Zones)
             {
                 if (zone.Kind == ZoneKind.Room || zone.Kind == ZoneKind.Hall || zone.Kind == ZoneKind.Shop) continue;
@@ -72,7 +82,7 @@ namespace GameZombie.Editor
                 var recent = new Queue<string>();
                 foreach (DressWall wall in site.Walls.Where(w => w.Zone.Name == zone.Name))
                 {
-                    Stand(site, wall, sheet, dice, recent, share, Scenes, DressPart.Walls);
+                    Stand(site, wall, sheet, dice, recent, share, site.Green ? Scenes.Where(s => s.Name != "plants").ToArray() : Scenes, DressPart.Walls, told);
                     Fix(wall, sheet, dice, zone);
                 }
             }
@@ -80,7 +90,8 @@ namespace GameZombie.Editor
 
         // ---- On the ground ----
 
-        private static void Stand(DressSite site, DressWall wall, DressSheet sheet, DressDice dice, Queue<string> recent, float share, (string Name, float Width, int Weight, Action<Spot> Do)[] scenes, DressPart part)
+        /// <param name="told">Not null: every scene is laid out by itself and written down here, instead of on the sheet.</param>
+        private static void Stand(DressSite site, DressWall wall, DressSheet sheet, DressDice dice, Queue<string> recent, float share, (string Name, float Width, int Weight, Action<Spot> Do)[] scenes, DressPart part, List<DressStood> told = null)
         {
             const float margin = 0.42f;
             for (float at = wall.From + margin + dice.Range(0f, 0.5f); at < wall.To - margin - 0.7f;)
@@ -100,11 +111,13 @@ namespace GameZombie.Editor
                     if (back > 0.13f || !wall.Free(at, at + width, low, high, 0.6f) || hooked && part == DressPart.Walls && wall.Opens(at, at + width) || site.Kept(wall.At(middle, 0f, 0.3f), width * 0.5f)) continue;
                     if (!dice.Chance(share)) break;
                     Vector3 foot = wall.At(middle, 0f, 0f);
+                    DressSheet own = told == null ? sheet : new DressSheet { Dark = sheet.Dark };
                     run(new Spot
                     {
-                        Wall = wall, Sheet = sheet, Dice = dice, Middle = middle, Width = width, Back = back, F = wall.Frame(middle, 0f, back),
-                        Part = part, Mesh = sheet.Mesh(part, Stuff, foot), Paper = sheet.Mesh(part, Paper, foot, DressReach.Middle), Dirt = sheet.Mesh(part, Dirt, foot, DressReach.Middle)
+                        Wall = wall, Sheet = own, Dice = dice, Middle = middle, Width = width, Back = back, F = wall.Frame(middle, 0f, back),
+                        Part = part, Mesh = own.Mesh(part, Stuff, foot), Paper = own.Mesh(part, Paper, foot, DressReach.Middle), Dirt = own.Mesh(part, Dirt, foot, DressReach.Middle), Purse = site.Green || told != null ? site.Purse : null
                     });
+                    told?.Add(new DressStood { Wall = wall, Name = name, From = at, To = at + width, Low = low, High = high, Sheet = own, Mass = Weigh(own, wall, at, at + width) });
                     wall.Blocks.Add(new DressWall.Block { Piece = "Dress " + name, Kind = "Dress", From = at, To = at + width, Low = low, High = high, Near = 0f, Far = Farthest });
                     recent.Enqueue(name.Split(' ')[0]);
                     while (recent.Count > 4) recent.Dequeue();
@@ -123,15 +136,37 @@ namespace GameZombie.Editor
             int first = s.Dice.Whole(0, 4), turned = s.Dice.Chance(0.5f) ? 0 : 180;
             for (int i = 0; i < count; i++)
             {
-                float x = (i - (count - 1) * 0.5f) * 1.83f + s.Dice.Range(-0.03f, 0.03f);
-                s.Put(Motorbikes[(first + i + (i > 1 ? 1 : 0)) % 4], x, turned + (s.Dice.Chance(0.15f) ? 180 : 0), half: 0.17f);
+                float x = (i - (count - 1) * 0.5f) * 1.83f + s.Dice.Range(-0.03f, 0.03f), yaw = turned + (s.Dice.Chance(0.15f) ? 180 : 0);
+                if (!Another(s, x, yaw)) s.Put(Motorbikes[(first + i + (i > 1 ? 1 : 0)) % 4], x, yaw, half: 0.17f);
                 if (s.Dice.Chance(0.5f)) s.Dirt.Patch(s.F.At(x + s.Dice.Range(-0.2f, 0.2f), 0f, 0.2f), 0.5f, 0.4f, s.Dice.Range(0f, 360f), Atlas(s.Dice.Chance(0.5f) ? 1536 : 1792, 512, 256, 256), 0.0062f);
             }
         }
 
+        private static readonly string[] Makes = { "Hq_MotorbikeCub", "Hq_ScooterOld" };
+
+        /// <summary>Almost every other one is of the library, if this street has one. Those look along z, and they cost less than the ones of the kit.</summary>
+        private static bool Another(Spot s, float x, float yaw)
+        {
+            if (s.Purse == null) return false;
+            // A dice of its own: everything else in the street falls as it did before there was a library.
+            Vector3 at = s.F.At(x, 0f, 0f);
+            var dice = new DressDice($"make {Mathf.RoundToInt(at.x * 10f)} {Mathf.RoundToInt(at.z * 10f)}");
+            HqThing[] kinds = dice.Chance(0.45f) ? HqStock.Kinds(dice.Pick(Makes)) : new HqThing[0];
+            if (kinds.Length == 0) return false;
+            HqThing bike = dice.Pick(kinds);
+            return s.Put(bike.Name, x, yaw + 90f, half: 0.17f, across: true, skip: bike.Skip(3000));
+        }
+
         private static void Bicycle(Spot s)
         {
-            s.Put("St_Bicycle", 0f, s.Dice.Chance(0.5f) ? 0f : 180f, half: 0.16f);
+            HqThing[] old = s.Purse == null ? new HqThing[0] : HqStock.Kinds("Hq_BicycleOld");
+            float yaw = s.Dice.Chance(0.5f) ? 0f : 180f;
+            if (old.Length == 0) s.Put("St_Bicycle", 0f, yaw, half: 0.16f);
+            else
+            {
+                HqThing bike = old[Mathf.RoundToInt(s.Middle * 3f + 300f) % old.Length];
+                s.Put(bike.Name, 0f, yaw + 90f, half: 0.16f, across: true, skip: bike.Skip(2000));
+            }
             if (s.Dice.Chance(0.5f)) Pot(s, 0.75f, 0.12f);
         }
 

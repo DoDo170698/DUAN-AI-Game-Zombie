@@ -1,6 +1,6 @@
 # Kiến trúc mạng co-op (M2): nền không phụ thuộc thư viện
 
-Mã ở `Assets/GameZombie/Scripts/Net` (`GameZombie.Net`), test ở `Tests/EditMode/Net`. Có phòng chờ và giao diện (M2b). Đã chạy trong Unity và trong exe, kể cả sáu tiến trình trên một máy; chưa thử hai máy tính khác nhau. Bổ sung cho `docs/team/first-playable/03-architecture.md` mục 8.
+Mã ở `Assets/GameZombie/Scripts/Net` (`GameZombie.Net`), test ở `Tests/EditMode/Net`. Có phòng chờ và giao diện (M2b). Đã chạy trong Unity và trong exe, kể cả sáu tiến trình trên một máy; chưa thử hai máy tính khác nhau. Từ 0.7: mã hóa, mã phòng để chơi khác mạng và đổi chủ phòng, xem mục 8 (mã ở `Scripts/Net/Online`). Bổ sung cho `docs/team/first-playable/03-architecture.md` mục 8.
 
 ## 1. Quyết định
 | # | Quyết định | Lý do |
@@ -17,7 +17,7 @@ Mã ở `Assets/GameZombie/Scripts/Net` (`GameZombie.Net`), test ở `Tests/Edit
 | N9 | `MatchRunner.Follow(IMatchSource)`: cùng một `MatchRunner` chạy trận hoặc theo dõi trận từ mạng. Không tạo `RemoteMatchRunner` | Các lớp hiển thị giữ tham chiếu `MatchRunner` trong prefab, và Unity không lưu được tham chiếu kiểu interface. Cách này không phải sửa lớp hiển thị hay prefab nào |
 | N10 | Máy khách chạy lại chính `SurvivorMovement`, `WeaponSystem`, `ShoveSystem` của Sim cho nhân vật của mình (`SelfPrediction`) | Một luật, không có bản sao thứ hai. Sát thương vẫn do chủ phòng quyết |
 | N11 | Bù trễ khi bắn: chủ phòng lùi zombie về nhịp người chơi đang nhìn, tối đa 250 ms (`HordeHistory`) | Máy khách chỉ gửi số nhịp; số sai hay quá cũ bị kẹp về giới hạn |
-| N12 | `ITransport` tự viết trên UDP (`UdpTransport`) cho cùng máy và mạng LAN; Steam Networking Sockets thay vào khi ra internet | Chạy đo được ngoài Unity, không thêm gói. Unity Transport vẫn cắm được vào cùng interface nhưng chưa đem lại gì thêm |
+| N12 | `ITransport` tự viết trên UDP (`UdpTransport`) cho cùng máy, mạng LAN và từ 0.7 cả Internet (mục 8); Steam Networking Sockets vẫn thay vào được | Chạy đo được ngoài Unity, không thêm gói. Unity Transport vẫn cắm được vào cùng interface nhưng chưa đem lại gì thêm |
 | N13 | Không dùng Netcode for GameObjects | Phần NGO cho sẵn (đồng bộ vật thể, RPC, cấp chỗ) đã có ở N1–N11 dưới dạng gói lô; dùng NGO thì zombie phải đi đường riêng, và có hai hệ thống trạng thái |
 
 **Khi hết input của người chơi:** giữ lệnh cuối 0,25 giây, rồi đứng yên và nhả cò, sau 3 giây thì bot cầm. Có input lại thì người cầm lại; im lặng 10 giây thì mất kết nối. Lý do: mất vài gói không nên thành khựng hay đổi não; chạy và bắn tiếp quá 0,25 giây thì dễ gây hại; quá 3 giây mà đứng yên thì nhân vật chết oan. Rời đi chủ động thì bot cầm ngay.
@@ -33,6 +33,7 @@ Byte đầu là loại, 4 byte cuối là tổng kiểm (chống hỏng, không 
 | Snapshot | chủ → khách | số gói, khoảng cách tới gói gốc, nhịp; số lệnh cuối đã dùng của người nhận; trận, 6 người, cổng, vật phẩm; sự kiện; zombie |
 | Input | khách → chủ | gói đã nhận (số mới nhất và 32 gói trước), nhịp đang nhìn, số lệnh, các lệnh |
 | Enter, Room, Query, RoomInfo, Bye, Voice | | xem mục 6 |
+| Will | chủ → khách | xem mục 8.4 |
 
 | Dữ liệu | Độ mịn |
 |---|---|
@@ -77,9 +78,10 @@ Mọi gói từ mạng là dữ liệu không tin cậy: kiểm độ dài (gói
 | Dồn gói | 100 gói/giây cho một địa chỉ đã quen (input 60, Enter 20); 20 gói/giây cho một IP lạ; 200 câu trả lời/giây cho tất cả người lạ |
 | Chiếm hết chỗ | 8 đường cho một IP, 32 tất cả; đường không vào phòng bị bỏ sau 5 giây; bị từ chối thì bỏ ngay |
 | Tên bẩn | `PlayerName.Clean` ở cả hai đầu: tối đa 16 ký tự, bỏ ký tự điều khiển, đổi chiều chữ, vô hình, thẻ `<…>`; nhãn có `enableRichText = false` |
-| Đoán vé | 64 bit ngẫu nhiên; mỗi người chỉ nhận vé của mình |
+| Đoán vé | 64 bit ngẫu nhiên; mỗi người chỉ nhận vé của mình, người khác chỉ thấy một dấu băm từ vé (mục 8.4) |
+| Vào phòng có mã mà không có mã | Người ở ngoài mạng nội bộ phải có mã (`SealedLine.IsWelcome`), kể cả khi biết địa chỉ |
 
-UDP này **không mã hóa**: người đứng giữa đường truyền đọc và sửa được gói. Dùng trong mạng nội bộ và VPN; mở cổng ra Internet thì người chơi tự chịu rủi ro đó. Chủ phòng có nút "Mời ra" cạnh tên từng người; ai bị mời ra chỉ vào lại được khi phòng chơi xong.
+Từ 0.7 mọi đường truyền đều **mã hóa** (mục 8.3). Còn để trần: câu hỏi và câu trả lời tìm phòng trong mạng nội bộ (tên chủ phòng, số người), vì lúc đó chưa có đường truyền. Chủ phòng có nút "Mời ra" cạnh tên từng người; ai bị mời ra chỉ vào lại được khi phòng chơi xong.
 
 ## 6. Phòng và cờ (M2b)
 `RoomHost` và `RoomClient` giữ một đường truyền từ phòng chờ qua mọi trận. Máy khách gửi Enter lặp lại (tên, súng, sẵn sàng, vé; 0,5 giây một lần ở phòng chờ, 1 giây trong trận); chủ phòng trả lời bằng cả phòng. Không gói nào phải tới đúng lượt.
@@ -89,7 +91,7 @@ UDP này **không mã hóa**: người đứng giữa đường truyền đọc 
 | Enter | khách → chủ | phiên bản, băm luật chơi, vé, tên, súng, sẵn sàng, dấu giờ (đo trễ đi về); từ 5.5 thêm ghế muốn ngồi (nghề) và lá nghề muốn lấy |
 | Room | chủ → khách | pha (phòng chờ/trận), số thứ tự trận, sáu chỗ (bot, người, mất kết nối; tên; súng; sẵn sàng), chỗ và vé của người nhận. Từ 5.5 mỗi chỗ có người thì kèm mã người 16 bit: vào lại bằng vé cũ vẫn giữ mã, nên tắt tiếng đi theo người chứ không theo tên; và lá nghề của từng ghế, một bit "Báo trước lâu hơn" cho cả phòng |
 | Bye | hai chiều | rời phòng, đóng phòng (gửi 3 lần) |
-| Query, RoomInfo | người lạ ↔ chủ | tìm phòng, trên **cùng cổng** với trận (27015), nên chỉ cần mở một cổng |
+| Query, RoomInfo | người lạ ↔ chủ | tìm phòng, trên **cùng cổng** với trận (27015), nên chỉ cần mở một cổng. Từ 0.7 kèm số đời chủ phòng |
 | Voice | khách → chủ → khách | 40 ms tiếng nói (IMA ADPCM 16 kHz, 335 byte, 25 gói mỗi giây), chỉ khi người nói bật "Đồng đội nghe được tiếng mình". Chủ phòng kiểm ghế, độ dài, thứ tự, nhịp (30 gói mỗi giây, dồn tối đa 15) rồi chỉ chuyển cho người nghe được. Người ngoài tầm không nhận gói nào |
 
 - Chỗ ngồi chính là số nhân vật. Chủ phòng vào chỗ 0, từ 5.5 đổi được khi chọn nghề: `RoomState.HostSeat` là thuộc tính, không còn là hằng số. Hello mang số trận và số phiên: máy khách tải lại màn thì chủ phòng gửi lại từ đầu; máy còn ở trận cũ không lọt vào trận mới.
@@ -103,7 +105,8 @@ UDP này **không mã hóa**: người đứng giữa đường truyền đọc 
 |---|---|
 | `-gz-host [cổng]` | mở phòng, vào phòng chờ; chỉ máy này thấy |
 | `-gz-lan` | nghe cả mạng nội bộ (Windows có thể hỏi tường lửa) |
-| `-gz-join <ip[:cổng]>`, `-gz-name <tên>` | vào phòng; tên cho lần chạy này |
+| `-gz-online [mã]` | cho người khác mạng vào bằng mã; bỏ trống thì tự tạo mã. Không có cờ này thì mọi lần chạy bằng cờ `-gz-*` đều **không** liên lạc Internet |
+| `-gz-join <ip[:cổng] hoặc mã>`, `-gz-name <tên>` | vào phòng; tên cho lần chạy này |
 | `-gz-players <n>` | chủ phòng tự bắt đầu khi đủ n người |
 | `-gz-port <số>` | cổng của phòng và của danh sách phòng |
 | `-gz-net-sim <ms một chiều,% mất>` | làm xấu chiều gửi của máy này |
@@ -129,10 +132,97 @@ Mỗi bên một tiến trình `dotnet`, UDP thật trên một máy (i5-11400F)
 
 **Hai tiến trình, trận thường (4–9 zombie), người vào và rời giữa trận:** xuống 1,5–3,0 KB/s, lên 1,3–1,5 KB/s; trễ từ lệnh tới kết quả của chủ phòng 70–112 ms khi đường truyền 0 ms, 196–222 ms khi trễ một chiều 50 ms và mất 2%. Rời đi thì bot nhận ngay; tiến trình bị giết thì bot nhận sau khoảng 3 giây.
 
-## 8. Việc còn lại
+## 8. Khác mạng, mã hóa, đổi chủ phòng (0.7)
+Không có máy chủ của riêng game. `NetProtocol.Version` = 15.
+
+### 8.1 Tìm nhau bằng mã phòng
+| Bước | Chủ phòng (`OnlineHost`) | Người vào (`OnlineGuest`) |
+|---|---|---|
+| 1 | Tạo mã 8 ký tự ngay trên máy mình, mở cổng UDP IPv4 và IPv6 | Nhập mã, mở một cổng bất kỳ |
+| 2 | Tính khóa từ mã, nghe hộp thư trên ntfy | Như bên trái; hỏi STUN địa chỉ công khai của mình (tối đa 1,6 giây) |
+| 3 | Có người gõ cửa: hỏi lại STUN nếu câu trả lời cũ quá 15 giây, gửi thư trả lời kèm mọi địa chỉ | Gửi thư gõ cửa kèm mọi địa chỉ (mạng nội bộ, IPv4, IPv6), 4 giây một lần, tối đa 10 giây |
+| 4 | Gửi gói `Opens` tới từng địa chỉ của khách, 0,15 giây một lần | Gửi gói `Asks` tới từng địa chỉ của chủ phòng, 0,12 giây một lần, tối đa 7 giây |
+| 5 | Nghe được `Asks` thì đáp `Hears` | Nhận `Hears`: đường đó đi về được, bắt đầu nối (8.3) |
+
+- **Mã:** 25 ký hiệu `23456789BCFGHJKMNPQRSTVXZ`, khoảng 37 bit. Ngoài 0, O, 1, I, L còn bỏ nguyên âm và D, W, vì bộ gõ Telex và VNI đổi "DD", "W" hay nguyên âm kèm số thành chữ khác, và để không ghép thành từ bậy. Hiện dạng `K7XM-4QPT`; nhập nhận chữ thường, dấu cách, dấu gạch, và cả đoạn tin nhắn có mã bên trong khi bấm "Dán".
+- **Khóa:** PBKDF2-SHA256 300.000 vòng, ngoài luồng chính (khoảng 0,5 giây), rồi HKDF tách thành tên hộp thư, khóa thư, khóa gói mở đường, khóa đường truyền. Không có muối riêng cho từng phòng vì lúc đó hai bên chưa nói được gì với nhau. Mã sống cùng phòng; ai dò ra sau khi phòng đóng cũng không đọc lại được lưu lượng đã ghi, vì mỗi đường truyền còn có khóa X25519 dùng một lần.
+- **Thư** (`Letter`): ChaCha20-Poly1305, luôn dài 294 ký tự, không có tên người hay tên game. ntfy thấy địa chỉ IP của máy gửi, tên hộp thư (32 số hex) và giờ; không thấy nội dung. Có tiêu đề `Cache: no`, `Firebase: no`.
+- **Tần suất:** ntfy.sh cho 60 yêu cầu một lúc và 250 thư mỗi ngày cho một IP. Mỗi người vào thường tốn 2 thư, thư lạc thì tối đa 6; phòng đang mở không gửi gì thêm. `NtfyMailbox` tự chặn ở 12 thư một lúc và 3 thư mỗi phút sau đó; gặp HTTP 429 thì nghỉ 60 giây.
+- **Máy chủ** nằm ở một chỗ, `OnlineServices`: ba địa chỉ STUN (Cloudflare, Google) hỏi cùng lúc, một trả lời là đủ; danh sách ntfy hiện có `https://ntfy.sh`, thêm máy khác vào là hai bên dùng tất cả. Máy ntfy công cộng của người khác chỉ thêm khi chủ của nó đồng ý.
+- **Riêng tư:** chỉ có hai việc chạm tới Internet: tạo phòng khi công tắc "Bạn ở khác mạng vào bằng mã" đang bật (`roomsOnline`, mặc định bật, có câu giải thích ngay dưới), và nhập mã. Chơi một mình, tìm phòng trong mạng nội bộ, vào bằng địa chỉ: không. Trong phòng, chủ phòng và từng khách thấy địa chỉ IP của nhau; khách không thấy IP của khách khác, trừ khi một người trong số họ lên làm chủ phòng.
+
+### 8.2 Kết quả của việc tìm
+| `SearchTrouble` | Khi nào | Người chơi thấy |
+|---|---|---|
+| `NoService` | 7–12 giây không ra được ntfy hoặc không biết địa chỉ nào của mình | "Chưa ra được Internet" |
+| `NoRoom` | 10 giây không ai trả lời | "Không thấy phòng này" |
+| `NoWay` | Chủ phòng đã trả lời, 7 giây không đường nào thông | "Không nối được hai máy", kèm ba cách khác |
+
+Nối được: hai bộ định tuyến gia đình thường gặp (NAT hình nón, lọc kiểu nào cũng được); một bên NAT đối xứng và bên kia chỉ lọc theo địa chỉ; hai máy cùng nhà; hoặc cả hai có IPv6. Không nối được khi thiếu IPv6: hai NAT đối xứng, hoặc NAT đối xứng gặp NAT lọc theo cổng. Tường lửa chặn UDP thì cũng không.
+
+Để dò lỗi, log có một dòng khi tìm hỏng (`No room by this code …`) và mỗi khi cửa vào bằng mã của chủ phòng đổi trạng thái (`The door for friends elsewhere is …`): ntfy và STUN có trả lời không, có IPv6 không, NAT có đối xứng không. Dòng này không chứa IP hay mã phòng.
+
+### 8.3 Mã hóa (`SealedLine`)
+Lớp bọc `ITransport`, nằm trên mọi đường truyền kể cả cùng máy. Viết bằng C# thuần (`X25519`, `ChaChaPoly`, `Sha256`), vì Mono của Unity không có sẵn ở mọi máy; kiểm bằng véc-tơ của RFC 7748, 8439, 5869 và 7914.
+
+| Gói | Nội dung | Byte |
+|---|---|---|
+| Chào, khách → chủ | dấu, phiên bản, có mã hay không, khóa công khai, dấu xác thực | 51 |
+| Đáp, chủ → khách | dấu, khóa công khai, dấu xác thực | 49 |
+| Dữ liệu | dấu, số đếm 32 bit, nội dung đã mã hóa, dấu xác thực | nội dung + 21 |
+
+- Khóa = HKDF(X25519, muối là khóa của mã phòng, hai khóa công khai). Mỗi chiều một khóa, số đếm không dùng lại, cửa sổ chống phát lại 64 gói.
+- **Có mã:** hai bên chứng minh cho nhau là cùng biết mã; kẻ đứng giữa không chen vào được.
+- **Không có mã** (danh sách phòng, địa chỉ): vẫn bí mật với người chỉ nghe lén, nhưng **không xác thực**: kẻ sửa được gói ngay trong mạng nội bộ có thể đóng vai chủ phòng. Chấp nhận, vì ở đó chưa có gì chung để chứng minh.
+- Khách im 2 giây thì chào lại, nên đổi địa chỉ hay chủ phòng quên đường đều tự lành.
+- Đo bằng Mono của Unity trên máy phát triển: mã hóa 1.200 byte khoảng 30 µs, một lần trao khóa khoảng 3 ms, không cấp phát bộ nhớ theo gói. Tốn thêm 0,4 KB/s xuống và 0,6 KB/s lên mỗi máy khách.
+- Bản 0.6 vào phòng 0.7 thì được báo khác phiên bản. Chiều ngược lại chỉ thấy "Không kết nối được", vì bản 0.6 không hiểu lời chào; danh sách phòng vẫn ghi "Khác phiên bản".
+
+### 8.4 Đổi chủ phòng
+Chủ phòng để sẵn ở mọi máy khách một **di chúc** (`RoomWill`), vì máy hỏng thì không nói được gì nữa. Gói `Enter` của khách mang số di chúc đang có; khác bản mới thì chủ phòng gửi lại, nhanh nhất 0,8 giây một lần, chia phần 1.000 byte.
+
+| Trong di chúc | Để làm gì |
+|---|---|
+| Số phòng, đời chủ thứ mấy (`Reign`), mã phòng | Mở lại đúng phòng đó; đời cao hơn thắng |
+| Từng người: mã người, dấu băm của vé, có thể kế nhiệm không, địa chỉ nếu ở cùng mạng nội bộ | Ai về đúng nhân vật của người đó. Không ai nhận địa chỉ Internet của khách khác |
+| Seed; bản lưu chuyến đi ở đầu chặng (`RunSaveStore.Pack`, cùng định dạng với bản lưu chơi một mình, dài nhất đo được 4,3 KB, trần 7.000 byte) | Chơi lại từ đầu chặng |
+| Dấu vé của những người đã bị mời ra | Họ không vào lại được chỉ vì đổi chủ |
+
+**Thứ tự kế nhiệm:** người có bộ định tuyến dễ vào trước, rồi tới người ở phòng lâu nhất. BOT và người đang mất kết nối không kế nhiệm.
+
+**`Succession`** chạy trên từng máy khách, không ai phải hỏi ai:
+1. Chủ phòng chào rời đi: người đầu hàng mở lại phòng ngay. Mất tín hiệu: sau 10 giây im lặng, chờ thêm 5 giây cho đường truyền tự lành.
+2. Mọi người cùng tìm chủ mới (`RoomSearch`): trong mạng nội bộ theo số phòng (cổng 27015–27018 và địa chỉ các máy cùng nhà), và bằng mã phòng qua Internet nếu đã vào bằng mã hoặc công tắc đang bật.
+3. Cứ 12 giây không thấy ai thì tới lượt người kế tiếp mở phòng. Máy không nối được với ai thì hiểu là chính nó mất mạng, không tự lập phòng; sau 40 giây thì thôi.
+4. Người mới giữ mã, số phòng, chỗ ngồi. Chuyến đi chơi lại từ đầu chặng, trận nhanh từ đầu trận, cùng seed. Trận bắt đầu lại chờ người cũ tối đa 25 giây; ai chưa về thì BOT giữ nhân vật và họ vào lại được sau.
+5. Chủ cũ quay lại: cửa phòng của máy đó thấy đời cao hơn thì đóng, màn hình báo "Phòng đã có chủ mới" và mời sang đó. Chỉ hỏi khi không còn ai ở phòng cũ.
+
+| Trường hợp | Điều xảy ra |
+|---|---|
+| Đang đọc bảng kết quả | Bảng còn nguyên; người kế nhiệm có nút của chủ phòng |
+| Phòng không có mã, khách ở ngoài mạng nội bộ | Không ai mở lại được, câu báo như trước |
+| Bản lưu trong di chúc không dùng được | Cả đội về phòng chờ của chủ mới |
+| Mất chủ phòng đúng lúc vừa qua chặng (khoảng 1 giây) | Chơi lại chặng vừa qua |
+| Hai người cùng mở phòng | Đời cao hơn thắng; người kia được báo như chủ cũ |
+
+### 8.5 Chỗ cho trạm trung chuyển
+`SealedLine` chỉ cần một `ITransport` gửi được gói. Trạm trung chuyển (Steam, hay máy chủ riêng) là một `ITransport` khác, đưa vào ở `RoomSession.Lead` và `RoomSession.Enter` khi `OnlineGuest` báo `NoWay`. Vì mã hóa nằm ở trên, trạm không đọc được gì.
+
+### 8.6 Đã kiểm
+| Cách | Kết quả |
+|---|---|
+| Test EditMode chạy bằng Mono của Unity, ngoài Unity | Véc-tơ mật mã, STUN, mã, thư, đường truyền mã hóa, đổi chủ phòng; `NatLab` giả lập bộ định tuyến hình nón, lọc theo địa chỉ, theo cổng, đối xứng, hairpin và IPv6 |
+| Hai tiến trình .NET, STUN và ntfy thật, trên một máy | Từ lúc nhập mã tới lúc ở trong phòng: 5,3 giây qua mạng nội bộ, 4,0 giây khi giấu địa chỉ nội bộ và 3,8 giây khi chỉ có IPv6 (đi qua IPv6 công khai). Chỉ có IPv4 công khai thì báo `NoWay` đúng như thiết kế, vì bộ định tuyến ở đây không có hairpin |
+| Ba tiến trình .NET, STUN và ntfy thật, chủ phòng bị giết ngang | 10 giây sau hai khách biết mất chủ phòng, 6,4 giây nữa người đầu hàng mở lại phòng với cùng mã, người kia chỉ dùng mã mà tìm ra và về đúng ghế: khoảng 21 giây từ lúc chủ phòng chết |
+| `NtfyMailbox` chạy bằng Mono của Unity, máy chủ giả trên máy này (HTTP, không TLS) | Tin bị chia hai mảnh vẫn tới sau khoảng 75 ms; đường bị cắt thì tự nối lại sau 2 giây; HTTP 429 và máy chủ không có thì báo hỏng; gửi dồn 40 tin chỉ đi 12; rời phòng là cúp máy ngay |
+| Bài QA cho exe | `qa.py host2` (đổi chủ, không Internet), `qa.py code2` (mã phòng và đổi chủ, có Internet) |
+
+Chưa thử: hai đường Internet khác nhau; NAT đối xứng thật; HTTPS từ trong exe của game (`code2` sẽ thử).
+
+## 9. Việc còn lại
 1. Thử hai máy tính thật qua Wi-Fi và qua VPN. Trong Unity và trong exe đã chạy, đo sáu tiến trình trên một máy: 8,4 KB/s xuống mỗi máy khách.
 2. Trễ đi về trên khoảng 100 ms vượt trần 250 ms (hình 100 ms, hàng đợi lệnh 50 ms), phần dư không được bù. Cú xô chưa bù trễ.
 3. Độ giật và tản đạn tính riêng ở mỗi bên, nên vết đạn trên hình có thể lệch nhẹ so với phát bắn thật.
 4. Vào giữa trận: nhạc đợt lớn đúng lại từ đợt sau.
-5. Đổi chủ phòng: chưa làm, chủ phòng thoát thì trận kết thúc. Mời người ra và chọn nhân vật (qua nghề) đã có ở 5.5.
-6. Mời bạn bè, xuyên NAT, mã hóa: Steam Networking Sockets qua `ITransport`, cần App ID (`docs/team/first-playable/09-phat-hanh-steam.md` mục 5.4).
+5. Trạm trung chuyển cho hai bộ định tuyến chặn nhau (mục 8.5). Mời bạn bè qua Steam: Steam Networking Sockets qua `ITransport`, cần App ID (`docs/team/first-playable/09-phat-hanh-steam.md` mục 5.4).
+6. Thử mã phòng với hai đường Internet thật khác nhau, có cả mạng di động.

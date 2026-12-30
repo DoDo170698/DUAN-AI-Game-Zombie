@@ -41,6 +41,15 @@ namespace GameZombie.Sim
         [field: SerializeField] public float crackerRadius { get; internal set; } = 26f;
         [field: SerializeField] public float crackerBlindRange { get; internal set; } = 2.5f;
 
+        /// <summary>
+        /// The loudspeakers of the karaoke. They play for so long, and who has nobody within the blind range leaves him for the
+        /// music from so far. Whoever hunts nobody comes from as far as the noise goes.
+        /// </summary>
+        [field: SerializeField] public float karaokeSeconds { get; internal set; } = 12f;
+        [field: SerializeField] public float karaokeRadius { get; internal set; } = 30f;
+        [field: SerializeField] public float karaokeBlindRange { get; internal set; } = 4f;
+        [field: SerializeField] public float karaokeNoiseRadius { get; internal set; } = 45f;
+
         // Rounds from a tin
         [field: SerializeField] public int tinMagazines { get; internal set; } = 2;
         [field: SerializeField] public int tinLeast { get; internal set; } = 10;

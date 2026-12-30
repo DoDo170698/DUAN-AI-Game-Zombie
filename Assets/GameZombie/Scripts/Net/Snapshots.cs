@@ -342,7 +342,7 @@ namespace GameZombie.Net
                 valid &= values[at + ZombieField.Variant] <= 2 && values[at + ZombieField.Target] <= _layout.Survivors &&
                          (values[at + ZombieField.Alive] != 0) == (values[at + ZombieField.Mode] != 0);
             }
-            return valid && RogueQuantizer.IsValid(values, _layout) && BossQuantizer.IsValid(values, _layout) && RunQuantizer.IsValid(values, _layout);
+            return valid && RogueQuantizer.IsValid(values, _layout) && BossQuantizer.IsValid(values, _layout) && RunQuantizer.IsValid(values, _layout) && KaraokeQuantizer.IsValid(values, _layout);
         }
     }
 }

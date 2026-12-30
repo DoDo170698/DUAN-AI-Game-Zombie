@@ -1,0 +1,11 @@
+Model Information:
+* title:	Military Canteen
+* source:	https://sketchfab.com/3d-models/military-canteen-a657cba8121c4da0a529f54ecbec10ef
+* author:	FrieDev (https://sketchfab.com/FrieDev)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Military Canteen" (https://sketchfab.com/3d-models/military-canteen-a657cba8121c4da0a529f54ecbec10ef) by FrieDev (https://sketchfab.com/FrieDev) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

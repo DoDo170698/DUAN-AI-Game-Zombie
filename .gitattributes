@@ -38,3 +38,5 @@ ZA_*.asset filter=lfs diff=lfs merge=lfs -text
 *_NavMesh.asset filter=lfs diff=lfs merge=lfs -text
 # Pictures of the README stay outside LFS: every look at the page would count against the monthly downloads
 docs/images/** !filter !diff !merge -text
+# Geometry of the kept originals
+SourceArt/**/*.bin filter=lfs diff=lfs merge=lfs -text

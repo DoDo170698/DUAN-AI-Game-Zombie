@@ -1,9 +1,9 @@
 namespace GameZombie.Sim
 {
     /// <summary>A part of the map. Sent as a number: new ones go to the end.</summary>
-    public enum RoutePiece : byte { None, P01, P02, P03, P04, P05, P06 }
+    public enum RoutePiece : byte { None, P01, P02, P03, P04, P05, P06, P07 }
     /// <summary>What a road promises and what it asks for. Sent as a number: new ones go to the end.</summary>
-    public enum RouteMark : byte { Familiar, Crowded, Quiet, Rain, Jam }
+    public enum RouteMark : byte { Familiar, Crowded, Quiet, Rain, Jam, Blackout }
 
     /// <summary>One stage of a run. Second is None in the last one, which has a single piece.</summary>
     public struct StagePlan

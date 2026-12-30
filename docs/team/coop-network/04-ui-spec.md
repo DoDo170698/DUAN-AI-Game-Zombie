@@ -190,3 +190,41 @@ Giữ "Chơi" là nút chính duy nhất và là tiêu điểm ban đầu. Thứ
 | Phòng chờ, menu Esc | Chủ phòng có nút "Mời ra" cạnh tên từng người, có hỏi lại. Người bị mời ra thấy "Chủ phòng đã mời bạn ra" và chỉ vào lại được sau khi phòng chơi xong |
 | Trong trận | Từ hai người trở lên, ai không chạm phím 20 giây thì BOT chơi thay: hỏi "Bạn còn đó không?" trước, rồi "BOT đang chơi thay bạn"; bấm phím bất kỳ là chơi tiếp |
 | Phòng chờ, menu Esc | Nút micro cạnh tên để tắt tiếng từng người trên máy mình |
+
+## 8. Mã phòng và đổi chủ phòng (0.7)
+Thắng các mục trên khi lệch. Câu chữ ở `UiText.Online.cs`; luật mạng ở 03 mục 8.
+
+**Màn Chơi cùng bạn** (tọa độ trong màn; cột trái x 120 rộng 640, cột phải x 840 rộng 960):
+| Tab | Phần tử | y | Ghi chú |
+|---|---|---|---|
+| 1 | "Tên của bạn" | 216 | Như cũ |
+| 2 | "Tạo phòng" | 300 | Vẫn là nút chính và **tiêu điểm ban đầu** |
+| 3 | Công tắc "Bạn ở khác mạng vào bằng mã" | 392 | Mặc định bật, nhớ ở `roomsOnline`. Ngay dưới (y 460) là câu nói rõ máy sẽ liên lạc với ai; tắt thì câu đổi thành "Chỉ người cùng mạng vào được. Game không liên lạc gì với Internet." |
+| 4–6 | "Vào bằng mã phòng": ô mã 440, "Dán" 160, "Vào" 184 | 216 | Chỗ dễ thấy nhất bên phải. Tối đa 12 ký tự; Enter = "Vào". "Dán" tìm mã trong bất cứ đoạn chữ nào vừa chép, để tay cầm cũng vào được. Dòng dưới (y 288) đổi thành câu sửa lỗi kèm "!" ngay khi gõ một ký tự không thể có trong mã |
+| 7 | Danh sách phòng trong mạng nội bộ | 400, cao 344 | Như cũ |
+| 8–9 | "Vào bằng địa chỉ" | 816 | Lùi xuống cuối, ghi "Dành cho mạng ảo (VPN), hoặc khi danh sách không hiện phòng." |
+
+**Đang tìm phòng** (`WaitScreen`): "Đang tìm phòng K7XM-4QPT…", rồi "Thấy phòng rồi. Đang nối hai máy…", nút "Hủy". Hỏng thì hiện hộp có "Thử lại" và "Đóng":
+| Tiêu đề | Câu |
+|---|---|
+| "Không thấy phòng này" | "Kiểm tra lại mã. Chủ phòng phải đang mở phòng và cho bạn ở khác mạng vào." |
+| "Chưa ra được Internet" | "Kiểm tra mạng rồi thử lại. Nếu ngồi cùng mạng với chủ phòng, bạn chọn phòng trong danh sách." |
+| "Không nối được hai máy" | "Phòng vẫn mở, nhưng bộ định tuyến hai bên chặn nhau. Hãy để người khác tạo phòng, đổi sang mạng di động, hoặc dùng chung một mạng ảo (VPN)." |
+| "Phòng này cần mã" | Vào bằng địa chỉ từ ngoài mạng nội bộ khi phòng có mã |
+
+**Phòng chờ** (`InvitePart`, cột phải x 1290): "Mã phòng" y 56, mã `.t-title` giãn chữ 6 px y 100, "Chép mã" y 170, trạng thái cửa y 240 ("Đang mở phòng…", "Gửi mã này cho bạn bè. Ở đâu cũng vào được.", hoặc "Chưa ra được Internet. Người cùng mạng vẫn vào được bằng {địa chỉ}."). Khách cũng thấy và chép được mã. Phòng không có mã thì hiện địa chỉ như trước.
+
+**Rời phòng khi còn người khác:** không còn "Đóng phòng?". Chủ phòng thấy "Rời phòng?" / "{tên} sẽ làm chủ phòng, mọi người ở lại."; trong trận thêm "Cả đội chơi lại từ đầu chặng." (trận nhanh: "từ đầu trận"). Không còn ai thì nút vẫn là "Đóng phòng", "Kết thúc trận".
+
+**Mất chủ phòng:**
+| Ai | Thấy gì |
+|---|---|
+| Mọi khách | Lớp phủ "{tên} đã rời phòng" hoặc "Mất kết nối với {tên}", dưới là "Đang chờ {người kế nhiệm} mở lại phòng…", nút "Rời phòng" |
+| Tới lượt mình | "Đang tìm những người còn lại. Nếu không thấy ai, bạn sẽ làm chủ phòng." |
+| Tìm được chủ mới | "Đang vào lại phòng…", rồi màn tải ghi "{tên} là chủ phòng mới. Cả đội chơi lại từ đầu chặng." |
+| Chủ mới, đang trong trận | Màn tải ghi "{tên} đã rời phòng. Bạn là chủ phòng mới. Cả đội chơi lại từ đầu chặng." |
+| Chủ mới, ở phòng chờ hoặc bảng kết quả | Hộp "Bạn là chủ phòng mới" |
+| Đang đọc bảng kết quả | Bảng giữ nguyên; dòng "Đang chờ chủ phòng {tên}…" tự đổi theo |
+| Chủ cũ, có mạng lại | Hộp "Phòng đã có chủ mới" với "Sang phòng đó" và "Ở lại đây" |
+
+**QA chụp thêm ở hai cỡ, hai thứ tiếng:** màn Chơi cùng bạn khi công tắc bật, tắt, và khi gõ mã sai; ba hộp lỗi; phòng chờ có mã ở cả ba trạng thái cửa; lớp phủ chờ chủ mới với tên 16 chữ "W"; màn tải có câu đổi chủ; hộp "Phòng đã có chủ mới".

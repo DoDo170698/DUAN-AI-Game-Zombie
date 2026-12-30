@@ -150,7 +150,7 @@ namespace GameZombie.Client
             bool warn = refused && !busy;
             UiKit.Show(_progress, busy);
             UiKit.Show(_key, !warn);
-            UiKit.Show(_hold, !busy && !warn && !off && !waits && kind != InteractKind.Pickup && kind != InteractKind.OpenCabinet && kind != InteractKind.TakeRoad && kind != InteractKind.StartHorn);
+            UiKit.Show(_hold, !busy && !warn && !off && !waits && kind != InteractKind.Pickup && kind != InteractKind.OpenCabinet && kind != InteractKind.TakeRoad && kind != InteractKind.StartHorn && kind != InteractKind.StartKaraoke);
             _key.EnableInClassList("is-held", busy);
             _key.EnableInClassList("is-locked", full || shut || waits || off);
             _heals = self.Action == HoldAction.HealSelf;

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 b0f9e1fd5f85bb8d8e350a9d1a17f404c99a211728445c44c94ef72c70df5737, 14935288 byte).
+Trang nguồn: https://sketchfab.com/3d-models/stage-speaker-black-f3209a6a45b844df92560099f982a508
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

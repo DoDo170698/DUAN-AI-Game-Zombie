@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 d0a3fc8f85b329b09801fb619850f559cc85f79d14becb97d501c5788194d87e, 12268189 byte).
+Trang nguồn: https://sketchfab.com/3d-models/house-plants-1347ac536bea469281cc07d68e076654
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

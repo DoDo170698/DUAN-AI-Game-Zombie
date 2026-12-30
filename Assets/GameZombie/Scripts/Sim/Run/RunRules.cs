@@ -75,7 +75,7 @@ namespace GameZombie.Sim
             {
                 RunSeed = before.RunSeed, Stage = (byte)(before.Stage + 1), Choices = before.Choices,
                 Team = new CarriedSurvivor[view.SurvivorCount],
-                TeamCards = view.Cards.Team.Owned, TeamTurns = view.Cards.Team.Turns, TeamTurnsDone = cards.TeamTurnsDone,
+                TeamCards = view.Cards.Team.Owned, TeamTurns = view.Cards.Team.Turns, TeamTurnsDone = cards.TeamTurnsDone, RareTeamTurns = cards.RareTeamTurns,
                 Elapsed = before.Elapsed + view.Match.Elapsed, Kills = before.Kills + view.Match.ZombiesKilled,
                 Difficulty = before.Difficulty, CardPool = before.CardPool, LongWarnings = before.LongWarnings, Player = before.Player
             };
@@ -152,7 +152,7 @@ namespace GameZombie.Sim
         {
             if (carry?.Team == null || carry.Team.Length != MatchSimulation.TeamSize || carry.Stage < 1 || carry.Stage >= config.Run.stages.Count ||
                 carry.Choices >> carry.Stage != 0 || !(carry.Elapsed >= 0f && carry.Elapsed < MostSeconds) || carry.Kills < 0 ||
-                carry.TeamTurns > MostTurns || carry.TeamTurnsDone > MostTurns || !AreCards(carry.TeamCards, true, config) || !carry.Variant.IsValid(config) || carry.Player >= carry.Team.Length) return false;
+                carry.TeamTurns > MostTurns || carry.TeamTurnsDone > MostTurns || carry.RareTeamTurns > MostTurns || !AreCards(carry.TeamCards, true, config) || !carry.Variant.IsValid(config) || carry.Player >= carry.Team.Length) return false;
             foreach (CarriedSurvivor s in carry.Team)
             {
                 bool valid = !s.Dead && s.Health > 0 && s.Health <= config.Survivor.maxHealth && s.Medkits >= 0 && s.Medkits <= config.Survivor.medkitCarryMax &&

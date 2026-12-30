@@ -137,6 +137,9 @@ namespace GameZombie.Client
                 case GameplayEventType.HornStarted:
                     AddNotice(UiText.NoticeHorn(e.ActorId, playerId), Icon.Loud, Palette.Warn, false);
                     return UiSound.None;
+                case GameplayEventType.KaraokeStarted:
+                    AddNotice(UiText.NoticeKaraoke(e.ActorId, playerId), Icon.Loud, Palette.Warn, false);
+                    return UiSound.None;
                 case GameplayEventType.StashTaken:
                     AddNotice(UiText.NoticeStash(e.ActorId, playerId, e.Amount), Icon.Horde, Palette.Warn, false);
                     return UiSound.Notice;

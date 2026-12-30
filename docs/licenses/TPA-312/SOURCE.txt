@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 f02d9f71066d4009ca40ee8b2ee1d126b7ba9a5d7f78c67c4eb99ecfbb53f369, 38032834 byte).
+Trang nguồn: https://sketchfab.com/3d-models/bicycle-collection-free-980b7f6ddcfb434cbd347d919ddbef06
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

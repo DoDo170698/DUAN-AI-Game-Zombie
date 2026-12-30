@@ -45,7 +45,7 @@ namespace GameZombie.Sim
             if (input.Match == MatchPhase.Preparing || input.Match == MatchPhase.Ended || input.Match == MatchPhase.SafeRoom) return;
 
             DifficultyPoint difficulty = Difficulty(_config.difficultyCurve, input.Elapsed);
-            float scale = _config.humanCountSpawnMultiplier[Mathf.Clamp(input.HumanCount, 1, _config.humanCountSpawnMultiplier.Count) - 1] * _crowd;
+            float scale = _config.humanCountSpawnMultiplier[Mathf.Clamp(input.HumanCount, 1, _config.humanCountSpawnMultiplier.Count) - 1] * _crowd * input.CrowdScale;
             _phaseTime += input.Dt;
             if (input.Match != MatchPhase.Advancing)
             {

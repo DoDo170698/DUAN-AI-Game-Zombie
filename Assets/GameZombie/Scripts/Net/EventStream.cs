@@ -126,6 +126,7 @@ namespace GameZombie.Net
                 case GameplayEventType.GearLanded: return e.ActorId >= 0 && GearRules.IsThrown((GearKind)e.Param) && e.Value >= 0f;
                 case GameplayEventType.Exploded: return e.ActorId >= 0 && e.Param <= (byte)GearKind.Grenade && e.Value > 0f;
                 case GameplayEventType.ZombieBurning: return e.ActorId >= 0 && e.TargetId >= 0 && e.Value > 0f;
+                case GameplayEventType.KaraokeStarted: return e.ActorId >= 0 && e.TargetId >= 0 && e.TargetId < layout.Karaoke && e.Value > 0f;
             }
             if (e.Type >= GameplayEventType.StageHoldStarted) return true;
             return e.Type >= GameplayEventType.BossArrived ? e.Param <= BossConfig.Stages : e.TargetId >= 0 && e.Param > 0 && e.Param <= RogueQuantizer.LastSpecial;

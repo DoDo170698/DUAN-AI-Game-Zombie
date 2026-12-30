@@ -37,6 +37,11 @@
                                                              in eleven starts without any switch (RP-01, 04, 06 to 13, 15)
   python -I tools/qa/qa.py idle2 <copy>                      build 5.1: a room of two games: somebody comes late into a hard night, leaves the keyboard, a bot plays for him,
                                                              and he is sent away in the end (RP-05, RP-14, AFK)
+  python -I tools/qa/qa.py host2 <copy>                      version 0.7: a room of two games outlives its host: he leaves the lobby, the next one leaves the match, and in the end
+                                                             the whole program of the host stands still. Only on this machine; nothing goes to the Internet
+  python -I tools/qa/qa.py code2 <copy>                      version 0.7: a room that is found by its code, over the REAL STUN and ntfy.sh (about fifteen short messages): a wrong code,
+                                                             the right one, a host who hangs, the same code with the next host, the old one follows him there. Windows may ask
+                                                             whether the game may use the network; whatever is answered, both games are on this machine
   python -I tools/qa/qa.py mean2 <copy>                      build 5.3: the same with a guest whose game was changed: the last command number there is, and packets full of noise
   python -I tools/qa/qa.py hordecalls <copy>                 PF-02: draw calls of the horde with all three kinds of special zombies
   python -I tools/qa/qa.py balance <copy> file.jsonl ...     finished matches against 04-game-design.md 11.2
@@ -57,6 +62,7 @@ import importlib.util
 import json
 import os
 import re
+import secrets
 import shlex
 import shutil
 import socket
@@ -166,9 +172,10 @@ def compile_agent(copy, tests=None):
     with open(os.path.join(data_folder(copy), 'Managed', 'GameZombie.Sim.dll'), 'rb') as file:
         names = file.read()
     options = ['-define:' + define for define, name in (('QA_ROGUE', b'CardOffers'), ('QA_RUN', b'BossSystem'), ('QA_NEXT', b'RunVariant'), ('QA_BEHIND', b'leftBehindWave'), ('QA_CABLE', b'CableAbility'), ('QA_CARDS24', b'LampSystem'), ('QA_JOBS', b'JobCards'), ('QA_WORDS', b'QuickWords'), ('QA_PAIRS', b'RunPairs')) if name in names]
-    # Voices between the people of a room came after 5.1. They live in another assembly.
+    # Voices between the people of a room came after 5.1, codes for a room and the next host with 0.7. They live in another assembly.
     with open(os.path.join(data_folder(copy), 'Managed', 'GameZombie.Net.dll'), 'rb') as file:
-        options += ['-define:QA_VOICE'] if b'VoicePacket' in file.read() else []
+        names = file.read()
+    options += ['-define:' + define for define, name in (('QA_VOICE', b'VoicePacket'), ('QA_ONLINE', b'\0Succession\0')) if name in names]
     # Version 5.3: keys of one's own with a gamepad, and a second language.
     with open(os.path.join(data_folder(copy), 'Managed', 'GameZombie.Client.dll'), 'rb') as file:
         names = file.read()
@@ -304,9 +311,9 @@ class Sockets(threading.Thread):
                         self.seen.setdefault(row, round(time.time() - self.began, 1))
             time.sleep(0.2)
 
-    def outside(self):
-        """Connections with another machine. Nothing in the game uses TCP, so one of those is always wrong."""
-        return [row for row in self.seen if row[0] == 'TCP' and row[3] and not row[3].startswith(('0.0.0.0', '127.', ':::', '::1:', '::ffff:127.'))]
+    def outside(self, online=False):
+        """Connections with another machine. Nothing in the game uses TCP but a room with a code, which has its letters passed on over HTTPS."""
+        return [row for row in self.seen if row[0] == 'TCP' and row[3] and not row[3].startswith(('0.0.0.0', '127.', ':::', '::1:', '::ffff:127.')) and not (online and row[3].endswith(':443'))]
 
 
 class Run:
@@ -334,7 +341,9 @@ class Run:
         self.started = time.time()
         self.process = subprocess.Popen(command, env=environment(), startupinfo=window, cwd=os.path.join(QA, copy))
         self.code = None
-        self.alone = not any(a in ('-gz-host', '-gz-join', '-gz-lan', '-gz-net-bench') for a in args)
+        self.alone = not any(a in ('-gz-host', '-gz-join', '-gz-lan', '-gz-net-bench', '-qa-code') for a in args)
+        # Only a room with a code may talk to a server, and only to pass letters on.
+        self.online = any(a in ('-gz-online', '-qa-code') for a in args)
         self.sockets = Sockets(self.process)
         self.sockets.start()
 
@@ -412,7 +421,7 @@ def show(run):
 def show_sockets(run):
     """AC-35 and the promise of the guide: whoever plays alone needs no network, and nothing goes to anybody else."""
     run.sockets.join(2)
-    seen, outside = run.sockets.seen, run.sockets.outside()
+    seen, outside = run.sockets.seen, run.sockets.outside(run.online)
     with open(run.log[:-4] + '.sockets.json', 'w', encoding='utf-8') as file:
         json.dump({'alone': run.alone, 'looks': run.sockets.looks, 'seen': [list(row) + [at] for row, at in seen.items()], 'outside': outside}, file, ensure_ascii=False)
     text = '; '.join('%s %s %s%s from second %s' % (row[0], row[1] or '', row[2], ' -> ' + row[3] if row[3] else '', at) for row, at in list(seen.items())[:8])
@@ -1206,8 +1215,14 @@ def idle2(copy, extra, port=27060):
     return host_and_guest(copy, extra, port, 'idle2', 'keeping', 'leaving', 1300)
 
 
-def host_and_guest(copy, extra, port, name, keeps, comes, limit):
-    """Two games in a room of this machine, each with a scenario of its own. The guest starts when the match of the host runs."""
+def code2(copy, extra, port=27074):
+    """Version 0.7: the guest knows nothing but the code of the room, and both find each other over the real servers (tools/qa/agent/QaHost.cs)."""
+    return host_and_guest(copy, extra, port, 'code2', 'calling', 'typing', 1100, ''.join(secrets.choice('23456789BCFGHJKMNPQRSTVXZ') for _ in range(8)))
+
+
+def host_and_guest(copy, extra, port, name, keeps, comes, limit, code=None):
+    """Two games in a room of this machine, each with a scenario of its own. The guest starts when the host says so, and joins him by his address or
+    finds him by himself with a code."""
     folder = out_folder(copy)
     print('   %.0f MB of memory free before the start' % free_memory())
     signal = os.path.join(folder, name + '-signal')
@@ -1218,16 +1233,16 @@ def host_and_guest(copy, extra, port, name, keeps, comes, limit):
         begin = ['-qa', who, '-qa-out', os.path.join(folder, name + '-' + who + '.json'), '-qa-shots', os.path.join(folder, name + '-' + who), '-qa-signal', signal, '-gz-quality', 'low', '-qa-limit', str(limit)]
         return Run(copy, name + '-' + who, begin + more + per_seat(extra)[who != keeps], limit + 100, (1280, 720), report=os.path.join(folder, name + '-' + who + '.json'))
 
-    host = start(keeps, ['-gz-host', str(port), '-gz-name', 'May 1'])
+    host = start(keeps, ['-gz-host', str(port), '-gz-name', 'May 1'] + (['-gz-online', code] if code else []))
     until = time.time() + 400
     while time.time() < until and not os.path.exists(signal + '.started') and host.process.poll() is None:
         time.sleep(1)
     if not os.path.exists(signal + '.started'):
-        print('   the host has not begun a match, so no guest was started')
+        print('   the host was not ready, so no guest was started')
         host.wait()
         show(host)
         return False
-    guest = start(comes, ['-gz-join', '127.0.0.1:%d' % port, '-gz-name', 'May 2'])
+    guest = start(comes, (['-qa-code', code] if code else ['-gz-join', '127.0.0.1:%d' % port]) + ['-gz-name', 'May 2'])
     good = True
     for run in (host, guest):
         run.wait()
@@ -1739,6 +1754,10 @@ def main():
         good = trip2(copy, extra)
     elif action == 'idle2':
         good = idle2(copy, extra)
+    elif action == 'host2':
+        good = host_and_guest(copy, extra, 27070, 'host2', 'handing', 'inheriting', 1100)
+    elif action == 'code2':
+        good = code2(copy, extra)
     elif action == 'mean2':
         good = host_and_guest(copy, extra, 27064, 'mean2', 'robbed', 'mean', 420)
     elif action == 'nights':

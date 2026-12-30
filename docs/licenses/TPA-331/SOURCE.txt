@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 d969504fcb81e616977cd95d917f9151d53c2a275f33fe1a34d4e0aad933daa4, 5836603 byte).
+Trang nguồn: https://sketchfab.com/3d-models/rice-cooker-0dcc5c7c67d547f28deba21d20d45e9b
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

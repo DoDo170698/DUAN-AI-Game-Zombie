@@ -64,6 +64,12 @@ namespace GameZombie.Editor
                 new Actor(0.3f, 2f, ZombieMotion.CrowdReachLeft, 0.17f, 4f), new Actor(-0.45f, 2.9f, ZombieMotion.HurryBent, 0.3f), new Actor(1f, 3.3f, ZombieMotion.RunReeling, 0.15f),
                 new Actor(0.2f, 3.9f, ZombieMotion.HurryReach, 0.4f), new Actor(-1.1f, 4.3f, ZombieMotion.RunHunched, 0.5f), new Actor(2.3f, 4f, ZombieMotion.HurryReel, 0.7f)
             },
+            ["P07_HanhLang"] = new[]
+            {
+                // As narrow as the alley: one shoulder behind the other.
+                new Actor(1.02f, 1.4f, ZombieMotion.CrowdClawLeft, 0.03f, 5f), new Actor(0.3f, 2.6f, ZombieMotion.HurryBent, 0.3f), new Actor(1.02f, 3.6f, ZombieMotion.RunReaching, 0.3f),
+                new Actor(-0.5f, 3.4f, ZombieMotion.HurryReel, 0.7f), new Actor(-0.1f, 4.7f, ZombieMotion.RunReeling, 0.15f)
+            },
             ["P03_BenXe"] = new[]
             {
                 new Actor(1.08f, 1.35f, ZombieMotion.CrowdClawRight, 0.03f), new Actor(0.25f, 2.5f, ZombieMotion.RunReaching, 0.3f), new Actor(0.92f, 3.3f, ZombieMotion.RunHunched, 0.6f),

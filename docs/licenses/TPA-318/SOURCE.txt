@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 df36bf8498db876827d33ce2aa2c1aaac2723b4b03d4c6fa27741b22e7065a23, 13920907 byte).
+Trang nguồn: https://sketchfab.com/3d-models/loudspeakers-horn-speaker-17-mb-74ed4efc03b64919bb185beae1ab34ef
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

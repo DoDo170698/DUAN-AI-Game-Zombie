@@ -1,0 +1,11 @@
+Model Information:
+* title:	Japanese Paper Lantern
+* source:	https://sketchfab.com/3d-models/japanese-paper-lantern-f993239d99304992aef9701af1f31a3c
+* author:	WIsEman_Tavern (https://sketchfab.com/WIsEman_Tavern)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Japanese Paper Lantern" (https://sketchfab.com/3d-models/japanese-paper-lantern-f993239d99304992aef9701af1f31a3c) by WIsEman_Tavern (https://sketchfab.com/WIsEman_Tavern) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -10,11 +10,11 @@ namespace GameZombie.Net
     public delegate int AnswerStranger(byte[] packet, int length, byte[] answer);
 
     /// <summary>
-    /// Plain UDP for a local network, a VPN or an open port. No encryption. A sender address can be forged, so the host first
-    /// asks a stranger to repeat a number: only who really gets packets at an address becomes a peer. Until then the host
-    /// remembers nothing and never sends more bytes than it got.
+    /// Plain UDP. SealedLine does the encryption. A sender address can be forged, so the host first asks a stranger to repeat a
+    /// number: only who really gets packets at an address becomes a peer. Until then the host remembers nothing and never sends
+    /// more bytes than it got.
     /// </summary>
-    public sealed class UdpTransport : ITransport
+    public sealed partial class UdpTransport : ITransport
     {
         private sealed class Line { public int Number, Packets; public IPEndPoint Address; public float Silence, Allowance = PacketsPerSecond; }
 
@@ -39,7 +39,7 @@ namespace GameZombie.Net
         private double _seconds;
         private float _secondLeft = 1f;
 
-        private UdpTransport(IPEndPoint local, IPEndPoint host)
+        private UdpTransport(IPEndPoint local, bool isHost, IPEndPoint host = null)
         {
             _socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp) { Blocking = false, ReceiveBufferSize = 1 << 20, SendBufferSize = 1 << 20 };
             IgnoreClosedPorts(_socket);
@@ -52,12 +52,9 @@ namespace GameZombie.Net
                 _socket.Dispose();
                 throw;
             }
-            _isHost = host == null;
-            if (host != null)
-            {
-                Add(host, 0);
-                return;
-            }
+            _isHost = isHost;
+            if (host != null) Add(host, 0);
+            if (!isHost) return;
             var key = new byte[32];
             using (var random = RandomNumberGenerator.Create()) random.GetBytes(key);
             _proof = new HMACSHA256(key);
@@ -71,7 +68,7 @@ namespace GameZombie.Net
 
         /// <param name="localNetwork">False: only programs on this machine can reach the host.</param>
         public static UdpTransport Host(int port = DefaultPort, bool localNetwork = false) =>
-            new UdpTransport(new IPEndPoint(localNetwork ? IPAddress.Any : IPAddress.Loopback, port), null);
+            new UdpTransport(new IPEndPoint(localNetwork ? IPAddress.Any : IPAddress.Loopback, port), true);
 
         /// <summary>Port 0 takes any free one.</summary>
         public static UdpTransport Host(int port, out int used)
@@ -86,7 +83,7 @@ namespace GameZombie.Net
         {
             if (!TryParse(address, out IPEndPoint host))
                 throw new ArgumentException("\"" + address + "\" is not an address like 192.168.1.20 or 192.168.1.20:" + DefaultPort + ".");
-            return new UdpTransport(new IPEndPoint(IPAddress.IsLoopback(host.Address) ? IPAddress.Loopback : IPAddress.Any, 0), host);
+            return new UdpTransport(new IPEndPoint(IPAddress.IsLoopback(host.Address) ? IPAddress.Loopback : IPAddress.Any, 0), false, host);
         }
 
         public static bool IsAddress(string text) => TryParse(text, out _);
@@ -96,7 +93,7 @@ namespace GameZombie.Net
             TryParse(one, out IPEndPoint first) && TryParse(other, out IPEndPoint second) && first.Equals(second);
 
         /// <summary>Strict: four numbers. The system would also take "1" or "0x7f.1" for an address.</summary>
-        private static bool TryParse(string text, out IPEndPoint address)
+        internal static bool TryParse(string text, out IPEndPoint address)
         {
             address = null;
             string[] parts = (text ?? "").Trim().Split(':');
@@ -148,10 +145,11 @@ namespace GameZombie.Net
 
         private void SendTo(EndPoint address, byte[] packet, int length)
         {
-            if (_closed) return;
+            Socket socket = address.AddressFamily == AddressFamily.InterNetworkV6 ? _six : _socket;
+            if (_closed || socket == null) return;
             try
             {
-                _socket.SendTo(packet, 0, length, SocketFlags.None, address);
+                socket.SendTo(packet, 0, length, SocketFlags.None, address);
             }
             catch (SocketException)
             {
@@ -171,14 +169,20 @@ namespace GameZombie.Net
                 _answers = 0;
             }
             if (_isHost) ForgetSilent(dt);
+            Read(_socket, ref _from);
+            if (_six != null) Read(_six, ref _fromSix);
+        }
+
+        private void Read(Socket socket, ref EndPoint sender)
+        {
             for (int i = 0; i < MaxPacketsPerPoll; i++)
             {
                 int length;
                 try
                 {
                     // Whoever got the last packet may have closed the line.
-                    if (_closed || _socket.Available == 0) return;
-                    length = _socket.ReceiveFrom(_buffer, ref _from);
+                    if (_closed || socket.Available == 0) return;
+                    length = socket.ReceiveFrom(_buffer, ref sender);
                 }
                 catch (SocketException error) when (error.SocketErrorCode == SocketError.WouldBlock)
                 {
@@ -189,9 +193,9 @@ namespace GameZombie.Net
                     // Too long for the buffer or a network error report: skip that one.
                     continue;
                 }
-                if (!_byAddress.TryGetValue(_from, out Line line))
+                if (!_byAddress.TryGetValue(sender, out Line line))
                 {
-                    if (_isHost) MeetStranger(length);
+                    if (!IsForNobody(length, (IPEndPoint)sender) && _isHost) MeetStranger(length, (IPEndPoint)sender);
                     continue;
                 }
                 if (!_isHost && IsProof(length))
@@ -212,16 +216,16 @@ namespace GameZombie.Net
             }
         }
 
-        private void MeetStranger(int length)
+        private void MeetStranger(int length, IPEndPoint from)
         {
-            var from = (IPEndPoint)_from;
-            _strangers.TryGetValue(from.Address, out int seen);
+            IPAddress place = PlaceOf(from.Address);
+            _strangers.TryGetValue(place, out int seen);
             if (length < ProofBytes || seen >= StrangerPacketsPerSecond || seen == 0 && _strangers.Count >= MostStrangers || _answers >= AnswersPerSecond)
             {
                 DroppedPackets++;
                 return;
             }
-            _strangers[from.Address] = seen + 1;
+            _strangers[place] = seen + 1;
             _answers++;
             if (IsProof(length))
             {
@@ -259,10 +263,10 @@ namespace GameZombie.Net
 
         private void WriteProof(IPEndPoint from, long slot)
         {
-            var text = new byte[14];
-            from.Address.GetAddressBytes().CopyTo(text, 0);
-            BitConverter.GetBytes((ushort)from.Port).CopyTo(text, 4);
-            BitConverter.GetBytes(slot).CopyTo(text, 6);
+            byte[] address = from.Address.GetAddressBytes(), text = new byte[address.Length + 10];
+            BitConverter.GetBytes((ushort)from.Port).CopyTo(text, 0);
+            BitConverter.GetBytes(slot).CopyTo(text, 2);
+            address.CopyTo(text, 10);
             ProofMark.CopyTo(_answer, 0);
             Buffer.BlockCopy(_proof.ComputeHash(text), 0, _answer, ProofMark.Length, ProofBytes - ProofMark.Length);
         }
@@ -270,7 +274,7 @@ namespace GameZombie.Net
         private bool HasRoomFor(IPAddress address)
         {
             int same = 0;
-            foreach (Line line in _byNumber.Values) if (line.Address.Address.Equals(address)) same++;
+            foreach (Line line in _byNumber.Values) if (PlaceOf(line.Address.Address).Equals(PlaceOf(address))) same++;
             return same < PeersPerAddress && _byNumber.Count < MaxPeers;
         }
 
@@ -305,6 +309,7 @@ namespace GameZombie.Net
         {
             _closed = true;
             _socket.Dispose();
+            _six?.Dispose();
             _proof?.Dispose();
         }
     }

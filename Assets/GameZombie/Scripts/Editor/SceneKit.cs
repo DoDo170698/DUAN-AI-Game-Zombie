@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Reflection;
 using GameZombie.Client;
 using GameZombie.Host;
 using Unity.AI.Navigation;
@@ -148,6 +149,17 @@ namespace GameZombie.Editor
         {
             if (!NavMesh.SamplePosition(point, out NavMeshHit hit, 0.5f, NavMesh.AllAreas))
                 throw new InvalidOperationException(what + " at " + point + " is not on the NavMesh.");
+        }
+
+        /// <summary>
+        /// Opens a scene that is rendered at once. The resident drawer of the pipeline lets go of the scene before only in the next frame of
+        /// the editor, and until then the walls of that one would stand in the picture. So it starts afresh; Unity keeps the way there internal.
+        /// </summary>
+        public static void OpenForPicture(string path)
+        {
+            Type.GetType("UnityEngine.Rendering.GPUResidentDrawer, Unity.RenderPipelines.GPUDriven.Runtime")?
+                .GetMethod("Reinitialize", BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null)?.Invoke(null, null);
+            EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
         }
 
         public static void Save(Scene scene, string path)

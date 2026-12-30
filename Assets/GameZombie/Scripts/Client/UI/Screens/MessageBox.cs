@@ -23,7 +23,7 @@ namespace GameZombie.Client
             box.style.borderTopLeftRadius = box.style.borderTopRightRadius = box.style.borderBottomLeftRadius = box.style.borderBottomRightRadius = 8f;
             box.style.paddingLeft = box.style.paddingRight = box.style.paddingTop = 32f;
             box.style.paddingBottom = 16f;
-            UiKit.Text(box, "t-title", title);
+            UiKit.Text(box, "t-title is-wrapped", title);
             if (note != null) UiKit.Text(box, "t-body is-second is-wrapped", note);
             VisualElement row = UiKit.Block(box, "gz-row");
             row.style.marginTop = 32f;
@@ -54,6 +54,7 @@ namespace GameZombie.Client
     internal sealed class WaitScreen : GzScreen
     {
         private readonly Action _cancel;
+        private readonly Label _note;
 
         public WaitScreen(string text, string cancel, Action cancelled)
         {
@@ -67,9 +68,24 @@ namespace GameZombie.Client
             box.style.paddingTop = 32f;
             box.style.paddingBottom = 16f;
             box.style.alignItems = Align.Center;
-            Label title = UiKit.Text(box, "t-title is-center is-wrapped", text);
-            title.style.marginBottom = 32f;
-            FirstFocus = UiKit.Button(box, cancel, cancelled, sound: UiSound.Back);
+            UiKit.Text(box, "t-title is-center is-wrapped", text);
+            _note = UiKit.Text(box, "t-body is-second is-center is-wrapped");
+            _note.style.marginTop = 12f;
+            UiKit.Show(_note, false);
+            GzButton button = UiKit.Button(box, cancel, cancelled, sound: UiSound.Back);
+            button.style.marginTop = 32f;
+            FirstFocus = button;
+        }
+
+        /// <summary>How far it has come. It may change while the panel is open.</summary>
+        public string Note
+        {
+            set
+            {
+                if (_note.text == value) return;
+                _note.text = value;
+                UiKit.Show(_note, true);
+            }
         }
 
         public override bool OnEscape()

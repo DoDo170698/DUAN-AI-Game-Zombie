@@ -48,7 +48,7 @@ có yếu tố ngẫu nhiên (roguelite). Nền tảng: Windows và macOS; bản
   `tools/fetch-assets.py` và `docs/team/first-playable/asset-manifest.json`. Quy trình:
   tải → ghi sổ `THIRD_PARTY_ASSETS.md` ở gốc dự án → xử lý → đưa vào `Assets/GameZombie/Art/`.
 - Gói phải đăng nhập mới tải được thì giữ bản gốc trong `SourceArt/` (Git LFS); `fetch-assets.py` tự chép từ
-  đó. Phim và ảnh cửa hàng nằm trong `Release/` (Git LFS), zip của game chỉ ở trang Releases. Lệnh clone thường không tải hai
+  đó. Ảnh cửa hàng nằm trong `Release/` (Git LFS), zip của game và phim chỉ ở trang Releases. Lệnh clone thường không tải hai
   thư mục này (`.lfsconfig`); lấy bằng `git lfs pull --include "Release/**,SourceArt/**" --exclude ""`.
 - Asset từ Fab, Asset Store, Mixamo, Sonniss và tệp dẫn xuất chỉ nằm trong
   `Assets/GameZombie/Restricted/`. Khi thư mục này đã vào lịch sử git thì kho phải để

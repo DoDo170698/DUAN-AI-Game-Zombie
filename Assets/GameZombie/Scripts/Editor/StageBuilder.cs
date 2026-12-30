@@ -38,6 +38,7 @@ namespace GameZombie.Editor
         {
             BuildPaths.EnsureFolder(BuildPaths.Scenes);
             StageLayout stage = MoreStages.For(path);
+            if (stage.Second is P07KaraokeNgoNho) KrKit.Offer();
             LevelPlan plan = stage.Level;
             var scene = EnvBake.Open(path);
             Transform root = LevelBuilder.BuildBoxes(plan);
@@ -69,7 +70,9 @@ namespace GameZombie.Editor
             BuildRoadCards(root, level);
             GameObject rogue = LevelRogueBuilder.Add(level, stage.RogueParts(), stage.Second != null ? new[] { (0, new Vector3(4.7f, 0f, StageLayout.FirstJoint + 0.4f)) } : new (int, Vector3)[0]);
             if (stage.Second != null) LevelJamBuilder.Add(level, rogue.transform, stage.Level);
+            if (StageDark.Is(path)) BlackoutLook.Run(root, stage);
             LevelDress.Add(root, plan, rogue.transform, path);
+            LevelKaraokeBuilder.Add(level, root);
             LootPlacer.Place(level);
             Check(level, path, rogue.transform);
             EditorUtility.SetDirty(level);
@@ -157,6 +160,7 @@ namespace GameZombie.Editor
                 else if (piece is P02SanCho) parts.Add((LevelRogueParts.P02, shift));
                 else if (piece is P03BenXe) parts.Add((LevelRogueParts.P03, shift));
                 else if (piece is P06BaiGiuXe) parts.Add((P06BaiGiuXe.Rogue, shift));
+                else if (piece is P07KaraokeNgoNho) parts.Add((P07KaraokeNgoNho.Rogue, shift));
                 else if (piece is P04XomTro && MoreStages.IsNew(stage)) parts.Add((MoreRogueParts.P04, shift));
                 else if (piece is P05PhoQuan && MoreStages.IsNew(stage)) parts.Add((MoreRogueParts.P05, shift));
             }

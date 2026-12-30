@@ -34,6 +34,7 @@ namespace GameZombie.Client
         private readonly AudioMix _mix;
         private readonly System.Random _random = new System.Random();
         private readonly int[] _lastClip;
+        private int _askedClip = -1;
         private readonly Dictionary<AudioCueDef, AnimationCurve> _curves = new Dictionary<AudioCueDef, AnimationCurve>();
         private uint _serial;
         private float _now;
@@ -74,6 +75,15 @@ namespace GameZombie.Client
 
         public VoiceHandle PlayAt(AudioCue cue, Vector3 position, float scale = 1f, int owner = -1, VoiceGroup? group = null) =>
             Play(cue, position, scale, owner, true, group);
+
+        /// <summary>That clip and not any of them, for what all machines are to hear alike.</summary>
+        public VoiceHandle PlayAt(AudioCue cue, int clip, Vector3 position)
+        {
+            _askedClip = clip;
+            VoiceHandle voice = PlayAt(cue, position);
+            _askedClip = -1;
+            return voice;
+        }
 
         private VoiceHandle Play(AudioCue cue, Vector3 position, float scale, int owner, bool spatial, VoiceGroup? asGroup)
         {
@@ -145,7 +155,7 @@ namespace GameZombie.Client
         private AudioClip Choose(AudioCueDef def)
         {
             int count = def.Clips.Length, last = _lastClip[(int)def.Cue];
-            int index = count == 1 ? 0 : (last + 1 + _random.Next(count - 1)) % count;
+            int index = _askedClip >= 0 ? _askedClip % count : count == 1 ? 0 : (last + 1 + _random.Next(count - 1)) % count;
             _lastClip[(int)def.Cue] = index;
             return def.Clips[index];
         }

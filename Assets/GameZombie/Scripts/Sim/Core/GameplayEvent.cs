@@ -26,7 +26,9 @@ namespace GameZombie.Sim
         // The wheel of words.
         QuickWordSaid,
         // Things that are thrown, shells and fire.
-        GearThrown, GearLanded, Exploded, ZombieBurning
+        GearThrown, GearLanded, Exploded, ZombieBurning,
+        // The loudspeakers of the karaoke.
+        KaraokeStarted
     }
 
     /// <summary>
@@ -64,6 +66,7 @@ namespace GameZombie.Sim
     /// where it lands, Value = seconds in the air. Landed: Value = how long it burns, cracks or ticks from now on.
     /// Exploded: ActorId = whose it was, Param = GearKind, None for the shell of a launcher, Value = radius, Amount = zombies hit.
     /// ZombieBurning: TargetId = zombie slot, Value = seconds.
+    /// KaraokeStarted: TargetId = loudspeaker, Position = it, Value = seconds.
     /// </summary>
     public struct GameplayEvent
     {

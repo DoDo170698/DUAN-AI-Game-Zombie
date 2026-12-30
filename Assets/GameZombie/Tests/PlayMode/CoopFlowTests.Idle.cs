@@ -15,7 +15,10 @@ namespace GameZombie.Tests
     /// <summary>Who leaves the keyboard for a while, and who is asked to leave.</summary>
     public partial class CoopFlowTests
     {
-        private UdpTransport _line;
+        private ITransport _line;
+
+        /// <summary>Sealed, like every line to a host.</summary>
+        private static ITransport LineTo(string address) => new SealedLine(UdpTransport.Join(address), false);
 
         private RoomSeat Seat(int id) => _shell.Rooms.Session.Room.Seats[id];
         private List<GzButton> Buttons(string title) => _shell.Menu.Top.Query<GzButton>().ToList().Where(b => b.Title == title && InterfaceFlowTests.Visible(b)).ToList();
@@ -29,7 +32,7 @@ namespace GameZombie.Tests
             _shell.Menu.Open(new CoopScreen(_shell));
             yield return null;
             Assert.IsTrue(_shell.Rooms.Create(localNetwork: false));
-            _guest = new RoomClient(_line = UdpTransport.Join(_shell.Rooms.Session.Address), _shell.Rooms.RulesHash, "Mai");
+            _guest = new RoomClient(_line = LineTo(_shell.Rooms.Session.Address), _shell.Rooms.RulesHash, "Mai");
             yield return Until(() => _shell.Rooms.Session.Room.People == 2, "the guest comes in", 5f);
             yield return null;
         }
@@ -117,7 +120,7 @@ namespace GameZombie.Tests
         [UnityTest, Timeout(600000)]
         public IEnumerator AGuestHasNoSuchButtonAndLearnsWhyHeIsOut()
         {
-            using var host = new RoomHost(UdpTransport.Host(0, out int port), _shell.Rooms.RulesHash, "Lan");
+            using var host = new RoomHost(new SealedLine(UdpTransport.Host(0, out int port), true), _shell.Rooms.RulesHash, "Lan");
             bool After(bool done)
             {
                 host.Update(Time.unscaledDeltaTime);

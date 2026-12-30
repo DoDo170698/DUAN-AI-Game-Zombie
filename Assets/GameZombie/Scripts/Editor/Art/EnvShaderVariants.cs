@@ -29,8 +29,8 @@ namespace GameZombie.Editor
                 data.Clear();
                 return;
             }
-            bool lit = shader.name == "Universal Render Pipeline/Lit" || shader.name == "GameZombie/HandheldLit";
-            if (snippet.passName != "ForwardLit" || !lit && shader.name != "Universal Render Pipeline/Particles/Simple Lit") return;
+            bool lit = shader.name == "Universal Render Pipeline/Lit" || shader.name == "GameZombie/HandheldLit" || shader.name == "GameZombie/BodyLit" || shader.name == "GameZombie/ZombieLit" || shader.name == "GameZombie/Surface";
+            if (snippet.passName != "ForwardLit" || !lit && shader.name != "Universal Render Pipeline/Particles/Simple Lit" && shader.name != "GameZombie/Puddle") return;
             int before = data.Count;
             for (int i = data.Count - 1; i >= 0; i--)
             {

@@ -19,6 +19,8 @@ namespace GameZombie.Client
         [Tooltip("In the order of WeaponId.")]
         [SerializeField] internal ViewModelRig[] _guns;
         [SerializeField] internal Transform _gunSpace;
+        [Tooltip("Where a gun hangs across the back, seen from the chest joint: behind whatever this survivor carries there.")]
+        [SerializeField] internal Vector3 _stow = new Vector3(0.07f, 0.02f, -0.115f);
 
         private SurvivorAnimator _animator;
         private Vector3[] _restPositions;
@@ -115,7 +117,7 @@ namespace GameZombie.Client
             Transform chest = Joint(BodyJoint.UpperChest);
             Quaternion turn = chest.rotation * Quaternion.Inverse(_straight[(int)BodyJoint.UpperChest]);
             gun.Rest();
-            gun.transform.SetPositionAndRotation(chest.position + turn * new Vector3(0.07f, 0.02f, -0.115f),
+            gun.transform.SetPositionAndRotation(chest.position + turn * _stow,
                 turn * Quaternion.LookRotation(new Vector3(-0.42f, -0.9f, 0f), new Vector3(0.9f, -0.42f, 0f)));
         }
     }

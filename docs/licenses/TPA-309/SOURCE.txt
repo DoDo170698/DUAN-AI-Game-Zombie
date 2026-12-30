@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 ed2ff30272e3736e48be735d6b5e84c887569581e0bd02347ff6150207c5e356, 11528342 byte).
+Trang nguồn: https://sketchfab.com/3d-models/aquarium-e954de85f1f64c7eb5657c8f644fc066
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

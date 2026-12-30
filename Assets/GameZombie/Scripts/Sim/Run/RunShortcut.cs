@@ -38,7 +38,10 @@ namespace GameZombie.Sim
             SimRandom dice = RunPlanner.ShortcutDice(runSeed, (uint)carry.Team.Length);
             // One vote in every safe room.
             for (; carry.TeamTurnsDone < stage; carry.TeamTurnsDone++)
-                carry.TeamCards |= CardOffers.Bit(Pick(CardOffers.Team(runSeed, carry.TeamTurnsDone, carry.TeamCards, config.Cards), ref dice, config));
+            {
+                bool rare = RunPlanner.Stage(runSeed, carry.TeamTurnsDone, choices, config.Run).Mark == RouteMark.Blackout;
+                carry.TeamCards |= CardOffers.Bit(Pick(CardOffers.Team(runSeed, carry.TeamTurnsDone, carry.TeamCards, config.Cards, rare), ref dice, config));
+            }
             return carry;
         }
 

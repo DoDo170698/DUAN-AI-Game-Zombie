@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 134e1e8d237fb7c2d91b97359dc07afa9667020c0f149c9cf77c76c0b8d0ca74, 25482704 byte).
+Trang nguồn: https://sketchfab.com/3d-models/leather-sofa-812492013524436788d827e100f935f8
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

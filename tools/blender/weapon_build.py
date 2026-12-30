@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _atlas as atlas  # noqa: E402
 import _lodlib as lib  # noqa: E402
 import _sights as sights  # noqa: E402
+from _seasoned import seasoned  # noqa: E402
 from survivor_prep import smooth  # noqa: E402
 from zombie_lod_build import drop_twin_faces  # noqa: E402
 
@@ -63,6 +64,7 @@ WEAPONS = {
         # Lettering, (left, top, right, bottom) as fractions; the whole normal area under it becomes flat.
         "flat_normal": {"M_AKM_body": [(.292, .282, .332, .322), (.868, .240, .918, .348), (.774, .458, .794, .560),
                                        (.090, .612, .110, .704)]},
+        "seasoned": {"M_AKM_furniture": "wood", "Material.012": "bakelite"},
         "tris": (25000, 8000, 3000, 1500)},
     "Shotgun": {
         "name": "Weapon_Shotgun", "file": "extracted/sketchfab/shotgun-model31/scene.gltf", "forward": (0, -1, 0),
@@ -156,7 +158,7 @@ WEAPONS["Sawed"] = {**WEAPONS["Shotgun"], "name": "Weapon_Sawed", "maps": {**WEA
     "bore": (.0082, .5784, (.195, .850, "remington_02_mat")), "tris": (25000, 4500, 2300, 1200)}
 # The rifle as a machine gun: longer barrel, drum and bipod (loot_build.py, LmgKit), dark furniture.
 WEAPONS["Lmg"] = {**WEAPONS["Rifle"], "name": "Weapon_Lmg", "parts": [("-", named("mag30rds"), (0, 0, 0))] + WEAPONS["Rifle"]["parts"][1:], "kit": "LmgKit",
-    "tiles": {**WEAPONS["Rifle"]["tiles"], "LmgKit": (1, 1)}, "stain": {"M_AKM_furniture": (.36, .40, .42)}, "tris": (30000, 9000, 3400, 1700)}
+    "tiles": {**WEAPONS["Rifle"]["tiles"], "LmgKit": (1, 1)}, "stain": {"M_AKM_furniture": (.36, .40, .42)}, "seasoned": {}, "tris": (30000, 9000, 3400, 1700)}
 
 
 def game_matrix(spec):
@@ -474,6 +476,8 @@ def textures(spec, folder, name):
             continue
         color = load(os.path.join(base, maps["color"].format(m=m)))
         normal = load(os.path.join(base, maps["normal"].format(m=m)))
+        if m in spec.get("seasoned", {}):
+            color = seasoned(color, spec["seasoned"][m])
         if m in spec.get("stain", {}):
             grey = color.mean(2, keepdims=True)
             color = np.clip((color * .45 + grey * .55) * spec["stain"][m] * 2, 0, 1)

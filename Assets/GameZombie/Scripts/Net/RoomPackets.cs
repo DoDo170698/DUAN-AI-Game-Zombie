@@ -9,6 +9,10 @@ namespace GameZombie.Net
     internal struct Enter
     {
         public ushort Version, Stamp; public ulong RulesHash, Ticket; public string Name; public bool Ready, SecondCard;
+        /// <summary>The number of the newest will the player has, 0 for none. The host sends him the one he should have.</summary>
+        public byte Will;
+        /// <summary>The router of the player makes it hard for others to get in, so he is not the first choice for the next host.</summary>
+        public bool IsHard;
         /// <summary>Another survivor the player would like to be, or NoWish. The host grants it in the lobby while a bot has that seat.</summary>
         public byte Wish;
         public const byte NoWish = 7;
@@ -25,6 +29,8 @@ namespace GameZombie.Net
             writer.Write(Ready);
             writer.Write(SecondCard);
             writer.Write(Wish, 3);
+            writer.Write(Will, 8);
+            writer.Write(IsHard);
             PlayerName.Write(writer, Name);
             return writer.Bytes;
         }
@@ -42,6 +48,8 @@ namespace GameZombie.Net
             SecondCard = reader.ReadBool();
             Wish = (byte)reader.Read(3);
             if (Wish >= RoomState.SeatCount && Wish != NoWish) reader.Fail();
+            Will = (byte)reader.Read(8);
+            IsHard = reader.ReadBool();
             Name = PlayerName.Read(ref reader);
             return !reader.Failed;
         }
@@ -100,6 +108,8 @@ namespace GameZombie.Net
     internal struct RoomInfo
     {
         public uint Nonce, RoomId; public ushort Version; public ulong RulesHash; public RoomPhase Phase; public int People; public bool Full; public string HostName;
+        /// <summary>How many hosts the room had before this one.</summary>
+        public byte Reign;
 
         public int Write(byte[] packet)
         {
@@ -113,6 +123,7 @@ namespace GameZombie.Net
             writer.Write((uint)People, 3);
             writer.Write(Full);
             PlayerName.Write(writer, HostName);
+            writer.Write(Reign, 8);
             return NetProtocol.Seal(packet, writer.Bytes);
         }
 
@@ -127,6 +138,8 @@ namespace GameZombie.Net
             People = (int)reader.Read(3);
             Full = reader.ReadBool();
             HostName = PlayerName.Read(ref reader);
+            // What comes after the name is only for those who have the same version.
+            if (Version == NetProtocol.Version) Reign = (byte)reader.Read(8);
             return !reader.Failed && People <= RoomState.SeatCount;
         }
     }

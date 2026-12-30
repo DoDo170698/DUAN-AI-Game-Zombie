@@ -105,7 +105,7 @@ namespace GameZombie.Editor
 
         private static Camera Open(string scene)
         {
-            EditorSceneManager.OpenScene(scene, OpenSceneMode.Single);
+            SceneKit.OpenForPicture(scene);
             Camera eye = Camera.main;
             foreach (Transform child in eye.transform) child.gameObject.SetActive(false);
             foreach (SurvivorView view in UnityEngine.Object.FindObjectsByType<SurvivorView>(FindObjectsInactive.Exclude)) view.gameObject.SetActive(false);
@@ -305,7 +305,7 @@ namespace GameZombie.Editor
             string key = model + outfit;
             if (s_Skins.TryGetValue(key, out Material skin) && skin != null) return skin;
             string stem = Path.GetDirectoryName(model).Replace('\\', '/') + "/T_" + Path.GetFileNameWithoutExtension(model).Substring(3);
-            skin = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            skin = new Material(BuildPaths.Load<Shader>("Assets/GameZombie/Art/Shaders/Weapons/GZ_BodyLit.shader"));
             skin.SetTexture("_BaseMap", (outfit > 0 ? AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_BC_" + "ABC"[outfit] + ".png") : null) ?? AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_BC.png"));
             skin.SetColor("_BaseColor", new Color(0.62f, 0.66f, 0.6f));
             skin.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_N.png"));
@@ -320,9 +320,10 @@ namespace GameZombie.Editor
             return skin;
         }
 
-        /// <summary>Outside play mode a skinned mesh keeps its old shape unless told otherwise.</summary>
+        /// <summary>Outside play mode a skinned mesh keeps its old shape unless told otherwise. The lamps of the level have to know of it too.</summary>
         private static void Fresh(GameObject body)
         {
+            LampCasts.Enter(body.transform);
             foreach (SkinnedMeshRenderer skin in body.GetComponentsInChildren<SkinnedMeshRenderer>())
             {
                 skin.forceMatrixRecalculationPerRender = true;

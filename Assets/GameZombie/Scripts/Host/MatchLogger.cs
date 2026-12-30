@@ -141,6 +141,13 @@ namespace GameZombie.Host
                     Place(e.Position);
                     End();
                     break;
+                case GameplayEventType.KaraokeStarted:
+                    Begin("karaokeStarted");
+                    Number("by", e.ActorId);
+                    Number("set", e.TargetId);
+                    Place(e.Position);
+                    End();
+                    break;
                 case GameplayEventType.StashTaken:
                     Begin("stashTaken");
                     Number("survivor", e.ActorId);

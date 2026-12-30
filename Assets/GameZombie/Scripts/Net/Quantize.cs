@@ -64,6 +64,7 @@ namespace GameZombie.Net
             RogueQuantizer.Fill(view, layout, tick, target);
             BossQuantizer.Fill(view, layout, tick, target);
             RunQuantizer.Fill(view, layout, tick, target);
+            KaraokeQuantizer.Fill(view, layout, tick, target);
             for (int slot = 0; slot < layout.Zombies; slot++) FillZombie(view.Zombies.Get(slot), tick, target, layout.ZombieAt(slot));
         }
 

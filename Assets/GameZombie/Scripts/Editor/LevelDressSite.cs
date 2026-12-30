@@ -7,10 +7,10 @@ namespace GameZombie.Editor
 {
     /// <summary>The parts of the dressing. Each has its own switch and does not know the others.</summary>
     [Flags]
-    internal enum DressPart { None = 0, Overhead = 1, Walls = 2, Ground = 4, Rooms = 8, Far = 16, All = Overhead | Walls | Ground | Rooms | Far }
+    internal enum DressPart { None = 0, Overhead = 1, Walls = 2, Ground = 4, Rooms = 8, Far = 16, Hq = 32, All = Overhead | Walls | Ground | Rooms | Far | Hq }
 
-    /// <summary>How far away a thing is still drawn: 30 m, 60 m, or always.</summary>
-    internal enum DressReach { Small, Middle, Always }
+    /// <summary>How far away a thing is still drawn: 30 m, 60 m, 95 m, or always.</summary>
+    internal enum DressReach { Small, Middle, Wide, Always }
 
     /// <summary>Something that stands or hangs in the scene already: a piece of the kit, or a box that a match can feel.</summary>
     internal struct DressTaken
@@ -20,6 +20,19 @@ namespace GameZombie.Editor
         public Vector3 Min, Max, Origin, Right, Up, Forward;
         /// <summary>A front with a light behind its window already.</summary>
         public bool Lit, Cold;
+        /// <summary>A box of the level itself: it stands there in every match.</summary>
+        public bool Fixed;
+        /// <summary>For a box that comes with a match: the set of things that it belongs to. A match has one set.</summary>
+        public string Group;
+    }
+
+    /// <summary>A box of the dressing that a match can feel, in the metres of the scene.</summary>
+    internal struct DressSolid
+    {
+        public string Name;
+        public Vector3 Min, Max;
+        /// <summary>What stands in it is too low or too fine to throw a shadow of its own: the box does it for all.</summary>
+        public bool Shade;
     }
 
     /// <summary>A piece of the kit to be put somewhere. Pictures only.</summary>
@@ -32,21 +45,84 @@ namespace GameZombie.Editor
         /// <summary>Not zero: half the depth it may have. The middle keeps its shape, what sticks out is pressed flat: handlebars, mirrors, pedals.</summary>
         public float HalfDepth;
         public DressReach Reach;
+        /// <summary>Its short side is x and not z: that is the one to press.</summary>
+        public bool Across;
+        /// <summary>How many of its finest levels are not used here.</summary>
+        public int Skip;
+        /// <summary>Not zero: its own picture shines this strongly, like paper with a bulb behind it.</summary>
+        public float Glow;
+        /// <summary>Large enough for a shadow under the lamps.</summary>
+        public bool Casts;
+        /// <summary>The letter of the page that it takes its paint from, or nothing for the first one.</summary>
+        public char Dye;
+
+        /// <summary>A direction of the piece in the metres of the scene, without its scale: roll first, then lean, then yaw.</summary>
+        public Vector3 Turn(Vector3 v)
+        {
+            float s = Mathf.Sin(Roll * Mathf.Deg2Rad), c = Mathf.Cos(Roll * Mathf.Deg2Rad);
+            v = new Vector3(v.x * c - v.y * s, v.x * s + v.y * c, v.z);
+            (s, c) = (Mathf.Sin(Lean * Mathf.Deg2Rad), Mathf.Cos(Lean * Mathf.Deg2Rad));
+            v = new Vector3(v.x, v.y * c - v.z * s, v.y * s + v.z * c);
+            (s, c) = (Mathf.Sin(Yaw * Mathf.Deg2Rad), Mathf.Cos(Yaw * Mathf.Deg2Rad));
+            return new Vector3(v.x * c + v.z * s, v.y, -v.x * s + v.z * c);
+        }
+
+        /// <summary>The box around the piece where it stands, from the corners that it has in its own metres.</summary>
+        public (Vector3 Min, Vector3 Max) Corners(Vector3 min, Vector3 max)
+        {
+            Vector3 low = Vector3.positiveInfinity, high = Vector3.negativeInfinity;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 corner = Position + Turn(Vector3.Scale(new Vector3((i & 1) == 0 ? min.x : max.x, (i & 2) == 0 ? min.y : max.y, (i & 4) == 0 ? min.z : max.z), Scale));
+                (low, high) = (Vector3.Min(low, corner), Vector3.Max(high, corner));
+            }
+            return (low, high);
+        }
     }
 
     /// <summary>What a stage gets: pieces of the kit, and meshes by part, material, reach and cell.</summary>
     internal sealed class DressSheet
     {
-        private static readonly float[] CellSizes = { 12f, 24f, 48f };
+        private static readonly float[] CellSizes = { 12f, 24f, Widest, Widest };
+        internal const float Widest = 48f;
 
         public readonly List<DressPiece> Pieces = new List<DressPiece>();
         public readonly Dictionary<(DressPart Part, string Material, DressReach Reach, int X, int Z), DressMesh> Meshes =
             new Dictionary<(DressPart, string, DressReach, int, int), DressMesh>();
         /// <summary>Where water comes out of a wall, and which way it runs.</summary>
         public readonly List<(Vector3 Foot, float Yaw)> Drains = new List<(Vector3, float)>();
+        /// <summary>Things of the library that take the place of an old one, by its number in the site.</summary>
+        public readonly List<(int Index, List<DressPiece> Parts)> Swaps = new List<(int, List<DressPiece>)>();
+        /// <summary>Those of them that are piles of things too low for a shadow: how high the pile is.</summary>
+        public readonly Dictionary<int, float> Piles = new Dictionary<int, float>();
+        /// <summary>What nobody walks through: cars, carts, stacks. Everything else is a picture only.</summary>
+        public readonly List<DressSolid> Solids = new List<DressSolid>();
+        /// <summary>Things of the library that are part of a mesh now, for whoever wants to know what the mesh is made of.</summary>
+        public readonly List<DressPiece> Melted = new List<DressPiece>();
+        /// <summary>Kinds of boxes and basins that have fruit in them. The fruit is a mesh, and what it lies in must not vanish before it does.</summary>
+        public readonly HashSet<string> Carriers = new HashSet<string>();
+        /// <summary>The power is cut here: bulbs, lanterns, screens and windows stay dark.</summary>
+        public bool Dark;
+
+        /// <summary>Everything that another sheet has comes to this one as well.</summary>
+        public void Add(DressSheet other)
+        {
+            Pieces.AddRange(other.Pieces);
+            Drains.AddRange(other.Drains);
+            Solids.AddRange(other.Solids);
+            Carriers.UnionWith(other.Carriers);
+            foreach (var pair in other.Meshes)
+            {
+                if (!Meshes.TryGetValue(pair.Key, out DressMesh mesh)) Meshes[pair.Key] = mesh = new DressMesh();
+                mesh.Add(pair.Value);
+            }
+        }
 
         public DressMesh Mesh(DressPart part, string material, Vector3 at, DressReach reach = DressReach.Small)
         {
+            // A bulb that is off is painted like one; behind a dark window there is nothing to see.
+            if (Dark && material == "DressWindow") return new DressMesh();
+            if (Dark && material == "GlowWarm") material = "Swatch";
             float size = CellSizes[(int)reach];
             var key = (part, material, reach, Mathf.FloorToInt(at.x / size), Mathf.FloorToInt(at.z / size));
             if (!Meshes.TryGetValue(key, out DressMesh mesh)) Meshes[key] = mesh = new DressMesh();
@@ -61,6 +137,8 @@ namespace GameZombie.Editor
         {
             public string Piece, Kind;
             public float From, To, Low, High, Near, Far;
+            /// <summary>Its number among all that stands in the scene, and one more. Zero for what was not there before.</summary>
+            public int Thing;
             /// <summary>Fixed to this wall. Across a narrow alley the balconies of the other side are in reach as well.</summary>
             public bool Own => Near < 0.3f;
         }
@@ -166,8 +244,21 @@ namespace GameZombie.Editor
         public readonly List<DressTaken> Taken;
         /// <summary>Things to pick up, switches, signs that show the way: nothing may hide them.</summary>
         public readonly List<(Vector3 Spot, float Reach)> Keep;
+        /// <summary>Where somebody has to walk or stand: the way through the stage, its doors, the places where the dead come in and where the last fight is.</summary>
+        public readonly List<(Vector3 Spot, float Reach)> Ways = new List<(Vector3, float)>();
         /// <summary>Water that stands on the ground already.</summary>
         public readonly List<(Vector3 Spot, float Radius)> Pools = new List<(Vector3, float)>();
+        /// <summary>Pieces of the kit that may give up their place to one of the library, and all that lies ready to be picked up.</summary>
+        public readonly List<HqSwap.Old> Old = new List<HqSwap.Old>();
+        public readonly List<Vector3> Loot = new List<Vector3>();
+        /// <summary>What this stage may spend on the library.</summary>
+        public readonly HqPurse Purse = new HqPurse();
+        /// <summary>Real plants stand here: the folded ones are not needed.</summary>
+        public bool Green;
+        /// <summary>Where ivy grows out of the ground: along the wall, the middle of the bed before it, and how high its earth lies.</summary>
+        public readonly List<(DressWall Wall, float From, float To, float Front, float Soil)> Beds = new List<(DressWall, float, float, float, float)>();
+        /// <summary>What stood along the walls before there was a library, in the order of the walls.</summary>
+        public readonly List<DressStood> Stood = new List<DressStood>();
 
         public DressSite(LevelPlan plan, List<DressTaken> taken, List<(Vector3, float)> keep)
         {
@@ -201,23 +292,48 @@ namespace GameZombie.Editor
         /// <summary>Collects what is in front of a wall and which modules it is made of.</summary>
         private void Look(DressWall wall)
         {
-            foreach (DressTaken thing in Taken)
+            for (int i = 0; i < Taken.Count; i++) Look(wall, Taken[i], i + 1);
+        }
+
+        private static void Look(DressWall wall, DressTaken thing, int number)
+        {
+            float a = wall.AlongOf(thing.Min), b = wall.AlongOf(thing.Max);
+            if (b < wall.From - 0.3f || a > wall.To + 0.3f) return;
+            float n = wall.FrontOf(thing.Min), f = wall.FrontOf(thing.Max);
+            if (n > f) (n, f) = (f, n);
+            if (f < -0.02f || n > 6f) return;
+            if (thing.Kind == "Walls")
             {
-                float a = wall.AlongOf(thing.Min), b = wall.AlongOf(thing.Max);
-                if (b < wall.From - 0.3f || a > wall.To + 0.3f) continue;
-                float n = wall.FrontOf(thing.Min), f = wall.FrontOf(thing.Max);
-                if (n > f) (n, f) = (f, n);
-                if (f < -0.02f || n > 6f) continue;
-                if (thing.Kind == "Walls")
-                {
-                    // Only the row on this wall, seen from its front.
-                    if (Vector3.Dot(thing.Forward, wall.Normal) < 0.9f || Mathf.Abs(wall.FrontOf(thing.Origin) + LevelBuilder.WallThickness * 0.5f) > 0.05f) continue;
-                    wall.Modules.Add(new DressWall.Module { Piece = thing.Piece, Middle = wall.AlongOf(thing.Origin), From = a, To = b, Stretch = wall.Right * thing.Right.magnitude });
-                    continue;
-                }
-                // The storeys of the house on the other side of a corner stand behind this one.
-                if (thing.Kind == "Upper" && f < 0.05f) continue;
-                wall.Blocks.Add(new DressWall.Block { Piece = thing.Piece, Kind = thing.Kind, From = a, To = b, Low = thing.Min.y, High = thing.Max.y, Near = n, Far = f });
+                // Only the row on this wall, seen from its front.
+                if (Vector3.Dot(thing.Forward, wall.Normal) < 0.9f || Mathf.Abs(wall.FrontOf(thing.Origin) + LevelBuilder.WallThickness * 0.5f) > 0.05f) return;
+                wall.Modules.Add(new DressWall.Module { Piece = thing.Piece, Middle = wall.AlongOf(thing.Origin), From = a, To = b, Stretch = wall.Right * thing.Right.magnitude });
+                return;
+            }
+            // The storeys of the house on the other side of a corner stand behind this one.
+            if (thing.Kind == "Upper" && f < 0.05f) return;
+            wall.Blocks.Add(new DressWall.Block { Piece = thing.Piece, Kind = thing.Kind, From = a, To = b, Low = thing.Min.y, High = thing.Max.y, Near = n, Far = f, Thing = number });
+        }
+
+        /// <summary>From now on this box is taken, for everybody who asks and before every wall.</summary>
+        public void Occupy(string piece, string kind, Vector3 min, Vector3 max)
+        {
+            var thing = new DressTaken { Piece = piece, Kind = kind, Min = min, Max = max, Origin = (min + max) * 0.5f, Right = Vector3.right, Up = Vector3.up, Forward = Vector3.forward };
+            Taken.Add(thing);
+            foreach (DressWall wall in Walls) Look(wall, thing, Taken.Count);
+        }
+
+        /// <summary>The sides of what stands free in an area, as if they were short walls: a cart may lean on a stall. Wider than the thing itself by this much at both ends.</summary>
+        public IEnumerable<DressWall> Sides(Zone zone, float wider)
+        {
+            foreach (DressTaken thing in Taken.Where(t => t.Fixed && t.Max.y > 0.9f && t.Min.y < 0.3f && zone.Contains(t.Origin.x, t.Origin.z)).ToList())
+            foreach (bool alongX in new[] { true, false })
+            foreach (int facing in new[] { 1, -1 })
+            {
+                float line = alongX ? facing > 0 ? thing.Max.z : thing.Min.z : facing > 0 ? thing.Max.x : thing.Min.x, from = alongX ? thing.Min.x : thing.Min.z, to = alongX ? thing.Max.x : thing.Max.z;
+                if (to - from < 0.7f) continue;
+                var side = new DressWall { Zone = zone, AlongX = alongX, Line = line - facing * LevelBuilder.WallThickness * 0.5f, Facing = facing, From = from - wider, To = to + wider };
+                Look(side);
+                yield return side;
             }
         }
 
@@ -236,6 +352,17 @@ namespace GameZombie.Editor
         }
 
         public Zone ZoneAt(Vector3 spot) => Zones.FirstOrDefault(zone => zone.Contains(spot.x, spot.z));
+
+        /// <summary>Does a box on the ground come closer to a place that somebody needs than that place allows?</summary>
+        public bool Bars(Vector3 min, Vector3 max)
+        {
+            foreach ((Vector3 at, float far) in Keep.Concat(Ways))
+            {
+                float x = Mathf.Max(0f, Mathf.Max(min.x - at.x, at.x - max.x)), z = Mathf.Max(0f, Mathf.Max(min.z - at.z, at.z - max.z));
+                if (x * x + z * z < far * far) return true;
+            }
+            return false;
+        }
 
         public bool Kept(Vector3 spot, float reach)
         {

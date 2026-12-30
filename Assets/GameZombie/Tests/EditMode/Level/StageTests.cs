@@ -11,7 +11,7 @@ using UnityEngine;
 namespace GameZombie.Tests
 {
     /// <summary>The built stages of a run: every set of doors and every group of obstacles leaves a way to the end.</summary>
-    [TestFixture("Stage_P01_P02"), TestFixture("Stage_P02_P01"), TestFixture("Stage_P04_P02"), TestFixture("Stage_P01_P05"), TestFixture("Stage_P06_P02"), TestFixture("Stage_P04_P06"), TestFixture("Stage_P05_P04"), TestFixture("Stage_P05_P01"), TestFixture("Stage_P03")]
+    [TestFixture("Stage_P01_P02"), TestFixture("Stage_P02_P01"), TestFixture("Stage_P04_P02"), TestFixture("Stage_P01_P05"), TestFixture("Stage_P06_P02"), TestFixture("Stage_P04_P06"), TestFixture("Stage_P05_P04"), TestFixture("Stage_P05_P01"), TestFixture("Stage_P02_P07"), TestFixture("Stage_P05_P07"), TestFixture("Stage_P03")]
     public class StageTests
     {
         private readonly string _scene;

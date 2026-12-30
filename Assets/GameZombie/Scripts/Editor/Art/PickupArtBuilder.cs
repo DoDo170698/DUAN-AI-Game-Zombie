@@ -76,7 +76,10 @@ namespace GameZombie.Editor
         internal static Material GlowMaterial()
         {
             Material material = LoadOrCreate(Glow, "GameZombie/Pickup Glow");
-            material.SetColor("_Color", new Color32(0x7C, 0xFF, 0x9B, 0xFF));
+            // The shader squares the colour. Brighter than this, a box of ammunition looks as if it were made of green light.
+            material.SetColor("_Color", new Color32(0xB3, 0xFF, 0xC7, 0xFF));
+            material.SetFloat("_Rim", 0.26f);
+            material.SetFloat("_Band", 0.24f);
             EditorUtility.SetDirty(material);
             return material;
         }

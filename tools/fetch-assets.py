@@ -33,7 +33,7 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parent.parent
 MANIFEST = PROJECT / "docs/team/first-playable/asset-manifest.json"
 KEPT = PROJECT / "SourceArt"
-HARD_LIMIT = 2_500_000_000
+HARD_LIMIT = 3_500_000_000
 USER_AGENT = "asset-fetch/1.0"
 CHUNK = 1 << 20
 RESERVED = re.compile(r"^(con|prn|aux|nul|com\d|lpt\d)(\.|$)", re.I)

@@ -7,7 +7,7 @@ namespace GameZombie.Sim
     public static class LevelValidator
     {
         /// <summary>One bit each in the network packets.</summary>
-        private const int MaxCabinets = 2, MaxCircles = 3;
+        private const int MaxCabinets = 2, MaxCircles = 3, MaxKaraoke = 8;
 
         public static void Validate(LevelData level, List<string> errors)
         {
@@ -39,6 +39,15 @@ namespace GameZombie.Sim
             else
                 for (int i = 0; i < level.Circles.Count; i++)
                     if (level.Circles[i].Id != i) errors.Add("Circle " + i + " has id " + level.Circles[i].Id + ".");
+
+            if (level.Karaoke == null || level.Karaoke.Count > MaxKaraoke) errors.Add("Karaoke must hold at most " + MaxKaraoke + " entries.");
+            else
+                for (int i = 0; i < level.Karaoke.Count; i++)
+                {
+                    KaraokeDef set = level.Karaoke[i];
+                    if (set.Id != i) errors.Add("Karaoke " + i + " has id " + set.Id + ".");
+                    if (!IsFinite(set.Switch) || !IsFinite(set.Stand) || !IsFinite(set.Speaker) || !IsFinite(set.Room)) errors.Add("Karaoke " + i + " has a point that is not finite.");
+                }
 
             if (level.Exit.Exists && level.Exit.GateId >= (level.Gates?.Count ?? 0)) errors.Add("Exit.GateId is " + level.Exit.GateId + ", which does not exist.");
             if (level.Gates == null)

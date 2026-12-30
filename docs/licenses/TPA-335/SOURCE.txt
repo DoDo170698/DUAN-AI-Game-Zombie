@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 599173f585d076d29ccf4afd6be5c392814cee47e182ba2a17990b4507340caf, 24139493 byte).
+Trang nguồn: https://sketchfab.com/3d-models/stage-monitor-speaker-be94233262e24cbfa3723b607567afac
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

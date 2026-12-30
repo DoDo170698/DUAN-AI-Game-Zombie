@@ -2,7 +2,7 @@
 
     python -X utf8 -I tools/film/readme_art.py
 
-Cần Pillow (tools/requirements.txt), ffmpeg (tools/get-tools.py) và phim, ảnh thật: git lfs pull --include "Release/**" --exclude "Release/*.zip"
+Cần Pillow (tools/requirements.txt), ffmpeg (tools/get-tools.py) ảnh thật (git lfs pull --include "Release/**" --exclude "") và hai phim tải ở trang Releases vào Release
 Các mốc giây ứng với hai phim của bản 0.5.5. Phim mới thì xem lại từng mốc.
 """
 import io

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 863b53cdcba7201eaadc636e1b1096fd10684d26828e690c28342d46f2ba9e73, 24207541 byte).
+Trang nguồn: https://sketchfab.com/3d-models/honda-super-cub-9ce554228fc746c89f6d02b995f43c41
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

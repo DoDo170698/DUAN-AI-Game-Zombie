@@ -1,0 +1,11 @@
+Model Information:
+* title:	Rice cooker (炊飯器)
+* source:	https://sketchfab.com/3d-models/rice-cooker-0dcc5c7c67d547f28deba21d20d45e9b
+* author:	horse_water (https://sketchfab.com/horse_water)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Rice cooker (炊飯器)" (https://sketchfab.com/3d-models/rice-cooker-0dcc5c7c67d547f28deba21d20d45e9b) by horse_water (https://sketchfab.com/horse_water) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

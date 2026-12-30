@@ -117,7 +117,8 @@ namespace GameZombie.Tests
             Assert.AreEqual((int)AudioCue.MacheteHit + 1, (int)AudioCue.CableHum);
             Assert.AreEqual((int)AudioCue.CableHum + 13, (int)AudioCue.BasketBreak);
             Assert.AreEqual((int)AudioCue.LureMusic + 44, (int)AudioCue.PickupSilencer);
-            Assert.AreEqual((int)AudioCue.PickupSilencer, Enum.GetValues(typeof(AudioCue)).Cast<AudioCue>().Max(c => (int)c));
+            Assert.AreEqual((int)AudioCue.PickupSilencer + 4, (int)AudioCue.KaraokeMusic);
+            Assert.AreEqual((int)AudioCue.KaraokeMusic, Enum.GetValues(typeof(AudioCue)).Cast<AudioCue>().Max(c => (int)c));
         }
 
         [Test]

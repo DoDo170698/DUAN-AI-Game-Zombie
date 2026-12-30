@@ -72,7 +72,7 @@ namespace GameZombie.Tests
             if (type == typeof(RunScore)) return new object[] { new RunScore(4, true, 5, 6, 1590.4, 8), new RunScore(1, false, 4, 0, 700, 3) };
             if (type == typeof(RunStage)) return Enumerable.Range(1, 6).Select(seed => (object)new RunStage((ulong)seed, (byte)(seed % 4), 0)).ToArray();
             if (type == typeof(StagePlan))
-                return Enum.GetValues(typeof(RouteMark)).Cast<RouteMark>().SelectMany(mark => new[] { (RoutePiece.P01, RoutePiece.P02), (RoutePiece.P04, RoutePiece.P06), (RoutePiece.P05, RoutePiece.P06), (RoutePiece.P03, RoutePiece.None) }
+                return Enum.GetValues(typeof(RouteMark)).Cast<RouteMark>().SelectMany(mark => new[] { (RoutePiece.P01, RoutePiece.P02), (RoutePiece.P04, RoutePiece.P06), (RoutePiece.P05, RoutePiece.P06), (RoutePiece.P02, RoutePiece.P07), (RoutePiece.P03, RoutePiece.None) }
                     .Select(piece => (object)new StagePlan { Mark = mark, First = piece.Item1, Second = piece.Item2 })).ToArray();
             if (type == typeof(RunViewState)) return new object[] { new RunViewState { Seed = 77, Stage = 1, StageCount = 4 } };
             if (type == typeof(IMatchView))

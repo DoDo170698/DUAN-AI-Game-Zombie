@@ -15,6 +15,8 @@ namespace GameZombie.Client
         public struct Mark { public Vector3 Center; public float Yaw, Width, Length, Strength; }
 
         private const float Reach = 35f, FadeFrom = 24f, Dark = 0.8f, InMoonlight = 0.85f;
+        /// <summary>Where the lamps throw real shadows the patch only darkens what lies right under the body.</summary>
+        private const float BesideCasts = 0.62f;
         private const float Standing = 0.95f, LyingWidth = 1.2f, LyingLength = 2.2f, Above = 0.015f;
         /// <summary>Bodies per frame that look up at the moon; it does not move and they are not fast.</summary>
         private const int LooksPerFrame = 6;
@@ -91,7 +93,7 @@ namespace GameZombie.Client
             int turn = id - _nextLook;
             if (toMoon != Vector3.zero && turn >= 0 && turn < LooksPerFrame)
                 _light[id] = Physics.Raycast(mark.Center + Vector3.up * 0.3f, toMoon, 60f, GameLayers.WorldMask) ? 1f : InMoonlight;
-            float strength = Dark * mark.Strength * _light[id] * Mathf.Clamp01((Reach - distance) / (Reach - FadeFrom));
+            float strength = Dark * (LampCasts.Wanted ? BesideCasts : 1f) * mark.Strength * _light[id] * Mathf.Clamp01((Reach - distance) / (Reach - FadeFrom));
             if (strength < 0.01f) return;
             _at[Count++] = Matrix4x4.TRS(mark.Center + Vector3.up * Above, Quaternion.Euler(0f, mark.Yaw, 0f), new Vector3(mark.Width, strength, mark.Length));
         }

@@ -188,7 +188,7 @@ namespace GameZombie.Editor
         {
             Scene scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             bool draft = Environment.GetEnvironmentVariable("GZ_BAKE_DRAFT") == "1";
-            Lightmapping.lightingSettings = EnvBakeSettings.Settings(draft);
+            Lightmapping.lightingSettings = StageDark.Is(path) ? BlackoutLook.Settings(draft) : EnvBakeSettings.Settings(draft);
             EnvBakeSettings.PrepareProbes(path);
             EditorSceneManager.SaveScene(scene);
             DateTime start = DateTime.UtcNow;
@@ -221,6 +221,7 @@ namespace GameZombie.Editor
             text.Append(File.ReadAllText(EnvKit.Manifest).Replace("\r\n", "\n"));
             if (own.Contains(nameof(K01TiemTapHoa))) text.Append(File.ReadAllText(EnvKit.SetManifest("K01")).Replace("\r\n", "\n"));
             if (own.Contains(nameof(P04XomTro)) || own.Contains(nameof(P05PhoQuan)) || own.Contains(nameof(P06BaiGiuXe))) text.Append(File.ReadAllText(EnvKit.SetManifest("Street")).Replace("\r\n", "\n"));
+            if (own.Contains(nameof(P07KaraokeNgoNho)) && File.Exists(KrKit.Manifest)) text.Append(File.ReadAllText(KrKit.Manifest).Replace("\r\n", "\n"));
             return Hash(text.ToString());
         }
 

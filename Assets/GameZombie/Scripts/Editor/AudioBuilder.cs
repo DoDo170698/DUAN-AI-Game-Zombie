@@ -214,6 +214,13 @@ namespace GameZombie.Editor
             yield return R(AudioCue.FootstepWet, "Survivors/SFX_Footstep_Wet", foley, free, 1.5f, 16f, 1f, 210);
             yield return R(AudioCue.ZombieStepWet, "Zombies/SFX_Zombie_Footstep_Wet", dead, steps, 1.5f, 14f, 0.4f, 220);
 
+            // "Cúp Điện" (tools/audio/blackout.py). Its bed is the quietest: that nothing hums any more is what one hears.
+            yield return R(AudioCue.BlackoutNight, "Ambience/AMB_Blackout_Night_Loop", air, bed, 1f, 8f, 0.6f, 40, 0f);
+            yield return R(AudioCue.TransformerFar, "Ambience/SFX_Amb_TransformerFar", air, bed, 18f, 90f, 0.7f, 120, 0.05f);
+            yield return R(AudioCue.GeneratorHum, "Ambience/SFX_Amb_Generator_Loop", air, bed, 2.5f, 24f, 0.6f, 160, 0f);
+            // The loudspeakers of the karaoke rooms (tools/audio/karaoke.py): heard as far as the end of the lane.
+            yield return R(AudioCue.KaraokeMusic, "World/SFX_Karaoke_Song", world, free, 10f, 80f, 0.85f, 14, 0f);
+
             // At 900 rounds a minute they overlap: a burst is 3 dB below one of the rifle (tools/audio/found_guns.py).
             yield return R(AudioCue.SmgFire, "Weapons/SFX_Smg_Fire", guns, others, 4f, 70f, 0.85f, 20, 0.02f);
             yield return R(AudioCue.SmgFireFar, "Weapons/SFX_Smg_FireFar", guns, others, 10f, 120f, 0.6f, 130, 0.02f);

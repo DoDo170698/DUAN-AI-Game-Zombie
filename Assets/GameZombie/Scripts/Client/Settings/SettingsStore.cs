@@ -130,7 +130,7 @@ namespace GameZombie.Client
 
         private static GameSettings Defaults(GameSettings old) => new GameSettings
         {
-            language = old.language, playerName = old.playerName, lastAddress = old.lastAddress,
+            language = old.language, playerName = old.playerName, lastAddress = old.lastAddress, roomsOnline = old.roomsOnline,
             keys = old.keys, padSensitivity = old.padSensitivity, padInvertY = old.padInvertY, aimAssist = old.aimAssist, rumble = old.rumble
         };
 

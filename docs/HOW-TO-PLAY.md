@@ -64,6 +64,8 @@ Change them in **Settings › Controls**. Got a gamepad? Just plug it in.
 3. **Pick your friends up.** Get close and hold **E** for 4 seconds. The first time someone goes down you have 40 seconds, and less every
    time after that. If you're the one on the ground, you can still fire your pistol.
 4. **Zombies hear you.** Crouch-walking (hold **Ctrl**) is silent, sprinting is twice as loud as walking, and gunshots carry the farthest.
+   You can use that. In **Alley Karaoke**, press **E** at the set in a singing room: it blares for 12 seconds and burns out, and every zombie
+   that isn't right on top of you leaves for that room.
 5. **Dead doesn't mean done.** In a Full Run, wait 15 seconds, then press **E** to play on as a BOT. You're back at the next safe room, but
    you lose your newest card. Your job card is yours for good.
 
@@ -122,8 +124,9 @@ From stage 2 on, every real player gets one vote for one of the two signs:
 | **Dead Quiet** | Expect the Watchman, and noise carries 30% farther. On the plus side, hordes are 35% smaller | 2 extra medkits |
 | **Heavy Rain** | Hard to hear zombies coming, and a Live Wire's shock reaches half as far again | Noise carries only 60% as far |
 | **Traffic Jam** | Abandoned vehicles: tight gaps and blind corners | 2 extra ammo boxes on the vehicles |
+| **Blackout** | Every light in the streets is out: all you have is the moon, a few lanterns and your flashlights. On the plus side, zombies only see 15 m instead of 25 m | Your next team card is Rare or better |
 
-Rain and jams only happen on stages 2 and 3.
+Rain, jams and blackouts only happen on stages 2 and 3.
 
 ## Weapons you can find
 
@@ -241,24 +244,29 @@ To **talk to your team**, turn on **Teammates hear your voice** as well, which i
 - In a match it's loud up close, faint from far away, comes from where you're standing, and carries as far as it does for zombies. In the lobby everyone hears
   everyone. If you're dead you talk over the radio, and zombies don't hear that.
 - The mic button next to a name (lobby, **Esc** menu) mutes that person on your PC. **Teammate volume** sets how loud all of them are.
-- Your voice goes through the host's PC to the people who can hear you. It isn't encrypted, and the game never records it. Leave that switch off, or play alone,
+- Your voice goes through the host's PC to the people who can hear you. It's encrypted, and the game never records it. Leave that switch off, or play alone,
   and no sound leaves your PC.
 
 ## Playing with friends
 
 1. One of you picks **Play with friends › Create a room**. Windows may ask about the firewall the first time: choose **Allow** for private networks.
    macOS asks about your local network: choose **Allow** too.
-2. Everyone on the same network sees the room in the list and can **double-click** it to join. Not on the same network? Then you all need the same virtual
-   network (VPN). Type the address shown in the lobby into **Join by address**.
+2. The lobby shows a **room code** of 8 characters. Hit **Copy code** and send it to your friends. They pick **Play with friends**, hit **Paste**, then
+   **Join**. It works from anywhere, without a VPN or an account. People on the same network also see the room in the list and can **double-click** it.
 3. Everyone hits **Change job or card** to pick a job nobody has. The host picks **Full Run** or **Quick Match** and the **Difficulty**. Everyone hits
    **Ready**, then the host hits **Start**.
 
 - Everyone needs **the same version** of the game. The whole room plays with the host's cards.
-- Join halfway and you take over a BOT. Leave, and a BOT takes over for you. If your connection drops, the game keeps trying for 10 seconds. If the host leaves, the
-  match is over.
+- Join halfway and you take over a BOT. Leave, and a BOT takes over for you. If your connection drops, the game keeps trying for 10 seconds.
+- If the host leaves or drops out, somebody else becomes the host of the same room, with the same code. A run starts its stage over, a quick match starts
+  from the beginning. A BOT looks after anyone who isn't back yet.
 - With two or more players, a BOT takes over for anyone who doesn't touch the controls for 20 seconds. Press any key to play on.
 - The host has a **Kick** button next to every name.
-- The connection isn't encrypted, and the host and whoever joins can see each other's IP address, so only play with people you know.
+- The connection is encrypted. The host and whoever joins can see each other's IP address, and anyone with the code can join, so only send it to people you know.
+- To help two PCs find each other, the game asks servers of Cloudflare and Google for your Internet address and sends encrypted invitations through ntfy.sh.
+  It only does that when you create a room with **Friends elsewhere join with a code** switched on, or when you enter a code. Playing alone contacts nobody.
+- **Your PCs can't connect** means that the two routers block each other: let somebody else host, switch to a phone hotspot, or share a VPN and type the
+  address into **Join by address**.
 
 ## Daily Run
 
@@ -338,7 +346,7 @@ Pick up the gamepad and the prompts switch to its buttons. Touch the mouse or ke
 - Windows: settings, profile, saved runs and the `Anh` folder are right next to `DeadWayOut.exe`. Only if the game isn't allowed to write there does it switch to
   the folder Windows keeps for you (`AppData\LocalLow`), and it copies your old files along.
 - macOS: all of it is in `~/Library/Application Support/Dead Way Out`, so you can drag a new version over the old one without losing anything.
-- A run saved in 0.6.0 or later goes on in the new version. One saved **before 0.6.0 is dropped**; the menu says **The saved run can't be used any more.** Your profile, unlocked cards, scores and settings always stay.
+- Version 0.7.0 changes the map and the rules, so **a run saved in any earlier version is dropped**; the menu says **The saved run can't be used any more.** If you are in the middle of one, finish it in the old version first. Your profile, unlocked cards, scores and settings always stay.
 - If you copy the whole folder for a friend, your profile and settings go with it. If they should start fresh, leave out `settings.json`, `profile.json` and `run*.json`.
 
 ## When something breaks

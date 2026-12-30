@@ -17,6 +17,7 @@ namespace GameZombie.Editor
         {
             foreach (string body in ZombieAnimBaker.BodyNames) SaveMaterial(MaterialPath(body), ZombieAssetImport.Bodies + "/" + body + "/T_" + body + "_", true);
             SaveMaterial(ZombieHeadwearBuilder.MaterialPath, ZombieHeadwearBuilder.Folder + "/T_Zombie_Headwear_", false);
+            if (File.Exists(ZombieHeadwearBuilder.CarriedMaps + "BC.png")) SaveMaterial(ZombieHeadwearBuilder.CarriedMaterialPath, ZombieHeadwearBuilder.CarriedMaps, false);
             string inputs = BakeInputs();
             if (!File.Exists(BakeRecord) || File.ReadAllText(BakeRecord) != inputs
                 || ZombieAnimBaker.BodyNames.Any(body => AssetDatabase.LoadAssetAtPath<ZombieAnimationAsset>(ZombieAnimBaker.AssetPath(body)) == null))

@@ -7,7 +7,7 @@ using UnityEngine;
 namespace GameZombie.Host
 {
     /// <summary>One run between two stages in a file. Whatever is wrong with the file, the answer is that there is no run.</summary>
-    public sealed class RunSaveStore
+    public sealed partial class RunSaveStore
     {
         /// <summary>2: with the kind of night and the cards of the run. 3: with the survivor of the player.</summary>
         private const int Format = 3;
@@ -22,6 +22,17 @@ namespace GameZombie.Host
             public RunCarry run;
         }
 
+        private static string Name(ulong contentHash) => contentHash.ToString("x16", CultureInfo.InvariantCulture);
+        private static string Write(RunCarry run, string contentHash, bool pretty) => JsonUtility.ToJson(new SavedRun { format = Format, contentHash = contentHash, run = run }, pretty);
+
+        /// <returns>Null when it is no run of this game.</returns>
+        /// <exception cref="ArgumentException">Not JSON.</exception>
+        private static RunCarry Read(string text, string contentHash, MatchConfig config)
+        {
+            var saved = JsonUtility.FromJson<SavedRun>(text);
+            return saved != null && saved.format == Format && saved.contentHash == contentHash && RunRules.IsValid(saved.run, config) ? saved.run : null;
+        }
+
         private readonly string _path, _contentHash;
         private readonly MatchConfig _config;
 
@@ -29,7 +40,7 @@ namespace GameZombie.Host
         public RunSaveStore(string path, ulong contentHash, MatchConfig config)
         {
             _path = path ?? throw new ArgumentNullException(nameof(path));
-            _contentHash = contentHash.ToString("x16", CultureInfo.InvariantCulture);
+            _contentHash = Name(contentHash);
             _config = config ?? throw new ArgumentNullException(nameof(config));
         }
 
@@ -48,10 +59,9 @@ namespace GameZombie.Host
                 if (!file.Exists) return null;
                 FoundBroken = true;
                 if (file.Length > LargestFile) return null;
-                var saved = JsonUtility.FromJson<SavedRun>(File.ReadAllText(_path));
-                if (saved == null || saved.format != Format || saved.contentHash != _contentHash || !RunRules.IsValid(saved.run, _config)) return null;
-                FoundBroken = false;
-                return saved.run;
+                RunCarry run = Read(File.ReadAllText(_path), _contentHash, _config);
+                FoundBroken = run == null;
+                return run;
             }
             // JsonUtility throws ArgumentException for anything that is not JSON.
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is ArgumentException)
@@ -77,7 +87,7 @@ namespace GameZombie.Host
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_path)));
                 string fresh = _path + ".tmp";
-                File.WriteAllText(fresh, JsonUtility.ToJson(new SavedRun { format = Format, contentHash = _contentHash, run = run }, true));
+                File.WriteAllText(fresh, Write(run, _contentHash, true));
                 if (File.Exists(_path)) File.Replace(fresh, _path, Unread ? BackupPath : null);
                 else File.Move(fresh, _path);
                 Unread = false;

@@ -418,6 +418,24 @@ def places():
     p.curve((36, 206), (108, 226), (180, 206), w=2.2), p.curve((180, 206), (252, 228), (326, 206), w=2.2)
     p.write("Bãi Giữ Xe", 180, 76, 48, w=4.6, turn=-2, at="m"), p.write("mất vé là mất xe", 180, 334, 25, turn=1, at="m")
     end(p, "P06")
+    # Karaoke Ngo Nho: a lit sign over two doors with round panes, a microphone on its cord, notes getting out
+    p = begin("P07")
+    p.line((92, 292), (92, 170)), p.line((282, 292), (282, 170)), p.line((78, 292), (300, 292), twice=True)
+    p.line((64, 170), (74, 108), (300, 100), (312, 164), (64, 170), twice=True)
+    p.write("KARAOKE", 189, 151, 37, w=4.4, turn=-2, at="m")
+    for u, v, du, dv in ((52, 112, -20, -10), (46, 140, -24, 0), (54, 168, -18, 10), (322, 104, 20, -12), (326, 132, 24, -2), (322, 160, 18, 10)):
+        p.line((u, v), (u + du, v + dv), w=2.4)
+    for u in (142, 189):
+        p.box(u, 196, u + 45, 290, w=2.8), p.ring(u + 22, 226, 12, w=2.4), p.line((u + (38 if u < 180 else 8), 250), (u + (38 if u < 180 else 8), 266), w=3)
+    p.hatch(101, 200, 132, 286, 11, .4, w=1.8)
+    p.ring(262, 214, 13, w=2.4), p.ring(262, 252, 17, w=2.4), p.ring(262, 252, 5, w=2.2), p.box(242, 194, 282, 276, w=2.6)
+    p.clear((36, 214), (74, 206), (88, 240), (50, 254))                                   # the microphone lies before the wall
+    p.ring(58, 226, 19, twice=True), p.hatch(43, 212, 73, 240, 8, .8, w=1.6)
+    p.line((68, 243), (92, 294), (102, 288), (78, 236)), p.curve((97, 292), (112, 318), (84, 330), (52, 316), (30, 326), w=2.4)
+    for u, v in ((306, 214), (330, 246)):                                                  # two notes on their way out
+        p.ring(u, v + 26, 8, 6, w=3), p.line((u + 8, v + 24), (u + 8, v - 8), (u + 20, v + 2), w=2.6)
+    p.write("Karaoke Ngõ Nhỏ", 184, 70, 38, w=4.4, turn=-2, at="m"), p.write("hát nhỏ thôi!", 200, 334, 25, turn=1, at="m")
+    end(p, "P07")
     p = begin("Unknown")                        # nobody knows yet
     p.ring(180, 180, 92, twice=True), p.write("?", 180, 232, 150, w=9, at="m")
     end(p, "Unknown")
@@ -580,6 +598,18 @@ def jammed(p):
     p.line((186, 60), (228, 102), w=14), p.line((228, 60), (186, 102), w=14), p.line((30, 170), (72, 212), w=14), p.line((72, 170), (30, 212), w=14)
 
 
+def dark(p):
+    """A street lamp that is out, and a moon to see by."""
+    disc = lambda cx, cy, r: [(cx + r * math.cos(t), cy + r * math.sin(t)) for t in np.linspace(0, 6.28, 24)]
+    p.fill(*disc(196, 62, 42)), p.clear(*disc(176, 50, 37))
+    p.line((56, 232), (56, 104), w=16), p.line((26, 234), (90, 234), w=13)
+    p.curve((56, 108), (58, 66), (82, 44), (112, 46), w=13)
+    p.fill((104, 30), (152, 52), (142, 84), (92, 62))
+    p.line((104, 118), (164, 178), w=15), p.line((164, 118), (104, 178), w=15)
+    p.line((196, 150), (196, 176), w=9), p.line((183, 163), (209, 163), w=9)
+    p.line((226, 208), (226, 226), w=8), p.line((217, 217), (235, 217), w=8)
+
+
 def ammo(p):
     p.box(30, 126, 226, 226, w=12), p.line((30, 126), (52, 92), (204, 92), (226, 126), w=12)
     p.box(102, 146, 154, 176, w=9)
@@ -614,8 +644,20 @@ def softly(p):
     p.line((128, 176), (128, 232), w=13), p.line((102, 208), (128, 236), (154, 208), w=13)
 
 
+def rare_card(p):
+    """One card better than the others: a star on it, and it shines."""
+    k = math.radians(8)
+    f = lambda u, v: (128 + u * math.cos(k) - v * math.sin(k), 140 + u * math.sin(k) + v * math.cos(k))
+    p.line(f(-57, -84), f(57, -84), f(57, 88), f(-57, 88), f(-57, -84), w=13)
+    star = [f((46 if i % 2 == 0 else 19) * math.sin(math.pi * i / 5), -(46 if i % 2 == 0 else 19) * math.cos(math.pi * i / 5) - 14) for i in range(10)]
+    p.fill(*star), p.line(f(-32, 60), f(32, 60), w=10)
+    for a, b in (((22, 76), (44, 92)), ((14, 136), (40, 136)), ((234, 76), (212, 90)), ((242, 142), (216, 142)), ((70, 10), (82, 28)), ((190, 12), (180, 30))):
+        p.line(a, b, w=11)
+
+
 ICONS = {"T_Route_Mark_Familiar": familiar, "T_Route_Mark_Crowded": crowded, "T_Route_Mark_Quiet": quiet, "T_Route_Mark_Rain": rainy, "T_Route_Mark_Jam": jammed,
-         "T_Route_Reward_Ammo": ammo, "T_Route_Reward_Cards": four_cards, "T_Route_Reward_Medkits": medkits, "T_Route_Reward_Quiet": softly}
+         "T_Route_Reward_Ammo": ammo, "T_Route_Reward_Cards": four_cards, "T_Route_Reward_Medkits": medkits, "T_Route_Reward_Quiet": softly,
+         "T_Route_Mark_Dark": dark, "T_Route_Reward_Rare": rare_card}
 
 
 # ---------------------------------------------------------------- the boss
@@ -738,7 +780,7 @@ def sheet():
         for n in ("T_Run_Path_1", "T_Run_Path_2"):
             x, y, w, _ = lay[n]
             paste(page, OUT / f"{n}.png", round(x0 + x * k), round(y0 + y * k), round(w * k))
-        for at, n in zip([q for s in SPOTS for q in s], ("P05", "P06", "P04", "P01", "Unknown", "Unknown") if wide < 1000 else ("P01", "P05", "P04", "P06", "P01", "P02")):
+        for at, n in zip([q for s in SPOTS for q in s], ("P05", "P06", "P04", "P01", "Unknown", "Unknown") if wide < 1000 else ("P01", "P05", "P07", "P06", "P01", "P02")):
             put("T_Run_Place_" + n, at, PLACE)
         for at in SPOTS[0]:
             put("T_Run_Done", at, 210)

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 e2b8579feb9b78c8dfd1741ae5a4033519f49557792a86bd5941d6698e58d016, 6176509 byte).
+Trang nguồn: https://sketchfab.com/3d-models/gerobak-lumpia-bca4551289cb456dbf2de4ed91e4acfc
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

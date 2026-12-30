@@ -53,6 +53,8 @@ namespace GameZombie.Client
         [Tooltip("In the order of ZombieHeadwears.MeshNames, two levels each.")]
         [SerializeField] private Mesh[] _headwear = Array.Empty<Mesh>();
         [SerializeField] private Material _headwearMaterial;
+        [Tooltip("Of the bags and aprons; empty when their files are not in the project.")]
+        [SerializeField] private Material _carriedMaterial;
         [Tooltip("Layers of the colour array in the material of this body.")]
         [SerializeField] private int _outfits = 1;
         [Tooltip("A special body has the skeleton of an ordinary one and uses its clips; its own rows are poses to stand in.")]
@@ -71,6 +73,7 @@ namespace GameZombie.Client
         public Vector4[] Rows => _rows;
         public Mesh[] Headwear => _headwear;
         public Material HeadwearMaterial => _headwearMaterial;
+        public Material CarriedMaterial => _carriedMaterial;
         public int Outfits => Mathf.Max(1, _outfits);
         public int BoneCount => _boneNames.Length;
         public int FrameCount => _rows.Length / (3 * Mathf.Max(1, BoneCount));
@@ -96,10 +99,11 @@ namespace GameZombie.Client
 
         public void WriteSpecials(SpecialZombieArt art) => _specials = art;
 
-        public void WriteHeadwear(Mesh[] meshes, Material material)
+        public void WriteHeadwear(Mesh[] meshes, Material material, Material carried)
         {
             _headwear = meshes;
             _headwearMaterial = material;
+            _carriedMaterial = carried;
         }
 #endif
     }

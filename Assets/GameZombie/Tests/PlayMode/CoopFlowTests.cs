@@ -34,6 +34,8 @@ namespace GameZombie.Tests
         {
             _guest?.Dispose();
             _guest = null;
+            _lan?.Dispose();
+            _lan = null;
             if (_shell != null)
             {
                 _shell.Rooms.Leave();
@@ -68,7 +70,7 @@ namespace GameZombie.Tests
             yield return null;
             Assert.IsTrue(_shell.Rooms.Create(localNetwork: false));
             Assert.IsInstanceOf<LobbyScreen>(_shell.Menu.Top);
-            _guest = new RoomClient(_line = UdpTransport.Join(_shell.Rooms.Session.Address), _shell.Rooms.RulesHash, "<b>Mai</b>");
+            _guest = new RoomClient(_line = LineTo(_shell.Rooms.Session.Address), _shell.Rooms.RulesHash, "<b>Mai</b>");
             yield return Until(() => _shell.Rooms.Session.Room.People == 2, "the guest comes in", 5f);
             Assert.AreEqual("Mai", UiText.Name(1));
 

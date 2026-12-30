@@ -8,7 +8,7 @@ Shader "GameZombie/ZombieLit"
         [Normal] _BumpMap("Normal", 2D) = "bump" {}
         [NoScaleOffset] _SurfaceMap("Metallic R, occlusion G, smoothness A", 2D) = "white" {}
         [NoScaleOffset] _IdMap("Skin R, cloth G, where blood comes first B", 2D) = "black" {}
-        _BloodColor("Blood", Color) = (0.17, 0.012, 0.01, 1)
+        _BloodColor("Blood", Color) = (0.36, 0.045, 0.036, 1)
         _Cutoff("Cutoff", Range(0, 1)) = 0.4
         _BumpScale("Normal scale", Float) = 1
         _RimStrength("Rim light", Range(0, 3)) = 0.12
@@ -58,6 +58,7 @@ Shader "GameZombie/ZombieLit"
             #include "GZ_ZombieSkinning.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "../Weather/GZ_Weather.hlsl"
+            #include "../Weather/GZ_LampBody.hlsl"
 
             TEXTURE2D(_EmissionMap);
 
@@ -117,7 +118,10 @@ Shader "GameZombie/ZombieLit"
                 half4 id = SAMPLE_TEXTURE2D(_IdMap, sampler_IdMap, input.uv);
 
             #if !defined(_SPECIAL)
-                color.rgb *= lerp(1, input.tint.rgb, id.g) * lerp(1, input.tint.a, id.r);
+                // Painted blood that is still wet is a dark, full red; dried blood has turned brown. The outfits share one map of
+                // the gloss, so the colour has to tell. Before the tint, and not for bright red cloth.
+                half wet = saturate((color.r * rcp(max(color.g, color.b) + 0.004) - 5) * 0.4) * saturate((0.24 - color.r) * 8);
+                color.rgb *= lerp(1, input.tint.rgb, id.g * (1 - wet)) * lerp(1, input.tint.a, id.r);
             #endif
                 half blood = smoothstep(1 - input.state.x - 0.03, 1 - input.state.x + 0.05, id.b);
                 // Hair and shoes soak up little, or they look lacquered. The wounds of the face stay.
@@ -129,7 +133,10 @@ Shader "GameZombie/ZombieLit"
                 surface.albedo = color.rgb;
                 surface.metallic = 0;
                 surface.occlusion = maps.g;
-                surface.smoothness = lerp(maps.a, 0.5, blood * 0.7);
+                surface.smoothness = lerp(maps.a, 0.62 - 0.2 * id.g, blood * 0.8);
+            #if !defined(_SPECIAL)
+                surface.smoothness = lerp(surface.smoothness, 0.75 - 0.35 * id.g, wet);
+            #endif
                 surface.alpha = 1;
             #if defined(_SPECIAL)
                 surface.metallic = maps.r * (1 - blood);
@@ -167,9 +174,12 @@ Shader "GameZombie/ZombieLit"
                 data.bakedGI = SampleSHPixel(input.vertexSH, data.normalWS);
             #endif
 
-                // A thin cold edge from the sky keeps the silhouette readable at night.
+                // A thin edge of the light all round keeps the silhouette readable at night. The same cold one everywhere made black hair
+                // and straw hats blue, even in a lit room. Whoever shines by himself has a colour of his own.
                 half edge = pow(1 - saturate(dot(data.normalWS, data.viewDirectionWS)), 4) * saturate(0.6 + 0.4 * data.normalWS.y);
-                surface.emission = edge * _RimStrength * _RimColor.rgb * maps.g + input.state.y * half3(0.1, 0.006, 0.004) * (0.2 + color.rgb);
+                half3 rim = max(data.bakedGI, 0) / max(Max3(data.bakedGI.r, data.bakedGI.g, data.bakedGI.b), 0.001);
+                rim = lerp(rim, _RimColor.rgb, _RimStrength > 0.3 ? 1 : 0.3);
+                surface.emission = edge * _RimStrength * rim * maps.g + input.state.y * half3(0.1, 0.006, 0.004) * (0.2 + color.rgb);
             #if defined(_SPECIAL)
                 // Either by colour, or in two groups that blink (0.5 and 1) and one that does not (0).
                 half3 lamps = _LampGroups > 0.5 ? (id.a > 0.75 ? input.tint.g : id.a > 0.25 ? input.tint.r : input.tint.b).xxx : input.tint.rgb;
@@ -204,10 +214,12 @@ Shader "GameZombie/ZombieLit"
                 surface.emission += lamp * lamps * _EmissionStrength;
             #endif
 
+                half3 gleam = GzLampBody(data.positionWS, data.normalWS, data.viewDirectionWS, lerp(kDielectricSpec.rgb, surface.albedo, surface.metallic),
+                    surface.smoothness, GzUneven(data.normalWS), id.r, data.bakedGI);
                 half4 lit = UniversalFragmentPBR(data, surface);
                 // LampLimit sets the lamp by how far the body stands. A hand that reaches past it gets ten times the light and
                 // burned out to a white shape with a halo: above what a lit body gets the light rolls off and keeps its colour.
-                half3 seen = max(lit.rgb - surface.emission, 0);
+                half3 seen = max(lit.rgb - surface.emission, 0) + gleam * surface.occlusion;
                 half top = Max3(seen.r, seen.g, seen.b);
                 seen *= top > 0.7 ? (0.7 + 0.2 * log(1 + 5 * (top - 0.7))) / max(top, 0.7) : 1;
                 return half4(MixFog(seen + surface.emission, data.fogCoord), 1);
@@ -255,6 +267,50 @@ Shader "GameZombie/ZombieLit"
                 float3 toLight = _LightDirection;
             #endif
                 output.positionCS = ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, toLight)));
+                output.uv = input.uv;
+                output.there = _ZombieLooks[slot].state.z;
+                return output;
+            }
+
+            half4 Frag(Varyings input) : SV_Target
+            {
+                ClipZombie(ZombieColor(input.uv).a, input.there, input.positionCS.xy);
+                return 0;
+            }
+            ENDHLSL
+        }
+
+        // Seen from a lamp of the level, see LampCasts. URP does not know it.
+        Pass
+        {
+            Name "LampCast"
+            Tags { "LightMode" = "LampCast" }
+            ColorMask 0
+
+            HLSLPROGRAM
+            #pragma target 4.5
+            #pragma shader_feature_local_fragment _ _OUTFITS
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #include "GZ_ZombieSkinning.hlsl"
+
+            float4x4 _GzCastFrom;
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                nointerpolation float there : TEXCOORD1;
+            };
+
+            Varyings Vert(ZombieAttributes input)
+            {
+                Varyings output;
+                UNITY_SETUP_INSTANCE_ID(input);
+                uint slot = ZombieSlot();
+                float3x4 m;
+                output.positionCS = mul(_GzCastFrom, float4(ZombiePositionWS(input, slot, m), 1));
                 output.uv = input.uv;
                 output.there = _ZombieLooks[slot].state.z;
                 return output;

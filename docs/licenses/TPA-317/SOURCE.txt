@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 692b35651b1eb886f2d0dc1ee3e80ae338c1349bd130995484540d6115e22412, 54601268 byte).
+Trang nguồn: https://sketchfab.com/3d-models/game-ready-fruit-asset-pack-105da0b01b414fceb2feac631b0f64e8
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

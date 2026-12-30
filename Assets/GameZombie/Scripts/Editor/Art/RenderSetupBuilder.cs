@@ -18,7 +18,9 @@ namespace GameZombie.Editor
         private const string Settings = "Assets/Settings";
         private const string Volumes = BuildPaths.Root + "/Art/Volumes";
         private const string GlobalProfile = Volumes + "/VP_Global.asset";
-        private const string MirrorShader = BuildPaths.Root + "/Art/Shaders/Weather/GZ_Mirror.shader";
+        private const string MirrorShader = BuildPaths.Root + "/Art/Shaders/Weather/GZ_Mirror.shader", MirrorDepth = BuildPaths.Root + "/Art/Shaders/Weather/GZ_MirrorDepth.compute";
+        private const string AirShader = BuildPaths.Root + "/Art/Shaders/Weather/GZ_Air.shader", AirGather = BuildPaths.Root + "/Art/Shaders/Weather/GZ_AirGather.compute",
+            CastShader = BuildPaths.Root + "/Art/Shaders/Weather/GZ_LampCast.shader";
 
         // GPUResidentDrawerMode.InstancedDrawing; the enum lives in an assembly this one does not reference.
         private const int InstancedDrawing = 1;
@@ -28,7 +30,7 @@ namespace GameZombie.Editor
         {
             public GraphicsTier Name;
             public float RenderScale, ShadowDistance, DetailBias = 1f;
-            public int ShadowMap, Cascades, MipmapLimit, MirrorSteps;
+            public int ShadowMap, Cascades, MipmapLimit, MirrorSteps, AirLayers, Lamps, Casts, CastSize;
             public SoftShadowQuality SoftShadows;
             public bool LampShadows, Occlusion, OcclusionHalfSize;
             public string RendererPath => Settings + "/PC_" + Name + "_Renderer.asset";
@@ -42,11 +44,11 @@ namespace GameZombie.Editor
         {
             new Tier { Name = GraphicsTier.Low, RenderScale = 0.59f, ShadowMap = 1024, Cascades = 1, ShadowDistance = 20f, MipmapLimit = 2,
                 SoftShadows = SoftShadowQuality.Low },
-            new Tier { Name = GraphicsTier.Medium, RenderScale = 0.67f, ShadowMap = 2048, Cascades = 2, ShadowDistance = 30f, MipmapLimit = 1,
+            new Tier { Name = GraphicsTier.Medium, RenderScale = 0.67f, Lamps = 8, Casts = 2, CastSize = 512, ShadowMap = 2048, Cascades = 2, ShadowDistance = 30f, MipmapLimit = 1,
                 SoftShadows = SoftShadowQuality.Low, LampShadows = true, Occlusion = true, OcclusionHalfSize = true },
-            new Tier { Name = GraphicsTier.High, RenderScale = 0.86f, MirrorSteps = 32, ShadowMap = 2048, Cascades = 2, ShadowDistance = 35f,
+            new Tier { Name = GraphicsTier.High, RenderScale = 0.86f, MirrorSteps = 32, AirLayers = 48, Lamps = 16, Casts = 3, CastSize = 1024, ShadowMap = 2048, Cascades = 2, ShadowDistance = 35f,
                 SoftShadows = SoftShadowQuality.Medium, LampShadows = true, Occlusion = true, OcclusionHalfSize = true },
-            new Tier { Name = GraphicsTier.Ultra, RenderScale = 1f, MirrorSteps = 56, DetailBias = 1.5f, ShadowMap = 4096, Cascades = 4, ShadowDistance = 60f,
+            new Tier { Name = GraphicsTier.Ultra, RenderScale = 1f, MirrorSteps = 56, AirLayers = 64, Lamps = 24, Casts = 4, CastSize = 1536, DetailBias = 1.5f, ShadowMap = 4096, Cascades = 4, ShadowDistance = 60f,
                 SoftShadows = SoftShadowQuality.High, LampShadows = true, Occlusion = true }
         };
 
@@ -82,16 +84,27 @@ namespace GameZombie.Editor
             grade.postExposure.Override(BrightnessVolume.GradeExposure);
             grade.contrast.Override(22f);
             grade.saturation.Override(9f);
+            // An eye, and every camera, gets used to sodium light: what is lit by it alone looks nearly white after a minute, and
+            // the shade blue. With the lamps as yellow as they are, plaster, road and skin had all the same colour of mustard.
+            var white = Component<WhiteBalance>(profile);
+            white.temperature.Override(-18f);
+            white.tint.Override(0f);
             var tones = Component<SplitToning>(profile);
             tones.shadows.Override(new Color(0.42f, 0.49f, 0.56f));
             tones.highlights.Override(new Color(0.54f, 0.5f, 0.45f));
             tones.balance.Override(-15f);
             // Without this a plaster wall right under a sodium lamp clips to lemon yellow: red and green reach white long before
             // blue does. Film loses colour in its highlights instead, so do the brightest surfaces here.
-            Component<ColorCurves>(profile).lumVsSat.Override(new TextureCurve(new[]
+            var curves = Component<ColorCurves>(profile);
+            curves.lumVsSat.Override(new TextureCurve(new[]
             {
                 new Keyframe(0f, 0.5f, 0f, 0f), new Keyframe(0.55f, 0.5f, 0f, 0f), new Keyframe(0.8f, 0.46f, -0.25f, -0.25f), new Keyframe(1f, 0.385f, -0.4f, 0f)
             }, 0.5f, false, new Vector2(0f, 1f)));
+            // A fifth less of orange only; signs, blood and plants keep their colours.
+            curves.hueVsSat.Override(new TextureCurve(new[]
+            {
+                new Keyframe(0.02f, 0.5f, 0f, 0f), new Keyframe(0.105f, 0.4f, 0f, 0f), new Keyframe(0.2f, 0.5f, 0f, 0f), new Keyframe(0.9f, 0.5f, 0f, 0f)
+            }, 0.5f, true, new Vector2(0f, 1f)));
             var bloom = Component<Bloom>(profile);
             bloom.threshold.Override(0.92f);
             bloom.intensity.Override(0.5f);
@@ -163,6 +176,7 @@ namespace GameZombie.Editor
             BuildOcclusion(renderer, tier);
             BuildDecals(renderer, rain);
             BuildMirror(renderer, tier.MirrorSteps);
+            BuildAir(renderer, tier);
             EditorUtility.SetDirty(renderer);
             return renderer;
         }
@@ -206,10 +220,32 @@ namespace GameZombie.Editor
             if (mirror == null) mirror = AddFeature<StreetMirrorFeature>(renderer, "Street Mirror");
             var fields = new SerializedObject(mirror);
             Field(fields, "_shader").objectReferenceValue = BuildPaths.Load<Shader>(MirrorShader);
+            Field(fields, "_depth").objectReferenceValue = BuildPaths.Load<ComputeShader>(MirrorDepth);
             Field(fields, "_steps").intValue = steps;
             fields.ApplyModifiedPropertiesWithoutUndo();
             mirror.Create();
             EditorUtility.SetDirty(mirror);
+        }
+
+        /// <summary>The light in the damp air, the gleam of baked lamps on wet ground and the shadows of the walkers. Medium has no air, Low nothing of it.</summary>
+        private static void BuildAir(UniversalRendererData renderer, Tier tier)
+        {
+            if (tier.Lamps == 0) return;
+            ScriptableRendererFeature air = renderer.rendererFeatures.Find(feature => feature is StreetAirFeature);
+            if (air == null) air = AddFeature<StreetAirFeature>(renderer, "Street Air");
+            var fields = new SerializedObject(air);
+            Field(fields, "_shader").objectReferenceValue = BuildPaths.Load<Shader>(AirShader);
+            Field(fields, "_gather").objectReferenceValue = BuildPaths.Load<ComputeShader>(AirGather);
+            Field(fields, "_cells").vector3IntValue = new Vector3Int(160, 90, tier.AirLayers);
+            Field(fields, "_lamps").intValue = tier.Lamps;
+            Field(fields, "_castShader").objectReferenceValue = BuildPaths.Load<Shader>(CastShader);
+            Field(fields, "_casts").intValue = tier.Casts;
+            Field(fields, "_castSize").intValue = tier.CastSize;
+            // At 0.005 the cones under the lamps were lost in the pictures. RenderLook +air shows other strengths.
+            Field(fields, "_haze").floatValue = 0.012f;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            air.Create();
+            EditorUtility.SetDirty(air);
         }
 
         private static T AddFeature<T>(UniversalRendererData renderer, string name) where T : ScriptableRendererFeature

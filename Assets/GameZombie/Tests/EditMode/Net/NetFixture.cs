@@ -301,6 +301,7 @@ namespace GameZombie.Tests
         public MatchConfig Config => _sim.Config;
         public ICardView Cards => _sim.Cards;
         public ISpecialView Specials => _sim.Specials;
+        public IKaraokeView Karaoke => _sim.Karaoke;
     }
 
     /// <summary>How far a client's picture is from what the host had at the same step.</summary>

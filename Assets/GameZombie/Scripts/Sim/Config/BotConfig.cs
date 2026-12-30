@@ -194,6 +194,10 @@ namespace GameZombie.Sim
 
         /// <summary>D6: with so many on their heels one of them switches the loudspeaker on.</summary>
         [field: SerializeField] public int botHornZombies { get; internal set; } = 25;
+        /// <summary>With so many a karaoke set does as well, if one of them is this near to it and the room this far from the team.</summary>
+        [field: SerializeField] public int botKaraokeZombies { get; internal set; } = 12;
+        [field: SerializeField] public float botKaraokeRange { get; internal set; } = 6f;
+        [field: SerializeField] public float botKaraokeAway { get; internal set; } = 8f;
 
         // The boss
         /// <summary>Whoever has less health does not call him, as long as somebody else can.</summary>

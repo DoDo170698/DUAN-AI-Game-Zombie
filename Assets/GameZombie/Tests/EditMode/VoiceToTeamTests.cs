@@ -347,7 +347,8 @@ namespace GameZombie.Tests
             StringAssert.Contains("không nghe được giọng bạn", UiText.MicPrivacyCoop);
             StringAssert.Contains("được gửi", UiText.MicPrivacyTeam);
             StringAssert.Contains("không ghi âm", UiText.MicPrivacyTeam);
-            StringAssert.Contains("chưa mã hóa", UiText.MicPrivacyTeamLine);
+            // SealedLineTests.Room_SendsNoVoiceInTheOpen
+            StringAssert.Contains("được mã hóa", UiText.MicPrivacyTeamLine);
         }
 
         [Test]

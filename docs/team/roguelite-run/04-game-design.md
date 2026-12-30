@@ -68,7 +68,7 @@ Mỗi tấm bìa ghi rõ: tên mảnh 2, dấu đường, zombie đặc biệt c
 | Đường Quen | Không đổi | Thêm 1 hộp đạn |
 | Đông Người (5.5) | Bầy lớn +15% số con | Mỗi người thêm 1 lần đổi 3 lá |
 | Im Ắng | Bầy lớn −35%; hay có Ông Gác (5.5: nhiều nhất 1 con cùng lúc); mọi tiếng ồn của đội vang xa ×1.3 | 2 túi cứu thương ở mảnh 1 |
-| Cúp Điện (chưa làm) | Mất đèn đường; zombie nhìn 25 → 15 m, đội dựa vào đèn pin | Thẻ đội kế chắc chắn từ Hiếm |
+| Cúp Điện (có từ 0.7) | Mất đèn đường; zombie nhìn 25 → 15 m, đội dựa vào đèn pin. Chỉ ở chặng 2, 3, trên ba cặp có cảnh tối: P02–P01, P04–P06, P04–P02 | Thẻ đội kế chắc chắn từ Hiếm |
 | Mưa Lớn | Bán kính mọi tiếng ồn ×0.6 cho cả hai phía; nước đọng làm Câu Điện phóng xa ×1.5 | Vượt chặng êm hơn |
 | Kẹt Xe (5.5) | Thêm 6 xe bỏ lại (ba gác, xe đẩy, xe khách): nhiều góc khuất, chỗ hẹp còn 2,0–2,5 m. Chỉ có ở chặng 2 và 3, 35% số lần chọn đường có một bìa kẹt xe, không bao giờ trên bìa có mưa | Thêm 2 hộp đạn trên xe |
 ## 2. Ghép màn theo seed
@@ -83,7 +83,7 @@ Mỗi tấm bìa ghi rõ: tên mảnh 2, dấu đường, zombie đặc biệt c
 | Khớp 2, phòng an toàn bắc | 128..136, 136..148 | 44, 12 | Cầu dao điểm giữ nằm ở khớp 2 |
 
 - Cửa nam/bắc của mỗi mảnh nằm ở một trong ba chỗ: x = −20, 0, +20 m. Khớp nối cửa bất kỳ với cửa bất kỳ, và che đường ghép ánh sáng.
-- **Đã làm khác (5.5):** mỗi **cặp** mảnh là một scene nướng sẵn, `Stage_<ô 1>_<ô 2>`, vì bộ đầu dò ánh sáng của Unity chỉ nhận một bộ dữ liệu cho mỗi cảnh. Tám cặp cộng bến xe là chín scene chơi được. Một scene nặng 23–164 MB, nên bốn cặp mới của 5.5 thêm khoảng 0,1–0,65 GB.
+- **Đã làm khác (5.5):** mỗi **cặp** mảnh là một scene nướng sẵn, `Stage_<ô 1>_<ô 2>`, vì bộ đầu dò ánh sáng của Unity chỉ nhận một bộ dữ liệu cho mỗi cảnh. Tám cặp cộng bến xe là chín scene chơi được; bản 0.7 thêm hai cặp có P07. Một scene nặng 23–164 MB, nên bốn cặp mới của 5.5 thêm khoảng 0,1–0,65 GB.
 - **Sang chặng**: đóng cửa phòng bắc → màn tối 1 s → bỏ hai ô cũ, nạp hai ô mới, dời mọi người bằng một phép tịnh tiến về phòng nam. Hai phòng giống hệt nên người chơi thấy như chưa rời phòng. NavMesh dựng một lần trong lúc màn tối, sau khi ghép. Không dựng lại trong lúc đánh. Tech lead quyết định cách làm; mục tiêu trải nghiệm: nạp xong dưới 5 s trên GTX 1660 SUPER [GĐ].
 ### 2.2 Danh sách mảnh
 | Mã | Mảnh | Nguồn | Bài toán không gian | Ô |
@@ -95,16 +95,16 @@ Mỗi tấm bìa ghi rõ: tên mảnh 2, dấu đường, zombie đặc biệt c
 | P04 | Xóm Trọ | **Mới, ưu tiên 1**: hai dãy phòng, sân giữa 8 m | Nhiều cửa hai bên, chia đôi đội | 1, 2 |
 | P05 | Phố Quán | **Mới, ưu tiên 2**: đường 14 m, vỉa hè, xe đỗ, bàn ghế nhựa | Tầm bắn dài, ít chỗ nấp | 1, 2 |
 | P06 | Bãi Giữ Xe | **Có từ 5.5**: các hàng xe máy cao 1,1 m, mái tôn | Mê cung thấp: nhìn được, không đi thẳng được | 1, 2 |
-| P07 | Karaoke Ngõ Nhỏ | **Chưa làm**: hành lang 3 m, 8 phòng, loa bật được | Trong nhà, tiếng ồn, neon | 2 |
+| P07 | Karaoke Ngõ Nhỏ | **Có từ 0.7**: nhà 24×46 m, hành lang 3 m gấp hai lần, 8 phòng thông nhau qua lỗ tường, lối nhân viên và kho chạy song song, loa bật được | Trong nhà, tiếng ồn, neon | 2 |
 | P08, P09 | Nhà Lồng Chợ; Công Trình Nhà Ống | **Chưa làm** | Tối, cột đều, hai trục chéo; vật liệu chắn lối, lưới che | 2; 1 |
 ### 2.3 Luật ghép
 1. Lặp mảnh ít nhất có thể (5.5): không đi lại đúng hai mảnh đã đi, không vừa ra khỏi mảnh nào lại vào mảnh đó. Đo được trung bình dưới 1,45 mảnh lặp mỗi chuyến, nhiều nhất 2, và lần sau có cửa, vật cản khác.
 2. Không ghép hai mảnh hẹp liền nhau (P01–P07), không ghép hai mảnh rộng liền nhau (P02–P05).
-3. Chặng 1 chỉ dùng ba cặp có dấu * ở dưới, nên luôn đi qua P05; chặng 3 luôn đi qua P02; P06 chỉ có ở chặng 2 và 3 (5.5).
+3. Chặng 1 chỉ dùng bốn cặp có dấu * ở dưới, nên luôn đi qua P05; chặng 3 luôn đi qua P02; P06 chỉ có ở chặng 2 và 3 (5.5).
 4. Mỗi mảnh khai báo: 3 cửa có thể mở, 4–6 ngách sinh, 8 chỗ vật phẩm, 3 chỗ vật cản, 3 chỗ zombie đặc biệt, đường mốc cho bot. Seed chọn tập con.
 5. `LevelValidator` chạy trên **mọi cặp hợp lệ** lúc dựng, không phải lúc chơi: đường đi trọn vẹn, từ ô nào cũng có ít nhất 2 ngách hợp lệ BR-15, đường chính 110–190 m. Cặp hỏng bị loại khỏi danh sách.
 
-**Tám cặp đang có (5.5)**, theo thứ tự đội đi: P01–P02, P02–P01, P04–P02, P01–P05*, P06–P02, P04–P06, P05–P04*, P05–P01*. Bảng nằm ở `Sim/Run/RunPairs.cs`; thêm một cặp là thêm một dòng ở đó, dựng và nướng một cảnh, rồi tăng `RunContent.Version`. P04–P06 không được mở màn: 6 bot chỉ qua 81% (195/240), ba cặp mở màn qua 95–100%. Làm thêm P07 thì luật 2 cho tới 22 cặp. Mỗi cặp còn nhân với biến thể bên dưới.
+**Mười cặp đang có (0.7)**, theo thứ tự đội đi: P01–P02, P02–P01, P04–P02, P01–P05*, P06–P02, P04–P06, P05–P04*, P05–P01*, P02–P07, P05–P07*. Bảng nằm ở `Sim/Run/RunPairs.cs`; thêm một cặp là thêm một dòng ở đó, dựng và nướng một cảnh, rồi tăng `RunContent.Version`. P04–P06 không được mở màn: 6 bot chỉ qua 81% (195/240), ba cặp mở màn qua 95–100%. P07 chỉ đi sau mảnh rộng (P02, P05). P05–P07 phải mở màn được: cặp mở màn nào cũng có P05, nên từ chặng 2 nó luôn thua các cặp chưa đi mảnh nào và sẽ không bao giờ ra. Trong P07 bầy ít hơn (`Run.houseCrowdScale` = 0,8), vì đội không lùi được: ở chặng 1, chưa có thẻ, 6 bot qua P05–P07 89% (64/72, bằng P05–P04) và P02–P07 93% (67/72); để đủ quân thì chỉ 58% và 53%. Mỗi cặp còn nhân với biến thể bên dưới.
 ### 2.4 Biến thể rẻ (mỗi mảnh rút 1–2)
 | Biến thể | Làm bằng | Tác động chơi | Giá |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Mỗi tấm bìa ghi rõ: tên mảnh 2, dấu đường, zombie đặc biệt c
 | Nhà mở/khóa | Cửa cuốn đóng hoặc mở | Nhánh phụ có đồ hay không | Rất rẻ |
 | Mưa, sương | Hạt, âm thanh, độ nhám, sương | Như dấu đường Mưa Lớn; sương giảm tầm nhìn cả hai phía còn 18 m | Vừa |
 | Giờ | Màu trời, trăng (đang là đèn thời gian thực), hậu kỳ | Chỉ không khí; chặng cuối rạng sáng | Rẻ |
-| Cúp điện | Bản nướng thứ hai, chỉ có trăng | Như dấu đường Cúp Điện | **Đắt**: gấp đôi dữ liệu sáng của mảnh; chỉ làm cho P02, P04 |
+| Cúp điện | Cảnh thứ hai `Stage_<cặp>_Dark`, nướng riêng: trăng, đèn bão, nến, một máy phát mỗi mảnh | Như dấu đường Cúp Điện | **Đắt**: thêm một cảnh cho mỗi cặp; có ba (`Sim/Run/RunBlackout.cs`), cặp mở màn không đáng làm vì không bao giờ gặp lại |
 
 Seed: các luồng mới `Route`, `Layout`, `Cards`, `Specials` tách khỏi luồng cũ, để thêm thẻ không làm đổi bản đồ. Gói Accept gửi seed và phiên bản nội dung; máy khách tự ghép, đối chiếu băm danh sách mảnh.
 ## 3. Thẻ nâng cấp
@@ -206,7 +206,7 @@ Không có chỉ số vĩnh viễn, không mua bằng tiền. Người mới và
 |---|---|---|
 | Thẻ | 11 trong 24 lá (chốt ở `07-ly-do-quay-lai.md` mục 3) | 13 lá còn lại: mỗi lá một thử thách, bảng ở 07 |
 | Nghề (6), có từ 5.5 | Đủ cả 6, mỗi nghề 1 thẻ nghề | Thẻ nghề thứ hai: thắng 1 chuyến với nghề đó, kiểu đêm nào cũng được, kể cả Chuyến Hôm Nay; Trận nhanh không tính |
-| Dấu đường | Đủ 5 loại (5.5) | Không khóa loại nào. Cúp Điện chưa làm |
+| Dấu đường | Đủ 6 loại (0.7 thêm Cúp Điện) | Không khóa loại nào |
 | Độ khó Thức Trắng | Khóa | Thắng Đêm Thường 1 lần |
 | Đồ ngoại hình | Màu áo gốc | Chưa làm |
 
@@ -258,7 +258,7 @@ Ngân sách tính theo chặng, chia đều cho các pha Tích lũy và điểm 
 | Loại được ra | Nón Bảo Hiểm + 1 loại theo seed | Thêm 2 loại | Đủ, theo bìa đường | Kẹo Kéo, Câu Điện (ôn bài trước trùm) |
 | Số con lớn cùng lúc (trừ Nón) | 1 | 2 | 3 | 2 |
  Không ra con lớn khi có ≥ 2 người gục, hoặc trong 15 s sau khi có người gục.
-- Cặp cấm: Gánh + Câu Điện trong mảnh hẹp (P01, P07), vì không có chỗ tản. Bản 5.5 cấm ở `P01` và trận nhanh; khi có `P07` thì thêm vào `SpecialDirector`. Trận nhanh có 5 đêm theo seed: 2 đêm có Câu Điện, 2 đêm có Gánh. Cặp ưa thích từ chặng 3: Kẹo Kéo + Gánh, Ma-nơ-canh + Cúp Điện. Ông Gác và Ma-nơ-canh đặt sẵn lúc ghép màn, không sinh giữa bầy.
+- Cặp cấm: Gánh + Câu Điện trong mảnh hẹp (P01, P07), vì không có chỗ tản. Bản 5.5 cấm ở `P01` và trận nhanh, bản 0.7 thêm `P07` (`SpecialDirector.IsNarrow`). Trận nhanh có 5 đêm theo seed: 2 đêm có Câu Điện, 2 đêm có Gánh. Cặp ưa thích từ chặng 3: Kẹo Kéo + Gánh, Ma-nơ-canh + Cúp Điện. Ông Gác và Ma-nơ-canh đặt sẵn lúc ghép màn, không sinh giữa bầy.
 ### 6.5 Trùm: Bầu Sô
 Ông bầu hội chợ kéo dàn ba loa thùng, mù, đi theo tiếng động. Gộp những bài đã học: loa (Kẹo Kéo), điện (Câu Điện), công tắc (cổng), tiếng nói (Ông Gác). Không có cơ chế nào chưa dạy.
 **Sân**: P03, thêm 3 cầu dao cách nhau ≥ 14 m, mỗi cầu dao điều khiển một vòng đèn sân khấu bán kính 5 m. Giữ E 2 s: vòng có điện 10 s, hồi 20 s; ba vòng chung một cầu chì nên mỗi 30 s chỉ bật được một vòng, và vòng vừa dùng nghỉ thêm 15 s. Người đứng trong vòng có điện không bị giật và không dính sóng trầm.
@@ -357,7 +357,7 @@ Cỡ việc: S/M/L so với nhau, không phải ngày công. Lát nào xong cũn
 - Đặc biệt: 10 điểm cho cả trận; Ma-nơ-canh đặt sẵn ở sạp vải sân chợ. Vì có thẻ, dự kiến tỉ lệ thắng của bot vượt 57%; mục tiêu sau chỉnh: 45–60% trên 30 seed, trận dài 480–600 s.
 - Đạt khi: ba lượt liên tiếp của một người chơi có ba bộ thẻ và ba tổ hợp đặc biệt khác nhau; người chơi gọi tên được 3 con sau 2 lượt mà không cần đọc hướng dẫn; bot khắc chế từng con ở ≥ 90% trong 50 lần thử; vẫn ≥ 60 fps theo AC-29.
 
-**Tình trạng ở bản 5.5, bản cuối về nội dung:** xong lát 1–6. Lát 7 xong phần mở khóa, Chuyến Hôm Nay, danh hiệu, nghề, P06 và Kẹt Xe. Cắt hẳn: P07–P09, Cúp Điện, đồ ngoại hình.
+**Tình trạng ở bản 5.5, bản cuối về nội dung:** xong lát 1–6. Lát 7 xong phần mở khóa, Chuyến Hôm Nay, danh hiệu, nghề, P06 và Kẹt Xe. Cắt hẳn: P07–P09, Cúp Điện, đồ ngoại hình (P07 có lại ở bản 0.7).
 
 **Bắt buộc**: lát 1–4. **Cắt trước nếu thiếu sức**, theo thứ tự: P08, P09, Cúp Điện, P07, C03, C16, đồ ngoại hình, lưu lượt giữa chừng. **Không cắt**: bot hiểu mọi cơ chế, còi thay micro, giá phải trả trên thẻ mạnh.
 ## 10. Rủi ro và việc cần quyết

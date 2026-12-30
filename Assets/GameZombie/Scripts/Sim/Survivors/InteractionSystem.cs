@@ -63,7 +63,7 @@ namespace GameZombie.Sim
             int targetId = rt.Command.InteractTargetId;
 
             // These are a press; holding the button while walking over items must not collect them.
-            bool press = kind == InteractKind.Pickup || kind == InteractKind.OpenCabinet || kind == InteractKind.TakeRoad || kind == InteractKind.StartHorn;
+            bool press = kind == InteractKind.Pickup || kind == InteractKind.OpenCabinet || kind == InteractKind.TakeRoad || kind == InteractKind.StartHorn || kind == InteractKind.StartKaraoke;
             if (press && !rt.Pressed(CommandButtons.Interact)) return;
             if (!InteractionRules.Check(_view, id, kind, targetId, _config.interactRange, out RejectReason reason))
             {
@@ -75,6 +75,7 @@ namespace GameZombie.Sim
                 if (kind == InteractKind.Pickup) TakePickup(id, targetId);
                 else if (kind == InteractKind.TakeRoad) _flow.VoteForRoad(id, targetId);
                 else if (kind == InteractKind.StartHorn) _ctx.TeamCards.StartHorn(id);
+                else if (kind == InteractKind.StartKaraoke) _ctx.Karaoke.Start(targetId, id);
                 else _ctx.Cards.OpenCabinet(id, targetId);
                 rt.InteractPress.Consumed = true;
                 return;

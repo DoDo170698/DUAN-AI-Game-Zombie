@@ -1,0 +1,20 @@
+// Adds up the cells of GZ_Air from the eye into the distance.
+#pragma kernel Gather
+#include "GZ_Air.hlsl"
+
+Texture2D<float4> _GzAirLight;
+RWTexture2D<float4> _GzAirSum;
+
+[numthreads(8, 8, 1)]
+void Gather(uint2 id : SV_DispatchThreadID)
+{
+    if (any(id >= uint2(_GzAirCells.xy))) return;
+    float3 sum = 0;
+    int deep = int(_GzAirCells.z);
+    for (int layer = 0; layer < deep; layer++)
+    {
+        uint2 at = id + uint2(GzAirCorner(layer));
+        sum += _GzAirLight[at].rgb * (GzAirDeep(layer + 1) - GzAirDeep(layer));
+        _GzAirSum[at] = float4(sum, 1);
+    }
+}

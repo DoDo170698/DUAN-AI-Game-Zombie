@@ -11,12 +11,12 @@ namespace GameZombie.Client
     [Serializable]
     public sealed class StreetArt
     {
-        public Material Life, Beam, PuddleMirror;
+        public Material Life, Beam;
     }
 
     /// <summary>
-    /// Moths, steam, paper and sparks around things of the level, the haze in the beams of the flashlights, and the puddles
-    /// that mirror the lamps. All of it is found once at the start and moves on the graphics card. Nothing here knows the match
+    /// Moths, steam, paper and sparks around things of the level, the haze in the beams of the flashlights, and whether there are
+    /// puddles for the mirror. All of it is found once at the start and moves on the graphics card. Nothing here knows the match
     /// or changes it.
     /// </summary>
     [DefaultExecutionOrder(30)]
@@ -30,19 +30,13 @@ namespace GameZombie.Client
         private static readonly (string Name, float Height)[] s_Pots = { ("St_HuTieu_Cart", 1.15f), ("St_Coal_Stove", 0.45f), ("St_Grill", 0.75f), ("BanhMi_Cart", 1.2f) };
         private static readonly string[] s_Boxes = { "Meter_Cluster", "St_Meter_Row" };
 
-        private readonly struct Puddle
-        {
-            public readonly Mesh Mesh;
-            public readonly Matrix4x4 Place;
-            public readonly Bounds Bounds;
-            public Puddle(Mesh mesh, Matrix4x4 place, Bounds bounds) => (Mesh, Place, Bounds) = (mesh, place, bounds);
-        }
-
-        private readonly List<Puddle> _puddles = new List<Puddle>();
+        private readonly List<Bounds> _puddles = new List<Bounds>();
         private readonly Plane[] _sight = new Plane[6];
         private StreetArt _art;
         private Flashlight _flashlight;
         private Mesh _life, _beam;
+        /// <summary>No sparks from a meter without power.</summary>
+        private bool _dark;
         private MaterialPropertyBlock _strength;
         private Volume _volume;
         private VolumeProfile _profile;
@@ -64,6 +58,7 @@ namespace GameZombie.Client
         private void Start()
         {
             _flashlight = FindAnyObjectByType<Flashlight>();
+            _dark = BlackoutView.IsDark(gameObject);
             _strength = new MaterialPropertyBlock();
             _beam = Hull();
             Look();
@@ -105,8 +100,7 @@ namespace GameZombie.Client
             {
                 Transform piece = renderer.transform;
                 if (piece.name == Lamp) Add(lamps, piece.position);
-                else if (piece.name.StartsWith(Puddles, StringComparison.Ordinal) && renderer.TryGetComponent(out MeshFilter filter) && filter.sharedMesh != null)
-                    _puddles.Add(new Puddle(filter.sharedMesh, piece.localToWorldMatrix, renderer.bounds));
+                else if (piece.name.StartsWith(Puddles, StringComparison.Ordinal)) _puddles.Add(renderer.bounds);
                 else
                 {
                     for (int up = 0; up < 2 && piece != null; up++, piece = piece.parent)
@@ -169,9 +163,9 @@ namespace GameZombie.Client
             _volume.enabled = MotionBlur && level >= (int)GraphicsTier.High;
             Camera eyes = Camera.main;
             if (eyes == null) return;
-            Shader.SetGlobalFloat(SparksId, Calm ? 0f : 1f);
+            Shader.SetGlobalFloat(SparksId, Calm || _dark ? 0f : 1f);
             if (_life != null) Graphics.RenderMesh(Unlit(_art.Life, _life.bounds), _life, 0, Matrix4x4.identity);
-            if (level > (int)GraphicsTier.Low && _flashlight != null) Beams();
+            if (level > (int)GraphicsTier.Low && _flashlight != null && !StreetAirFeature.Works) Beams();
             Mirror(eyes, level);
         }
 
@@ -185,11 +179,11 @@ namespace GameZombie.Client
             {
                 GeometryUtility.CalculateFrustumPlanes(eyes, _sight);
                 Vector3 eye = eyes.transform.position;
-                foreach (Puddle puddle in _puddles)
+                foreach (Bounds puddle in _puddles)
                 {
-                    if (puddle.Bounds.SqrDistance(eye) > PuddleSight * PuddleSight || !GeometryUtility.TestPlanesAABB(_sight, puddle.Bounds)) continue;
+                    if (puddle.SqrDistance(eye) > PuddleSight * PuddleSight || !GeometryUtility.TestPlanesAABB(_sight, puddle)) continue;
                     any = true;
-                    Graphics.RenderMesh(Unlit(_art.PuddleMirror, puddle.Bounds), puddle.Mesh, 0, puddle.Place);
+                    break;
                 }
             }
             StreetMirrorFeature.PuddlesInSight = any;

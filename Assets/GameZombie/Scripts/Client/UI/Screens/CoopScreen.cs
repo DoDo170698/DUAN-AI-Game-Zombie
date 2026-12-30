@@ -6,19 +6,19 @@ using UnityEngine.UIElements;
 
 namespace GameZombie.Client
 {
-    /// <summary>coop-network/04-ui-spec.md section 2: open a room, pick one from the local network, or type an address.</summary>
+    /// <summary>coop-network/04-ui-spec.md section 2: on the left a room of one's own, on the right the ways into another one: its code, the list of the local network, an address.</summary>
     internal sealed class CoopScreen : GzScreen
     {
         private const float QuietSeconds = 4f;
-        private const int LongestAddress = 24;
+        private const int LongestAddress = 24, LongestCode = 12;
 
         private readonly GameShell _shell;
         private readonly RoomFinder _finder;
         private readonly RoomList _list;
-        private readonly Label _searching, _emptyTitle, _emptyNote, _failed, _addressNote;
-        private readonly GzTextField _name, _address;
-        private readonly GzButton _join;
-        private readonly VisualElement _warn;
+        private readonly Label _searching, _emptyTitle, _emptyNote, _failed;
+        private readonly GzTextField _name, _address, _code;
+        private readonly GzButton _join, _joinCode;
+        private readonly EntryNote _codeNote, _addressNote;
         /// <summary>In the language this screen was made in: another one takes its place after the language has changed.</summary>
         private readonly string _noName = UiText.NoName;
         private float _searched;
@@ -33,35 +33,47 @@ namespace GameZombie.Client
             if (shell.MenuBackdrop != null) Add(new Backdrop(shell.MenuBackdrop, column: false, still: true));
             UiKit.Plate(UiKit.At(UiKit.Block(this), left: 120f, top: 72f), "t-title", UiText.CoopTitle);
 
-            UiKit.At(UiKit.Text(this, "t-label is-plated", UiText.RoomsHere), left: 840f, top: 180f);
-            _searching = UiKit.At(UiKit.Text(this, "t-label is-second is-plated", UiText.Searching), top: 180f, right: 120f);
-            _list = UiKit.At(new RoomList(room => shell.Rooms.Join(room.Address, UiText.RoomName(room.HostName))), left: 840f, top: 232f, width: 960f, height: 600f);
-            Add(_list);
-            VisualElement empty = UiKit.At(UiKit.Block(this), left: 900f, top: 460f, width: 840f);
-            _emptyTitle = UiKit.Text(empty, "t-button is-center is-wrapped", UiText.NoRooms);
-            _emptyNote = UiKit.Text(empty, "t-body is-second is-center is-wrapped", UiText.NoRoomsNote);
-
-            // Below both ways into a room, for it holds for both.
-            UiKit.At(UiKit.Text(this, "t-small is-second is-plated", UiText.AddressNote), left: 840f, top: 852f);
-
-            VisualElement column = UiKit.At(UiKit.Block(this), left: 120f, top: 0f, width: 640f, height: 1000f);
+            VisualElement column = UiKit.At(UiKit.Block(this), left: 120f, top: 0f, width: 640f, height: 900f);
             UiKit.At(UiKit.Text(column, "t-label is-plated", UiText.YourName), left: 0f, top: 172f);
             _name = Put(column, new GzTextField(UiText.Called(shell.Settings.Current.playerName), PlayerName.MaxLength, _noName, _ => { }, KeepName), 0f, 216f, 640f);
             _name.RegisterCallback<FocusOutEvent>(_ => KeepName());
             FirstFocus = UiKit.At(UiKit.Button(column, UiText.CreateRoom, Create, "is-primary", UiSound.Start), left: 0f, top: 300f, width: 640f);
-            _failed = UiKit.At(UiKit.Text(column, "t-small is-second is-wrapped is-plated", UiText.FirewallNote), left: 0f, top: 388f, width: 640f);
+            bool online = shell.Settings.Current.roomsOnline;
+            Label far = null;
+            Put(column, new GzToggle(online, on =>
+            {
+                shell.Settings.Edit(s => s.roomsOnline = on);
+                far.text = UiText.FriendsAnywhereNote(on);
+            }), 0f, 392f, 126f);
+            UiKit.At(UiKit.Text(column, "t-body is-plated", UiText.FriendsAnywhere), left: 144f, top: 404f);
+            far = UiKit.At(UiKit.Text(column, "t-small is-second is-wrapped is-plated", UiText.FriendsAnywhereNote(online)), left: 0f, top: 460f, width: 640f);
+            _failed = UiKit.At(UiKit.Text(column, "t-small is-second is-wrapped is-plated", UiText.FirewallNote), left: 0f, top: 572f, width: 640f);
 
-            UiKit.At(UiKit.Text(column, "t-label is-plated", UiText.JoinByAddress), left: 0f, top: 512f);
-            _address = Put(column, new GzTextField(shell.Settings.Current.lastAddress, LongestAddress, UiText.AddressExample, OnAddress, JoinAddress), 0f, 556f, 440f);
-            _join = UiKit.At(UiKit.Button(column, UiText.Join, JoinAddress), left: 456f, top: 556f, width: 184f);
-            _join.style.minWidth = 184f;
-            VisualElement note = UiKit.At(UiKit.Block(column, "gz-row is-plated"), left: 0f, top: 632f, width: 640f);
-            _warn = UiKit.Text(note, "t-title is-warn", "!");
-            _warn.style.marginRight = 12f;
-            _addressNote = UiKit.Text(note, "t-small is-second is-wrapped", "");
-            _addressNote.style.flexShrink = 1f;
-            GzButton back = UiKit.At(UiKit.Button(column, UiText.Back, shell.Menu.CloseTop, sound: UiSound.Back), left: 0f, top: 920f, width: 280f);
+            VisualElement ways = UiKit.At(UiKit.Block(this), left: 840f, top: 0f, width: 960f, height: 1000f);
+            UiKit.At(UiKit.Text(ways, "t-label is-plated", UiText.JoinByCode), left: 0f, top: 172f);
+            _code = Put(ways, new GzTextField("", LongestCode, UiText.CodeExample, OnCode, JoinCode), 0f, 216f, 440f);
+            Narrow(UiKit.At(UiKit.Button(ways, UiText.Paste, PasteCode), left: 456f, top: 216f), 160f);
+            _joinCode = Narrow(UiKit.At(UiKit.Button(ways, UiText.Join, JoinCode), left: 632f, top: 216f), 184f);
+            _codeNote = new EntryNote(ways, 288f, UiText.CodeNote);
+
+            UiKit.At(UiKit.Text(ways, "t-label is-plated", UiText.RoomsHere), left: 0f, top: 352f);
+            _searching = UiKit.At(UiKit.Text(ways, "t-label is-second is-plated", UiText.Searching), top: 352f, right: 0f);
+            _list = Put(ways, new RoomList(room => shell.Rooms.Join(room.Address, UiText.RoomName(room.HostName))), 0f, 400f, 960f);
+            _list.style.height = 344f;
+            VisualElement empty = UiKit.At(UiKit.Block(ways), left: 60f, top: 500f, width: 840f);
+            _emptyTitle = UiKit.Text(empty, "t-button is-center is-wrapped", UiText.NoRooms);
+            _emptyNote = UiKit.Text(empty, "t-body is-second is-center is-wrapped", UiText.NoRoomsNote);
+
+            UiKit.At(UiKit.Text(ways, "t-label is-plated", UiText.JoinByAddress), left: 0f, top: 772f);
+            _address = Put(ways, new GzTextField(shell.Settings.Current.lastAddress, LongestAddress, UiText.AddressExample, OnAddress, JoinAddress), 0f, 816f, 440f);
+            _join = Narrow(UiKit.At(UiKit.Button(ways, UiText.Join, JoinAddress), left: 456f, top: 816f), 184f);
+            _addressNote = new EntryNote(ways, 888f, UiText.ByAddressNote);
+            // Below all ways into a room, for it holds for each of them.
+            UiKit.At(UiKit.Text(ways, "t-small is-second is-plated", UiText.AddressNote), left: 0f, top: 940f);
+
+            GzButton back = UiKit.At(UiKit.Button(this, UiText.Back, shell.Menu.CloseTop, sound: UiSound.Back), left: 120f, top: 920f, width: 280f);
             back.style.marginBottom = 0f;
+            OnCode("");
             OnAddress(_address.value);
             Refresh();
             schedule.Execute(Search).Every(50);
@@ -71,6 +83,12 @@ namespace GameZombie.Client
         {
             parent.Add(UiKit.At(element, left: left, top: top, width: width));
             return element;
+        }
+
+        private static GzButton Narrow(GzButton button, float width)
+        {
+            button.style.width = button.style.minWidth = width;
+            return button;
         }
 
         public override bool TabLeavesLists => true;
@@ -123,16 +141,44 @@ namespace GameZombie.Client
             _failed.AddToClassList("is-warn");
         }
 
+        private void OnCode(string text)
+        {
+            _joinCode.SetEnabled(!string.IsNullOrWhiteSpace(text));
+            _codeNote.Say(RoomCode.IsWrong(text) ? UiText.BadCode : null);
+        }
+
+        /// <summary>For those without a keyboard as well: a gamepad cannot type.</summary>
+        private void PasteCode()
+        {
+            if (!RoomCode.TryFind(GUIUtility.systemCopyBuffer, out string code))
+            {
+                _codeNote.Say(UiText.NothingToPaste);
+                UiSoundEvent.Send(this, UiSound.Reject);
+                return;
+            }
+            _code.SetValueWithoutNotify(RoomCode.Show(code));
+            OnCode(code);
+            _joinCode.Focus();
+        }
+
+        private void JoinCode()
+        {
+            if (string.IsNullOrWhiteSpace(_code.value)) return;
+            if (!RoomCode.TryRead(_code.value, out string code))
+            {
+                _codeNote.Say(UiText.BadCode);
+                UiSoundEvent.Send(this, UiSound.Reject);
+                return;
+            }
+            KeepName();
+            _shell.Settings.Save();
+            _shell.Rooms.Join(code, RoomCode.Show(code));
+        }
+
         private void OnAddress(string text)
         {
             _join.SetEnabled(!string.IsNullOrWhiteSpace(text));
-            Note(wrong: false);
-        }
-
-        private void Note(bool wrong)
-        {
-            UiKit.Show(_warn, wrong);
-            _addressNote.text = wrong ? UiText.BadAddress : UiText.OtherNetworkNote(_shell.Rooms.Port);
+            _addressNote.Say(null);
         }
 
         private void JoinAddress()
@@ -141,7 +187,7 @@ namespace GameZombie.Client
             if (address.Length == 0) return;
             if (!UdpTransport.IsAddress(address))
             {
-                Note(wrong: true);
+                _addressNote.Say(UiText.BadAddress);
                 UiSoundEvent.Send(this, UiSound.Reject);
                 return;
             }
@@ -149,6 +195,30 @@ namespace GameZombie.Client
             _shell.Settings.Edit(s => s.lastAddress = address);
             _shell.Settings.Save();
             _shell.Rooms.Join(address, address);
+        }
+
+        /// <summary>The small print below a field, and in its place what is wrong with the text.</summary>
+        private sealed class EntryNote
+        {
+            private readonly VisualElement _warn;
+            private readonly Label _text;
+            private readonly string _usual;
+
+            public EntryNote(VisualElement parent, float top, string usual)
+            {
+                _usual = usual;
+                VisualElement note = UiKit.At(UiKit.Block(parent, "gz-row is-plated"), left: 0f, top: top);
+                _warn = UiKit.Text(note, "t-label is-warn", "!");
+                _warn.style.marginRight = 12f;
+                _text = UiKit.Text(note, "t-small is-second");
+            }
+
+            /// <param name="wrong">Null when nothing is wrong.</param>
+            public void Say(string wrong)
+            {
+                UiKit.Show(_warn, wrong != null);
+                _text.text = wrong ?? _usual;
+            }
         }
 
         /// <summary>One stop for the focus. Up and down choose, Enter and a double click join.</summary>

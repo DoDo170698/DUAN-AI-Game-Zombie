@@ -5,13 +5,13 @@
 <p align="center"><a href="README.md">Tiếng Việt</a> · <b>English</b></p>
 
 <p align="center">
-  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
+  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-Windows.zip"><img src="docs/images/tai-windows-en.png" width="300" alt="Download for Windows"></a>
   &nbsp;
-  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
+  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-macOS.zip"><img src="docs/images/tai-macos-en.png" width="300" alt="Download for macOS"></a>
 </p>
 
 <p align="center">
-  Version 0.6.2 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
+  Version 0.7.0 · <a href="#download-and-install">How to install</a> · <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/trailer-en.mp4">Trailer, 72 seconds</a> · <a href="docs/HOW-TO-PLAY.md">How to play</a>
 </p>
 
 # Dead Way Out
@@ -29,7 +29,7 @@ The power is out, the shutters are down, and the last bus leaves tonight. The de
   <tr><td><b>Platforms</b></td><td>Windows 10 and 11 · macOS 12 or later, Apple silicon or Intel</td></tr>
   <tr><td><b>Languages</b></td><td>Menus and subtitles in English and Vietnamese. The characters speak Vietnamese</td></tr>
   <tr><td><b>Controls</b></td><td>Keyboard and mouse, or a gamepad</td></tr>
-  <tr><td><b>Network</b></td><td>None needed to play alone. Co-op over your local network or by IP address</td></tr>
+  <tr><td><b>Network</b></td><td>None needed to play alone. Co-op with a room code, from the same house or anywhere else</td></tr>
   <tr><td><b>In-game purchases</b></td><td>None</td></tr>
 </table>
 
@@ -37,16 +37,16 @@ The power is out, the shutters are down, and the last bus leaves tonight. The de
 
 | Your computer | File | Size |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.2-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip) | 1.54 GB |
-| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.6.2-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip) | 1.56 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.7.0-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-Windows.zip) | 1.54 GB |
+| macOS 12 or later (Apple silicon and Intel) | [DeadWayOut-0.7.0-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-macOS.zip) | 1.56 GB |
 
-Every version is on the [Releases](https://github.com/DoDo170698/Game-MoDuongMau/releases) page.
+The [Releases](https://github.com/DoDo170698/Game-MoDuongMau/releases) page has the newest version, both trailers and the list of changes.
 
 ### Windows
 
 1. Download the Windows file above.
 2. Right-click the zip and choose **Extract All**. Don't start the game from inside the zip.
-3. Open the new folder `DeadWayOut-0.6.2` and run **DeadWayOut.exe**.
+3. Open the new folder `DeadWayOut-0.7.0` and run **DeadWayOut.exe**.
 4. If Windows says it protected your PC, click **More info**, then **Run anyway**. The game has no paid code signature, so Windows doesn't know it yet.
 
 ### macOS
@@ -89,9 +89,9 @@ macOS also asks about the **microphone** when you turn it on in the game, and ab
 | Windows | `72805798455bce66e101f884ec5f70a75151d78cfa51d37d6f60e49302ed0b76` |
 | macOS | `8c47e6397265b81c67dafd89faacbae6188bd426c9ea0f0cee2c8735c1c6b02c` |
 
-Windows, in Command Prompt: `certutil -hashfile DeadWayOut-0.6.2-Windows.zip SHA256`
+Windows, in Command Prompt: `certutil -hashfile DeadWayOut-0.7.0-Windows.zip SHA256`
 
-macOS, in Terminal: `shasum -a 256 DeadWayOut-0.6.2-macOS.zip`
+macOS, in Terminal: `shasum -a 256 DeadWayOut-0.7.0-macOS.zip`
 
 </details>
 
@@ -103,13 +103,13 @@ macOS, in Terminal: `shasum -a 256 DeadWayOut-0.6.2-macOS.zip`
 | Processor | Intel Core i5-11400F or equivalent | Apple silicon (M1 or later) or Intel |
 | Memory | 16 GB RAM | 16 GB RAM |
 | Graphics | GeForce GTX 1660 SUPER 6 GB or equivalent, DirectX 12 | Metal support |
-| Storage | 3 GB, SSD recommended | 3 GB |
+| Storage | 4 GB, SSD recommended | 4 GB |
 
-Measured on a GTX 1660 SUPER at 1920×1080, High, with 150 zombies around you: 107 to 166 frames per second on average depending on the scene, 45 to 108 in the heaviest moments. On a slower machine, lower **Graphics** in Settings. The macOS column is an estimate; the speed hasn't been measured on a player's Mac yet.
+Measured on a GTX 1660 SUPER at 1920×1080, High, with 150 zombies around you: 85 to 115 frames per second on average depending on the scene, 49 to 66 in the heaviest moments. On a slower machine, lower **Graphics** in Settings. The macOS column is an estimate; the speed hasn't been measured on a player's Mac yet.
 
 ## Noise is the rule
 
-<p align="center"><img src="docs/images/hem.jpg" width="800" alt="The team holding a gate in an alley while a timer counts down"></p>
+<p align="center"><img src="docs/images/hem.jpg" width="800" alt="Through the player's eyes: shooting at zombies in an alley under the street lamps"></p>
 
 - Hold a switch to open a gate, and the whole street turns your way. Pick your spot first.
 - Gunshots carry the farthest, sprinting is twice as loud as walking, and crouch-walking is silent. Blow your whistle to pull zombies away from a friend.
@@ -193,7 +193,9 @@ A fairground showman, blind, who hunts by sound. Make noise to lure him into a r
 
 <p align="center"><img src="docs/images/duong.jpg" width="800" alt="Two cardboard signs on the safe room counter: Heavy Rain and Traffic Jam"></p>
 
-Go from safe room to safe room through **Crooked Alley, Market Yard, Boarding Row, Food Street and Bike Parking**, and finally the **Bus Station**. Each stage before the station joins two of these places, in one of eight ways. Cover, supplies and special zombies change from run to run.
+Go from safe room to safe room through **Crooked Alley, Market Yard, Boarding Row, Food Street, Bike Parking and Alley Karaoke**, and finally the **Bus Station**. Each stage before the station joins two of these places, in one of ten ways. Cover, supplies and special zombies change from run to run.
+
+**Alley Karaoke** is all indoors: a three-metre corridor with two turns, and eight rooms still as they were on the last night. A birthday left halfway, a class reunion, a gilded V.I.P. room, and one where somebody held out and wrote "DON'T OPEN, IT CAN HEAR" on the wall. Switch on the loudspeakers of a room and the zombies go there, long enough for the team to slip past the other way.
 
 From stage 2 on, the team votes for one of two roads. Each sign says what gets harder and what you earn:
 
@@ -204,10 +206,15 @@ From stage 2 on, the team votes for one of two roads. Each sign says what gets h
 | **Dead Quiet** | Expect the Watchman, and noise carries 30% farther | 2 extra medkits, hordes 35% smaller |
 | **Heavy Rain** | Hard to hear zombies coming, and a Live Wire reaches half as far again | Noise carries only 60% as far |
 | **Traffic Jam** | Tight gaps and blind corners | 2 extra ammo boxes on the vehicles |
+| **Blackout** | No street lights, only flashlights. Zombies see no farther than 15 m either | The next team card is Rare or better |
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/mua.jpg" alt="An alley in the rain with the Live Wire around the corner"></td>
+    <td width="50%"><img src="docs/images/karaoke.jpg" alt="The karaoke corridor in purple light, the team holding back a horde"></td>
+    <td width="50%"><img src="docs/images/cup-dien.jpg" alt="An alley without power, with Shoulder Pole walking up behind the team"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/mua.jpg" alt="A Live Wire charging up in the rain"></td>
     <td width="50%"><img src="docs/images/bai-giu-xe.jpg" alt="The gate of the bike parking lot at night"></td>
   </tr>
   <tr>
@@ -270,12 +277,15 @@ The full guide: [How to play](docs/HOW-TO-PLAY.md).
 
 1. Everyone downloads **the same version**.
 2. One of you picks **Play with friends › Create a room**. If your computer asks about the network, choose **Allow**.
-3. People on the same network see the room in the list and double-click it to join. Not on the same network? Then you all need the same virtual network (VPN). Type the address shown in the lobby into **Join by address**.
-4. Everyone picks a job and hits **Ready**. The host hits **Start**.
+3. The lobby shows a code of 8 characters, like `K7XM-4QPT`. Hit **Copy code** and send it to your friends.
+4. They pick **Play with friends**, hit **Paste**, then **Join**. People on the same network also see the room in the list and can double-click it.
+5. Everyone picks a job and hits **Ready**. The host hits **Start**.
+
+You don't need a VPN, an account or an open port on your router. If the host leaves or drops out, somebody else becomes the host of the same room with the same code, and the team starts the stage over.
+
+The connection goes straight from one computer to the other and is encrypted. The host and whoever joins can see each other's IP address, and anyone with the code can join, so only send it to people you know.
 
 Windows and Mac players are meant to share a room, but that pair hasn't been tried yet.
-
-The connection isn't encrypted, and the host and whoever joins can see each other's IP address, so only play with people you know. If the host leaves, the match ends for everyone.
 
 ## Easier to see, hear and dodge
 
@@ -300,7 +310,9 @@ Hit the **English** button in the bottom right corner of the main menu, or chang
 <details>
 <summary>My friends don't see my room</summary>
 
-- Both computers have to be on the same network, or the same virtual network (VPN), with the same version of the game.
+- Everyone needs the same version of the game.
+- You join by code and read **Can't find this room**: check the code. The host has to switch on **Friends elsewhere join with a code** before creating the room.
+- You read **Your PCs can't connect**: the two routers block each other, which happens in offices, schools and on some mobile networks. Let somebody else host, try another network, or share a VPN.
 - Windows: let `DeadWayOut.exe` through the firewall on private networks.
 - macOS: switch Dead Way Out on in **System Settings › Privacy & Security › Local Network**.
 
@@ -317,7 +329,11 @@ Hit the **English** button in the bottom right corner of the main menu, or chang
 <details>
 <summary>Does the game record me or send data anywhere?</summary>
 
-No. There are no accounts, ads or statistics, and nothing is recorded. Your voice only leaves your computer when you're in a room with other people and have switched on **Teammates hear your voice** yourself.
+There are no accounts, ads or statistics, and nothing is recorded. When you play alone, the game contacts nobody.
+
+When you create a room for friends elsewhere, or enter a room code, two computers have to find each other. The game asks servers of Cloudflare and Google for your Internet address and sends encrypted invitations through the service ntfy.sh. These services see your IP address, as every website you open does, but they can't read the invitation and don't learn your name. If you don't want that, switch off **Friends elsewhere join with a code** before you create a room.
+
+Your voice only leaves your computer when you're in a room with other people and have switched on **Teammates hear your voice** yourself.
 
 </details>
 
@@ -333,7 +349,7 @@ Say where you were and what you had just done, and add the run code from the res
 
 ## Where it stands
 
-On Windows, version 0.6.2 can be played from start to finish, alone or together. Known gaps: the macOS version hasn't been played on a real Mac yet, gamepads haven't been tried with real hardware yet, and playing across the internet still needs a virtual network.
+On Windows, version 0.7.0 can be played from start to finish, alone or together. Known gaps: the macOS version hasn't been played on a real Mac yet, gamepads haven't been tried with real hardware yet, and room codes haven't been tried between two real homes yet.
 
 ## For developers
 
@@ -342,5 +358,5 @@ Built with Unity 6000.6.6f1, URP and C#. How to open the project, build the Wind
 ## Credits and licences
 
 - Third-party models, textures, sounds and fonts, with their authors and licences: [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md). In the game they're under **Credits**, and the full licence texts are in the `Licenses` folder that comes with it.
-- Use of AI: the Vietnamese voices were generated before release with a text-to-speech model (Supertonic 3) using its built-in voices; nobody's voice was cloned. The text, the music, some sounds, models and textures, and the code were made with the help of an AI assistant. No image generator was used, and nothing is generated while you play.
+- Use of AI: the Vietnamese voices were generated before release with a text-to-speech model (Supertonic 3) using its built-in voices; nobody's voice was cloned. The text, the music, some sounds, models and textures, and the code were made with the help of an AI assistant. Three pictures on the karaoke screens came from an image generator (Z-Image-Turbo). Nothing is generated while you play.
 - Some licences still have to be confirmed, so please don't repost the game or its assets anywhere else.

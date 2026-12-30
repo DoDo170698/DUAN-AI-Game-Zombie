@@ -11,7 +11,7 @@ namespace GameZombie.Client
         private const int MaxEmitters = 4;
 
         private static readonly AudioCue[] BedCues =
-            { AudioCue.AlleyNight, AudioCue.MarketNight, AudioCue.InteriorDark, AudioCue.StationNight, AudioCue.BoardingNight, AudioCue.FoodStreetNight };
+            { AudioCue.AlleyNight, AudioCue.MarketNight, AudioCue.InteriorDark, AudioCue.StationNight, AudioCue.BoardingNight, AudioCue.FoodStreetNight, AudioCue.BlackoutNight };
 
         /// <summary>What is heard now and then, where, and how often compared with the others. None of it means anything to a player.</summary>
         private static readonly (AudioCue Bed, AudioCue Cue, float Share, float From, float To)[] Rare =
@@ -36,14 +36,16 @@ namespace GameZombie.Client
         private readonly float[] _volumes = new float[BedCues.Length];
         private readonly LevelSound.Hum[] _hums;
         private readonly VoiceHandle[] _voices;
+        private readonly (AudioCue Bed, AudioCue Cue, float Share, float From, float To)[] _rare;
         private float _time, _nextEmitters, _nextRare;
         private int _bed;
-        private AudioCue _last;
+        private AudioCue _last, _area = AudioCue.AlleyNight;
 
         public AmbienceZones(AudioContext audio, Transform parent, AudioLibrary library)
         {
             _audio = audio;
-            _hums = audio.Level == null ? new LevelSound.Hum[0] : audio.Level.Hums;
+            _hums = audio.Level == null ? new LevelSound.Hum[0] : audio.Dark ? BlackoutAudio.WithoutPower(audio.Level.Hums) : audio.Level.Hums;
+            _rare = audio.Dark ? System.Array.FindAll(Rare, rare => rare.Cue != AudioCue.BrokenSpeaker) : Rare;
             _voices = new VoiceHandle[_hums.Length];
             _nextRare = Random.Range(SoonestRare, LatestRare);
             for (int i = 0; i < _beds.Length; i++)
@@ -64,7 +66,9 @@ namespace GameZombie.Client
             _time += dt;
             Vector3 ear = _audio.Listener.position;
             AudioCue here = _audio.Level == null ? AudioCue.None : _audio.Level.Map.BedAt(new Vector2(ear.x, ear.z));
-            if (here != AudioCue.None) _bed = System.Array.IndexOf(BedCues, here);
+            if (here != AudioCue.None) _area = here;
+            // Every other bed has lamps, fans or fridges in it.
+            _bed = System.Array.IndexOf(BedCues, _audio.Dark ? AudioCue.BlackoutNight : _area);
             float ended = _audio.View.Match.Phase == MatchPhase.Ended ? EndedLevel : 1f;
             // Crickets and far traffic drown.
             float dry = Mathf.Lerp(1f, InRain, _audio.View.Rain);
@@ -91,19 +95,19 @@ namespace GameZombie.Client
 
         private void PlayRare(Vector3 ear)
         {
-            if (Random.value < ThunderChance)
+            if (!_audio.Dark && Random.value < ThunderChance)
             {
                 _audio.Pool.Play2D(AudioCue.Thunder);
                 return;
             }
             // Never the same twice in a row.
             float all = 0f;
-            foreach (var rare in Rare)
-                if (rare.Bed == BedCues[_bed] && rare.Cue != _last) all += rare.Share;
+            foreach (var rare in _rare)
+                if (rare.Bed == _area && rare.Cue != _last) all += rare.Share;
             float draw = Random.value * all;
-            foreach (var rare in Rare)
+            foreach (var rare in _rare)
             {
-                if (rare.Bed != BedCues[_bed] || rare.Cue == _last) continue;
+                if (rare.Bed != _area || rare.Cue == _last) continue;
                 draw -= rare.Share;
                 if (draw > 0f) continue;
                 Vector2 way = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f)) * Vector2.right * Random.Range(rare.From, rare.To);

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 f1e07ba9d187472ad07c9b687c0c2c800cfc5d6ee171c4d65d9ff355c9d34216, 5318095 byte).
+Trang nguồn: https://sketchfab.com/3d-models/subwoofer-stage-speaker-78aa11be4ae24065aa9bedf3c4146ff0
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

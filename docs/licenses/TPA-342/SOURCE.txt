@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 b632bdd9b83801f0b560058769e3315436f1bbd9373d0d536bd32002a2d5179a, 45560161 byte).
+Trang nguồn: https://sketchfab.com/3d-models/willoughsby-sewing-machine-0d0e00e5735440efa86b5da2ea8498b1
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 df2d21293dd2b03fe09117f02309191668b990f165a4f30e241798ebd0735dc0, 2572269 byte).
+Trang nguồn: https://sketchfab.com/3d-models/plastic-basket-c674944ba76843b69501b8cdbbfd7fa4
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

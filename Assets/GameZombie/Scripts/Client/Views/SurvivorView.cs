@@ -26,8 +26,18 @@ namespace GameZombie.Client
         }
 
         private void Awake() => _body = Instantiate(_bodies[_survivorId], transform);
-        private void OnEnable() => _runner.GameplayEventRaised += OnGameplayEvent;
-        private void OnDisable() => _runner.GameplayEventRaised -= OnGameplayEvent;
+        private void OnEnable()
+        {
+            _runner.GameplayEventRaised += OnGameplayEvent;
+            LampCasts.Enter(_body.transform);
+        }
+
+        private void OnDisable()
+        {
+            _runner.GameplayEventRaised -= OnGameplayEvent;
+            LampCasts.Leave(_body.transform);
+        }
+
         private void OnGameplayEvent(GameplayEvent e) => _body.OnGameplayEvent(e, _survivorId);
 
         private void LateUpdate()

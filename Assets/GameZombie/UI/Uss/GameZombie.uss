@@ -319,6 +319,7 @@
 .gz-run-place-4 { background-image: url("../Run/T_Run_Place_P04.png"); }
 .gz-run-place-5 { background-image: url("../Run/T_Run_Place_P05.png"); }
 .gz-run-place-6 { background-image: url("../Run/T_Run_Place_P06.png"); }
+.gz-run-place-7 { background-image: url("../Run/T_Run_Place_P07.png"); }
 .gz-run-place-unknown { background-image: url("../Run/T_Run_Place_Unknown.png"); }
 .gz-run-done { background-image: url("../Run/T_Run_Done.png"); }
 .gz-run-here { background-image: url("../Run/T_Run_Here.png"); }
@@ -340,10 +341,12 @@
 .gz-route-quiet { background-image: url("../Run/T_Route_Mark_Quiet.png"); }
 .gz-route-rain { background-image: url("../Run/T_Route_Mark_Rain.png"); }
 .gz-route-jam { background-image: url("../Run/T_Route_Mark_Jam.png"); }
+.gz-route-dark { background-image: url("../Run/T_Route_Mark_Dark.png"); }
 .gz-route-ammo { background-image: url("../Run/T_Route_Reward_Ammo.png"); }
 .gz-route-cards { background-image: url("../Run/T_Route_Reward_Cards.png"); }
 .gz-route-medkits { background-image: url("../Run/T_Route_Reward_Medkits.png"); }
 .gz-route-hush { background-image: url("../Run/T_Route_Reward_Quiet.png"); }
+.gz-route-rare { background-image: url("../Run/T_Route_Reward_Rare.png"); }
 
 /* Bầu Sô: his sign and the lamps of his circles. BossPanel.cs has the places. */
 .gz-boss-name { background-image: url("../Boss/T_Boss_Name.png"); background-size: 100% 100%; }

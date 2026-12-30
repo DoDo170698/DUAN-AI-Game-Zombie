@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 ced28d4a0c6dc039f7968ad75354df4a0a3efb209c1916b4a8ca8d5fdb0589b6, 9410272 byte).
+Trang nguồn: https://sketchfab.com/3d-models/flip-flops-ac0eaae976a545caa52908e977f59ae0
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

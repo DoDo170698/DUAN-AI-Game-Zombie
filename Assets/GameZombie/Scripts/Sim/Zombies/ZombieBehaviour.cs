@@ -182,7 +182,7 @@ namespace GameZombie.Sim
         {
             if (!mind.TargetSeen) return;
             Vector3 position = _ctx.Survivors[state.TargetSurvivorId].Position;
-            float range = CardRules.SeenFrom(_ctx.View, state.TargetSurvivorId, _config.visionRange);
+            float range = CardRules.SeenFrom(_ctx.View, state.TargetSurvivorId, RunBlackout.SightRange(_ctx.View));
             if ((position - state.Position).sqrMagnitude > range * range)
             {
                 // Out of range before the next look, for example a warped bot.

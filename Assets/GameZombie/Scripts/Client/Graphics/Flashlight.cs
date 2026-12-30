@@ -24,6 +24,9 @@ namespace GameZombie.Client
         private const float HandsRange = 2f, HandsIntensity = 0.2f;
         private const float TeamIntensity = 55f, TeamDistance = 12f, TeamRange = 14f, TeamLight = 0.7f, TeamCone = 44f, TeamCore = 10f;
         private const int TeamLights = 3;
+        /// <summary>"Cúp Điện": the lamps of the team are all there is. They reach farther, and one sees that of every teammate in the street.</summary>
+        private const float DarkRange = 33f, DarkFullFrom = 17f, DarkTeamIntensity = 85f, DarkTeamDistance = 24f, DarkTeamRange = 19f;
+        private const int DarkTeamLights = 5;
         private static readonly Color Warm = new Color(1f, 0.94f, 0.84f), Cool = new Color(0.8f, 0.9f, 1f);
         /// <summary>Over the left shoulder: from there it shines on the sides of the gun and the arms that the player sees.</summary>
         private static readonly Vector3 s_HandsPlace = new Vector3(-0.2f, 0.45f, -0.35f);
@@ -41,6 +44,7 @@ namespace GameZombie.Client
         private float _teamStrength = 1f;
         /// <summary>One for each survivor.</summary>
         private ShockTremor[] _shocks = Array.Empty<ShockTremor>();
+        private float _range = Range, _fullFrom = FullFrom, _teamIntensity = TeamIntensity, _teamDistance = TeamDistance, _teamRange = TeamRange;
         private float _intensity, _wall = FullFrom, _crowd, _lit;
         /// <summary>
         /// Degrees behind the eyes, at most. The upscaler knows how surfaces move but not how light does: a spot that goes on
@@ -85,7 +89,12 @@ namespace GameZombie.Client
             _shocks = new ShockTremor[_bodies.Length];
             _runner.GameplayEventRaised += OnGameplayEvent;
             _posts = LampLimit.FindPosts();
-            _own = Create("Flashlight", Cone, Core, Range);
+            if (BlackoutView.IsDark(gameObject))
+            {
+                (_range, _fullFrom, _teamIntensity, _teamDistance, _teamRange) = (DarkRange, DarkFullFrom, DarkTeamIntensity, DarkTeamDistance, DarkTeamRange);
+                (_team, _carriers, _teamLimit) = (new Light[DarkTeamLights], new int[DarkTeamLights], new float[DarkTeamLights]);
+            }
+            _own = Create("Flashlight", Cone, Core, _range);
             _own.shadows = LightShadows.Soft;
             _own.shadowBias = 0.4f;
             // The body around the camera must not stand in its own light.
@@ -98,7 +107,7 @@ namespace GameZombie.Client
             _fill = Create("Flashlight Fill", Cone, Core, FillRange);
             _fill.type = LightType.Point;
             _fill.color = Cool;
-            for (int i = 0; i < TeamLights; i++) _team[i] = Create("Teammate Light", TeamCone, TeamCore, TeamRange);
+            for (int i = 0; i < _team.Length; i++) _team[i] = Create("Teammate Light", TeamCone, TeamCore, _teamRange);
         }
 
         /// <summary>For films from outside: nobody holds the lamp of the eyes, and all six have that of a teammate wherever they are.</summary>
@@ -113,7 +122,7 @@ namespace GameZombie.Client
             _teamLimit = new float[_bodies.Length];
             for (int i = 0; i < _team.Length; i++)
             {
-                _team[i] = Create("Survivor Light", TeamCone, TeamCore, TeamRange);
+                _team[i] = Create("Survivor Light", TeamCone, TeamCore, _teamRange);
                 // Not on the gun it sits on.
                 _team[i].shadowNearPlane = 0.15f;
                 _team[i].shadowBias = 0.4f;
@@ -176,13 +185,13 @@ namespace GameZombie.Client
             Quaternion turn = jump ? _eyes.rotation : Quaternion.Slerp(_own.transform.rotation, _eyes.rotation, 1f - Mathf.Exp(-22f * Time.deltaTime));
             turn = Quaternion.RotateTowards(_eyes.rotation, turn, _mostLag);
             _own.transform.SetPositionAndRotation(place, turn);
-            float wall = Physics.SphereCast(_eyes.position, 0.15f, _eyes.forward, out RaycastHit hit, FullFrom, GameLayers.WorldMask) ? hit.distance : FullFrom;
+            float wall = Physics.SphereCast(_eyes.position, 0.15f, _eyes.forward, out RaycastHit hit, _fullFrom, GameLayers.WorldMask) ? hit.distance : _fullFrom;
             float adapt = jump ? 1f : 1f - Mathf.Exp(-9f * Time.deltaTime);
             _crowd = Mathf.Lerp(_crowd, LampLimit.Crowding(view, _eyes.position, _eyes.forward), jump ? 1f : 1f - Mathf.Exp(-_crowdRate * Time.deltaTime));
             _lit = Mathf.MoveTowards(jump ? 0f : _lit, CardRules.IsLampLit(view, CarrierId) ? 1f : 0f, LitRate * Time.deltaTime);
             _own.spotAngle = Mathf.Lerp(Mathf.Lerp(Cone, LitCone, _lit), WideCone, _crowd);
             _own.innerSpotAngle = Mathf.Lerp(Core, WideCore, _crowd);
-            _own.range = Mathf.Lerp(Range, LitRange, _lit);
+            _own.range = Mathf.Lerp(_range, LitRange, _lit);
             float wanted = Wanted(view, place, turn, wall);
             // Down fast, up slowly: what burns out is seen at once.
             _intensity = Mathf.Lerp(_intensity, wanted, jump ? 1f : 1f - Mathf.Exp((wanted < _intensity ? -20f : -9f) * Time.deltaTime));
@@ -205,9 +214,9 @@ namespace GameZombie.Client
         {
             Vector3 place = _eyes.position + _eyes.forward * Mathf.Min(_wall * 0.5f, 2f);
             _bounce.transform.position = place;
-            _bounce.intensity = LampLimit.Around(place, BounceLight, BounceIntensity * Mathf.Lerp(1f, 0.4f, _wall / FullFrom));
+            _bounce.intensity = LampLimit.Around(place, BounceLight, BounceIntensity * Mathf.Lerp(1f, 0.4f, _wall / _fullFrom));
             _hands.transform.position = _eyes.TransformPoint(s_HandsPlace);
-            _hands.intensity = HandsIntensity * Mathf.Lerp(1f, 0.6f, _wall / FullFrom) * Mathf.Lerp(1f, 0.5f, _crowd);
+            _hands.intensity = HandsIntensity * Mathf.Lerp(1f, 0.6f, _wall / _fullFrom) * Mathf.Lerp(1f, 0.5f, _crowd);
             place = _eyes.TransformPoint(s_FillPlace);
             // Not through a wall behind the back.
             if (Physics.Linecast(_eyes.position, place, out RaycastHit back, GameLayers.WorldMask)) place = Vector3.Lerp(_eyes.position, back.point, 0.7f);
@@ -224,10 +233,10 @@ namespace GameZombie.Client
         }
 
         /// <summary>As much as makes the spot equally bright at any distance; less close by, where a white wall fills the view and burns out.</summary>
-        private static float Strength(float distance)
+        private float Strength(float distance)
         {
-            float way = Mathf.Clamp(distance - Ahead, 0.3f, FullFrom);
-            return way * way * Mathf.Lerp(0.45f, 0.95f, way / FullFrom);
+            float way = Mathf.Clamp(distance - Ahead, 0.3f, _fullFrom);
+            return way * way * Mathf.Lerp(0.45f, 0.95f, way / _fullFrom);
         }
 
         private void LightTeam(IMatchView view)
@@ -237,7 +246,7 @@ namespace GameZombie.Client
             for (; used < _team.Length; used++)
             {
                 int nearest = -1;
-                float best = TeamDistance;
+                float best = _teamDistance;
                 for (int id = 0; id < _bodies.Length; id++)
                 {
                     if (id == CarrierId || Array.IndexOf(_carriers, id, 0, used) >= 0 || !_bodies[id].Body.Armed) continue;
@@ -255,13 +264,13 @@ namespace GameZombie.Client
                 // From behind the muzzle: a ball that starts inside a wall does not see it.
                 bool lit = CardRules.IsLampLit(view, nearest);
                 float cone = _team[used].spotAngle = lit ? LitTeamCone : TeamCone;
-                _team[used].range = lit ? LitTeamRange : TeamRange;
-                float free = Physics.SphereCast(from - forward * 0.3f, 0.1f, forward, out RaycastHit hit, TeamRange, GameLayers.WorldMask) ? Mathf.Max(hit.distance - 0.2f, 0f) : TeamRange;
-                float most = Mathf.Min(lit ? TeamIntensity * LitScale : TeamIntensity, TeamLight * Mathf.Max(free * free, 0.1f));
+                _team[used].range = lit ? LitTeamRange : _teamRange;
+                float free = Physics.SphereCast(from - forward * 0.3f, 0.1f, forward, out RaycastHit hit, _teamRange, GameLayers.WorldMask) ? Mathf.Max(hit.distance - 0.2f, 0f) : _teamRange;
+                float most = Mathf.Min(lit ? _teamIntensity * LitScale : _teamIntensity, TeamLight * Mathf.Max(free * free, 0.1f));
                 most = LampLimit.Posts(_posts, from, forward, cone, TeamCore, most);
                 most = LampLimit.Bodies(view, nearest, from, forward, cone, TeamCore, most);
                 _teamLimit[used] = changed ? most : Mathf.Lerp(_teamLimit[used], most, 1f - Mathf.Exp(-9f * Time.deltaTime));
-                _team[used].intensity = _teamLimit[used] * Mathf.Clamp01((TeamDistance - best) / 3f) * _teamStrength * Power(nearest);
+                _team[used].intensity = _teamLimit[used] * Mathf.Clamp01((_teamDistance - best) / 3f) * _teamStrength * Power(nearest);
             }
             for (; used < _team.Length; used++) _team[used].enabled = false;
         }

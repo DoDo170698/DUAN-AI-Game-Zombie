@@ -48,7 +48,7 @@ namespace GameZombie.Editor
             if (string.IsNullOrEmpty(folder)) throw new InvalidOperationException("Set GZ_SHOTS to a folder.");
             Directory.CreateDirectory(folder);
             string only = Environment.GetEnvironmentVariable("GZ_SHOTS_ONLY") ?? "";
-            EditorSceneManager.OpenScene(BuildPaths.LevelScene, OpenSceneMode.Single);
+            SceneKit.OpenForPicture(BuildPaths.LevelScene);
             Camera camera = Camera.main;
             camera.farClipPlane = 200f;
             // The view model of the player hangs under the camera.
@@ -72,6 +72,8 @@ namespace GameZombie.Editor
                 UnityEngine.Object.DestroyImmediate(picture);
                 Debug.Log("Shot " + name);
             }
+            // Whoever opens the level next would get it with the test figures, and without its colliders.
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
 
         /// <summary>

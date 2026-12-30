@@ -1,0 +1,11 @@
+Model Information:
+* title:	Flip Flops
+* source:	https://sketchfab.com/3d-models/flip-flops-ac0eaae976a545caa52908e977f59ae0
+* author:	Remie07 (https://sketchfab.com/Remie07)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Flip Flops" (https://sketchfab.com/3d-models/flip-flops-ac0eaae976a545caa52908e977f59ae0) by Remie07 (https://sketchfab.com/Remie07) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

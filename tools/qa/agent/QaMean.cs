@@ -73,6 +73,13 @@ namespace GameZombie.Qa
             Tell("over");
         }
 
+#if QA_ONLINE
+        /// <summary>Under the seal: a game that was changed has the key as well.</summary>
+        private static ITransport LineOf(RoomSession room) => room.Sealed;
+#else
+        private static ITransport LineOf(RoomSession room) => room.Line;
+#endif
+
         /// <summary>
         /// The other way round, a host whose game was changed: real snapshots in which the guest or a bot holds the key at a friend, a gate or a
         /// breaker that there is not. Until 27/12 17:50 the guest looked the place up and threw an exception. He confirms every packet he takes
@@ -124,7 +131,7 @@ namespace GameZombie.Qa
                         var reader = new BitReader(data, length);
                         reader.Read(8);
                         uint number = reader.Read(32);
-                        room.Line.Send(peer, data, NetProtocol.Seal(data, length));
+                        LineOf(room).Send(peer, data, NetProtocol.Seal(data, length));
                         // The one before it was honest, unless the match sent none in between.
                         if (number > 1 && number - 1 != before) waiting.Enqueue((number - 1, false, "", Now));
                         before = number;
@@ -162,7 +169,7 @@ namespace GameZombie.Qa
                 // More than once: one of them may get lost.
                 if (Now >= next)
                 {
-                    room.Line.Send(0, data, NetProtocol.Seal(data, last.Write(data)));
+                    LineOf(room).Send(0, data, NetProtocol.Seal(data, last.Write(data)));
                     next = Now + 0.5f;
                 }
                 silent = Mathf.Max(silent, room.Client.Silence);
@@ -200,7 +207,9 @@ namespace GameZombie.Qa
                         do data[0] = (byte)random.Next(1, (int)Enum.GetValues(typeof(PacketKind)).Cast<PacketKind>().Max() + 1); while (data[0] == (byte)PacketKind.Bye);
                         length = random.Next(1, 250);
                     }
-                    room.Line.Send(0, data, NetProtocol.Seal(data, length));
+                    // Every fourth one past the seal, as somebody without the key would send it.
+                    ITransport line = sent % 4 == 0 ? room.Line : LineOf(room);
+                    line.Send(0, data, NetProtocol.Seal(data, length));
                 }
             }
             _here["packets"] = sent;

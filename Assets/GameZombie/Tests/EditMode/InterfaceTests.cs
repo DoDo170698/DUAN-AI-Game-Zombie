@@ -119,6 +119,7 @@ namespace GameZombie.Tests
                 s.brightness = 65;
                 s.playerName = "Bảy \"A\\B\", {";
                 s.lastAddress = "10.0.0.5:27016";
+                s.roomsOnline = false;
             });
             Assert.AreEqual(1, changes);
             Assert.IsFalse(File.Exists(path), "Nothing is written before Save.");
@@ -153,7 +154,7 @@ namespace GameZombie.Tests
                          "\"mouseSensitivity\": 1.0", "\"keys\": \"\"", "\"padSensitivity\": 1.0", "\"padInvertY\": false", "\"aimAssist\": true", "\"rumble\": true", "\"masterVolume\": 80", "\"speechVolume\": 100", "\"voiceVolume\": 100", "\"subtitles\": true", "\"teamTalk\": \"full\"", "\"ownTalk\": true",
                          "\"micMode\": \"off\"", "\"voiceToTeam\": false", "\"soundCaptions\": false", "\"longWarnings\": false", "\"reduceFlashes\": false", "\"reduceCameraShake\": false",
                          "\"flashlight\": true", "\"qualityTier\": \"high\"", "\"motionBlur\": false", "\"brightness\": 50", "\"reduceGore\": false",
-                         "\"playerName\": \"Người chơi\"", "\"lastAddress\": \"\""
+                         "\"playerName\": \"Người chơi\"", "\"lastAddress\": \"\"", "\"roomsOnline\": true"
                      })
                 StringAssert.Contains(line, json);
             GameSettings.Parse(json, out bool complete);
@@ -269,9 +270,11 @@ namespace GameZombie.Tests
                 s.reduceFlashes = true;
                 s.playerName = "Lan";
                 s.lastAddress = "10.0.0.5:27016";
+                s.roomsOnline = false;
             });
             store.Reset();
             Assert.AreEqual(("Lan", "10.0.0.5:27016", "Reload=<Keyboard>/k"), (store.Current.playerName, store.Current.lastAddress, store.Current.keys));
+            Assert.IsFalse(store.Current.roomsOnline, "Who asks nobody on the Internet goes on like that.");
             Assert.AreEqual(80, store.Current.masterVolume);
             Assert.IsFalse(store.Current.reduceFlashes);
         }
@@ -335,8 +338,9 @@ namespace GameZombie.Tests
             Assert.AreEqual((4, (RouteMark?)RouteMark.Crowded), Asked("-gz-road dong -gz-stage 4"));
             Assert.AreEqual((1, (RouteMark?)RouteMark.Familiar), Asked("-gz-stage 1 -gz-road quen"));
             Assert.AreEqual((3, (RouteMark?)RouteMark.Jam), Asked("-gz-stage 3 -gz-road ketxe"));
+            Assert.AreEqual((2, (RouteMark?)RouteMark.Blackout), Asked("-gz-road cupdien"));
             Assert.AreEqual((2, (RouteMark?)null), Asked("-gz-stage 2"));
-            foreach (string wrong in new[] { "-gz-road", "-gz-road rain", "-gz-road mua -gz-stage 1", "-gz-road mua -gz-stage 4", "-gz-road ketxe -gz-stage 4", "-gz-road mua -gz-host" })
+            foreach (string wrong in new[] { "-gz-road", "-gz-road rain", "-gz-road mua -gz-stage 1", "-gz-road mua -gz-stage 4", "-gz-road ketxe -gz-stage 4", "-gz-road cupdien -gz-stage 4", "-gz-road mua -gz-host" })
                 Assert.Throws<ArgumentException>(() => AutomationOptions.Parse(wrong.Split(' ')), wrong);
         }
 
@@ -358,6 +362,14 @@ namespace GameZombie.Tests
             Assert.AreEqual(0.075f, join.NetDelay, 1e-5f);
             Assert.AreEqual(0.05f, join.NetLoss, 1e-5f);
             Assert.Throws<ArgumentException>(() => AutomationOptions.Parse(new[] { "-gz-host", "-gz-join", "127.0.0.1" }));
+            // Nothing that was started for a measurement or a test asks the Internet by itself.
+            Assert.IsFalse(host.Online || host.Plain || join.Online);
+            host = AutomationOptions.Parse(new[] { "-gz-host", "-gz-online" });
+            Assert.AreEqual((true, true, (string)null), (host.Online, host.LocalNetwork, host.OnlineCode));
+            host = AutomationOptions.Parse(new[] { "-gz-online", "k7xm 4qpt", "-gz-host", "27020" });
+            Assert.AreEqual((true, "K7XM4QPT", 27020), (host.Online, host.OnlineCode, host.Port));
+            Assert.AreEqual("K7XM-4QPT", AutomationOptions.Parse(new[] { "-gz-join", "K7XM-4QPT" }).Join);
+            Assert.Throws<ArgumentException>(() => AutomationOptions.Parse(new[] { "-gz-host", "-gz-online", "12345678" }));
             foreach (string wrong in new[] { "75", "a,b", "-1,0", "10,101", "NaN,0" })
                 Assert.Throws<ArgumentException>(() => AutomationOptions.Parse(new[] { "-gz-net-sim", wrong }), wrong);
         }

@@ -44,7 +44,7 @@ namespace GameZombie.Sim
             _queue = queue;
             _resolver = resolver;
             _random = new SimRandom(ctx.Match.Seed, RandomStream.Specials);
-            _isNarrow = ctx.Stage == null || ctx.Stage.Plan.First == RoutePiece.P01 || ctx.Stage.Plan.Second == RoutePiece.P01;
+            _isNarrow = ctx.Stage == null || IsNarrow(ctx.Stage.Plan.First) || IsNarrow(ctx.Stage.Plan.Second);
             _only = ctx.Debug.OnlySpecial;
             if (_only != SpecialKind.None)
             {
@@ -54,6 +54,8 @@ namespace GameZombie.Sim
             _keptForTheStand = Plan(SpecialPlan.Choose(ctx.Match.Seed, ctx.Config, ctx.Stage?.Plan));
             _secondsToNext = _config.firstDelaySeconds;
         }
+
+        private static bool IsNarrow(RoutePiece piece) => piece == RoutePiece.P01 || piece == RoutePiece.P07;
 
         internal IReadOnlyList<SpecialKind> Waiting => _waiting;
         internal int KeptForTheStand => _keptForTheStand;

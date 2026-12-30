@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using GameZombie.Client;
 using GameZombie.Host;
 using GameZombie.Sim;
@@ -14,9 +15,10 @@ namespace GameZombie.Editor
 {
     /// <summary>
     /// Thickens the streets when everything else stands: cables overhead, things along the walls, dirt on the ground, life in the rooms and
-    /// behind the windows. Pictures only. Nothing here has a collider or takes part in the baked light, and it hangs under the level, not
-    /// under the kept environment, so neither the way-finding nor the light of a scene has to be made again.
-    /// GZ_DRESS=overhead,walls,ground,rooms,far or none switches the parts.
+    /// behind the windows. Pictures, but for the boxes of what is too big to walk through, which cut their holes into the NavMesh when a match
+    /// starts. Nothing takes part in the baked light, and it hangs under the level, not under the kept environment or among the boxes of the
+    /// level, so neither the way-finding nor the light of a scene has to be made again.
+    /// GZ_DRESS=overhead,walls,ground,rooms,far,hq or none switches the parts; hq is everything from the library of scanned things.
     /// </summary>
     internal static class LevelDress
     {
@@ -31,47 +33,83 @@ namespace GameZombie.Editor
             return parts;
         }
 
+        /// <summary>The name of a stage without power ends like this. Nothing of the dressing shines there by itself.</summary>
+        internal const string Unlit = "_Dark";
+        internal static bool Dark(string stage) => stage.EndsWith(Unlit, StringComparison.Ordinal);
+
         /// <summary>The places of everything. Only arithmetic: the pictures outside the Editor come from the same call.</summary>
         internal static DressSheet Plan(DressSite site, string stage, DressPart parts, Action<DressPart, Exception> failed)
         {
-            var sheet = new DressSheet();
+            var sheet = new DressSheet { Dark = Dark(stage) };
+            if (site.Zones.Any(LevelDressWalls.Singing)) site.Purse.Fill(HqPurse.Singing);
             void Do(DressPart part, Action<DressSite, string, DressSheet> run)
             {
                 if ((parts & part) == 0) return;
                 try { run(site, stage, sheet); }
                 catch (Exception problem) { failed(part, problem); }
             }
+            // The best things choose their places first.
+            Do(DressPart.Hq, HqSwap.Run);
             Do(DressPart.Overhead, LevelDressWires.Run);
+            if ((parts & DressPart.Hq) != 0) Do(DressPart.Walls, LevelDressWalls.Remember);
+            Do(DressPart.Hq, LevelDressWalls.Bulk);
+            Do(DressPart.Hq, LevelDressWalls.Park);
+            Do(DressPart.Hq, LevelDressWalls.Library);
             Do(DressPart.Walls, LevelDressWalls.Run);
             Do(DressPart.Rooms, LevelDressWalls.Inside);
+            // Weeds grow around what stands there.
+            Do(DressPart.Hq, LevelDressWalls.Growth);
             // After the walls: the water runs from the pipes that hang there.
             Do(DressPart.Ground, LevelDressGround.Run);
             Do(DressPart.Far, LevelDressFar.Run);
+            Do(DressPart.Hq, LevelDressDye.Run);
+            Do(DressPart.Hq, LevelDressMelt.Run);
+            for (int i = 0; sheet.Dark && i < sheet.Pieces.Count; i++)
+            {
+                DressPiece piece = sheet.Pieces[i];
+                piece.Glow = 0f;
+                sheet.Pieces[i] = piece;
+            }
             return sheet;
         }
 
         internal static void Add(Transform level, LevelPlan plan, Transform rogue, string path)
         {
-            if (Parts == DressPart.None) return;
             // A street without its cables is still a street: a mistake here must not stop a build.
-            try { Build(level, plan, rogue, System.IO.Path.GetFileNameWithoutExtension(path)); }
+            try
+            {
+                // Also without any dressing: what the last build has hidden is in the kept environment.
+                HqSwap.Restore(Art(level));
+                if (Parts != DressPart.None) Build(level, plan, rogue, System.IO.Path.GetFileNameWithoutExtension(path));
+            }
             catch (Exception problem) { Debug.LogError("LevelDress failed on " + path + ": " + problem); }
         }
+
+        private static Transform Art(Transform level) => Array.Find(level.gameObject.scene.GetRootGameObjects(), root => root.name == EnvBake.ArtRoot).transform;
 
         private static void Build(Transform level, LevelPlan plan, Transform rogue, string stage)
         {
             DressRelief.Read = Finest;
             LevelDressWalls.Size = name =>
             {
+                if (name.StartsWith(HqStock.Prefix, StringComparison.Ordinal)) return (HqStock.Get(name).Min, HqStock.Get(name).Max);
                 EnvKit.Piece piece = EnvKit.Get(name);
                 return (new Vector3(piece.min[0], piece.min[1], piece.min[2]), new Vector3(piece.max[0], piece.max[1], piece.max[2]));
             };
-            var site = new DressSite(plan, Taken(level, rogue), Keep(level.GetComponent<LevelDefinition>(), plan));
+            var definition = level.GetComponent<LevelDefinition>();
+            var site = new DressSite(plan, Taken(level, rogue), Keep(definition, plan));
             Pools(level, site.Pools);
-            Vector3 rescue = level.GetComponent<LevelDefinition>().RescueZoneCenter;
+            Ways(definition, site.Ways);
+            Vector3 rescue = definition.RescueZoneCenter;
             site.Gate(rescue.x + RescueBusTrack.GateWest, rescue.x + RescueBusTrack.GateEast, rescue.z + RescueBusTrack.Wall);
             // The team waits at this corner of the first piece, whatever the second one is.
             if (stage.StartsWith("Stage_P04_", StringComparison.Ordinal)) site.Keep.Add((new Vector3(-5f, 0f, 27.8f), 0.6f));
+            if ((Parts & DressPart.Hq) != 0)
+            {
+                HqKit.Offer();
+                foreach (PickupState pickup in definition.Pickups.Concat(definition.JamBoxes)) site.Loot.Add(pickup.Position);
+                HqSwap.Find(Art(level), rogue, site.Old);
+            }
             DressSheet sheet = Plan(site, stage, Parts, (part, problem) => Debug.LogError($"LevelDress {stage} {part}: {problem}"));
             Transform root = LevelBuilder.Child(level, "Dress");
             string asset = EnvKit.Generated + "/" + stage + "_Dress.asset";
@@ -92,13 +130,57 @@ namespace GameZombie.Editor
                 // StreetLife knows water by this first word, and lays the mirror over it.
                 string water = pair.Key.Material.StartsWith(EnvMaterials.Puddle, StringComparison.Ordinal) ? "Puddles " : "";
                 string name = $"{water}Dress {pair.Key.Part} {pair.Key.Material} {pair.Key.Reach} {pair.Key.X} {pair.Key.Z}";
-                Mesh mesh = Store(pair.Value, name, asset);
+                Mesh mesh = Store(pair.Value, name, asset, pair.Key.Part == DressPart.Hq);
                 triangles += pair.Value.Triangles.Count / 3;
                 Show(root, name, mesh, looks[pair.Key.Material], pair.Key.Reach);
             }
             foreach (DressPiece piece in sheet.Pieces) Place(root, piece, asset);
+            HqSwap.Show(root, site, sheet);
+            Solids(root, sheet);
             AssetDatabase.SaveAssets();
-            Debug.Log($"LevelDress {stage}: {sheet.Meshes.Count} meshes, {triangles} triangles, {sheet.Pieces.Count} pieces of the kit");
+            Debug.Log($"LevelDress {stage}: {sheet.Meshes.Count} meshes, {triangles} triangles, {sheet.Pieces.Count} pieces, {sheet.Solids.Count} boxes; library {site.Purse.Whole - site.Purse.Left} of {site.Purse.Whole} triangles");
+            if (HqStock.Missing.Count > 0) Debug.LogWarning($"LevelDress {stage}: not in the object library, left out: " + string.Join(", ", HqStock.Missing));
+        }
+
+        /// <summary>The boxes of what is too big to walk through, made like those of the things that come with a match.</summary>
+        private static void Solids(Transform root, DressSheet sheet)
+        {
+            if (sheet.Solids.Count == 0) return;
+            const float roof = 3.2f;
+            Transform kept = LevelBuilder.Child(root, "Solids");
+            foreach (DressSolid solid in sheet.Solids)
+            {
+                Vector3 size = solid.Max - solid.Min;
+                var host = new GameObject(solid.Name) { layer = GameLayers.World };
+                host.transform.SetParent(kept, false);
+                host.transform.position = new Vector3((solid.Min.x + solid.Max.x) * 0.5f, solid.Min.y, (solid.Min.z + solid.Max.z) * 0.5f);
+                LevelRogueBuilder.Solid(host, new Vector3(0f, size.y * 0.5f, 0f), size);
+                if (solid.Shade) Shade(host.transform, host.transform.position, Quaternion.identity, size);
+                if (solid.Max.y > roof - 0.2f) continue;
+                // Nobody waits on the roof of a car until the dead have gone: bullets and looks pass over it, people do not.
+                var lid = new GameObject("Lid") { layer = GameLayers.GateBlocker };
+                lid.transform.SetParent(host.transform, false);
+                var box = lid.AddComponent<BoxCollider>();
+                box.center = new Vector3(0f, (size.y + roof - solid.Min.y) * 0.5f, 0f);
+                box.size = new Vector3(size.x, roof - solid.Min.y - size.y, size.z);
+            }
+        }
+
+        /// <summary>A box that only the lamps see: the shadow of many small things that throw none. One mesh for all of them.</summary>
+        internal static void Shade(Transform parent, Vector3 foot, Quaternion turn, Vector3 size)
+        {
+            // Smaller than what stands there, so that its faces stay in the light.
+            const float inside = 0.14f;
+            var shade = new GameObject("Shade");
+            shade.transform.SetParent(parent, false);
+            float high = Mathf.Max(0.1f, size.y - inside);
+            shade.transform.SetPositionAndRotation(foot + turn * new Vector3(0f, high * 0.5f, 0f), turn);
+            shade.transform.localScale = new Vector3(Mathf.Max(0.1f, size.x - inside * 2f), high, Mathf.Max(0.1f, size.z - inside * 2f));
+            shade.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+            var dark = shade.AddComponent<MeshRenderer>();
+            dark.sharedMaterial = EnvKit.Material("Swatch");
+            dark.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
+            dark.receiveGI = ReceiveGI.LightProbes;
         }
 
         /// <summary>The materials of the kit, and two of its own with the same keywords as those that the kit has: no new shader variant.</summary>
@@ -115,7 +197,7 @@ namespace GameZombie.Editor
             return EnvKit.Material(name);
         }
 
-        private static Mesh Store(DressMesh shape, string name, string asset)
+        private static Mesh Store(DressMesh shape, string name, string asset, bool small)
         {
             var mesh = new Mesh { name = name, indexFormat = shape.Points.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
             mesh.SetVertices(shape.Points);
@@ -124,8 +206,45 @@ namespace GameZombie.Editor
             mesh.SetTriangles(shape.Triangles, 0);
             mesh.RecalculateTangents();
             mesh.RecalculateBounds();
+            if (small && shape.Uvs.TrueForAll(uv => uv.x >= 0f && uv.x <= 1f && uv.y >= 0f && uv.y <= 1f)) mesh = Press(mesh);
             Keep(mesh, asset);
             return mesh;
+        }
+
+        /// <summary>A corner in 28 bytes instead of 48. Pictures of the library run from 0 to 1, so sixteen bits are finer than any of their pixels.</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Corner
+        {
+            public Vector3 Place;
+            public short Nx, Ny, Nz, Nw;
+            public sbyte Tx, Ty, Tz, Tw;
+            public ushort U, V;
+        }
+
+        /// <summary>The same mesh with small corners. It is a new one: Unity cannot change corners of the old kind into these.</summary>
+        private static Mesh Press(Mesh mesh)
+        {
+            Vector3[] places = mesh.vertices, normals = mesh.normals;
+            Vector4[] tangents = mesh.tangents;
+            Vector2[] uvs = mesh.uv;
+            var corners = new Corner[places.Length];
+            static short Fine(float v) => (short)Mathf.RoundToInt(Mathf.Clamp(v, -1f, 1f) * short.MaxValue);
+            static sbyte Rough(float v) => (sbyte)Mathf.RoundToInt(Mathf.Clamp(v, -1f, 1f) * sbyte.MaxValue);
+            for (int i = 0; i < corners.Length; i++)
+                corners[i] = new Corner
+                {
+                    Place = places[i], Nx = Fine(normals[i].x), Ny = Fine(normals[i].y), Nz = Fine(normals[i].z), Tx = Rough(tangents[i].x), Ty = Rough(tangents[i].y), Tz = Rough(tangents[i].z), Tw = Rough(tangents[i].w),
+                    U = (ushort)Mathf.RoundToInt(uvs[i].x * ushort.MaxValue), V = (ushort)Mathf.RoundToInt(uvs[i].y * ushort.MaxValue)
+                };
+            var thin = new Mesh { name = mesh.name, indexFormat = mesh.indexFormat };
+            thin.SetVertexBufferParams(corners.Length, new VertexAttributeDescriptor(VertexAttribute.Position), new VertexAttributeDescriptor(VertexAttribute.Normal, VertexAttributeFormat.SNorm16, 4),
+                new VertexAttributeDescriptor(VertexAttribute.Tangent, VertexAttributeFormat.SNorm8, 4), new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.UNorm16, 2));
+            thin.SetVertexBufferData(corners, 0, 0, corners.Length);
+            thin.SetTriangles(mesh.triangles, 0);
+            // Corners set as raw data give a mesh no box of its own, and what has no box is never drawn.
+            thin.bounds = mesh.bounds;
+            UnityEngine.Object.DestroyImmediate(mesh);
+            return thin;
         }
 
         private static void Show(Transform parent, string name, Mesh mesh, Material material, DressReach reach)
@@ -140,7 +259,7 @@ namespace GameZombie.Editor
             var group = host.AddComponent<LODGroup>();
             group.SetLODs(new[] { new LOD(0.5f, new Renderer[] { renderer }) });
             group.RecalculateBounds();
-            Hide(group, reach == DressReach.Small ? 32f : 60f);
+            Hide(group, reach == DressReach.Small ? 32f : reach == DressReach.Middle ? 60f : 95f);
         }
 
         /// <summary>Lit by the probes, no shadow, no part in the light map.</summary>
@@ -171,17 +290,61 @@ namespace GameZombie.Editor
 
         private static void Place(Transform root, DressPiece piece, string asset)
         {
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(EnvKit.Prefab(piece.Piece), root);
-            instance.name = piece.Piece;
-            instance.transform.SetPositionAndRotation(piece.Position, Quaternion.Euler(0f, piece.Yaw, 0f) * Quaternion.Euler(piece.Lean, 0f, piece.Roll));
-            instance.transform.localScale = piece.Scale;
+            GameObject instance = Copy(root, piece);
             if (piece.HalfDepth > 0f)
-                foreach (MeshFilter filter in instance.GetComponentsInChildren<MeshFilter>(true))
-                    filter.sharedMesh = Flat(filter.sharedMesh, instance.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix, piece.HalfDepth, asset);
+                foreach (MeshFilter filter in instance.GetComponentsInChildren<MeshFilter>())
+                    filter.sharedMesh = Flat(filter.sharedMesh, (piece.Across ? Matrix4x4.Rotate(Quaternion.Euler(0f, 90f, 0f)) : Matrix4x4.identity) * instance.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix, piece.HalfDepth, asset);
             Quiet(instance);
+            if (piece.Casts)
+                foreach (MeshRenderer renderer in instance.GetComponentsInChildren<MeshRenderer>(true))
+                    if (renderer.name != "Glass") renderer.shadowCastingMode = ShadowCastingMode.On;
+            if (piece.Glow > 0f)
+                foreach (MeshRenderer renderer in instance.GetComponentsInChildren<MeshRenderer>(true)) renderer.sharedMaterials = renderer.sharedMaterials.Select(look => Shining(look, piece.Glow)).ToArray();
             if (Shades.TryGetValue(piece.Piece, out float shade))
                 foreach (MeshRenderer renderer in instance.GetComponentsInChildren<MeshRenderer>(true)) renderer.sharedMaterials = renderer.sharedMaterials.Select(look => Dusty(look, shade, piece.Piece == "Gutter_2m" && look.name == "M_Env_Swatch")).ToArray();
             foreach (Collider solid in instance.GetComponentsInChildren<Collider>(true)) UnityEngine.Object.DestroyImmediate(solid);
+        }
+
+        /// <summary>A copy of a piece in its place, without the finest levels if they cost too much there.</summary>
+        internal static GameObject Copy(Transform parent, DressPiece piece)
+        {
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(EnvKit.Prefab(piece.Piece), parent);
+            instance.name = piece.Piece;
+            instance.transform.SetPositionAndRotation(piece.Position, Quaternion.Euler(0f, piece.Yaw, 0f) * Quaternion.Euler(piece.Lean, 0f, piece.Roll));
+            instance.transform.localScale = piece.Scale;
+            if (piece.Dye != 0)
+                foreach (MeshRenderer renderer in instance.GetComponentsInChildren<MeshRenderer>(true)) renderer.sharedMaterials = renderer.sharedMaterials.Select(look => HqKit.Dyed(look, piece.Dye)).ToArray();
+            if (piece.Skip <= 0 || !instance.TryGetComponent(out LODGroup group)) return instance;
+            LOD[] levels = group.GetLODs();
+            int skip = Mathf.Min(piece.Skip, levels.Length - 1);
+            foreach (Renderer renderer in levels.Take(skip).SelectMany(level => level.renderers)) renderer.gameObject.SetActive(false);
+            group.SetLODs(levels.Skip(skip).ToArray());
+            return instance;
+        }
+
+        /// <summary>Hangs the light into the paper lanterns again after their picture has changed. The streets need not be dressed again for that.</summary>
+        public static void Lanterns()
+        {
+            s_Dusty.Clear();
+            foreach (string paper in new[] { "HqHomeC", "HqHomeC_B" }) Shining(EnvKit.Material(paper), LevelDressWalls.LanternGlow);
+            AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>The same material with a light behind it. The keywords are those of the signs of the kit.</summary>
+        private static Material Shining(Material look, float strength)
+        {
+            string name = $"{look.name}_Lit{Mathf.RoundToInt(strength * 100f)}";
+            if (s_Dusty.TryGetValue(name, out Material done) && done != null) return done;
+            Material lit = EnvKit.LoadOrCreate(name, look.shader.name);
+            lit.CopyPropertiesFromMaterial(look);
+            // Paper with a bulb behind it has a picture of its light, see tools/blender/hq_lantern_glow.py.
+            Texture picture = look.GetTexture("_BaseMap");
+            var light = AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GetAssetPath(picture).Replace("_BC", "_E"));
+            lit.SetTexture("_EmissionMap", light != null ? light : picture);
+            // What comes through dyed paper has little blue left: red paper glows orange in the middle, not pink.
+            EnvKit.Glow(lit, light != null ? new Color(1f, 0.84f, 0.54f) : new Color(1f, 0.86f, 0.7f), light != null ? strength * 2f : strength);
+            lit.enableInstancing = true;
+            return s_Dusty[name] = lit;
         }
 
         /// <summary>What has stood in the street for weeks is not as bright as the same thing in the shop.</summary>
@@ -258,8 +421,8 @@ namespace GameZombie.Editor
             var stored = new SerializedObject(mesh);
             if (stored.FindProperty("m_IsReadable") is SerializedProperty open) open.boolValue = false;
             stored.ApplyModifiedPropertiesWithoutUndo();
-            if (AssetDatabase.LoadMainAssetAtPath(asset) == null) AssetDatabase.CreateAsset(mesh, asset);
-            else AssetDatabase.AddObjectToAsset(mesh, asset);
+            if (AssetDatabase.LoadMainAssetAtPath(asset) == null) AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<DressMeshes>(), asset);
+            AssetDatabase.AddObjectToAsset(mesh, asset);
         }
 
         // ---- What is there already ----
@@ -267,7 +430,7 @@ namespace GameZombie.Editor
         private static List<DressTaken> Taken(Transform level, Transform rogue)
         {
             var found = new List<DressTaken>();
-            Transform art = Array.Find(level.gameObject.scene.GetRootGameObjects(), root => root.name == EnvBake.ArtRoot).transform;
+            Transform art = Art(level);
             foreach (Transform zone in art)
             foreach (Transform group in zone)
             foreach (Transform piece in group)
@@ -282,11 +445,12 @@ namespace GameZombie.Editor
                 found.Add(new DressTaken { Piece = "Words", Kind = "Words", Min = min, Max = max, Origin = centre, Right = at.right, Up = at.up, Forward = -at.forward });
             }
             // What a match may put in the way, and the boxes of the level itself but its walls.
-            foreach (BoxCollider box in rogue.GetComponentsInChildren<BoxCollider>(true)) Solid(box);
+            foreach (Transform set in rogue)
+                foreach (BoxCollider box in set.GetComponentsInChildren<BoxCollider>(true)) Solid(box, false, set.name);
             foreach (Transform group in level.Find("Collision"))
                 if (group.name != "Walls")
                     foreach (BoxCollider box in group.GetComponentsInChildren<BoxCollider>(true))
-                        if (box.bounds.size.y > 0.2f) Solid(box);
+                        if (box.bounds.size.y > 0.2f) Solid(box, true);
             return found;
 
             void Note(Transform piece, string kind)
@@ -303,7 +467,7 @@ namespace GameZombie.Editor
             }
 
             // Of a box that is switched off, bounds are empty: its corners tell.
-            void Solid(BoxCollider box)
+            void Solid(BoxCollider box, bool always, string group = null)
             {
                 Vector3 min = Vector3.positiveInfinity, max = Vector3.negativeInfinity;
                 for (int i = 0; i < 8; i++)
@@ -314,14 +478,14 @@ namespace GameZombie.Editor
                 }
                 if (max.y < 0.12f) return;
                 Transform at = box.transform;
-                found.Add(new DressTaken { Piece = at.name, Kind = "Solid", Min = min, Max = max, Origin = at.position, Right = at.right, Up = at.up, Forward = at.forward });
+                found.Add(new DressTaken { Piece = at.name, Kind = "Solid", Min = min, Max = max, Origin = at.position, Right = at.right, Up = at.up, Forward = at.forward, Fixed = always, Group = group });
             }
         }
 
         /// <summary>The water of the kit: one square for every pool.</summary>
         private static void Pools(Transform level, List<(Vector3, float)> pools)
         {
-            Transform art = Array.Find(level.gameObject.scene.GetRootGameObjects(), root => root.name == EnvBake.ArtRoot).transform;
+            Transform art = Art(level);
             foreach (MeshFilter filter in art.GetComponentsInChildren<MeshFilter>(true))
             {
                 if (!filter.name.StartsWith("Puddles ", StringComparison.Ordinal) || filter.sharedMesh == null) continue;
@@ -344,6 +508,35 @@ namespace GameZombie.Editor
             spots.Add((level.RadioPosition, 1.6f));
             Common(plan, spots);
             return spots;
+        }
+
+        /// <summary>Where nothing solid may come. The preview outside the Editor reads the same list from the scene file.</summary>
+        private static void Ways(LevelDefinition level, List<(Vector3, float)> spots)
+        {
+            foreach (SpawnPose start in level.SurvivorSpawns) spots.Add((start.Position, 1.2f));
+            foreach (ZombieSpawnPoint spawn in level.ZombieSpawns) spots.Add((spawn.Position, 1f));
+            foreach (RouteNode node in level.Route) spots.Add((node.Position, 0.9f));
+            foreach (DoorSpot door in level.OutOfFirst.Concat(level.IntoSecond).Concat(level.OutOfSecond))
+            {
+                foreach (RouteNode node in door.Route) spots.Add((node.Position, 0.9f));
+                spots.Add((new Vector3(door.Gate.Center.x, 0f, door.Gate.Center.z), 2.6f));
+            }
+            foreach (GateDef gate in level.Gates.Append(level.SafeDoor)) spots.Add((new Vector3(gate.Center.x, 0f, gate.Center.z), 2.6f));
+            foreach (SpawnPose post in level.HoldoutPoints) spots.Add((post.Position, 1f));
+            foreach (MannequinSpot spot in level.MannequinSpots) spots.Add((spot.Position, 0.8f));
+            foreach (Vector3 anchor in level.RegionAnchors) spots.Add((anchor, 0.6f));
+            // The last fight: its rings, their switches, where the big one comes in and where he walks, and the coach.
+            foreach (CircleDef ring in level.Circles)
+            {
+                spots.Add((ring.Center, LevelRogueBuilder.RingRadius + 0.5f));
+                spots.Add((ring.SwitchPosition, 1.6f));
+            }
+            foreach (GuardPath path in level.GuardPaths)
+                foreach (Vector3 stop in new[] { path.A, path.B, path.C }) spots.Add((stop, 1.5f));
+            if (level.Circles.Length == 0) return;
+            spots.Add((level.BossSpawn, 3f));
+            spots.Add((level.RescueZoneCenter, 4.5f));
+            spots.Add((level.RescueZoneCenter + new Vector3(RescueBusTrack.Lane, 0f, RescueBusTrack.Face), 4.5f));
         }
 
         /// <summary>What the plan itself knows: the harness outside the Editor has nothing else.</summary>

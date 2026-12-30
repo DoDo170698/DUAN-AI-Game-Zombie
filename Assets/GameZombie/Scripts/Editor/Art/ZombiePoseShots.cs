@@ -111,7 +111,7 @@ namespace GameZombie.Editor
         private static void Crowd(string folder, string name, Vector3 eye, Vector3 target, ZombieAnimationAsset[] bodies)
         {
             string stage = Environment.GetEnvironmentVariable("GZ_STAGE") ?? "Stage_P01_P02";
-            EditorSceneManager.OpenScene(BuildPaths.Scenes + "/" + stage + ".unity", OpenSceneMode.Single);
+            SceneKit.OpenForPicture(BuildPaths.Scenes + "/" + stage + ".unity");
             var level = Object.FindAnyObjectByType<LevelDefinition>();
             foreach (DoorSpot[] doors in new[] { level.OutOfFirst, level.IntoSecond, level.OutOfSecond })
                 for (int i = 0; i < doors.Length; i++) doors[i].Shut.SetActive(i != 1);
@@ -239,8 +239,11 @@ namespace GameZombie.Editor
             Texture2D clothes = outfit > 0 ? AssetDatabase.LoadAssetAtPath<Texture2D>(stem + "_BC_" + "ABC"[outfit] + ".png") : null;
             Piece(stand, asset.Lods[0], Skin(clothes != null ? clothes : BuildPaths.Load<Texture2D>(stem + "_BC.png"), BuildPaths.Load<Texture2D>(stem + "_N.png")), place, tint * new Color(0.78f, 0.82f, 0.76f));
             if (worn == ZombieHeadwear.None) return;
-            stem = ZombieHeadwearBuilder.Folder + "/T_Zombie_Headwear_";
-            Piece(stand, asset.Headwear[ZombieHeadwears.MeshOf(worn) * ZombieHeadwears.LodCount], Skin(BuildPaths.Load<Texture2D>(stem + "BC.png"), BuildPaths.Load<Texture2D>(stem + "N.png")), place, Color.white);
+            bool onHead = ZombieHeadwears.MeshOf(worn) < ZombieHeadwears.HeadPieces;
+            stem = onHead ? ZombieHeadwearBuilder.Folder + "/T_Zombie_Headwear_" : ZombieHeadwearBuilder.CarriedMaps;
+            Mesh piece = asset.Headwear[ZombieHeadwears.MeshOf(worn) * ZombieHeadwears.LodCount];
+            if (piece == null) return;
+            Piece(stand, piece, Skin(BuildPaths.Load<Texture2D>(stem + "BC.png"), BuildPaths.Load<Texture2D>(stem + "N.png")), place, Color.white);
         }
 
         private static void Piece(Transform stand, Mesh source, Material skin, Func<int, Vector3, Vector3> place, Color colour)

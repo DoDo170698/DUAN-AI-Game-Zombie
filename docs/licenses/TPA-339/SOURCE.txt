@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 03cc22e3221800cc83d4b66fc7e1517e9fa8f0fd1cef9bbde2a3b100d3b0f21d, 13579224 byte).
+Trang nguồn: https://sketchfab.com/3d-models/abandoned-street-lights-pack-c853eca300e8435d8fe9206bcb524eda
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

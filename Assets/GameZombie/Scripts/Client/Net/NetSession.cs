@@ -67,7 +67,7 @@ namespace GameZombie.Client
         public void Join(MatchRunner runner, RoomSession room, AutomationOptions options, byte round, RunStage stage)
         {
             Prepare(runner, room, options);
-            _remote = new RemoteMatch(runner.PlaceOf(stage), room.Client, room.Line, round, stage);
+            _remote = new RemoteMatch(runner.PlaceOf(stage), room.Client, room.Sealed, round, stage);
             runner.Follow(_remote);
         }
 

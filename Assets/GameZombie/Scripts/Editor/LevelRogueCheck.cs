@@ -194,6 +194,7 @@ namespace GameZombie.Editor
             foreach (PickupState pickup in level.Pickups) yield return (pickup.Kind + " " + pickup.Id, LevelRogueBuilder.Flat(pickup.Position));
             foreach (CabinetDef cabinet in level.Cabinets) yield return ("locker " + cabinet.Id, LevelRogueBuilder.Flat(cabinet.Position));
             for (int i = 0; i < level.HoldoutPoints.Length; i++) yield return ("holdout point " + i, level.HoldoutPoints[i].Position);
+            foreach (KaraokeDef set in level.Karaoke) yield return ("karaoke " + set.Id, set.Stand);
             // From arm's length: the mannequin itself is in the way.
             for (int i = 0; i < level.MannequinSpots.Length; i++) yield return ("mannequin " + i, level.MannequinSpots[i].Position);
         }

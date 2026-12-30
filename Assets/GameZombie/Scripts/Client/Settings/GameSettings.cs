@@ -65,6 +65,8 @@ namespace GameZombie.Client
         public string playerName = PlayerName.Default;
         /// <summary>Address of the last room that was joined by hand.</summary>
         public string lastAddress = "";
+        /// <summary>The rooms of this player have a code for friends in other networks. Then, and only then, a room asks servers on the Internet for help.</summary>
+        public bool roomsOnline = true;
         /// <summary>One bit per SpecialKind the player's team has countered once. Those get no hint any more.</summary>
         public int specialsLearned;
 
@@ -120,6 +122,7 @@ namespace GameZombie.Client
             Line(nameof(reduceGore), reduceGore ? "true" : "false");
             Line(nameof(playerName), "\"" + playerName.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"");
             Line(nameof(lastAddress), "\"" + lastAddress + "\"");
+            Line(nameof(roomsOnline), roomsOnline ? "true" : "false");
             Line(nameof(specialsLearned), specialsLearned.ToString(CultureInfo.InvariantCulture), last: true);
             return json.ToString();
         }
@@ -181,6 +184,7 @@ namespace GameZombie.Client
             string name = Raw(nameof(playerName), @"""(?:[^""\\\n]|\\.)*""");
             if (name != null) result.playerName = Regex.Replace(name.Substring(1, name.Length - 2), @"\\(.)", "$1");
             result.lastAddress = Raw(nameof(lastAddress), @"""[0-9.:]*""")?.Trim('"') ?? result.lastAddress;
+            result.roomsOnline = Flag(nameof(roomsOnline), result.roomsOnline);
             result.specialsLearned = Mathf.RoundToInt(Mathf.Clamp(Number(nameof(specialsLearned), result.specialsLearned), 0f, 255f));
             result.Clamp();
             complete = all;

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 52acd3c7f04d4db0653e97ea8a177f41b41b45902634d66178b97505f38be482, 12842563 byte).
+Trang nguồn: https://sketchfab.com/3d-models/old-fridge-68d173f205344455933f861042b99fe3
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

@@ -175,7 +175,7 @@ namespace GameZombie.Editor
             s.Mesh.Box(s.F, left, 0.45f, 0.15f, 0.58f, 0.46f, 0.25f, "plastic_black");
             s.Mesh.Box(s.F, left, 0.5f, 0.279f, 0.54f, 0.39f, 0.012f, "ash");
             DressFrame glass = s.F.Moved(left + 0.035f, 0.535f, 0.288f);
-            if (s.Dice.Chance(0.5f)) s.Sheet.Mesh(s.Part, "DressWindow", s.F.Origin).Picture(glass, 0f, 0f, 0f, 0.42f, 0.32f, new Rect(856f / 1024f, 1f - 190f / 1024f, 80f / 1024f, 44f / 1024f));
+            if (s.Dice.Chance(0.5f) && !s.Sheet.Dark) s.Sheet.Mesh(s.Part, "DressWindow", s.F.Origin).Picture(glass, 0f, 0f, 0f, 0.42f, 0.32f, new Rect(856f / 1024f, 1f - 190f / 1024f, 80f / 1024f, 44f / 1024f));
             else s.Mesh.Picture(glass, 0f, 0f, 0f, 0.42f, 0.32f, s.Mesh.Cell("glass", 0.42f, 0.32f));
             foreach (int k in new[] { -1, 1 }) s.Mesh.Bar(s.F.At(left, 0.91f, 0.12f), s.F.At(left + k * s.Dice.Range(0.16f, 0.3f), 1.3f, 0.1f), 0.004f, 3, "metal_iron");
             // The player, films in their sleeves, a flower in a glass.

@@ -138,6 +138,7 @@ namespace GameZombie.Sim
             _roles = new BotRoles(view, this);
             Boss = new BotBossRoles(view, this);
             Orders = new BotOrders(this, view);
+            Karaoke = new BotKaraoke(view, this);
             _assignedTick = new uint[view.SurvivorCount];
             _failedHelper = new int[view.SurvivorCount];
             for (int i = 0; i < _failedHelper.Length; i++) _failedHelper[i] = BotSquadBoard.None;
@@ -150,6 +151,7 @@ namespace GameZombie.Sim
         public BotSquadBoard Board { get; }
         public BotBossRoles Boss { get; }
         public BotOrders Orders { get; }
+        public BotKaraoke Karaoke { get; }
 
         /// <summary>Runs before the brains think.</summary>
         public void Tick()
@@ -164,6 +166,7 @@ namespace GameZombie.Sim
             UpdateMatchGoal();
             Boss.Tick();
             _roles.Tick();
+            Karaoke.Tick();
         }
 
         /// <summary>From here on a bot drops everything and catches up with the anchor.</summary>

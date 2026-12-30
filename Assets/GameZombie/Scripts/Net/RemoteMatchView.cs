@@ -23,6 +23,7 @@ namespace GameZombie.Net
         private readonly RemoteBoss _boss;
         private readonly RemoteMarks _marks;
         private readonly RemoteRun _run;
+        private readonly RemoteKaraoke _karaoke;
         // Received snapshots, oldest first by tick.
         private readonly Snapshot[] _line = new Snapshot[Snapshot.History];
         private int _count;
@@ -57,6 +58,7 @@ namespace GameZombie.Net
             _boss = new RemoteBoss(layout.Circles);
             _marks = new RemoteMarks(layout.Survivors);
             _run = new RemoteRun(stage, config.Run);
+            _karaoke = new RemoteKaraoke(layout.Karaoke);
             _shared = new SharedView(this);
             MatchLayout.Of(this).ApplyFinds(_pickups, level, config);
         }
@@ -103,6 +105,7 @@ namespace GameZombie.Net
         public IBossView Boss => _boss;
         public IMarkView Marks => _marks;
         public IRunView Run => _run;
+        public IKaraokeView Karaoke => _karaoke;
         int IZombieHordeView.Capacity => _zombies.Length;
         int IZombieHordeView.AliveCount => _alive;
         ref readonly ZombieState IZombieHordeView.Get(int slot) => ref _zombies[slot];
@@ -165,6 +168,7 @@ namespace GameZombie.Net
             _boss.Show(current.Values, _line[_count - 1].Values, _layout, tick);
             _marks.Show(current.Values, _layout, tick, _zombies, _pickups);
             _run.Show(current.Values, _layout, tick);
+            _karaoke.Show(current.Values, _layout, tick);
         }
 
         private void ShowPickups(int[] values)
@@ -408,6 +412,7 @@ namespace GameZombie.Net
             public IBossView Boss => _shown.Boss;
             public IMarkView Marks => _shown.Marks;
             public IRunView Run => _shown.Run;
+            public IKaraokeView Karaoke => _shown.Karaoke;
         }
     }
 

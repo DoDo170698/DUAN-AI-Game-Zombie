@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Net.Sockets;
+using GameZombie.Host;
 using GameZombie.Net;
 using GameZombie.Sim;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace GameZombie.Client
     /// Playing with friends, from the menu to the last match of a room. It compares what the room says with what this
     /// machine shows and loads what is missing, so a change that was heard late is made up for by itself.
     /// </summary>
-    internal sealed class RoomFlow
+    internal sealed partial class RoomFlow
     {
         private const int NoRound = -1;
 
@@ -57,7 +58,7 @@ namespace GameZombie.Client
             Leave();
             try
             {
-                Begin(RoomSession.Open(_shell.Config, _options, localNetwork, PlayerName, _shell.OwnJob, WantsSecond));
+                Begin(RoomSession.Open(_shell.Config, _options, localNetwork, PlayerName, _shell.OwnJob, WantsSecond, localNetwork && MayGoOnline ? _options.OnlineCode ?? RoomCode.New() : null));
             }
             catch (SocketException error)
             {
@@ -68,10 +69,17 @@ namespace GameZombie.Client
             return true;
         }
 
+        /// <param name="address">Of the host, or the code of his room.</param>
         /// <param name="title">Name of the room, or its address.</param>
         public void Join(string address, string title)
         {
             Leave();
+            // Four numbers may be spelled with the signs of a code.
+            if (!UdpTransport.IsAddress(address) && RoomCode.TryRead(address, out string code))
+            {
+                JoinByCode(code);
+                return;
+            }
             // Whoever was there a moment ago gets the same survivor back.
             if (!UdpTransport.IsSameAddress(address, _address)) _ticket = UdpTransport.IsSameAddress(address, _shut.Address) ? _shut.Ticket : 0ul;
             _address = address;
@@ -79,7 +87,7 @@ namespace GameZombie.Client
             _shell.Menu.Open(new WaitScreen(UiText.Entering(title), UiText.Cancel, Cancel));
             try
             {
-                Begin(RoomSession.Join(_shell.Config, _options, address, PlayerName, _ticket));
+                Begin(RoomSession.Join(_shell.Config, _options, address, PlayerName, _ticket, isHard: !MayGoOnline));
                 // Whoever comes back gets the survivor he had.
                 if (_shell.HasJobs && _ticket == 0ul) Session.Choose(_shell.OwnJob, WantsSecond);
             }
@@ -117,7 +125,9 @@ namespace GameZombie.Client
 
         private void Call()
         {
-            Session.Host.StartMatch(_shell.StageToCome());
+            RunStage stage = _shell.StageToCome();
+            // What the next host would need to begin this match once more.
+            Session.Host.StartMatch(stage, stage.Exists ? 0ul : _shell.Opening.Seed, RunSaveStore.Pack(_shell.Run.Carry, RulesHash));
             // A bot has the first card: the second is a prize for people.
             StartCards = !_shell.HasJobs ? null : Array.ConvertAll(Enumerable.Range(0, RoomState.SeatCount).ToArray(),
                 id => new StartCard { Card = JobCards.Card(_shell.Config, id, Session.Room.Seats[id].SecondCard) });
@@ -128,9 +138,10 @@ namespace GameZombie.Client
         {
             _round = Session.Room.Round;
             Stage = Session.Room.Run;
+            string change = TakeChange();
             // Only who comes late has a note: he has not seen the lobby.
-            if (Stage.Exists) _shell.LoadStage(Stage, note == null ? null : UiText.NightOfHost(Stage.Variant.Difficulty));
-            else _shell.LoadMatch(title, note);
+            if (Stage.Exists) _shell.LoadStage(Stage, change ?? (note == null ? null : UiText.NightOfHost(Stage.Variant.Difficulty)));
+            else _shell.LoadMatch(title, change ?? note);
         }
 
         /// <summary>Host: everybody back to the lobby.</summary>
@@ -146,14 +157,14 @@ namespace GameZombie.Client
         public void Leave()
         {
             _round = NoRound;
+            TakeChange();
             UiText.Room = null;
+            StopLooking();
             if (Session == null) return;
             if (Session.Client != null) _ticket = Session.Client.Ticket;
-            // Before anything else: from here on nothing the microphone hears goes anywhere.
-            _hasCompany = false;
-            _shell.Voice.SpeakTo(null);
-            if (Voices != null) Voices.Close();
-            Voices = null;
+            // Whoever takes the room over knows him by this ticket.
+            else if (Session.Code != null) (_address, _title, _ticket) = (Session.Code, RoomCode.Show(Session.Code), Session.Host.OwnTicket);
+            Hush();
             Session.Dispose();
             Session = null;
         }
@@ -182,15 +193,27 @@ namespace GameZombie.Client
             if (company == _hasCompany) return;
             _hasCompany = company;
             _shell.Voice.SpeakTo(company ? Voices.Say : (HandleVoice)null);
+            // Everybody gone at once: it may have been the line of this machine, and then they have another host by now.
+            if (!company && Session.Door != null) Session.Door.AskWhoIsHost();
+        }
+
+        /// <summary>From here on nothing the microphone hears goes anywhere, and nobody is heard.</summary>
+        private void Hush()
+        {
+            _hasCompany = false;
+            _shell.Voice.SpeakTo(null);
+            if (Voices != null) Voices.Close();
+            Voices = null;
         }
 
         public void Update(float dt)
         {
-            if (Session == null) return;
+            if (Looks(dt) || Session == null) return;
             Session.Update(dt);
             if (Session == null || _shell.IsLoading) return;
             if (Session.IsHost)
             {
+                if (IsReplaced()) return;
                 if (_options.Players > 0 && Session.Room.Phase == RoomPhase.Lobby && Session.Room.People >= _options.Players) StartMatch();
                 return;
             }
@@ -203,6 +226,7 @@ namespace GameZombie.Client
                 // A match that is over already has nothing to refuse any more.
                 case RoomClientState.Inside when client.Match != null && client.Match.State == ClientState.Rejected && _round == client.Room.Round: Refuse(client.Match.RejectCode); break;
                 case RoomClientState.Inside: Follow(client); break;
+                case RoomClientState.Entering when Session.NeedsCode: Fail(UiText.NeedsCode, UiText.NeedsCodeNote); break;
             }
         }
 
@@ -218,7 +242,7 @@ namespace GameZombie.Client
                 return;
             }
             if (_round == client.Room.Round) return;
-            bool late = CameLate = _round == NoRound && !_shell.Menu.Contains<LobbyScreen>();
+            bool late = CameLate = _round == NoRound && !_shell.Menu.Contains<LobbyScreen>() && !BeginsOver(client.Room);
             if (!client.Room.Run.IsValid(_shell.Config))
             {
                 Refuse(RejectCode.Config);
@@ -244,6 +268,7 @@ namespace GameZombie.Client
 
         private void HostLeft()
         {
+            if (AwaitNextHost(hostLeft: true)) return;
             if (!_shell.InMatch)
             {
                 Fail(UiText.RoomClosed, null);
@@ -261,18 +286,24 @@ namespace GameZombie.Client
         {
             if (!wasInside)
             {
-                Fail(UiText.CannotConnect, UiText.CannotConnectNote, again: true);
+                if (!KeepsResults()) Fail(UiText.CannotConnect, UiText.CannotConnectNote, again: true);
                 return;
             }
+            if (!AwaitNextHost(hostLeft: false)) LoseLine(UiText.LineLost, null, UiText.LineLostNote);
+        }
+
+        /// <param name="inMenu">The rest of the news outside of a match, and <paramref name="inMatch"/> in one.</param>
+        private void LoseLine(string title, string inMenu, string inMatch)
+        {
             if (!_shell.InMatch)
             {
-                Fail(UiText.LineLost, null, again: true);
+                Fail(title, inMenu, again: true);
                 return;
             }
             Leave();
-            if (Quits(UiText.LineLost)) return;
+            if (Quits(title)) return;
             _shell.Menu.Clear();
-            _shell.Menu.Open(new MessageBox(_shell.Menu, UiText.LineLost, UiText.LineLostNote, (UiText.Rejoin, () => Join(_address, _title)), (UiText.ToMenu, _shell.ToMenu)));
+            _shell.Menu.Open(new MessageBox(_shell.Menu, title, inMatch, (UiText.Rejoin, () => Join(_address, _title)), (UiText.ToMenu, _shell.ToMenu)));
         }
 
         /// <summary>Back to the list of rooms, with the reason in front.</summary>
@@ -318,8 +349,8 @@ namespace GameZombie.Client
             _shell.Menu.Open(new CoopScreen(_shell));
             Action message = _message;
             _message = null;
-            if (Session != null && Session.Seat >= 0) _shell.Menu.Open(new LobbyScreen(_shell));
-            else message?.Invoke();
+            if (Session != null && Session.Seat >= 0 && _after == null) _shell.Menu.Open(new LobbyScreen(_shell));
+            message?.Invoke();
             return true;
         }
 

@@ -30,6 +30,14 @@ namespace GameZombie.Editor
             return plan;
         }
 
+        /// <summary>The walls of a plan are worked out while its boxes are built. This is the plan with its walls, for whoever comes after that.</summary>
+        internal static LevelPlan PlanM1WithWalls()
+        {
+            LevelPlan plan = PlanM1();
+            UnityEngine.Object.DestroyImmediate(BuildBoxes(plan).gameObject);
+            return plan;
+        }
+
         public static void Build()
         {
             LevelPlan plan = PlanM1();

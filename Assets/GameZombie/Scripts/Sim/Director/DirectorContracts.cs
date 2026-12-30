@@ -18,6 +18,8 @@ namespace GameZombie.Sim
         public int Early;
         /// <summary>D3: times the usual number in the horde of that gate.</summary>
         public float GateHordeScale = 1f;
+        /// <summary>Times the usual number of zombies, where the team is now.</summary>
+        public float CrowdScale = 1f;
         /// <summary>Shortest rest; zero for the one of the config.</summary>
         public float RestSeconds;
         /// <summary>D4: hordes and waves are ordered so long before they come out. Zero without the card.</summary>

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 ff78a643634b4e54f86b119feff51e0373696f48021edb235be12e26d88d1271, 10497047 byte).
+Trang nguồn: https://sketchfab.com/3d-models/japanese-paper-lantern-f993239d99304992aef9701af1f31a3c
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

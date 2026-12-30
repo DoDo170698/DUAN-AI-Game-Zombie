@@ -52,7 +52,7 @@ namespace GameZombie.Sim
         public static bool Hides(IMatchView view, BotSquadBoard board, in SurvivorState self, float nearestChaser)
         {
             if (!CardRules.Has(view, self.Id, CardId.C06) || self.Health >= view.Config.Bot.botHideHealth || board.BoardNow || board.DoorId == self.Id ||
-                board.LeaderId == self.Id || board.Role[self.Id] != BotRole.None || nearestChaser > view.Config.Zombie.visionRange ||
+                board.LeaderId == self.Id || board.Role[self.Id] != BotRole.None || nearestChaser > RunBlackout.SightRange(view) ||
                 nearestChaser <= view.Config.Cards.hideRange) return false;
             for (int id = 0; id < view.SurvivorCount; id++) if (view.Survivor(id).Life == LifeState.Downed) return false;
             return true;

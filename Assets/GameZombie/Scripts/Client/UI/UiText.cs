@@ -171,6 +171,7 @@ namespace GameZombie.Client
                 case InteractKind.HealOther: return T("Băng bó cho ", "Heal ") + Name(targetId);
                 case InteractKind.Pickup: return Take(view.Pickup(targetId), view, playerId) + (TeamCardRules.CallsZombies(view, targetId) ? CallsZombies : "");
                 case InteractKind.StartHorn: return StartHorn;
+                case InteractKind.StartKaraoke: return StartKaraoke;
                 case InteractKind.OpenGate: return T("Mở cổng", "Open the gate");
                 case InteractKind.CallRescue: return T("Gọi cứu hộ", "Call for rescue") + LongerStand(view);
                 case InteractKind.OpenCabinet: return OpenCabinet;
@@ -323,8 +324,8 @@ namespace GameZombie.Client
         public static string Searching => T("Đang tìm…", "Searching…");
         public static string HowToJoin => T("Bấm đúp vào phòng để vào", "Double-click a room to join");
         public static string NoRooms => T("Chưa thấy phòng nào.", "No rooms yet.");
-        public static string NoRoomsNote => T("Hai máy phải chung Wi-Fi hoặc mạng dây. Bạn ở mạng khác thì nhập địa chỉ ở bên trái.",
-            "Both PCs have to be on the same Wi-Fi or wired network. For a friend elsewhere, use the address on the left.");
+        public static string NoRoomsNote => T("Danh sách chỉ có phòng trong cùng Wi-Fi hoặc mạng dây. Ở khác mạng thì nhập mã phòng ở trên.",
+            "Only rooms on the same Wi-Fi or wired network show up here. For a friend elsewhere, enter the room code above.");
         public static string NoNetwork => T("Máy chưa nối mạng. Kiểm tra Wi-Fi hoặc dây mạng.", "You're offline. Check your Wi-Fi or network cable.");
         public static string RoomWaiting => T("Đang chờ", "Waiting");
         public static string RoomFighting => T("Đang đánh", "In a match");
@@ -342,11 +343,9 @@ namespace GameZombie.Client
         public static string MatchOver => T("Trận đã kết thúc", "The match is over");
         public static string MatchOverNote => T("Chờ chủ phòng về phòng chờ rồi vào lại.", "Wait until the host is back in the lobby, then join again.");
         public static string CannotConnect => T("Không kết nối được", "Couldn't connect");
-        public static string CannotConnectNote => T("Kiểm tra lại địa chỉ. Chủ phòng cần mở phòng và cho phép game qua tường lửa.",
-            "Check the address. The host has to open a room and let the game through the firewall.");
+        public static string CannotConnectNote => T("Chủ phòng cần mở phòng và cho phép game qua tường lửa. Hai bên phải dùng cùng một phiên bản.",
+            "The host has to open a room and let the game through the firewall. You both need the same version.");
         public static string RoomClosed => T("Chủ phòng đã đóng phòng", "The host closed the room");
-        public static string OtherNetworkNote(int port) => T("Khác mạng: hai máy cần chung một mạng ảo (VPN), hoặc chủ phòng mở cổng UDP " + port + " trên bộ định tuyến rồi gửi địa chỉ Internet cho bạn.",
-            "Different networks: share a virtual one (VPN), or have the host forward UDP port " + port + " on the router and send you the public address.");
         public static string RoomName(string host) => T("Phòng của " + Called(host), Called(host) + "'s room");
         public static string PeopleCount(int people) => people + "/6";
         public static string Entering(string room) => T("Đang vào ", "Joining ") + room + "…";
@@ -365,8 +364,6 @@ namespace GameZombie.Client
         public static string BotsFill => T("Chỗ trống sẽ do BOT chơi.", "BOTs fill the empty spots.");
         public static string WaitMore => T("Chờ thêm", "Wait");
         public static string WaitingForStart => T("Đang chờ chủ phòng bắt đầu…", "Waiting for the host to start…");
-        public static string CloseRoomAsk => T("Đóng phòng?", "Close the room?");
-        public static string CloseRoomNote => T("Mọi người sẽ bị đưa ra ngoài.", "Everyone will be sent out.");
         public static string CloseRoom => T("Đóng phòng", "Close room");
         public static string WaitingForHost => T("Đang chờ chủ phòng…", "Waiting for the host…");
         public static string EnteringMatch => T("Đang vào trận…", "Joining the match…");

@@ -15,7 +15,7 @@ namespace GameZombie.Sim
     }
 
     public enum WeaponSlot : byte { None = 0, Primary = 1, Pistol = 2 }
-    public enum InteractKind : byte { None, Revive, HealOther, Pickup, OpenGate, CallRescue, OpenCabinet, ThrowSwitch, HoldBreaker, CloseSafeDoor, TakeRoad, TakeBody, StartHorn }
+    public enum InteractKind : byte { None, Revive, HealOther, Pickup, OpenGate, CallRescue, OpenCabinet, ThrowSwitch, HoldBreaker, CloseSafeDoor, TakeRoad, TakeBody, StartHorn, StartKaraoke }
     public enum RejectReason : byte { Invalid, OutOfRange, WrongState, Busy, MedkitFull, AmmoFull, NoAmmo, NoMedkit, HealthFull, CardGone, HoldsBreath, GearFull }
     /// <summary>Take and Reroll are for the survivor's own cards, Vote for the card of the team.</summary>
     public enum CardAction : byte { None, Take1, Take2, Take3, Reroll, Vote1, Vote2, Vote3 }
@@ -61,7 +61,7 @@ namespace GameZombie.Sim
             command.Pitch = IsFinite(command.Pitch) ? Mathf.Clamp(command.Pitch, -MaxPitch, MaxPitch) : state.Pitch;
             command.Buttons &= AllButtons;
             if (command.SelectWeapon > WeaponSlot.Pistol) command.SelectWeapon = WeaponSlot.None;
-            if (command.InteractKind > InteractKind.StartHorn) command.InteractKind = InteractKind.None;
+            if (command.InteractKind > InteractKind.StartKaraoke) command.InteractKind = InteractKind.None;
             if (command.Card > CardAction.Vote3) command.Card = CardAction.None;
             if (command.CardOffer > CardOffers.LastNumber) command.CardOffer = 0;
             // Every level is valid, but only a living player has a voice. The downed may call for help.

@@ -18,9 +18,9 @@ namespace GameZombie.Tests
 
         private RunSaveStore Store(ulong hash = 5) => new RunSaveStore(_path, hash, _config);
 
-        private static RunCarry Carry()
+        internal static RunCarry Carry()
         {
-            var carry = new RunCarry { RunSeed = ulong.MaxValue - 4ul, Stage = 2, Choices = 3, Elapsed = 640.1f, Kills = 512, TeamCards = CardKit.Bit(CardId.D2), TeamTurns = 1, TeamTurnsDone = 2, Team = RunCarryTests.Fresh() };
+            var carry = new RunCarry { RunSeed = ulong.MaxValue - 4ul, Stage = 2, Choices = 3, Elapsed = 640.1f, Kills = 512, TeamCards = CardKit.Bit(CardId.D2), TeamTurns = 1, TeamTurnsDone = 2, RareTeamTurns = 1, Team = RunCarryTests.Fresh() };
             (carry.Team[3].Cards, carry.Team[3].Newest, carry.Team[3].Health) = (CardKit.Bit(CardId.C08) | CardKit.Bit(CardId.C13), CardId.C13, 41);
             carry.Team[3].Stats = new SurvivorStats { Kills = 71, NoiseMade = 12345, WatchTicks = 90 };
             // What was found on the way.
@@ -44,6 +44,7 @@ namespace GameZombie.Tests
             RunCarry back = director.Carry;
             Assert.AreEqual((saved.RunSeed, saved.Stage, saved.Choices, saved.Elapsed, saved.Kills, saved.TeamCards, saved.TeamTurns, saved.TeamTurnsDone),
                 (back.RunSeed, back.Stage, back.Choices, back.Elapsed, back.Kills, back.TeamCards, back.TeamTurns, back.TeamTurnsDone));
+            Assert.AreEqual(1, back.RareTeamTurns);
             CollectionAssert.AreEqual(saved.Team, back.Team);
             Assert.IsFalse(new RunDirector(_config, Store()).Continue());
         }

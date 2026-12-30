@@ -48,6 +48,7 @@ namespace GameZombie.Client
             if (level < 0) throw new InvalidOperationException("No Quality Level named " + tier + ". Run RenderSetupBuilder.Build.");
             QualitySettings.SetQualityLevel(level, true);
             StreetMirrorFeature.Forget();
+            StreetAirFeature.Forget();
             // Every level starts without a limit, for measuring. A person gets no tearing and a menu that does not run the
             // GPU flat out.
             QualitySettings.vSyncCount = s_measured ? 0 : 1;

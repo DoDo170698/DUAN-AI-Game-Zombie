@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 3c824edaecf7fd963b92360c35e230fd6b65742b0cf8143b8df62262608e42a1, 7631607 byte).
+Trang nguồn: https://sketchfab.com/3d-models/banana-plant-85695b82c7ba4b3497a663616cc3bf25
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

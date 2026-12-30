@@ -40,6 +40,8 @@ namespace GameZombie.Editor
             // The back of a locker stands against the wall beside its gate, on the far side of it.
             var parts = new[] { (LevelRogueParts.P01, Vector3.zero), (LevelRogueParts.P02, Vector3.zero), (LevelRogueParts.P03, Vector3.zero) };
             GameObject root = Add(level, parts, new[] { (0, new Vector3(30.35f, 0f, 60.4f)), (1, new Vector3(39.02f, 0f, 118.4f)) });
+            // The quick match and the picture behind the menu show the same town as the run.
+            LevelDress.Add(level.transform, LevelBuilder.PlanM1WithWalls(), root.transform, BuildPaths.LevelScene);
 
             var problems = new List<string>(LevelRogueCheck.Overlaps(root.transform));
             for (int group = -1; group < GroupCount; group++) problems.AddRange(LevelRogueCheck.Problems(level, group).Concat(LevelRogueCheck.Arena(level, group)));

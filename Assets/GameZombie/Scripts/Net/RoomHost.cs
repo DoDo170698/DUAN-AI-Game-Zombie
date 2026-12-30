@@ -10,7 +10,7 @@ namespace GameZombie.Net
     /// </summary>
     public sealed partial class RoomHost : IDisposable
     {
-        private sealed class Guest { public int Peer, Seat; public byte Wish = Enter.NoWish; public ulong Ticket; public float Silence, Allowance = EntersPerSecond; public bool Busy; }
+        private sealed class Guest { public int Peer, Seat; public byte Wish = Enter.NoWish; public ulong Ticket; public float Silence, Allowance = EntersPerSecond, SinceWill = WillSeconds; public bool Busy, IsHard; }
 
         private const int EntersPerSecond = 20, MostTickets = 32;
         private const float LostSeconds = 3f, GoneSeconds = 10f, LoadingSeconds = 30f, StrangerSeconds = 5f, LongestFrame = 0.25f;
@@ -23,6 +23,7 @@ namespace GameZombie.Net
         /// <summary>Peers that have not entered, with the time of their first packet.</summary>
         private readonly Dictionary<int, double> _strangers = new Dictionary<int, double>();
         private readonly List<int> _expired = new List<int>();
+        /// <summary>Only the marks of tickets are kept, here and below: every guest has them in the will, and none can come in with them.</summary>
         private readonly ulong[] _seatTickets = new ulong[RoomState.SeatCount];
         /// <summary>The last seat of players who left, oldest first.</summary>
         private readonly List<(ulong Ticket, int Seat)> _formerSeats = new List<(ulong, int)>();
@@ -66,8 +67,16 @@ namespace GameZombie.Net
             return new RoomInfo
             {
                 Nonce = nonce, Version = NetProtocol.Version, RoomId = _roomId, RulesHash = _rulesHash, Phase = State.Phase, People = State.People,
-                Full = FreeSeat(0ul) < 0, HostName = State.HostName
+                Full = FreeSeat(0ul) < 0, HostName = State.HostName, Reign = Reign
             }.Write(answer);
+        }
+
+        /// <summary>For SealedLine.AnswerPlain: who has another version does not wait in vain.</summary>
+        public int AnswerOldVersion(byte[] packet, int length, byte[] answer)
+        {
+            var enter = new Enter();
+            if (_closed || !NetProtocol.TryOpen(packet, length, out PacketKind kind, out BitReader reader) || kind != PacketKind.Enter || !enter.Read(ref reader) || enter.Version == NetProtocol.Version) return 0;
+            return NetProtocol.Seal(answer, WriteRefusal(answer, RejectCode.Version));
         }
 
         /// <summary>The host wants to be this survivor and start with this card of his job.</summary>
@@ -123,12 +132,15 @@ namespace GameZombie.Net
 
         /// <summary>Calls everybody into the next match. It may run already or not: whoever is ready first waits for the other.</summary>
         /// <param name="run">What the match is a stage of. Every stage is a match of the room.</param>
-        public void StartMatch(RunStage run = default)
+        /// <param name="seed">Of a match on its own, and <paramref name="saved"/> the run as it is now: for the will, see RoomWill.</param>
+        public void StartMatch(RunStage run = default, ulong seed = 0ul, byte[] saved = null)
         {
             CloseMatch();
+            (_own.Seed, _own.Run) = (seed, saved != null && saved.Length <= RoomWill.MostRunBytes ? saved : null);
             // Another game right after the last one. A later stage is still the same game.
             if (State.Phase == RoomPhase.Match && run.Stage == 0) _sentAway.Clear();
             State.Run = run;
+            IsOver = false;
             State.Phase = RoomPhase.Match;
             State.Round = (byte)(State.Round == byte.MaxValue ? 1 : State.Round + 1);
             // The new match counts from the start. Who has left the survivor to a bot stays away until the next key.
@@ -155,7 +167,7 @@ namespace GameZombie.Net
         private void Gather(float dt)
         {
             _gathered += dt;
-            bool all = true;
+            bool all = !MissesSomebody();
             foreach (Guest guest in _guests) all &= State.Seats[guest.Seat].Holder != SeatHolder.Person || _match.IsReady(guest.Peer);
             _gathers = !all && _gathered < _settings.GatherSeconds;
         }
@@ -171,7 +183,9 @@ namespace GameZombie.Net
         {
             CloseMatch();
             State.Phase = RoomPhase.Lobby;
+            IsOver = false;
             State.Run = default;
+            (_own.Seed, _own.Run) = (0ul, null);
             _sentAway.Clear();
             for (int seat = 0; seat < RoomState.SeatCount; seat++)
             {
@@ -200,6 +214,7 @@ namespace GameZombie.Net
                 Guest guest = _guests[i];
                 guest.Allowance = Math.Min(EntersPerSecond, guest.Allowance + dt * EntersPerSecond);
                 guest.Silence += dt;
+                guest.SinceWill += dt;
                 bool loading = State.Phase == RoomPhase.Match && (_match == null || !_match.IsIn(guest.Peer));
                 if (guest.Silence > (loading ? LoadingSeconds : GoneSeconds)) Remove(guest, forGood: State.Phase == RoomPhase.Lobby);
                 else if (State.Phase == RoomPhase.Match && guest.Silence > (loading ? GoneSeconds : LostSeconds)) SetHolder(guest.Seat, SeatHolder.Away);
@@ -211,6 +226,7 @@ namespace GameZombie.Net
                 Show(State.HostSeat, _match.OwnAttention);
             }
             if (Holds) Gather(dt);
+            AwaitReturn(dt);
             if (_strangers.Count > 0) ForgetStrangers();
             if (_changed) Tell();
         }
@@ -254,37 +270,41 @@ namespace GameZombie.Net
             {
                 if (enter.Version != NetProtocol.Version) { Refuse(peer, RejectCode.Version); return; }
                 if (enter.RulesHash != _rulesHash) { Refuse(peer, RejectCode.Config); return; }
-                if (enter.Ticket != 0ul && _sentAway.Contains(enter.Ticket)) { Refuse(peer, RejectCode.SentAway); return; }
-                int seat = enter.Ticket == 0ul ? -1 : Array.IndexOf(_seatTickets, enter.Ticket);
-                if (seat < 0 && _view != null && _view.Match.Phase == MatchPhase.Ended && _view.Match.Result != MatchResult.StageCleared) { Refuse(peer, RejectCode.MatchOver); return; }
+                ulong mark = RoomWill.MarkOf(enter.Ticket);
+                if (mark != 0ul && _sentAway.Contains(mark)) { Refuse(peer, RejectCode.SentAway); return; }
+                int seat = mark == 0ul ? -1 : Array.IndexOf(_seatTickets, mark);
+                if (seat < 0 && (IsOver || _view != null && _view.Match.Phase == MatchPhase.Ended && _view.Match.Result != MatchResult.StageCleared)) { Refuse(peer, RejectCode.MatchOver); return; }
                 // Who shows the ticket of a taken seat is the same player on a new line.
                 Guest before = seat < 0 ? null : _guests.Find(other => other.Seat == seat);
                 if (before != null) Drop(before);
-                if (seat < 0) seat = FreeSeat(enter.Ticket);
+                if (seat < 0) seat = FreeSeat(mark);
                 if (seat < 0) { Refuse(peer, RejectCode.Full); return; }
                 _strangers.Remove(peer);
-                _guests.Add(guest = new Guest { Peer = peer, Seat = seat, Ticket = enter.Ticket != 0ul && _seatTickets[seat] == enter.Ticket ? enter.Ticket : NetHost.NewTicket() });
-                _formerSeats.RemoveAll(former => former.Seat == seat || former.Ticket == guest.Ticket);
+                _guests.Add(guest = new Guest { Peer = peer, Seat = seat, Ticket = mark != 0ul && _seatTickets[seat] == mark ? enter.Ticket : NetHost.NewTicket() });
+                ulong own = RoomWill.MarkOf(guest.Ticket);
+                _formerSeats.RemoveAll(former => former.Seat == seat || former.Ticket == own);
                 // Somebody has just come, so nobody is idle here.
                 if (State.Seats[seat].Holder == SeatHolder.Idle) SetHolder(seat, SeatHolder.Person);
-                if (_seatTickets[seat] != guest.Ticket)
+                if (_seatTickets[seat] != own)
                 {
                     // An empty seat, or one of a player who has been away: the newcomer needs it more.
                     _seatTickets[seat] = 0ul;
                     State.Seats[seat] = default;
                     State.Seats[seat].Name = PlayerName.MakeUnique(enter.Name, TakenNames());
-                    State.Seats[seat].Person = PersonOf(enter.Ticket, guest.Ticket);
-                    _seatTickets[seat] = guest.Ticket;
+                    State.Seats[seat].Person = PersonOf(mark, own);
+                    _seatTickets[seat] = own;
                 }
                 _changed = true;
             }
             Show(guest.Seat, AttentionOf(guest));
             Grant(guest, enter.Wish);
             ref RoomSeat mine = ref State.Seats[guest.Seat];
-            _changed |= mine.Ready != enter.Ready || mine.SecondCard != enter.SecondCard;
+            _changed |= mine.Ready != enter.Ready || mine.SecondCard != enter.SecondCard || guest.IsHard != enter.IsHard;
+            guest.IsHard = enter.IsHard;
             mine.SecondCard = enter.SecondCard;
             mine.Ready = enter.Ready;
             Send(guest, enter.Stamp);
+            SendWill(guest, enter.Will);
         }
 
         /// <param name="old">What the player brings along, 0 for nothing.</param>
@@ -413,6 +433,7 @@ namespace GameZombie.Net
         private void Tell()
         {
             _changed = false;
+            RewriteWill();
             foreach (Guest guest in _guests) Send(guest, null);
             Changed?.Invoke();
         }
@@ -426,12 +447,14 @@ namespace GameZombie.Net
             Forget(peer);
         }
 
-        private void SendRefusal(int peer, RejectCode code)
+        private void SendRefusal(int peer, RejectCode code) => Send(peer, WriteRefusal(_packet, code));
+
+        private static int WriteRefusal(byte[] packet, RejectCode code)
         {
-            var writer = new BitWriter(_packet);
+            var writer = new BitWriter(packet);
             writer.Write((uint)PacketKind.Reject, 8);
             writer.Write((uint)code, 8);
-            Send(peer, writer.Bytes);
+            return writer.Bytes;
         }
 
         /// <summary>Tells everybody that the room is closed, and closes the line.</summary>

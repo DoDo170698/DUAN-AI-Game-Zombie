@@ -268,6 +268,12 @@ namespace GameZombie.Qa
                 case "turnedaway": return TurnedAway();
                 case "refusing": return Refusing();
 #endif
+#if QA_ONLINE
+                case "handing": return Handing();
+                case "inheriting": return Inheriting();
+                case "calling": return Calling();
+                case "typing": return Typing();
+#endif
 #if QA_LANG
                 case "tongue": return Tongue();
                 case "tonguestart": return TongueAtTheStart();
@@ -446,8 +452,10 @@ namespace GameZombie.Qa
             SurvivorState s = Me;
             bool focus = InteractionQuery.FindFocus(View, 0, out InteractKind kind, out int target);
             return "Tick " + View.Match.Tick + (Runner.Paused ? " paused" : "") + ", phase " + View.Match.Phase + ", at " + s.Position + " yaw " + s.Yaw + " pitch " + s.Pitch + ", " + s.Life + " " + s.Health +
-                   ", action " + s.Action + " " + s.ActionProgress + ", command " + Sim.Context.Runtime[0].Command.Buttons + " " + Sim.Context.Runtime[0].Command.InteractKind +
-                   ", consumed " + Sim.Context.Runtime[0].InteractPress.Consumed + ", focus " + (focus ? kind + " " + target : "none") + ", menu " + Shell.Menu.Top + ", fps " + (1f / Time.smoothDeltaTime).ToString("0") + ", dropped steps " + Runner.DroppedTicks;
+                   ", action " + s.Action + " " + s.ActionProgress +
+                   // A guest has no simulation: it runs on the machine of the host.
+                   (Sim == null ? "" : ", command " + Sim.Context.Runtime[0].Command.Buttons + " " + Sim.Context.Runtime[0].Command.InteractKind + ", consumed " + Sim.Context.Runtime[0].InteractPress.Consumed) +
+                   ", focus " + (focus ? kind + " " + target : "none") + ", menu " + Shell.Menu.Top + ", fps " + (1f / Time.smoothDeltaTime).ToString("0") + ", dropped steps " + Runner.DroppedTicks;
         }
 
         /// <summary>Frames that the last Try needed. One or two long frames are a slow machine, many short ones a slow screen.</summary>

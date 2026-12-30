@@ -36,8 +36,15 @@ def read_scenes(project: Path) -> None:
             continue
         own = ["StageLayout", "StageTidy", "SignSight", "K01TiemTapHoa", "StageJoint"]
         for piece in pair:
-            own += [pieces[piece]] + (["HandPaint"] if piece == "P06" else [])
+            own += [pieces[piece]] + {"P06": ["HandPaint"], "P07": ["KaraokeArt", "KrKit"]}.get(piece, [])
         SCENES["Stage_" + "_".join(pair)] = own
+    # StageDark: the pairs with a second scene, in a night without power.
+    dark = project / ROOT / "Scripts/Sim/Run/RunBlackout.cs"
+    for pair in re.findall(r"new RoutePair\(RoutePiece\.(P\d\d), RoutePiece\.(P\d\d)", text(dark)) if dark.exists() else []:
+        own = ["StageLayout", "StageTidy", "SignSight", "K01TiemTapHoa", "StageJoint"]
+        for piece in pair:
+            own += [pieces[piece]] + (["HandPaint"] if piece == "P06" else [])
+        SCENES["Stage_" + "_".join(pair) + "_Dark"] = own + ["BlackoutLook"] + (["AlleySign"] if pair == ("P02", "P01") else [])
 
 
 
@@ -49,6 +56,8 @@ def files(project: Path, scene: str) -> list[Path]:
         listed.append(kit.with_name("EnvKit_K01.json"))
     if "P04XomTro" in own or "P05PhoQuan" in own or "P06BaiGiuXe" in own:
         listed.append(kit.with_name("EnvKit_Street.json"))
+    if "P07KaraokeNgoNho" in own and kit.with_name("EnvKit_Karaoke.json").exists():
+        listed.append(kit.with_name("EnvKit_Karaoke.json"))
     return listed
 
 

@@ -87,7 +87,7 @@ namespace GameZombie.Tests
                 Assert.LessOrEqual(twice, 2);
                 again += twice;
             }
-            Assert.Less(again / (float)runs, 1.45f, "Six pieces a run, out of five.");
+            Assert.Less(again / (float)runs, 1.45f, "Six pieces a run, out of six.");
             Assert.AreEqual(RunPairs.All.Count(pair => pair.Opens), used[0].Count);
             foreach (int count in used[0].Values) Assert.AreEqual(runs / (float)used[0].Count, count, runs * 0.03f);
             Assert.IsTrue(used.All(stage => stage.Count >= 2));
@@ -97,11 +97,13 @@ namespace GameZombie.Tests
         [Test]
         public void TheListKeepsNarrowFromNarrowAndWideFromWide()
         {
-            RoutePiece[] wide = { RoutePiece.P02, RoutePiece.P05 };
+            RoutePiece[] wide = { RoutePiece.P02, RoutePiece.P05 }, narrow = { RoutePiece.P01, RoutePiece.P07 };
             CollectionAssert.AllItemsAreUnique(RunPairs.All);
             foreach (RoutePair pair in RunPairs.All)
             {
                 Assert.IsFalse(wide.Contains(pair.First) && wide.Contains(pair.Second), pair.ToString());
+                Assert.IsFalse(narrow.Contains(pair.First) && narrow.Contains(pair.Second), pair.ToString());
+                Assert.IsTrue(!pair.Has(RoutePiece.P07) || wide.Contains(pair.First), "Into the house only out of a wide place: " + pair);
                 Assert.IsFalse(pair.Has(RoutePiece.P03) || pair.Has(RoutePiece.None) || pair.First == pair.Second, pair.ToString());
             }
         }

@@ -5,13 +5,13 @@
 <p align="center"><b>Tiếng Việt</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip"><img src="docs/images/tai-windows-vi.png" width="300" alt="Tải cho Windows"></a>
+  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-Windows.zip"><img src="docs/images/tai-windows-vi.png" width="300" alt="Tải cho Windows"></a>
   &nbsp;
-  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip"><img src="docs/images/tai-macos-vi.png" width="300" alt="Tải cho macOS"></a>
+  <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-macOS.zip"><img src="docs/images/tai-macos-vi.png" width="300" alt="Tải cho macOS"></a>
 </p>
 
 <p align="center">
-  Bản 0.6.2 · <a href="#tải-và-cài">Cách cài</a> · <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/phim-gioi-thieu-vi.mp4">Phim giới thiệu, 72 giây</a> · <a href="docs/HUONG-DAN-CHOI.md">Hướng dẫn chơi</a>
+  Bản 0.7.0 · <a href="#tải-và-cài">Cách cài</a> · <a href="https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/phim-gioi-thieu-vi.mp4">Phim giới thiệu, 72 giây</a> · <a href="docs/HUONG-DAN-CHOI.md">Hướng dẫn chơi</a>
 </p>
 
 # Mở Đường Máu
@@ -29,7 +29,7 @@ Mất điện, cửa cuốn đã kéo kín, chuyến xe cuối chạy đêm nay.
   <tr><td><b>Nền tảng</b></td><td>Windows 10 và 11 · macOS 12 trở lên, máy Apple Silicon hoặc Intel</td></tr>
   <tr><td><b>Ngôn ngữ</b></td><td>Giao diện và phụ đề tiếng Việt, tiếng Anh. Nhân vật nói tiếng Việt</td></tr>
   <tr><td><b>Điều khiển</b></td><td>Bàn phím và chuột, hoặc tay cầm</td></tr>
-  <tr><td><b>Mạng</b></td><td>Chơi một mình không cần mạng. Chơi chung qua mạng nội bộ hoặc địa chỉ IP</td></tr>
+  <tr><td><b>Mạng</b></td><td>Chơi một mình không cần mạng. Chơi chung bằng mã phòng, cùng nhà hay khác nhà đều được</td></tr>
   <tr><td><b>Mua bán trong game</b></td><td>Không có</td></tr>
 </table>
 
@@ -37,16 +37,16 @@ Mất điện, cửa cuốn đã kéo kín, chuyến xe cuối chạy đêm nay.
 
 | Máy | Tệp | Dung lượng |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [DeadWayOut-0.6.2-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-Windows.zip) | 1,54 GB |
-| macOS 12 trở lên (Apple Silicon và Intel) | [DeadWayOut-0.6.2-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.6.2/DeadWayOut-0.6.2-macOS.zip) | 1,56 GB |
+| Windows 10, 11 (64-bit) | [DeadWayOut-0.7.0-Windows.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-Windows.zip) | 1,54 GB |
+| macOS 12 trở lên (Apple Silicon và Intel) | [DeadWayOut-0.7.0-macOS.zip](https://github.com/DoDo170698/Game-MoDuongMau/releases/download/v0.7.0/DeadWayOut-0.7.0-macOS.zip) | 1,56 GB |
 
-Mọi bản đều có ở trang [Releases](https://github.com/DoDo170698/Game-MoDuongMau/releases).
+Trang [Releases](https://github.com/DoDo170698/Game-MoDuongMau/releases) có bản mới nhất, hai phim giới thiệu và danh sách những gì vừa đổi.
 
 ### Windows
 
 1. Tải tệp Windows ở trên.
 2. Bấm chuột phải vào tệp zip, chọn **Giải nén tất cả** (Extract All). Đừng chạy game ngay bên trong tệp zip.
-3. Mở thư mục `DeadWayOut-0.6.2` vừa giải nén, chạy **DeadWayOut.exe**.
+3. Mở thư mục `DeadWayOut-0.7.0` vừa giải nén, chạy **DeadWayOut.exe**.
 4. Nếu Windows báo đã bảo vệ máy của bạn, bấm **Thông tin thêm** (More info), rồi **Vẫn chạy** (Run anyway). Game chưa mua chữ ký số nên Windows chưa nhận ra.
 
 ### macOS
@@ -89,9 +89,9 @@ macOS hỏi thêm quyền **micro** khi bạn bật micro trong game, và quyề
 | Windows | `72805798455bce66e101f884ec5f70a75151d78cfa51d37d6f60e49302ed0b76` |
 | macOS | `8c47e6397265b81c67dafd89faacbae6188bd426c9ea0f0cee2c8735c1c6b02c` |
 
-Windows, trong Command Prompt: `certutil -hashfile DeadWayOut-0.6.2-Windows.zip SHA256`
+Windows, trong Command Prompt: `certutil -hashfile DeadWayOut-0.7.0-Windows.zip SHA256`
 
-macOS, trong Terminal: `shasum -a 256 DeadWayOut-0.6.2-macOS.zip`
+macOS, trong Terminal: `shasum -a 256 DeadWayOut-0.7.0-macOS.zip`
 
 </details>
 
@@ -103,13 +103,13 @@ macOS, trong Terminal: `shasum -a 256 DeadWayOut-0.6.2-macOS.zip`
 | Bộ xử lý | Intel Core i5-11400F hoặc tương đương | Apple Silicon (M1 trở lên) hoặc Intel |
 | Bộ nhớ | 16 GB RAM | 16 GB RAM |
 | Đồ họa | GeForce GTX 1660 SUPER 6 GB hoặc tương đương, DirectX 12 | Có hỗ trợ Metal |
-| Ổ trống | 3 GB, nên dùng SSD | 3 GB |
+| Ổ trống | 4 GB, nên dùng SSD | 4 GB |
 
-Đo trên GTX 1660 SUPER, 1920×1080, mức Cao, giữa 150 zombie: trung bình 107–166 khung hình mỗi giây tùy cảnh, những lúc nặng nhất còn 45–108. Máy yếu hơn thì hạ **Mức đồ họa** trong Cài đặt. Cấu hình macOS là ước lượng, chưa đo tốc độ trên máy Mac của người chơi.
+Đo trên GTX 1660 SUPER, 1920×1080, mức Cao, giữa 150 zombie: trung bình 85–115 khung hình mỗi giây tùy cảnh, những lúc nặng nhất còn 49–66. Máy yếu hơn thì hạ **Mức đồ họa** trong Cài đặt. Cấu hình macOS là ước lượng, chưa đo tốc độ trên máy Mac của người chơi.
 
 ## Ồn là lộ
 
-<p align="center"><img src="docs/images/hem.jpg" width="800" alt="Cả đội giữ cổng trong hẻm, đồng hồ báo cổng mở sau 8 giây"></p>
+<p align="center"><img src="docs/images/hem.jpg" width="800" alt="Qua mắt người chơi: bắn chặn bầy zombie trong con hẻm sáng đèn đường"></p>
 
 - Giữ công tắc để mở cổng, và cả con phố quay về phía bạn. Chọn chỗ đứng trước đã.
 - Tiếng súng vang xa nhất, chạy ồn gấp đôi đi bộ, đi lom khom thì không ra tiếng. Thổi còi để kéo zombie ra khỏi đồng đội.
@@ -193,7 +193,9 @@ Zombie thường thì cứ nhắm vào đầu. Sáu con này thì mỗi con mộ
 
 <p align="center"><img src="docs/images/duong.jpg" width="800" alt="Hai tấm bìa trên quầy phòng an toàn: Mưa Lớn và Kẹt Xe"></p>
 
-Đi từ phòng an toàn này tới phòng an toàn kia qua **Hẻm Gấp, Sân Chợ, Xóm Trọ, Phố Quán, Bãi Giữ Xe**, cuối cùng là **Bến Xe**. Mỗi chặng trước bến xe ghép hai khu, có tám cách ghép. Vật cản, đồ nhặt và zombie đặc biệt đổi theo từng chuyến.
+Đi từ phòng an toàn này tới phòng an toàn kia qua **Hẻm Gấp, Sân Chợ, Xóm Trọ, Phố Quán, Bãi Giữ Xe, Karaoke Ngõ Nhỏ**, cuối cùng là **Bến Xe**. Mỗi chặng trước bến xe ghép hai khu, có mười cách ghép. Vật cản, đồ nhặt và zombie đặc biệt đổi theo từng chuyến.
+
+**Karaoke Ngõ Nhỏ** nằm hẳn trong nhà: hành lang ba mét gấp hai khúc, tám phòng hát còn nguyên đêm cuối. Tiệc sinh nhật bỏ dở, họp lớp 12A3, phòng V.I.P mạ vàng, và một phòng có người cố thủ viết lên tường "ĐỪNG MỞ, NÓ NGHE ĐƯỢC". Bật dàn loa trong phòng thì zombie kéo tới đó, đủ lâu để cả đội lách qua lối khác.
 
 Từ chặng 2, cả đội bỏ phiếu chọn một trong hai đường. Tấm bìa ghi rõ khó hơn chỗ nào và được gì:
 
@@ -204,10 +206,15 @@ Từ chặng 2, cả đội bỏ phiếu chọn một trong hai đường. Tấm
 | **Im Ắng** | Hay có Ông Gác, tiếng ồn vang xa hơn 30% | 2 túi cứu thương, bầy lớn ít hơn 35% |
 | **Mưa Lớn** | Khó nghe thấy zombie tới gần, Câu Điện phóng xa gấp rưỡi | Mọi tiếng động chỉ vang xa 60% |
 | **Kẹt Xe** | Lối đi hẹp, nhiều góc khuất | 2 hộp đạn trên xe |
+| **Cúp Điện** | Mất đèn đường, chỉ còn đèn pin. Zombie cũng chỉ thấy bạn trong 15 m | Thẻ đội kế tiếp chắc chắn từ Hiếm trở lên |
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/mua.jpg" alt="Hẻm trong mưa, Câu Điện ở góc khuất"></td>
+    <td width="50%"><img src="docs/images/karaoke.jpg" alt="Hành lang quán karaoke đèn tím, cả đội chặn bầy zombie dồn tới"></td>
+    <td width="50%"><img src="docs/images/cup-dien.jpg" alt="Con hẻm mất điện, Gánh lặng lẽ đi theo sau cả đội"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/mua.jpg" alt="Câu Điện nạp điện giữa hẻm mưa"></td>
     <td width="50%"><img src="docs/images/bai-giu-xe.jpg" alt="Cổng bãi giữ xe ban đêm"></td>
   </tr>
   <tr>
@@ -270,12 +277,15 @@ Năm điều cần nhớ:
 
 1. Mọi người tải **cùng một phiên bản**.
 2. Một người chọn **Chơi cùng bạn › Tạo phòng**. Máy hỏi quyền mạng thì chọn **Cho phép**.
-3. Người ở cùng mạng thấy phòng trong danh sách, bấm đúp để vào. Khác mạng thì cả nhóm cần chung một mạng ảo (VPN), rồi gõ địa chỉ mà phòng chờ đang hiện vào ô **Vào bằng địa chỉ**.
-4. Mỗi người chọn nghề, bấm **Sẵn sàng**. Chủ phòng bấm **Bắt đầu**.
+3. Phòng chờ hiện một mã 8 ký tự, ví dụ `K7XM-4QPT`. Bấm **Chép mã** rồi gửi cho bạn bè.
+4. Bạn bè chọn **Chơi cùng bạn**, bấm **Dán**, rồi **Vào**. Người ở cùng mạng còn thấy phòng trong danh sách, bấm đúp là vào.
+5. Mỗi người chọn nghề, bấm **Sẵn sàng**. Chủ phòng bấm **Bắt đầu**.
+
+Không cần mạng ảo, tài khoản hay mở cổng trên bộ định tuyến. Chủ phòng thoát hoặc mất mạng thì một người khác tự làm chủ phòng với cùng mã đó, và cả đội chơi lại từ đầu chặng.
+
+Kết nối đi thẳng giữa các máy và được mã hóa. Chủ phòng và người vào phòng thấy được địa chỉ IP của nhau, và ai có mã cũng vào được, nên chỉ gửi mã cho người quen.
 
 Máy Windows và máy Mac được làm để vào chung một phòng, nhưng cặp máy này chưa chơi thử.
-
-Kết nối chưa mã hóa, và chủ phòng cùng người vào phòng thấy được địa chỉ IP của nhau, nên chỉ chơi với người quen. Chủ phòng thoát thì trận kết thúc với cả phòng.
 
 ## Dễ nhìn, dễ nghe, dễ né
 
@@ -300,7 +310,9 @@ Bấm nút **Tiếng Việt** ở góc dưới bên phải menu, hoặc đổi �
 <details>
 <summary>Bạn bè không thấy phòng</summary>
 
-- Hai máy phải ở cùng mạng, hoặc cùng một mạng ảo (VPN), và dùng cùng một phiên bản game.
+- Mọi người phải dùng cùng một phiên bản game.
+- Vào bằng mã mà game báo **Không thấy phòng này**: kiểm tra lại mã, và chủ phòng phải bật **Bạn ở khác mạng vào bằng mã** trước khi tạo phòng.
+- Game báo **Không nối được hai máy**: bộ định tuyến hai bên chặn nhau, hay gặp ở mạng công ty, trường học và một số mạng di động. Hãy để người khác tạo phòng, đổi sang mạng khác, hoặc dùng chung một mạng ảo (VPN).
 - Windows: cho `DeadWayOut.exe` qua tường lửa ở mạng riêng.
 - macOS: bật Dead Way Out trong **Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ**.
 
@@ -317,7 +329,11 @@ Bấm nút **Tiếng Việt** ở góc dưới bên phải menu, hoặc đổi �
 <details>
 <summary>Game có ghi âm hay gửi dữ liệu đi đâu không?</summary>
 
-Không. Game không có tài khoản, quảng cáo hay thống kê, và không ghi âm. Tiếng của bạn chỉ rời máy khi bạn chơi trong phòng với người khác và đã tự bật **Đồng đội nghe được tiếng mình**.
+Game không có tài khoản, quảng cáo hay thống kê, và không ghi âm. Chơi một mình thì game không liên lạc với ai.
+
+Khi bạn tạo phòng cho người ở khác mạng, hoặc nhập mã phòng, hai máy cần tìm thấy nhau. Game hỏi máy chủ của Cloudflare và Google xem địa chỉ Internet của bạn là gì, rồi gửi lời mời đã mã hóa qua dịch vụ ntfy.sh. Các dịch vụ này thấy địa chỉ IP của bạn, như mọi trang web bạn mở, nhưng không đọc được lời mời và không biết tên bạn. Không muốn thì tắt **Bạn ở khác mạng vào bằng mã** trước khi tạo phòng.
+
+Tiếng của bạn chỉ rời máy khi bạn chơi trong phòng với người khác và đã tự bật **Đồng đội nghe được tiếng mình**.
 
 </details>
 
@@ -333,7 +349,7 @@ Mô tả ngắn: đang ở đâu, vừa làm gì, kèm **Mã chuyến** ở màn
 
 ## Tình trạng
 
-Bản Windows 0.6.2 chơi được trọn vẹn từ đầu tới cuối, một mình hoặc nhiều người. Những chỗ biết là chưa hoàn thiện: bản macOS chưa chơi thử trên máy Mac thật, tay cầm chưa thử với máy thật, và chơi khác mạng còn phải nhờ mạng ảo.
+Bản Windows 0.7.0 chơi được trọn vẹn từ đầu tới cuối, một mình hoặc nhiều người. Những chỗ biết là chưa hoàn thiện: bản macOS chưa chơi thử trên máy Mac thật, tay cầm chưa thử với máy thật, và chơi bằng mã phòng chưa thử giữa hai nhà thật.
 
 ## Cho người phát triển
 
@@ -342,5 +358,5 @@ Dựng bằng Unity 6000.6.6f1, URP, C#. Cách mở dự án, dựng bản Windo
 ## Ghi công và giấy phép
 
 - Mô hình, kết cấu, âm thanh và phông chữ của bên thứ ba, kèm tác giả và giấy phép: [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md). Trong game xem ở màn **Ghi công**, toàn văn giấy phép nằm trong thư mục `Licenses` đi kèm.
-- Khai báo AI: giọng nói tiếng Việt do máy đọc tạo sẵn (Supertonic 3, giọng có sẵn của mô hình, không nhái giọng ai). Chữ, nhạc, một phần âm thanh, mô hình, kết cấu và mã nguồn làm cùng trợ lý AI. Không dùng AI vẽ ảnh, và không có gì được tạo trong lúc chơi.
+- Khai báo AI: giọng nói tiếng Việt do máy đọc tạo sẵn (Supertonic 3, giọng có sẵn của mô hình, không nhái giọng ai). Chữ, nhạc, một phần âm thanh, mô hình, kết cấu và mã nguồn làm cùng trợ lý AI. Ba tấm hình trên màn hình karaoke do máy vẽ (Z-Image-Turbo). Không có gì được tạo trong lúc chơi.
 - Một số giấy phép còn chờ xác nhận, nên đừng đăng lại tệp game hay asset ở nơi khác.

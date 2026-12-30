@@ -458,8 +458,8 @@ namespace GameZombie.Qa
                 wrong[what] = wrong.TryGetValue(what, out int n) ? n + 1 : 1;
                 if (!example.ContainsKey(what)) example[what] = where;
             }
-            var allowed = new HashSet<string> { "P01_P02", "P02_P01", "P04_P02", "P01_P05", "P06_P02", "P04_P06", "P05_P04", "P05_P01" };
-            var opens = new HashSet<string> { "P01_P05", "P05_P04", "P05_P01" };
+            var allowed = new HashSet<string> { "P01_P02", "P02_P01", "P04_P02", "P01_P05", "P06_P02", "P04_P06", "P05_P04", "P05_P01", "P02_P07", "P05_P07" };
+            var opens = new HashSet<string> { "P01_P05", "P05_P04", "P05_P01", "P05_P07" };
             var seen = new Dictionary<string, int>[4];
             for (int i = 0; i < 4; i++) seen[i] = new Dictionary<string, int>();
             const int Runs = 4000;
@@ -505,7 +505,7 @@ namespace GameZombie.Qa
                 }
             string report = string.Join("\n          ", wrong.Select(w => w.Key + ": " + w.Value + " times, e.g. " + example[w.Key]).Concat(seen.Take(3).Select((s, i) => "stage " + (i + 1) + ": " + string.Join(", ", s.OrderByDescending(p => p.Value).Select(p => p.Key + " " + (100f * p.Value / (Runs * 8)).ToString("0.0") + "%")))));
             _s.Check("MAP pairs", Runs + " runs on all eight ways: only pairs of the list, the first stage one that opens, the third with the market, no pair twice, never back into the piece one comes from, two different roads", wrong.Count == 0, report);
-            _s.Check("MAP pairs", "every one of the eight pairs is played, and each of the three that open does open", allowed.All(a => seen.Take(3).Any(s => s.ContainsKey(a))) && opens.All(o => seen[0].TryGetValue(o, out int n) && n > Runs * 8 / 5), Say("first stages", string.Join(" ", seen[0].Select(p => p.Key + " " + p.Value))));
+            _s.Check("MAP pairs", "every one of the ten pairs is played, and each of the four that open does open", allowed.All(a => seen.Take(3).Any(s => s.ContainsKey(a))) && opens.All(o => seen[0].TryGetValue(o, out int n) && n > Runs * 8 / 5), Say("first stages", string.Join(" ", seen[0].Select(p => p.Key + " " + p.Value))));
             float share = jams / (Runs * 16f);
             _s.Check("MAP jam", "about 35 in 100 offers into the second and third stage have one jammed road, none has two, and none is before the boss", share > 0.32f && share < 0.38f && perStage[3] == 0, Say("share", share, "stage 2", perStage[1], "stage 3", perStage[2], "rain and jam in one offer", both, "rain", rains / (Runs * 16f)));
             _s.Check("MAP seeds", "a third of all runs has the same way as another run of the ten before at most", WaysAlike(run, out string alike), alike);

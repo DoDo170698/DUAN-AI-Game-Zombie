@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 2fc6a5537bc87a3cd2936f0b8210ff4c3e8dc503bd60ece7366eb0c37ab9cfc8, 10307155 byte).
+Trang nguồn: https://sketchfab.com/3d-models/disco-ball-e4543e8721614511b0e8b3bfd809bd07
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

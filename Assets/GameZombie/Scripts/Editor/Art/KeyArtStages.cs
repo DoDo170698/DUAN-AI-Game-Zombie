@@ -101,6 +101,19 @@ namespace GameZombie.Editor
             },
             new Shot
             {
+                // The corridor between the singing rooms, three metres wide: pink from its far end, gold and blue out of the open doors.
+                Name = "P07_HanhLang", Scene = MoreStages.SceneOf(new RoutePair(RoutePiece.P02, RoutePiece.P07)), From = new Vector2(-3.55f, 83.7f), To = new Vector2(-3.65f, 97.5f), Fog = 0.036f, Haze = new Color(0.16f, 0.1f, 0.16f),
+                Zombies = 26, Seed = 107,
+                Crowd = new[] { Area(-5f, -2.3f, 89f, 97.6f), Area(-4.9f, 1f, 98.4f, 101f) },
+                People = new[] { (3, -1.1f, 1.6f, 11f) }, Stances = new[] { new Stance(WeaponId.Shotgun, fires: true) },
+                Lamps = new[]
+                {
+                    new Bulb(-3.6f, 2.4f, 100.6f, 0f, -0.12f, -1f, new Color(1f, 0.4f, 0.66f), 230f, 24f, 110f, true), new Bulb(-1.5f, 2.1f, 95f, -1f, -0.12f, -0.15f, new Color(1f, 0.78f, 0.42f), 110f, 10f, 90f, true),
+                    new Bulb(-5.9f, 2.1f, 86.2f, 1f, -0.12f, 0.2f, new Color(0.4f, 0.82f, 1f), 70f, 8f, 90f, false)
+                }
+            },
+            new Shot
+            {
                 // Past the barricade, the coach on the left. Against the two flood lights of the yard.
                 Name = "P03_BenXe", Scene = StageLayout.P03, From = new Vector2(2.2f, 63.8f), To = new Vector2(-0.6f, 80f), Fog = 0.02f, Haze = new Color(0.13f, 0.155f, 0.2f),
                 Zombies = 32, Seed = 103,

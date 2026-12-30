@@ -17,7 +17,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cards_rig import *  # noqa: E402,F403
 
-FOLDER = os.path.join(ROOT, "Assets", "GameZombie", "Art", "Characters", "Survivors")
+FOLDER = os.environ.get("GZ_SURVIVORS") or os.path.join(ROOT, "Assets", "GameZombie", "Art", "Characters", "Survivors")
 # model; body turn; spine lean forward and sideways; head: down, tilt, turn towards the lens; camera height; frame moved down and right
 PEOPLE = {
     "Tam": dict(model="Worker", yaw=30, lean=3, side=0, down=5, tilt=0, look=-20, cam=.02),        # level, says little
@@ -47,7 +47,8 @@ def material(folder, name):
         t.image = bpy.data.images.load(os.path.join(folder, f"T_{name}_{kind}.png"))
         t.image.colorspace_settings.name = "Non-Color" if data else "sRGB"
         t.image.alpha_mode = "CHANNEL_PACKED"
-        t.image.scale(1024, 1024)
+        if not name.startswith("Survivor_"):                       # the six keep their pores and strands
+            t.image.scale(1024, 1024)
         return t
 
     bc, nm, mos = tex("BC", False), tex("N", True), tex("MOS", True)
@@ -71,6 +72,36 @@ def material(folder, name):
         link(e.outputs[0], b.inputs["Emission Color"])
         b.inputs["Emission Strength"].default_value = 1.6
     return m
+
+
+def dress(folder, name):
+    """Materials for one person: the body, and in a second slot what the person carries."""
+    looks = [material(folder, name)]
+    if os.path.exists(os.path.join(folder, f"T_{name}_Gear_BC.png")):
+        looks.append(material(folder, name + "_Gear"))
+    for o in [o for o in bpy.data.objects if o.type == "MESH"]:
+        if len(looks) == 1:
+            give(o, looks[0])
+            continue
+        for i, m in enumerate(looks[:len(o.data.materials)]):       # in place: the faces keep their slot numbers
+            o.data.materials[i] = m
+        # Clothes and gear are fine meshes that bring their own normals; only the head and the hands need the extra smoothing.
+        for m in list(o.modifiers):
+            if m.type == "WELD":
+                o.modifiers.remove(m)
+            elif m.type == "SUBSURF":
+                m.use_custom_normals = True
+                m.boundary_smooth = "ALL"
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.select_all(action="DESELECT")
+        o.select_set(True)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.separate(type="MATERIAL")
+        bpy.ops.object.mode_set(mode="OBJECT")
+    for o in [o for o in bpy.data.objects if o.type == "MESH"]:
+        if len(looks) > 1 and len(o.data.polygons) and o.material_slots[o.data.polygons[0].material_index].material == looks[1]:
+            for m in [m for m in o.modifiers if m.type == "SUBSURF"]:
+                o.modifiers.remove(m)
 
 
 def area(target, offset, size, power, colour):
@@ -189,10 +220,7 @@ def bust(who, half=False):
     name = p.get("name") or "Survivor_" + p["model"]
     folder = os.path.join(p.get("folder", FOLDER), name)
     r = person(os.path.join(folder, f"MS_{name}.fbx"), 1)
-    mat = material(folder, name)
-    for o in bpy.data.objects:
-        if o.type == "MESH":
-            give(o, mat)
+    dress(folder, name)
     for part, k in (("Spine1", .5), ("Spine2", .5), ("Neck", -.3)):
         r.turn(part, X, p["lean"] * k)
         r.turn(part, Y, p["side"] * k)

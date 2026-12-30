@@ -1,5 +1,26 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3009883270819177767
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 885c4db3500b62f4f89c1e9b8bc974e7, type: 3}
+  m_Name: Street Air
+  m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.StreetAirFeature
+  m_Active: 1
+  _shader: {fileID: 4800000, guid: 860de1cbef824794686c3c8b0e9b7c11, type: 3}
+  _gather: {fileID: 7200000, guid: de9d4cc095f27f04295f14968f800154, type: 3}
+  _cells: {x: 160, y: 90, z: 64}
+  _haze: 0.012
+  _lamps: 24
+  _castShader: {fileID: 4800000, guid: ba67c3e83660b9d4d80766a6a49192da, type: 3}
+  _casts: 4
+  _castSize: 1536
 --- !u!114 &-2771901828884157214
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -14,6 +35,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.StreetMirrorFeature
   m_Active: 1
   _shader: {fileID: 4800000, guid: 32f1fd77f9a045b8b8a38b7f3c642c46, type: 3}
+  _depth: {fileID: 7200000, guid: b2e2fd25cbb62d740b6d96984a058efa, type: 3}
   _steps: 56
 --- !u!114 &11400000
 MonoBehaviour:
@@ -43,7 +65,8 @@ MonoBehaviour:
   - {fileID: 7833122117494664109}
   - {fileID: 7635767680405128091}
   - {fileID: -2771901828884157214}
-  m_RendererFeatureMap: ad6b866f10d7b46c9bc3f4d13fb2f769e2ac1a09f93988d9l
+  - {fileID: -3009883270819177767}
+  m_RendererFeatureMap: ad6b866f10d7b46c9bc3f4d13fb2f769e2ac1a09f93988d9d99a6ebb1cbf3ad6l
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3

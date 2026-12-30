@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 968be03829545fa43f4f24bea52f045dc8e7ae8b59580c00c9d6d71798206793, 56861750 byte).
+Trang nguồn: https://sketchfab.com/3d-models/stereo-mixer-soundcraft-sa-100-328fc488ca014c4591dde2f79ae9d892
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

@@ -121,7 +121,7 @@ namespace GameZombie.Editor
         {
             Directory.CreateDirectory(Folder);
             MatchConfig config = BuildPaths.Load<MatchConfigAsset>(ConfigBuilder.MatchAsset).CreateMatchConfig();
-            EditorSceneManager.OpenScene(BuildPaths.LevelScene, OpenSceneMode.Single);
+            SceneKit.OpenForPicture(BuildPaths.LevelScene);
             var level = UnityEngine.Object.FindAnyObjectByType<LevelDefinition>();
             Camera eye = Camera.main;
             foreach (Transform child in eye.transform) child.gameObject.SetActive(false);
@@ -167,6 +167,7 @@ namespace GameZombie.Editor
             int blows = 0;
             var body = UnityEngine.Object.Instantiate(BuildPaths.Load<GameObject>(SurvivorArtBuilder.PrefabPath(person))).GetComponent<SurvivorBody>();
             foreach (SkinnedMeshRenderer skin in body.GetComponentsInChildren<SkinnedMeshRenderer>()) skin.forceMatrixRecalculationPerRender = true;
+            LampCasts.Enter(body.transform);
             for (float t = 0f; t < seconds; t += Step)
             {
                 var s = new SurvivorState

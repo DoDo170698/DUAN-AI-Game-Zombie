@@ -29,8 +29,13 @@ namespace GameZombie.Client
             UiKit.Button(buttons, UiText.Settings, () => shell.Menu.Open(new SettingsScreen(shell, clear => shell.Menu.Find<PauseScreen>()?.ShowScene(clear))));
             bool run = room == null && shell.Run.Carry != null;
             (string leave, string ask, string note) = run ? (UiText.LeaveRun, UiText.LeaveRunAsk, shell.PlaysDaily ? shell.Daily.Practice ? UiText.LeavePracticeNote : UiText.LeaveDailyNote : shell.Run.Kept(out _) != null ? UiText.LeaveRunKept : UiText.LeaveRunLost) : room == null ? (UiText.Abandon, UiText.AbandonAsk, UiText.AbandonNote)
-                : room.IsHost ? (UiText.EndMatch, UiText.EndMatchAsk, UiText.EndMatchNote) : (UiText.LeaveMatch, UiText.LeaveMatchAsk, UiText.LeaveMatchNote);
-            UiKit.Button(buttons, room == null ? leave : UiText.LeaveMatch, () => shell.Menu.Open(new ConfirmDialog(ask, note, UiText.Stay, leave, shell.Menu, shell.AbandonMatch)), "is-danger");
+                : (UiText.LeaveMatch, UiText.LeaveMatchAsk, UiText.LeaveMatchNote);
+            UiKit.Button(buttons, leave, () =>
+            {
+                // Others may have come or gone since the menu was opened.
+                if (room != null && room.IsHost) (leave, ask, note) = room.Host.Heir is string heir ? (UiText.LeaveMatch, UiText.LeaveMatchAsk, UiText.LeavesMatchTo(heir, room.Room.Run.Exists)) : (UiText.EndMatch, UiText.EndMatchAsk, UiText.EndMatchNote);
+                shell.Menu.Open(new ConfirmDialog(ask, note, UiText.Stay, leave, shell.Menu, shell.AbandonMatch));
+            }, "is-danger");
             VisualElement keys = UiKit.Controls(this);
             UiKit.At(keys, right: 80f, top: 180f);
             if (room == null) return;

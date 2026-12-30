@@ -43,6 +43,9 @@ Shader "GameZombie/LightCone"
                 half _Volume;
             CBUFFER_END
 
+            // 1 while StreetAirFeature runs.
+            float _GzAirOn;
+
             struct Attributes
             {
                 float4 positionOS : POSITION;
@@ -77,6 +80,8 @@ Shader "GameZombie/LightCone"
                 output.positionOS = input.positionOS.xyz;
                 output.eyeOS = TransformWorldToObject(_WorldSpaceCameraPos);
                 output.radius = length(TransformObjectToWorldDir(float3(1, 0, 0), false));
+                // StreetAirFeature lights the air of the whole street: no cone then.
+                if (_Volume > 0.5 && _GzAirOn > 0.5) output.positionCS = float4(2, 2, 2, 1);
                 return output;
             }
 

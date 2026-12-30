@@ -1,0 +1,30 @@
+{
+ "model": "Tongyi-MAI/Z-Image-Turbo",
+ "date": "2026-12-29",
+ "images": [
+  {
+   "slug": "tv-ha-long",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "still frame from a 1990s karaoke video tape, limestone karst islands on a calm emerald bay at golden sunset, one wooden junk boat with brown sails far away, slightly washed out analog video colours, soft focus, no people, no text, no watermark"
+  },
+  {
+   "slug": "tv-lotus",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "still frame from a 1990s karaoke video tape, pink lotus flowers in a village pond with a wooden footbridge, morning mist, slightly washed out analog video colours, soft focus, no people, no text, no watermark"
+  },
+  {
+   "slug": "tv-terraces",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "still frame from a 1990s karaoke video tape, golden rice terraces on green mountains with low clouds, slightly washed out analog video colours, soft focus, no people, no text, no watermark"
+  }
+ ]
+}

@@ -7,15 +7,16 @@ using GameZombie.Sim;
 namespace GameZombie.Client
 {
     /// <summary>The room this machine is in, as its host or as a guest. It outlives the scenes and with them the matches.</summary>
-    internal sealed class RoomSession : IDisposable
+    internal sealed partial class RoomSession : IDisposable
     {
         private readonly RoomState _known = new RoomState();
         private readonly List<RoomNews> _news = new List<RoomNews>();
         private bool _knows;
 
-        private RoomSession(MeteredLine line, RoomHost host, RoomClient client, string address)
+        private RoomSession(MeteredLine line, SealedLine sealedLine, RoomHost host, RoomClient client, string address)
         {
             Line = line;
+            _sealed = sealedLine;
             Host = host;
             Client = client;
             Address = address;
@@ -24,25 +25,15 @@ namespace GameZombie.Client
             if (host != null) OnChanged();
         }
 
+        /// <param name="code">Opens the room to everybody who has it, wherever he is. Null keeps it to the local network.</param>
         /// <exception cref="SocketException">The port is taken.</exception>
-        public static RoomSession Open(MatchConfig config, AutomationOptions options, bool localNetwork, string name, int seat = 0, bool secondCard = false)
-        {
-            UdpTransport socket = UdpTransport.Host(options.Port, localNetwork);
-            MeteredLine line = Measured(socket, options);
-            var host = new RoomHost(line, ConfigHash.Of(config, null), name, seat: seat, secondCard: secondCard);
-            socket.AnswerStranger = host.AnswerQuery;
-            string address = localNetwork ? UdpTransport.LocalAddress() : "127.0.0.1";
-            if (address != null && socket.LocalPort != UdpTransport.DefaultPort) address += ":" + socket.LocalPort;
-            return new RoomSession(line, host, null, address);
-        }
+        public static RoomSession Open(MatchConfig config, AutomationOptions options, bool localNetwork, string name, int seat = 0, bool secondCard = false, string code = null) =>
+            Lead(SocketAt(options.Port, localNetwork, code), options, localNetwork, code, line => new RoomHost(line, ConfigHash.Of(config, null), name, seat: seat, secondCard: secondCard));
 
         /// <exception cref="SocketException">No network.</exception>
         /// <exception cref="ArgumentException">Not an address.</exception>
-        public static RoomSession Join(MatchConfig config, AutomationOptions options, string address, string name, ulong ticket)
-        {
-            MeteredLine line = Measured(UdpTransport.Join(address), options);
-            return new RoomSession(line, null, new RoomClient(line, ConfigHash.Of(config, null), name, ticket), address);
-        }
+        public static RoomSession Join(MatchConfig config, AutomationOptions options, string address, string name, ulong ticket, bool isHard) =>
+            Enter(config, options, new WayIn { Line = UdpTransport.Join(address), Address = address, IsHard = isHard }, name, ticket);
 
         private static MeteredLine Measured(ITransport line, AutomationOptions options)
         {
@@ -50,6 +41,7 @@ namespace GameZombie.Client
             return new MeteredLine(line);
         }
 
+        /// <summary>What goes over the wire, sealed. Only to measure it: a match sends over Sealed.</summary>
         public MeteredLine Line { get; }
         /// <summary>Null for a guest.</summary>
         public RoomHost Host { get; }
@@ -82,6 +74,7 @@ namespace GameZombie.Client
         {
             if (Host != null) Host.Update(dt);
             else Client.Update(dt);
+            if (Door != null) MindDoor(dt);
         }
 
         /// <summary>This player speaks. The host decides who hears it.</summary>
@@ -105,6 +98,7 @@ namespace GameZombie.Client
         /// <summary>The host closes the room for all, a guest leaves it.</summary>
         public void Dispose()
         {
+            Door?.Dispose();
             Host?.Dispose();
             Client?.Dispose();
         }

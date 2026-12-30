@@ -1,0 +1,11 @@
+Model Information:
+* title:	First Aid Kit Molle Pouch
+* source:	https://sketchfab.com/3d-models/first-aid-kit-molle-pouch-42afc71afb2943078c61b183898eca9d
+* author:	Mateusz Woliński (https://sketchfab.com/jeandiz)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "First Aid Kit Molle Pouch" (https://sketchfab.com/3d-models/first-aid-kit-molle-pouch-42afc71afb2943078c61b183898eca9d) by Mateusz Woliński (https://sketchfab.com/jeandiz) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

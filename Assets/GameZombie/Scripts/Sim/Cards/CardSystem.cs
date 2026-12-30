@@ -22,7 +22,7 @@ namespace GameZombie.Sim
         /// <summary>C06: for how long a survivor has been sitting without a move.</summary>
         private readonly float[] _still;
         private TeamCardState _team = new TeamCardState { VoteLeft = -1f };
-        private int _teamTurnsDone;
+        private int _teamTurnsDone, _rareTeamTurns;
         private byte _teamLastNumber;
         private float _teamAge;
         /// <summary>For how long only the vote of the one player there is has been missing.</summary>
@@ -139,7 +139,7 @@ namespace GameZombie.Sim
 
         private void OfferNextTeam()
         {
-            _team.Offer = _team.Turns > 0 ? CardOffers.Team(_seed, _teamTurnsDone, _team.Owned, _cards) : default;
+            _team.Offer = _team.Turns > 0 ? CardOffers.Team(_seed, _teamTurnsDone, _team.Owned, _cards, _rareTeamTurns > 0) : default;
             if (_team.Offer.A == CardId.None) _team.Turns = 0;
             else _team.Offer.Number = _teamLastNumber = Next(_teamLastNumber);
             _team.Votes = 0;
@@ -172,6 +172,7 @@ namespace GameZombie.Sim
         // A run ---------------------------------------------------------------------------------------------------------
 
         public byte TeamTurnsDone => (byte)_teamTurnsDone;
+        public byte RareTeamTurns => (byte)_rareTeamTurns;
         public bool AllTurnsDone
         {
             get
@@ -195,6 +196,7 @@ namespace GameZombie.Sim
                 if (hand.Turns > 0) OfferNext(id);
             }
             (_team.Owned, _team.Turns, _teamTurnsDone) = (carry.TeamCards, carry.TeamTurns, carry.TeamTurnsDone);
+            _rareTeamTurns = carry.RareTeamTurns + stage.RareTeamTurns;
             if (_team.Turns > 0) OfferNextTeam();
         }
 
@@ -317,6 +319,7 @@ namespace GameZombie.Sim
             _team.Owned |= CardOffers.Bit(card);
             _team.Turns--;
             _teamTurnsDone++;
+            _rareTeamTurns = Mathf.Max(0, _rareTeamTurns - 1);
             OfferNextTeam();
             _ctx.TeamCards?.OnTaken(card);
             Emit(GameplayEventType.TeamCardTaken, -1, (byte)card);

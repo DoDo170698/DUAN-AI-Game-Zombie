@@ -238,6 +238,7 @@ namespace GameZombie.Sim
             public IBossView Boss => _shown.Boss;
             public IMarkView Marks => _shown.Marks;
             public IRunView Run => _shown.Run;
+            public IKaraokeView Karaoke => _shown.Karaoke;
         }
 
         private sealed class NoDamage : IDamageService

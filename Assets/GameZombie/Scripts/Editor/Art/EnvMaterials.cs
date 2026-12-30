@@ -49,6 +49,7 @@ namespace GameZombie.Editor
             sky.SetTexture("_MainTex", BuildPaths.Load<Texture2D>(EnvKit.Surfaces + "T_Env_NightSky_BC.png"));
             sky.SetFloat("_Exposure", 1.0f);
             sky.SetColor("_Tint", new Color(0.5f, 0.5f, 0.5f, 0.5f));
+            EnvSurfaces.Build();
         }
 
         private static void Window(string name, Color color, float strength)

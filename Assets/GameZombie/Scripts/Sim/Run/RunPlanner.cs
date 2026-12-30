@@ -8,12 +8,12 @@ namespace GameZombie.Sim
     /// </summary>
     public static class RunPlanner
     {
-        /// <summary>The marks of every offer. Rain and the jam come on top of them.</summary>
+        /// <summary>The marks of every offer. The rain, the jam and the blackout come on top of them.</summary>
         private const int Marks = 3;
         private const int DoorSpots = 3, DoorSets = DoorSpots * DoorSpots * DoorSpots;
         // The stream has one part for each use, and each part one place for every stage.
-        private const uint DoorPart = 0x100, SeedPart = 0x200, TiePart = 0x300, ShortcutPart = 0x400, RainPart = 0x500, KindPart = 0x600, PairPart = 0x700, JamPart = 0x800;
-        private const int LastRainyStage = 2, LastJammedStage = 2;
+        private const uint DoorPart = 0x100, SeedPart = 0x200, TiePart = 0x300, ShortcutPart = 0x400, RainPart = 0x500, KindPart = 0x600, PairPart = 0x700, JamPart = 0x800, DarkPart = 0x900;
+        private const int LastRainyStage = 2, LastJammedStage = 2, LastDarkStage = 2;
 
         /// <param name="index">0 for the first stage.</param>
         /// <param name="choices">Bit i is set when the team took road B after stage i. Bits of later choices do not matter.</param>
@@ -44,6 +44,7 @@ namespace GameZombie.Sim
             bool rains = Rains(runSeed, index, config, out bool onB);
             if (rains) (onB ? ref other : ref plain).Mark = RouteMark.Rain;
             if (IsJammed(runSeed, index, config, out bool jamOnB)) ((rains ? !onB : jamOnB) ? ref other : ref plain).Mark = RouteMark.Jam;
+            if (IsDark(runSeed, index, plain, other, config, out bool darkOnB)) (darkOnB ? ref other : ref plain).Mark = RouteMark.Blackout;
             return (plain, other);
         }
 
@@ -61,6 +62,18 @@ namespace GameZombie.Sim
             var dice = new SimRandom(runSeed, RandomStream.Route, JamPart | (uint)index);
             onB = dice.Range(0, 2) == 1;
             return index <= LastJammedStage && dice.Value01() < config.jamChance;
+        }
+
+        /// <summary>
+        /// Whether the power is out on one of the two roads into a stage. It comes last and takes nothing from the rain or the jam.
+        /// Dice of its own, as for them.
+        /// </summary>
+        private static bool IsDark(ulong runSeed, int index, in StagePlan a, in StagePlan b, RunConfig config, out bool onB)
+        {
+            var dice = new SimRandom(runSeed, RandomStream.Route, DarkPart | (uint)index);
+            bool mayA = RunBlackout.MayGoDark(a, config), mayB = RunBlackout.MayGoDark(b, config);
+            onB = dice.Range(0, 2) == 1 ? mayB : !mayA;
+            return index <= LastDarkStage && (mayA || mayB) && dice.Value01() < config.darkChance;
         }
 
         /// <summary>For a vote without a clear winner, or without voters.</summary>

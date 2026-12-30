@@ -73,6 +73,7 @@ namespace GameZombie.Net
     internal static class CircleField { public const int Mode = 0, End = 1; }
     internal static class MarkField { public const int Kind = 0, Called = 1, Slot = 2, Generation = 3, End = 4, X = 5, Y = 6, Z = 7; }
 
+    internal static class KaraokeField { public const int Mode = 0, End = 1; }
     internal static class RunField { public const int Door = 0, Outside = 1, Road = 2, Votes = 3, VoteEnd = 4, SafeEnd = 5; }
 
     /// <summary>A row of equal things that are sent field by field.</summary>
@@ -152,23 +153,26 @@ namespace GameZombie.Net
             new[] { new Field(1), new Field(6), new Field(2) },
             new[] { new Field(12), new Field(16), new Field(16) });
 
-        /// <summary>Places for special zombies, and cabinets and circles in a level.</summary>
-        public const int MostSpecials = 8, MostCabinets = 2, MostCircles = 3;
+        public static readonly Schema KaraokeSet = new Schema(new[] { new Field(2), new Field(16) });
 
-        public readonly int Survivors, Gates, Pickups, Zombies, Drops, Circles, Length;
+        /// <summary>Places for special zombies, and cabinets, circles and karaoke sets in a level.</summary>
+        public const int MostSpecials = 8, MostCabinets = 2, MostCircles = 3, MostKaraoke = 8;
+
+        public readonly int Survivors, Gates, Pickups, Zombies, Drops, Circles, Karaoke, Length;
         /// <summary>From this pickup on they are places for finds, and more than there or gone is sent of them.</summary>
         public readonly int FirstFind;
         /// <summary>Everything that is sent field by field, in the order of the packet.</summary>
         public readonly Block[] Blocks;
-        private readonly Block _survivors, _gates, _hands, _team, _specials, _drops, _boss, _circles, _marks, _run;
+        private readonly Block _survivors, _gates, _hands, _team, _specials, _drops, _boss, _circles, _marks, _run, _karaoke;
         private readonly int _pickupStart, _zombieStart;
 
         /// <param name="drops">How many of the pickups are places for what zombies drop. Only those move.</param>
         /// <param name="circles">A level without them has no boss either, and nothing about one is sent.</param>
         /// <param name="finds">How many of the pickups, the last ones, are places for finds.</param>
-        public WorldLayout(int survivors, int gates, int pickups, int zombies, int drops = 0, int circles = 0, int finds = 0)
+        public WorldLayout(int survivors, int gates, int pickups, int zombies, int drops = 0, int circles = 0, int finds = 0, int karaoke = 0)
         {
-            if (survivors < 1 || survivors > 6 || gates < 0 || gates > 15 || pickups < 0 || pickups > 255 || zombies < 0 || zombies > 254 || drops + finds > pickups || finds < 0 || circles < 0 || circles > MostCircles)
+            if (survivors < 1 || survivors > 6 || gates < 0 || gates > 15 || pickups < 0 || pickups > 255 || zombies < 0 || zombies > 254 || drops + finds > pickups || finds < 0 || circles < 0 || circles > MostCircles ||
+                karaoke < 0 || karaoke > MostKaraoke)
                 throw new ArgumentOutOfRangeException(nameof(survivors), "The world does not fit the packet format.");
             Survivors = survivors;
             Gates = gates;
@@ -176,6 +180,7 @@ namespace GameZombie.Net
             Zombies = zombies;
             Drops = drops;
             Circles = circles;
+            Karaoke = karaoke;
             FirstFind = pickups - finds;
             int length = 0;
             Block Add(Schema schema, int count)
@@ -187,7 +192,7 @@ namespace GameZombie.Net
             Blocks = new[]
             {
                 Add(Match, 1), _survivors = Add(Survivor, survivors), _gates = Add(Gate, gates), _hands = Add(Hand, survivors), _team = Add(Team, 1),
-                _specials = Add(Special, MostSpecials), _drops = Add(Drop, drops), _boss = Add(Boss, circles > 0 ? 1 : 0), _circles = Add(Circle, circles), _marks = Add(Mark, survivors), _run = Add(Run, 1)
+                _specials = Add(Special, MostSpecials), _drops = Add(Drop, drops), _boss = Add(Boss, circles > 0 ? 1 : 0), _circles = Add(Circle, circles), _marks = Add(Mark, survivors), _run = Add(Run, 1), _karaoke = Add(KaraokeSet, karaoke)
             };
             _pickupStart = length;
             _zombieStart = _pickupStart + pickups;
@@ -199,9 +204,10 @@ namespace GameZombie.Net
         {
             if (level.Cabinets.Count > MostCabinets) throw new ArgumentException("The packet format has room for " + MostCabinets + " cabinets.", nameof(level));
             if (level.Circles.Count > MostCircles) throw new ArgumentException("The packet format has room for " + MostCircles + " circles.", nameof(level));
+            if (level.Karaoke.Count > MostKaraoke) throw new ArgumentException("The packet format has room for " + MostKaraoke + " karaoke sets.", nameof(level));
             int drops = 0;
             for (int id = 0; id < level.Pickups.Count; id++) if (level.Pickups[id].Kind == PickupKind.AmmoHalf) drops++;
-            return new WorldLayout(survivors, level.Gates.Count, level.Pickups.Count, zombies, drops, level.Circles.Count, level.Finds.Count);
+            return new WorldLayout(survivors, level.Gates.Count, level.Pickups.Count, zombies, drops, level.Circles.Count, level.Finds.Count, level.Karaoke.Count);
         }
 
         public int SurvivorAt(int id) => _survivors.At(id);
@@ -215,6 +221,7 @@ namespace GameZombie.Net
         public int CircleAt(int id) => _circles.At(id);
         public int MarkAt(int survivorId) => _marks.At(survivorId);
         public int RunAt => _run.Start;
+        public int KaraokeAt(int id) => _karaoke.At(id);
         public int PickupAt(int id) => _pickupStart + id;
         public int ZombieAt(int slot) => _zombieStart + slot * Zombie.Count;
     }

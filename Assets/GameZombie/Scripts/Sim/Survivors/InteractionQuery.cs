@@ -45,6 +45,8 @@ namespace GameZombie.Sim
             for (int i = 0; i < view.Level.Cabinets.Count; i++)
                 Consider(view, survivorId, InteractKind.OpenCabinet, i, 0f, ref best, ref kind, ref targetId);
             Consider(view, survivorId, InteractKind.StartHorn, 0, 0f, ref best, ref kind, ref targetId);
+            for (int i = 0; i < view.Karaoke.Count; i++)
+                Consider(view, survivorId, InteractKind.StartKaraoke, i, 0f, ref best, ref kind, ref targetId);
             for (int i = 0; i < view.Boss.CircleCount; i++)
                 Consider(view, survivorId, InteractKind.ThrowSwitch, i, 0f, ref best, ref kind, ref targetId);
             if (kind != InteractKind.None) best -= HealHandicap;

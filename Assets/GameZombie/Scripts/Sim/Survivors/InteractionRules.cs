@@ -67,6 +67,9 @@ namespace GameZombie.Sim
                 case InteractKind.StartHorn:
                     if (!TeamCardRules.HornIsReady(view)) return Fail(RejectReason.WrongState, out reason);
                     break;
+                case InteractKind.StartKaraoke:
+                    if (view.Karaoke.Speaker(targetId).Mode != KaraokeMode.Ready) return Fail(RejectReason.WrongState, out reason);
+                    break;
                 case InteractKind.ThrowSwitch:
                     if (view.Boss.Circle(targetId).Mode != CircleMode.Ready) return Fail(RejectReason.WrongState, out reason);
                     break;
@@ -139,6 +142,10 @@ namespace GameZombie.Sim
                 case InteractKind.StartHorn:
                     point = view.Cards.Team.HornPlace;
                     return view.Cards.Team.Horn != HornMode.None;
+                case InteractKind.StartKaraoke:
+                    if (targetId < 0 || targetId >= view.Karaoke.Count) return false;
+                    point = view.Level.Karaoke[targetId].Switch;
+                    return true;
                 case InteractKind.ThrowSwitch:
                     if (targetId < 0 || targetId >= view.Boss.CircleCount || !IsBossThere(view)) return false;
                     point = view.Level.Circles[targetId].SwitchPosition;

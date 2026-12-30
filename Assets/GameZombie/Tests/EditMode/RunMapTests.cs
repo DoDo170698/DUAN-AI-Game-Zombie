@@ -82,7 +82,7 @@ namespace GameZombie.Tests
         [Test]
         public void RunsAreOnlyOfferedWithAllTheirScenes()
         {
-            string[] first = { "Stage_P01_P02", "Stage_P02_P01", "Stage_P04_P02", "Stage_P01_P05", "Stage_P03" }, later = { "Stage_P05_P01", "Stage_P04_P06", "Stage_P05_P04", "Stage_P06_P02" };
+            string[] first = { "Stage_P01_P02", "Stage_P02_P01", "Stage_P04_P02", "Stage_P01_P05", "Stage_P03" }, later = { "Stage_P05_P01", "Stage_P04_P06", "Stage_P05_P04", "Stage_P06_P02", "Stage_P02_P07", "Stage_P05_P07" };
             CollectionAssert.IsEmpty(Editor.ConfigBuilder.MissingScenes(Config, first.Concat(later)));
             CollectionAssert.AreEquivalent(later, Editor.ConfigBuilder.MissingScenes(Config, first));
             RunConfig before = RunPlannerTests.AsBefore();
@@ -113,7 +113,7 @@ namespace GameZombie.Tests
         {
             const string folder = "Assets/GameZombie/UI/Uss/";
             string[] pictures = Regex.Matches(File.ReadAllText(folder + "GameZombie.uss"), "url\\(\"(\\.\\./Run/[^\"]+)\"\\)").Cast<Match>().Select(m => m.Groups[1].Value).ToArray();
-            Assert.AreEqual(24, pictures.Length);
+            Assert.AreEqual(27, pictures.Length);
             foreach (string picture in pictures) Assert.IsTrue(File.Exists(folder + picture), picture);
         }
     }

@@ -31,8 +31,6 @@ namespace GameZombie.Editor
             Load("M_Vfx_Rain", BuildPaths.Load<Shader>(BuildPaths.Root + "/Art/Shaders/Weather/GZ_Rain.shader"));
             Load("M_Vfx_WetGround", BuildPaths.Load<Shader>(BuildPaths.Root + "/Art/Shaders/Weather/GZ_WetGround.shader"));
             Load("M_Vfx_StreetLife", BuildPaths.Load<Shader>(BuildPaths.Root + "/Art/Shaders/Weather/GZ_StreetLife.shader"));
-            Material puddle = Load("M_Vfx_PuddleMirror", BuildPaths.Load<Shader>(BuildPaths.Root + "/Art/Shaders/Weather/GZ_PuddleMirror.shader"));
-            puddle.SetTexture("_BaseMap", EnvKit.Material(EnvMaterials.Puddle).GetTexture("_BaseMap"));
             Material beam = Load("M_Vfx_Beam", BuildPaths.Load<Shader>(BuildPaths.Root + "/Art/Environment/Shaders/GZ_LightCone.shader"));
             beam.SetColor("_Color", new Color(1f, 0.94f, 0.84f));
             beam.SetFloat("_FadeNear", 1.6f);
@@ -61,7 +59,6 @@ namespace GameZombie.Editor
             Set("Rain.WetGround", Material("M_Vfx_WetGround"));
             Set("Street.Life", Material("M_Vfx_StreetLife"));
             Set("Street.Beam", Material("M_Vfx_Beam"));
-            Set("Street.PuddleMirror", Material("M_Vfx_PuddleMirror"));
             Set("Coach", BuildPaths.Load<GameObject>(RescueBusBuilder.Prefab).GetComponent<RescueBus>());
             Set("Box", BuildPaths.Load<Mesh>(ArtBuilder.BoxMesh));
             Set("BrassCase", Shape("MS_Vfx_CaseBrass"));

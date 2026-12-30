@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 52d61fab9767dab0120f6e35f43ff84a86dc563592c3d17b8b6c9bed92446dbd, 7045304 byte).
+Trang nguồn: https://sketchfab.com/3d-models/microphone-cf9580db045e4bd6818306d50f2fa2ce
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

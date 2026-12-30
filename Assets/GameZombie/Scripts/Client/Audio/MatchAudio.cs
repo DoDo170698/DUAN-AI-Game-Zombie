@@ -19,6 +19,8 @@ namespace GameZombie.Client
         public LevelSound Level;
         /// <summary>The coach one can see. Null in a level without a rescue.</summary>
         public RescueBus Coach;
+        /// <summary>A scene of "Cúp Điện".</summary>
+        public bool Dark;
         /// <summary>The survivor heard from the inside, or -1 when bots play alone.</summary>
         public int PlayerId;
         private const float WetFrom = 0.3f, RainStepsBack = -4f;
@@ -82,7 +84,7 @@ namespace GameZombie.Client
         }
     }
 
-    internal enum DuckCause { Danger, Horde, OwnShot, Downed, Screech, BossWave, Speech, Warning, Voice, Blast, Count }
+    internal enum DuckCause { Danger, Horde, OwnShot, Downed, Screech, BossWave, Speech, Warning, Voice, Blast, Karaoke, Count }
 
     /// <summary>
     /// All sound of one match (08-audio-plan.md). Lives in the level scene and dies with it, so no loop can outlast a match.
@@ -101,11 +103,14 @@ namespace GameZombie.Client
         private SurvivorAudio _survivors;
         private ZombieAudio _zombies;
         private WorldAudio _world;
+        private KaraokeAudio _karaoke;
         private CardAudio _cards;
         private BossAudio _boss;
         private readonly EventEcho _echo = new EventEcho();
         private AmbienceZones _ambience;
         private RainAudio _rain;
+        /// <summary>Null where the street lamps burn.</summary>
+        private BlackoutAudio _dark;
         private MusicDirector _music;
         private AudioLowPassFilter _lowPass;
         private BarkVoices _speech;
@@ -127,7 +132,7 @@ namespace GameZombie.Client
             _context = new AudioContext
             {
                 Mix = mix, Pool = new AudioPool(voices, library, mix), Feel = feel, Listener = listener, PlayerId = playerId, View = runner.View,
-                Level = FindAnyObjectByType<LevelSound>(), Coach = FindAnyObjectByType<RescueBus>()
+                Level = FindAnyObjectByType<LevelSound>(), Coach = FindAnyObjectByType<RescueBus>(), Dark = BlackoutView.IsDark(gameObject)
             };
             _context.Special = new SpecialAudio(_context);
             _cards = new CardAudio(_context);
@@ -137,8 +142,10 @@ namespace GameZombie.Client
             _survivors = new SurvivorAudio(_context);
             _zombies = new ZombieAudio(_context);
             _world = new WorldAudio(_context);
+            _karaoke = new KaraokeAudio(_context);
             _ambience = new AmbienceZones(_context, voices, library);
             _rain = new RainAudio(_context, voices, library);
+            if (_context.Dark) _dark = new BlackoutAudio(_context);
             _music = new MusicDirector(_context, voices, library);
             if (!listener.TryGetComponent(out _lowPass)) _lowPass = listener.gameObject.AddComponent<AudioLowPassFilter>();
             _lowPass.cutoffFrequency = OpenLowPass;
@@ -208,6 +215,7 @@ namespace GameZombie.Client
             {
                 _survivors.StopLoops();
                 _world.StopLoops();
+                _karaoke.StopLoops();
                 _zombies.StopLoops();
                 _context.Special.StopLoops();
                 _boss.StopLoops();
@@ -233,11 +241,13 @@ namespace GameZombie.Client
                 _survivors.Update(dt);
                 _zombies.Update(dt);
                 _world.Update(dt);
+                _karaoke.Update();
                 Muffle(dt);
             }
             if (NoMusic) _context.Mix.Lower((int)DuckCause.Voice, AudioBus.Music, -80f, 0.001f, 1f, 1f);
             _ambience.Update(dt);
             _rain.Update(dt);
+            _dark?.Update(dt);
             _music.Update(dt);
             _speech?.Update(dt);
             _context.UpdateDelayed(dt);

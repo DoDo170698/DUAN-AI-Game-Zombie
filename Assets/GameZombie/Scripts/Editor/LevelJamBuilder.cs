@@ -29,7 +29,9 @@ namespace GameZombie.Editor
             [typeof(P02SanCho)] = new[] { new Item("Tricycle_Cargo", 47.3f, 103f, 90f), new Item("Bus_Coach", 16f, 65f), new Item("St_HuTieu_Cart", 35.8f, 82f, 90f) },
             [typeof(P04XomTro)] = new[] { new Item("Tricycle_Cargo", 2f, 43f), new Item("St_HuTieu_Cart", -15.3f, 26f, 90f), new Item("BanhMi_Cart", 15.4f, 31.5f, -90f) },
             [typeof(P05PhoQuan)] = new[] { new Item("Tricycle_Cargo", 7.3f, 38f), new Item("Bus_Coach", 13.2f, 3.5f), new Item("St_HuTieu_Cart", -9.2f, 12.4f) },
-            [typeof(P06BaiGiuXe)] = new[] { new Item("Tricycle_Cargo", -10f, 21f), new Item("Bus_Coach", 11.5f, 57.4f), new Item("St_HuTieu_Cart", -6.5f, 42.2f, 180f) }
+            [typeof(P06BaiGiuXe)] = new[] { new Item("Tricycle_Cargo", -10f, 21f), new Item("Bus_Coach", 11.5f, 57.4f), new Item("St_HuTieu_Cart", -6.5f, 42.2f, 180f) },
+            // Guests who tried to ride out through the lobby, and a noodle cart that never came further than the back alley.
+            [typeof(P07KaraokeNgoNho)] = new[] { new Item("Tricycle_Cargo", 6.6f, 3.6f, 14f), new Item("Motorbike_Street", -6.2f, 12.9f, 70f), new Item("St_HuTieu_Cart", -4.6f, 57.4f, 8f) }
         };
 
         public static void Add(LevelDefinition level, Transform rogue, LevelPlan plan)

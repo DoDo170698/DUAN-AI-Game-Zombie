@@ -56,8 +56,36 @@ Shader "GameZombie/HandheldLit"
             #pragma instancing_options renderinglayer
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RealtimeLights.hlsl"
+
+            // No beam shines on the gun as if it were nearer than a metre. That of the player starts half a metre behind the front
+            // sight: as soon as somebody stood at arm's length and the beam grew wide, the sight was a white patch.
+            Light GzLightOnGun(uint i, InputData data, half4 shadowMask, AmbientOcclusionFactor occlusion)
+            {
+                Light light = GetAdditionalLight(i, data, shadowMask, occlusion);
+                #if USE_CLUSTER_LIGHT_LOOP
+                    int at = i;
+                #else
+                    int at = GetPerObjectLightIndex(i);
+                #endif
+                #if USE_STRUCTURED_BUFFER_FOR_LIGHT_DATA
+                    float4 place = _AdditionalLightsBuffer[at].position;
+                    half beam = _AdditionalLightsBuffer[at].attenuation.z;
+                #else
+                    float4 place = _AdditionalLightsPosition[at];
+                    half beam = _AdditionalLightsAttenuation[at].z;
+                #endif
+                float3 way = place.xyz - data.positionWS * place.w;
+                // Only a spot light has an angle to fall off with.
+                if (beam > 0) light.distanceAttenuation *= min(dot(way, way), 1);
+                return light;
+            }
+            Light GzLightOnGun(uint i, float3 positionWS) { return GetAdditionalLight(i, positionWS); }
+            #define GetAdditionalLight GzLightOnGun
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
+            #undef GetAdditionalLight
             #include "../Weather/GZ_Weather.hlsl"
+            #include "../Weather/GZ_LampBody.hlsl"
 
             // Before exposure and grade. On screen the knee is about 155 of 255 and nothing gets over 222.
             #define KNEE 0.25h
@@ -85,7 +113,10 @@ Shader "GameZombie/HandheldLit"
                 InputData data;
                 InitializeInputData(input, surface.normalTS, data);
                 InitializeBakedGIData(input, data);
+                half3 gleam = GzLampBody(data.positionWS, data.normalWS, data.viewDirectionWS, lerp(kDielectricSpec.rgb, surface.albedo, surface.metallic),
+                    surface.smoothness, GzUneven(data.normalWS), 0, data.bakedGI);
                 color = UniversalFragmentPBR(data, surface);
+                color.rgb += gleam * surface.occlusion;
                 color.rgb = MixFog(color.rgb, data.fogCoord);
                 color.a = 1;
                 #ifdef _WRITE_RENDERING_LAYERS

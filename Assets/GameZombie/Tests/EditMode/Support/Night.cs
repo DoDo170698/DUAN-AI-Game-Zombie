@@ -45,6 +45,7 @@ namespace GameZombie.Tests
         public MatchConfig Config => _real.Config;
         public ISpecialView Specials => this;
         public ICardView Cards => this;
+        public IKaraokeView Karaoke { get; set; } = NoKaraoke.Instance;
         IBossView IMatchView.Boss => this;
 
         int IZombieHordeView.Capacity => Horde.Length;

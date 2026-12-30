@@ -203,6 +203,17 @@ Dùng Particle System có sẵn; không thêm Visual Effect Graph ở M1. Mọi 
 
 Còn lại dùng `URP/Lit`. Da, tóc, vải không có shader riêng ở M1.
 
+### 4.5 Bóng của người đi lại dưới đèn nướng sẵn (0.7)
+
+Đèn đường và biển hiệu là đèn Baked nên thứ gì đứng yên đã có bóng trong lightmap, còn người và zombie thì không. Từ 0.7:
+
+1. `StreetLamps` giao cho shader các đèn gần camera nhất, kèm bản đồ tường chắn của từng đèn (đã có từ phần khói bụi).
+2. `LampCasts` chọn 2/3/4 đèn (mức Vừa/Cao/Rất cao) chiếu nhiều nhất lên những người gần camera. Đèn được chọn giữ chỗ cho tới khi có đèn hơn hẳn; bóng hiện và tắt trong 0,35 giây.
+3. Mỗi đèn vẽ một ảnh chiều sâu chỉ có người và zombie (pass `LampCast` của `GZ_ZombieLit`, pass `Cast` của `GZ_LampCast` cho sáu nhân vật và thứ họ cầm). Dùng đúng LOD của bóng thường.
+4. Một lượt toàn màn hình (`Shade`) tính xem mỗi điểm ảnh bị ai che đèn nào, rồi bớt đúng phần sáng của đèn đó. Mép bóng rộng dần theo khoảng cách tới người đổ bóng. Tường, đường, đồ vật và chính người đều đi qua lượt này, nên không shader nào khác phải thêm biến thể.
+
+Ánh sáng trên thân: `GZ_LampBody.hlsl` lấy phần của đèn đường ra khỏi light probe (probe chỉ giữ một bậc cầu điều hòa nên hầu như không biết hướng) và chiếu lại từng đèn từ chỗ nó treo, có vệt bóng và viền sáng. Phần còn lại của probe chỉ bớt độ sáng, giữ nguyên sắc: trừ theo từng kênh màu thì đèn vàng để lại một lớp dư màu xanh. Viền sáng giúp thấy zombie trong tối (`_RimStrength`) cũng lấy màu của ánh sáng chung quanh. Dùng trong `GZ_ZombieLit`, `GZ_BodyLit` (nhân vật) và `GZ_HandheldLit` (súng, tay).
+
 ## 5. Ngân sách asset
 ### 5.1 Lưới và texture
 | Loại | Tam giác LOD0 | Texture mỗi bộ |

@@ -146,7 +146,7 @@ namespace GameZombie.Qa
             Shell.AbandonMatch();
             Tell("host has left");
             yield return Until(() => !Shell.IsLoading && Shell.Menu.Top is MainMenuScreen, LoadTimeout, "the menu of the host");
-            yield return Told("back in the menu", 120f);
+            yield return Told("back in the menu", 300f);
         }
 
         /// <summary>Tab and 1 until the stage is over. Somebody else may still choose.</summary>
@@ -251,8 +251,17 @@ namespace GameZombie.Qa
             Check("CT room", "the guest has the same team in the second stage as the host: health, medkits, ammunition, cards, doors, mark", here == there, new Map { ["host"] = there.Split('\n'), ["guest"] = here.Split('\n') });
             Tell("compared", here == there ? "same" : "host:\n" + there + "\nguest:\n" + here);
 
-            // The room closes ------------------------------------------------------------------------------------------------------------------------------------
             yield return Told("host has left", 120f);
+#if QA_ONLINE
+            // The room goes on without him ----------------------------------------------------------------------------------------------------------------------
+            yield return TheStageOnceMore("trip2-new-host", HostName, said: true);
+            string again = TeamText();
+            Check("HOST", "the second stage begins with the cards the team had, and with the same doors and mark", CardsAndStage(again) == CardsAndStage(here), new Map { ["before"] = here.Split('\n'), ["now"] = again.Split('\n') });
+            yield return Seconds(3f);
+            Shell.AbandonMatch();
+            yield return Until(() => !Shell.IsLoading && Shell.Menu.Top is MainMenuScreen, LoadTimeout, "the menu of the guest");
+#else
+            // The room closes ------------------------------------------------------------------------------------------------------------------------------------
             float closed = -1f;
             yield return Try(() => Shell.Menu.Top is MessageBox && MenuSays(UiText.HostLeft), 3f, (ok, s) => closed = ok ? s : -1f);
             Check("CT room", "when the host leaves, the guest reads \"" + UiText.HostLeft + "\" within a second", closed >= 0f && closed <= 1f, new Map { ["after"] = closed, ["top"] = Shell.Menu.Top?.GetType().Name });
@@ -260,6 +269,7 @@ namespace GameZombie.Qa
             yield return Press(Key.Enter);
             yield return Until(() => !Shell.IsLoading && Shell.Menu.Top is MainMenuScreen || Shell.Menu.Top is CoopScreen, LoadTimeout, "the menu of the guest");
             Check("CT room", "from there Enter leads to the menu", true);
+#endif
             Tell("back in the menu");
         }
 

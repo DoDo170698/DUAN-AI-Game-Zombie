@@ -1,5 +1,26 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-211388907628722623
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 885c4db3500b62f4f89c1e9b8bc974e7, type: 3}
+  m_Name: Street Air
+  m_EditorClassIdentifier: GameZombie.Client::GameZombie.Client.StreetAirFeature
+  m_Active: 1
+  _shader: {fileID: 4800000, guid: 860de1cbef824794686c3c8b0e9b7c11, type: 3}
+  _gather: {fileID: 7200000, guid: de9d4cc095f27f04295f14968f800154, type: 3}
+  _cells: {x: 160, y: 90, z: 0}
+  _haze: 0.012
+  _lamps: 8
+  _castShader: {fileID: 4800000, guid: ba67c3e83660b9d4d80766a6a49192da, type: 3}
+  _casts: 2
+  _castSize: 512
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27,7 +48,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: 478964104784726976}
-  m_RendererFeatureMap: ad6b866f10d7b46cc04bdbcd509fa506l
+  - {fileID: -211388907628722623}
+  m_RendererFeatureMap: ad6b866f10d7b46cc04bdbcd509fa50641065593e8fe10fdl
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3

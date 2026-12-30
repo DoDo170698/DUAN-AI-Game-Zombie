@@ -1,0 +1,64 @@
+// The nearest depth of ever larger squares of the picture, so that a ray crosses empty air in a few long steps and still
+// meets a lamp four pixels wide. StreetMirrorFeature runs both kernels; GZ_Mirror walks through the result.
+#pragma kernel First
+#pragma kernel Rest
+
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
+
+Texture2D<float> _GzDepth;
+RWTexture2D<float> _GzNearFrom, _GzNearA, _GzNearB, _GzNearC, _GzNearD;
+// Last pixel of the depth; depth of whatever is closer than the hands.
+float4 _GzNearSize;
+
+groupshared float s_Near[8][8];
+
+float Nearest(float a, float b)
+{
+#if UNITY_REVERSED_Z
+    return max(a, b);
+#else
+    return min(a, b);
+#endif
+}
+
+float Nearest(float a, float b, float c, float d) { return Nearest(Nearest(a, b), Nearest(c, d)); }
+
+// The hands and the gun stand in front of everything and are in no mirror.
+float Scene(int2 at)
+{
+    float depth = _GzDepth[min(at, int2(_GzNearSize.xy))];
+#if UNITY_REVERSED_Z
+    return depth > _GzNearSize.z ? 0 : depth;
+#else
+    return depth < _GzNearSize.z ? 1 : depth;
+#endif
+}
+
+float Square(uint2 at, uint step) { return Nearest(s_Near[at.y][at.x], s_Near[at.y][at.x + step], s_Near[at.y + step][at.x], s_Near[at.y + step][at.x + step]); }
+
+[numthreads(8, 8, 1)]
+void First(uint2 id : SV_DispatchThreadID, uint2 at : SV_GroupThreadID)
+{
+    int2 from = id * 2;
+    float near = Nearest(Scene(from), Scene(from + int2(1, 0)), Scene(from + int2(0, 1)), Scene(from + int2(1, 1)));
+    _GzNearA[id] = near;
+    s_Near[at.y][at.x] = near;
+    GroupMemoryBarrierWithGroupSync();
+    if (all((at & 1) == 0)) { near = Square(at, 1); _GzNearB[id >> 1] = near; s_Near[at.y][at.x] = near; }
+    GroupMemoryBarrierWithGroupSync();
+    if (all((at & 3) == 0)) { near = Square(at, 2); _GzNearC[id >> 2] = near; s_Near[at.y][at.x] = near; }
+    GroupMemoryBarrierWithGroupSync();
+    if (all(at == 0)) _GzNearD[id >> 3] = Square(at, 4);
+}
+
+[numthreads(8, 8, 1)]
+void Rest(uint2 id : SV_DispatchThreadID, uint2 at : SV_GroupThreadID)
+{
+    s_Near[at.y][at.x] = _GzNearFrom[id];
+    GroupMemoryBarrierWithGroupSync();
+    if (all((at & 1) == 0)) { float near = Square(at, 1); _GzNearA[id >> 1] = near; s_Near[at.y][at.x] = near; }
+    GroupMemoryBarrierWithGroupSync();
+    if (all((at & 3) == 0)) { float near = Square(at, 2); _GzNearB[id >> 2] = near; s_Near[at.y][at.x] = near; }
+    GroupMemoryBarrierWithGroupSync();
+    if (all(at == 0)) _GzNearC[id >> 3] = Square(at, 4);
+}

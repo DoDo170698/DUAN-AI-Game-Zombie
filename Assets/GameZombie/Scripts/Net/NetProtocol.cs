@@ -3,8 +3,8 @@ using System;
 namespace GameZombie.Net
 {
     public enum RejectCode : byte { Version, Config, Full, MatchOver, SentAway }
-    /// <summary>Enter, Room, Query, RoomInfo and Voice belong to the room around the matches, the others to one match.</summary>
-    internal enum PacketKind : byte { None, Hello, Accept, Reject, Snapshot, Input, Bye, Enter, Room, Query, RoomInfo, Voice }
+    /// <summary>Enter, Room, Query, RoomInfo, Voice and Will belong to the room around the matches, the others to one match.</summary>
+    internal enum PacketKind : byte { None, Hello, Accept, Reject, Snapshot, Input, Bye, Enter, Room, Query, RoomInfo, Voice, Will }
 
     /// <summary>Tuning that does not change the packet format. Ticks are simulation steps, 60 per second.</summary>
     public sealed class NetSettings
@@ -46,7 +46,7 @@ namespace GameZombie.Net
     public static class NetProtocol
     {
         /// <summary>Raise it with every change of the packet format, or of what every machine works out for itself from the seed (MatchLayout).</summary>
-        public const ushort Version = 14;
+        public const ushort Version = 15;
         internal const uint Magic = 0x5A4D3247u;
         internal const int ChecksumBytes = 4;
         internal const int MaxPacketBytes = 4096;
@@ -72,7 +72,7 @@ namespace GameZombie.Net
             for (int i = 0; i < ChecksumBytes; i++) if (packet[content + i] != (byte)(sum >> (8 * i))) return false;
             reader = new BitReader(packet, content);
             kind = (PacketKind)reader.Read(8);
-            return kind != PacketKind.None && kind <= PacketKind.Voice;
+            return kind != PacketKind.None && kind <= PacketKind.Will;
         }
 
         private static uint Checksum(byte[] data, int length)

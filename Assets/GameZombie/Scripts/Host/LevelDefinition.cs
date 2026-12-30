@@ -42,6 +42,7 @@ namespace GameZombie.Host
         public CircleDef[] Circles = new CircleDef[0];
         public Vector3 BossSpawn;
         public GuardPath[] GuardPaths = new GuardPath[0];
+        public KaraokeDef[] Karaoke = new KaraokeDef[0];
         [Header("A stage of a run")]
         /// <summary>Three places for each door, west to east. A stage opens one of them; none in a level of its own.</summary>
         public DoorSpot[] OutOfFirst = new DoorSpot[0], IntoSecond = new DoorSpot[0], OutOfSecond = new DoorSpot[0];
@@ -110,7 +111,8 @@ namespace GameZombie.Host
             ObstacleGroups = ObstacleGroups.Length,
             Circles = (CircleDef[])Circles.Clone(),
             BossSpawn = BossSpawn,
-            GuardPaths = (GuardPath[])GuardPaths.Clone()
+            GuardPaths = (GuardPath[])GuardPaths.Clone(),
+            Karaoke = (KaraokeDef[])Karaoke.Clone()
         };
 
         // Things that zombies drop appear in the first of these, and what is found lies in the others. A scene never holds any itself.

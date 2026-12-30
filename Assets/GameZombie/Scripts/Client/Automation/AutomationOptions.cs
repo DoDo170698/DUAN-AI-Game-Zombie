@@ -55,8 +55,12 @@ namespace GameZombie.Client
         public int Players { get; private set; }
         /// <summary>Name of the player for this run, or null. The saved one stays.</summary>
         public string Name { get; private set; }
-        /// <summary>Address of the host to join, or null.</summary>
+        /// <summary>Address of the host to join, or the code of his room. Null joins nobody.</summary>
         public string Join { get; private set; }
+        /// <summary>Host: also friends in other networks, by a code. Without it nothing that was started with options asks a server on the Internet, unless Join is a code.</summary>
+        public bool Online { get; private set; }
+        /// <summary>The code the room gets, for a second machine that has to know it in advance. Null makes a new one.</summary>
+        public string OnlineCode { get; private set; }
         /// <summary>Added to everything this end sends: seconds one way, and the share that gets lost.</summary>
         public float NetDelay { get; private set; }
         public float NetLoss { get; private set; }
@@ -150,6 +154,11 @@ namespace GameZombie.Client
                     case "-gz-lan": options.LocalNetwork = true; break;
                     case "-gz-port": options.Port = PortNumber(Value(args, ref i)); break;
                     case "-gz-join": options.Join = Value(args, ref i); break;
+                    case "-gz-online":
+                        options.Online = options.LocalNetwork = true;
+                        // The code may be left out.
+                        if (i + 1 < args.Length && !args[i + 1].StartsWith("-")) options.OnlineCode = CodeOf(args[++i]);
+                        break;
                     case "-gz-net-sim": options.SetPoorLine(Value(args, ref i)); break;
                     case "-gz-net-bench": options.NetBench = true; break;
                     case "-gz-speed": options.Speed = float.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
@@ -165,6 +174,7 @@ namespace GameZombie.Client
                 if (options.Stage == 1 && options.Road != RouteMark.Familiar) throw new ArgumentException("The road into the first stage is always quen.");
                 if (options.Stage == LastStage && options.Road == RouteMark.Rain) throw new ArgumentException("It rains in stages 2 and 3 only.");
                 if (options.Stage == LastStage && options.Road == RouteMark.Jam) throw new ArgumentException("Roads are jammed in stages 2 and 3 only.");
+                if (options.Stage == LastStage && options.Road == RouteMark.Blackout) throw new ArgumentException("The power is out in stages 2 and 3 only.");
             }
             if (options.Special == SpecialKind.Showman && options.Stage > 0 && options.Stage < LastStage) throw new ArgumentException("The showman comes to a quick match and to stage " + LastStage + " only.");
             if (options.Special != SpecialKind.None && options.Join != null) throw new ArgumentException("-gz-special is for the host of the room.");
@@ -197,7 +207,8 @@ namespace GameZombie.Client
                 case "imang": return RouteMark.Quiet;
                 case "mua": return RouteMark.Rain;
                 case "ketxe": return RouteMark.Jam;
-                default: throw new ArgumentException("-gz-road must be quen, dong, imang, mua or ketxe, not " + name + ".");
+                case "cupdien": return RouteMark.Blackout;
+                default: throw new ArgumentException("-gz-road must be quen, dong, imang, mua, ketxe or cupdien, not " + name + ".");
             }
         }
 
@@ -221,6 +232,8 @@ namespace GameZombie.Client
             if (int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int port) && port > 0 && port < 65536) return port;
             throw new ArgumentException(text + " is not a port.");
         }
+
+        private static string CodeOf(string text) => RoomCode.TryRead(text, out string code) ? code : throw new ArgumentException(text + " is not the code of a room.");
 
         /// <param name="text">Milliseconds one way and percent lost: "75,5".</param>
         private void SetPoorLine(string text)

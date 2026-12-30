@@ -3,7 +3,7 @@ using UnityEngine;
 namespace GameZombie.Sim
 {
     /// <summary>What a bot is busy with. Shooting runs alongside whenever the hands are free.</summary>
-    internal enum BotGoal : byte { Follow, CatchUp, Revive, Guard, HealSelf, HealOther, Pickup, DefendZone, Board, Lead, Special, Cabinet, ShutDoor, Boss, Horn, Gather, Wait }
+    internal enum BotGoal : byte { Follow, CatchUp, Revive, Guard, HealSelf, HealOther, Pickup, DefendZone, Board, Lead, Special, Cabinet, ShutDoor, Boss, Horn, Gather, Wait, Karaoke }
 
     /// <summary>
     /// Plays one survivor through the same commands a human sends (BR-19). Goals are chosen every botThinkInterval in the
@@ -195,6 +195,8 @@ namespace GameZombie.Sim
             if (target >= 0) return BotGoal.Guard;
             target = 0;
             if (_board.HornId == _id) return BotGoal.Horn;
+            target = _squad.Karaoke.SpeakerFor(_id);
+            if (target >= 0) return BotGoal.Karaoke;
             if (IsCalled(self, out BotGoal called, out target)) return called;
             if (WantsItem(view, self, out target)) return BotGoal.Pickup;
             target = (int)_squad.Boss.DutyOf(_id);
@@ -243,6 +245,7 @@ namespace GameZombie.Sim
                 case BotGoal.Pickup: _mover.GoTo(view.Pickup(_goalTarget).Position, reach * 0.8f); break;
                 case BotGoal.Cabinet: _mover.GoTo(view.Level.Cabinets[_goalTarget].Position, reach * 0.8f); break;
                 case BotGoal.Horn: _mover.GoTo(view.Cards.Team.HornPlace, reach * 0.8f); break;
+                case BotGoal.Karaoke: _mover.GoTo(view.Level.Karaoke[_goalTarget].Stand, CloseArriveDistance); break;
                 case BotGoal.ShutDoor: _mover.GoTo(view.Level.Exit.Door, reach * 0.8f); break;
                 case BotGoal.HealSelf: _mover.Stop(); break;
                 case BotGoal.Guard: GoNear(self, view.Survivor(_goalTarget).Position, GuardDistance); break;
@@ -562,6 +565,9 @@ namespace GameZombie.Sim
                 case BotGoal.Horn:
                     if (view.Match.Tick % 2 == 0) Interact(view, self, InteractKind.StartHorn, 0, ref command, ref buttons);
                     return false;
+                case BotGoal.Karaoke:
+                    if (view.Match.Tick % 2 == 0) Interact(view, self, InteractKind.StartKaraoke, _goalTarget, ref command, ref buttons);
+                    return false;
                 case BotGoal.ShutDoor: return Interact(view, self, InteractKind.CloseSafeDoor, 0, ref command, ref buttons);
                 case BotGoal.Boss: return _squad.Boss.Presses(self) && Interact(view, self, InteractKind.ThrowSwitch, _squad.Boss.Circle, ref command, ref buttons);
                 case BotGoal.Lead:
@@ -669,6 +675,7 @@ namespace GameZombie.Sim
                 case BotGoal.Revive:
                 case BotGoal.ShutDoor:
                 case BotGoal.Horn:
+                case BotGoal.Karaoke:
                 case BotGoal.Board: return true;
                 case BotGoal.Lead: return false;
                 case BotGoal.Special: return _specialist.Hurries(view, self);

@@ -33,6 +33,8 @@ namespace GameZombie.Sim
         public CarriedSurvivor[] Team;
         public uint TeamCards;
         public byte TeamTurns, TeamTurnsDone;
+        /// <summary>How many of the next cards of the team are rare or better: the reward for a road in the dark, not yet paid.</summary>
+        public byte RareTeamTurns;
         public float Elapsed;
         public int Kills;
         /// <summary>The kind of night, the same from the first stage to the last.</summary>

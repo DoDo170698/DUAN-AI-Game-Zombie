@@ -8,6 +8,8 @@ namespace GameZombie.Editor
     public sealed class EnvAssetImport : AssetPostprocessor
     {
         private const string Mesh = EnvKit.Folder + "/", TexturePrefix = "T_Env_";
+        /// <summary>Colour without alpha and full of grain: half the bytes look the same there.</summary>
+        private static readonly string[] Grainy = { "Asphalt", "BrickExposed", "Concrete", "PlasterCement", "PlasterCream", "PlasterMossy", "PlasterOchre", "PlasterTeal", "Sidewalk", "TinGrey", "TinRust" };
 
         public override uint GetVersion() => 1;
 
@@ -18,6 +20,10 @@ namespace GameZombie.Editor
             var importer = (TextureImporter)assetImporter;
             bool normal = file.EndsWith("_N", StringComparison.Ordinal), mask = file.EndsWith("_MOS", StringComparison.Ordinal);
             bool sky = file.Contains("NightSky"), decal = file.Contains("_Decal");
+            int largest = sky ? 4096 : HqKit.Largest(file);
+            // Nobody sees where gloss is only half as fine as colour and shape. The pages of the HQ kit hold many things each and stay as they are.
+            if (mask && !file.StartsWith(HqKit.Texture, StringComparison.Ordinal)) largest = Mathf.Min(largest, 1024);
+            bool grainy = file.EndsWith("_BC", StringComparison.Ordinal) && Array.Exists(Grainy, name => file.StartsWith(TexturePrefix + name, StringComparison.Ordinal));
             importer.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
             // A .meta with nothing but a GUID reads as a cube map.
             importer.textureShape = TextureImporterShape.Texture2D;
@@ -25,18 +31,18 @@ namespace GameZombie.Editor
             importer.mipmapEnabled = !sky;
             importer.isReadable = false;
             importer.streamingMipmaps = !sky;
-            importer.maxTextureSize = sky ? 4096 : 2048;
+            importer.maxTextureSize = largest;
             importer.wrapMode = decal ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
             importer.anisoLevel = file.Contains("Asphalt") || file.Contains("Concrete") || file.Contains("Floor") || file.Contains("Sidewalk") || file.Contains("DressGround") ? 8 : 4;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;
             // Keeps the grid of the air conditioner and the crate from vanishing in the distance.
-            bool cutout = file == "T_Env_CrateOpen_BC" || file == "T_Env_Litter_BC" || file == "T_Env_AirconA_BC" || file == "T_Env_DressPaper_BC";
+            bool cutout = file == "T_Env_CrateOpen_BC" || file == "T_Env_Litter_BC" || file == "T_Env_AirconA_BC" || file == "T_Env_DressPaper_BC" || HqKit.IsCutout(file);
             importer.mipMapsPreserveCoverage = cutout;
             importer.alphaTestReferenceValue = 0.5f;
             TextureImporterPlatformSettings pc = importer.GetPlatformTextureSettings("Standalone");
             pc.overridden = true;
-            pc.maxTextureSize = sky ? 4096 : 2048;
-            pc.format = normal ? TextureImporterFormat.BC5 : TextureImporterFormat.BC7;
+            pc.maxTextureSize = largest;
+            pc.format = normal ? TextureImporterFormat.BC5 : grainy ? TextureImporterFormat.DXT1 : TextureImporterFormat.BC7;
             pc.compressionQuality = 50;
             importer.SetPlatformTextureSettings(pc);
         }

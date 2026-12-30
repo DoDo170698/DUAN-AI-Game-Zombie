@@ -76,6 +76,9 @@ namespace GameZombie.Client
         private ImpactDecals _bloodMarks, _bulletMarks;
         private SpentCases _cases;
         private RainView _rain;
+        /// <summary>Null where the street lamps burn.</summary>
+        private BlackoutView _dark;
+        private KaraokeView _karaoke;
         private StreetLife _street;
         private Transform _eyes;
         private MaterialPropertyBlock _flashColor;
@@ -145,6 +148,7 @@ namespace GameZombie.Client
             // Null in a scene from before the street came to life.
             if (_art.Street?.Life != null) _street = StreetLife.Create(gameObject, _art.Street);
             if (_art.Coach != null) _coach = RescueBus.Create(_art.Coach, transform, _runner, _street);
+            if (BlackoutView.IsDark(gameObject)) _dark = new BlackoutView(_art.Glow, _zombies);
             _flashColor = new MaterialPropertyBlock();
             for (int i = 0; i < TracerCount; i++) _tracers[i].Line = CreateTracer();
             for (int i = 0; i < FlashCount; i++) _flashes[i] = CreateFlash();
@@ -183,7 +187,11 @@ namespace GameZombie.Client
         /// <summary>Null in a dry stage, in a scene without a camera or from before the weather.</summary>
         internal RainView Rain => _rain;
 
-        private void OnDestroy() => _rain?.Release();
+        private void OnDestroy()
+        {
+            _rain?.Release();
+            _dark?.Release();
+        }
 
         private void OnDisable()
         {
@@ -515,7 +523,12 @@ namespace GameZombie.Client
             _bulletMarks.Draw(dt);
             _bloodMarks.Draw(dt);
             _cases.Draw(dt);
+            _dark?.Draw(_runner.View, _flashScale < 1f);
+            // Rain and the lamps of the karaoke ask where the player is; without a camera nobody looks.
+            if (_eyes == null && Camera.main != null) _eyes = Camera.main.transform;
+            if (_eyes == null) return;
             _rain?.Draw(_eyes.position, _runner.View.Rain, _flashScale < 1f, dt);
+            if (_runner.View.Karaoke.Count > 0) (_karaoke ??= new KaraokeView(transform, _runner.View.Karaoke.Count)).Draw(_runner.View, _eyes.position, _flashScale < 1f);
         }
 
         /// <summary>

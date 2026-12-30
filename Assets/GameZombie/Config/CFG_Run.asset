@@ -88,6 +88,7 @@ MonoBehaviour:
     <quietNoiseScale>k__BackingField: 1.3
     <quietGuards>k__BackingField: 2
     <quietMedkits>k__BackingField: 2
+    <houseCrowdScale>k__BackingField: 0.8
     <longWarningScale>k__BackingField: 1.5
     _difficulties:
     - <hordeScale>k__BackingField: 0.8
@@ -111,6 +112,9 @@ MonoBehaviour:
     <rainChance>k__BackingField: 0.5
     <jamChance>k__BackingField: 0.35
     <jamAmmoBoxes>k__BackingField: 2
+    <darkChance>k__BackingField: 0.8
+    <darkPairs>k__BackingField: 7
+    <darkVisionRange>k__BackingField: 15
     <morePairs>k__BackingField: 1
     <rainNoiseScale>k__BackingField: 0.6
     <rainFadeSeconds>k__BackingField: 6

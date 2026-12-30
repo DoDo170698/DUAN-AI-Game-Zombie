@@ -63,6 +63,7 @@ namespace GameZombie.Editor
             string[] later = RunPairs.All.Select(MoreStages.SceneOf).Select(System.IO.Path.GetFileNameWithoutExtension).Except(built).ToArray();
             if (later.Length > 0) Debug.LogWarning("Runs lead through the first pairs only. Not in the build: " + string.Join(", ", later));
             serialized.FindProperty("_values").FindPropertyRelative("<morePairs>k__BackingField").boolValue = later.Length == 0;
+            serialized.FindProperty("_values").FindPropertyRelative("<darkPairs>k__BackingField").intValue = StageDark.Offered(built);
             serialized.ApplyModifiedPropertiesWithoutUndo();
             string[] missing = MissingScenes(asset.Values, built);
             if (missing.Length > 0) Debug.LogWarning("Runs are off, the menu offers single matches only. Not in the build: " + string.Join(", ", missing));

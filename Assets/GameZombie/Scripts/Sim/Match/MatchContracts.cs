@@ -74,6 +74,7 @@ namespace GameZombie.Sim
         public Vector3 RescueZoneCenter { get; internal set; }
         public IReadOnlyList<SpawnPose> HoldoutPoints { get; internal set; }
         public IReadOnlyList<CabinetDef> Cabinets { get; internal set; } = Array.Empty<CabinetDef>();
+        public IReadOnlyList<KaraokeDef> Karaoke { get; internal set; } = Array.Empty<KaraokeDef>();
         public IReadOnlyList<MannequinSpot> MannequinSpots { get; internal set; } = Array.Empty<MannequinSpot>();
         /// <summary>Sets of obstacles in the scene; a match switches on one of them.</summary>
         public int ObstacleGroups { get; internal set; }
@@ -120,6 +121,7 @@ namespace GameZombie.Sim
         IBossView Boss => NoBoss.Instance;
         IMarkView Marks => NoMarks.Instance;
         IRunView Run => NoRun.Instance;
+        IKaraokeView Karaoke => NoKaraoke.Instance;
         /// <summary>How hard it rains: 0 is dry, 1 is a downpour. It comes up at the start of a rainy stage and stays.</summary>
         float Rain => RunRules.Rain(this);
     }

@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 f7dabcbf32e80f45cdbd8cf3a9fc03ca2a8b4f75516babacf45610187e56b78d, 4700572 byte).
+Trang nguồn: https://sketchfab.com/3d-models/pole-transformer-free-3d-model-63ebe45426574170aed7f7d0c786d3a4
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

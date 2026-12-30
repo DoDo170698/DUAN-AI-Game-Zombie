@@ -59,10 +59,12 @@ namespace GameZombie.Editor
 
             SkinnedMeshRenderer[] skins = root.GetComponentsInChildren<SkinnedMeshRenderer>(true).OrderBy(skin => skin.name, StringComparer.Ordinal).ToArray();
             if (skins.Length != Heights.Length) throw new InvalidOperationException(person + " has " + skins.Length + " meshes, not " + Heights.Length + ".");
-            Material material = SaveMaterial(person);
+            body._stow = SurvivorGear.Stow(person);
+            // The second part of every mesh is what the survivor carries.
+            Material[] materials = skins.Any(skin => skin.sharedMesh.subMeshCount > 1) ? new[] { SaveMaterial(person), SaveMaterial(person, "_Gear") } : new[] { SaveMaterial(person) };
             foreach (SkinnedMeshRenderer skin in skins)
             {
-                skin.sharedMaterial = material;
+                skin.sharedMaterials = materials.Take(skin.sharedMesh.subMeshCount).ToArray();
                 skin.rootBone = rig.Joints[0];
                 // Nothing measures the skin at run time: the box holds every pose, also the fallen one.
                 skin.localBounds = new Bounds(Vector3.zero, Vector3.one * 2.4f);
@@ -115,23 +117,29 @@ namespace GameZombie.Editor
             return new HandPoser(Joint("UpperArm"), Joint("Forearm"), Joint("Forearm"), hand, fingers, skin, knuckles, palm, Bone("Socket_Weapon_" + side).position);
         }
 
-        private static Material SaveMaterial(string person)
+        private static Material SaveMaterial(string person, string part = "")
         {
-            string folder = Folder + "Survivor_" + person + "/", name = "Survivor_" + person, path = folder + "M_" + name + ".mat";
+            string folder = Folder + "Survivor_" + person + "/", name = "Survivor_" + person + part, path = folder + "M_" + name + ".mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            var shader = BuildPaths.Load<Shader>("Assets/GameZombie/Art/Shaders/Weapons/GZ_BodyLit.shader");
             if (material == null)
             {
-                material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                material = new Material(shader);
                 AssetDatabase.CreateAsset(material, path);
             }
+            // One from before had the shader of URP; the maps have the same names.
+            if (material.shader != shader) material.shader = shader;
             string color = folder + "T_" + name + "_BC.png";
             var surface = BuildPaths.Load<Texture2D>(folder + "T_" + name + "_MOS.png");
             material.SetTexture("_BaseMap", BuildPaths.Load<Texture2D>(color));
             material.SetTexture("_BumpMap", BuildPaths.Load<Texture2D>(folder + "T_" + name + "_N.png"));
             material.SetTexture("_MetallicGlossMap", surface);
+            material.SetTexture("_OcclusionMap", surface);
             material.SetFloat("_Smoothness", 1f);
+            material.SetFloat("_OcclusionStrength", 1f);
             material.EnableKeyword("_NORMALMAP");
             material.EnableKeyword("_METALLICSPECGLOSSMAP");
+            material.EnableKeyword("_OCCLUSIONMAP");
             // Only bodies with hair cards have holes in the colour map.
             if (((TextureImporter)AssetImporter.GetAtPath(color)).DoesSourceTextureHaveAlpha())
             {

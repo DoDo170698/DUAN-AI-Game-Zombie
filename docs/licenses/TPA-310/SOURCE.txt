@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 d22fa495dcdcd080fff3dfd84b20b487fc9281817450c4864f3ff32a4e3a5860, 4450505 byte).
+Trang nguồn: https://sketchfab.com/3d-models/bamboo-a02bf0e3ffe44617ad49daf3cd94fe59
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

@@ -43,12 +43,13 @@ namespace GameZombie.Client
                 case RoutePiece.P04: return T("Xóm Trọ", "Boarding Row");
                 case RoutePiece.P05: return T("Phố Quán", "Food Street");
                 case RoutePiece.P06: return ParkingLot;
+                case RoutePiece.P07: return KaraokeHouse;
                 default: return "";
             }
         }
 
         public static string Mark(RouteMark mark) =>
-            mark == RouteMark.Crowded ? T("Đông Người", "Crowded") : mark == RouteMark.Quiet ? T("Im Ắng", "Dead Quiet") : mark == RouteMark.Rain ? T("Mưa Lớn", "Heavy Rain") : mark == RouteMark.Jam ? Jam : T("Đường Quen", "Familiar Road");
+            mark == RouteMark.Crowded ? T("Đông Người", "Crowded") : mark == RouteMark.Quiet ? T("Im Ắng", "Dead Quiet") : mark == RouteMark.Rain ? T("Mưa Lớn", "Heavy Rain") : mark == RouteMark.Jam ? Jam : mark == RouteMark.Blackout ? Blackout : T("Đường Quen", "Familiar Road");
 
         /// <summary>Where a road leads and what kind it is.</summary>
         public static string Road(in StagePlan plan) =>
@@ -67,6 +68,7 @@ namespace GameZombie.Client
                         Percent(1f - config.quietHordeScale) + " smaller hordes, but expect the " + Special(SpecialKind.Guard) + ", and noise carries " + Percent(config.quietNoiseScale - 1f) + " farther");
                 case RouteMark.Rain: return T("Khó nghe thấy zombie đang tới gần", "Hard to hear zombies coming");
                 case RouteMark.Jam: return JamRisk;
+                case RouteMark.Blackout: return BlackoutRisk(config);
                 default: return T("Không có gì lạ", "Nothing unusual");
             }
         }
@@ -80,6 +82,7 @@ namespace GameZombie.Client
                 case RouteMark.Quiet: return T("Thêm " + config.quietMedkits + Nb + "túi cứu thương", Many(config.quietMedkits, "extra medkit", "extra medkits"));
                 case RouteMark.Rain: return T("Mọi tiếng động chỉ vang xa " + Percent(config.rainNoiseScale) + " bình thường", "Noise carries only " + Percent(config.rainNoiseScale) + " as far");
                 case RouteMark.Jam: return JamGain(config.jamAmmoBoxes);
+                case RouteMark.Blackout: return BlackoutGain;
                 default: return T("Thêm " + config.familiarAmmoBoxes + Nb + "hộp đạn", Many(config.familiarAmmoBoxes, "extra ammo box", "extra ammo boxes"));
             }
         }

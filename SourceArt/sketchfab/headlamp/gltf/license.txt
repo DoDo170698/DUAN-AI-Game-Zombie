@@ -1,0 +1,11 @@
+Model Information:
+* title:	Flashlight
+* source:	https://sketchfab.com/3d-models/flashlight-acc058520f7d47f7b31b6e3d1dabf19a
+* author:	Georg_Evd (https://sketchfab.com/Georg_Evd)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Flashlight" (https://sketchfab.com/3d-models/flashlight-acc058520f7d47f7b31b6e3d1dabf19a) by Georg_Evd (https://sketchfab.com/Georg_Evd) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

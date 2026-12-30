@@ -20,6 +20,8 @@ namespace GameZombie.Editor
             ZombieArtBuilder.Build();
             VfxArtBuilder.Build();
             EnvKit.Build();
+            HqKit.Build();
+            KrKit.Build();
             RescueBusBuilder.Build();
             PrefabBuilder.Build();
             AudioBuilder.Build();
@@ -53,6 +55,8 @@ namespace GameZombie.Editor
         {
             try { EnvBake.BakeAll(); }
             finally { EnvBake.RestoreCache(); }
+            // The road without power waits for the light of its scenes.
+            ConfigBuilder.OfferRuns();
             RenderBackdrops();
             EditorUtility.UnloadUnusedAssetsImmediate();
             PlayerBuilder.BuildWindows();

@@ -12,7 +12,7 @@ namespace GameZombie.Client
     /// </summary>
     internal sealed class ResultsScreen : GzScreen
     {
-        private const long LockMs = 500, UnlockedMs = 600, SpeechMs = 100;
+        private const long LockMs = 500, UnlockedMs = 600, SpeechMs = 100, WaitsForMs = 250;
         private const int MostPictures = 3;
         private const int WholeTeam = -1;
         /// <summary>The team did not get to the end of its last road.</summary>
@@ -33,6 +33,8 @@ namespace GameZombie.Client
         /// <param name="stage">What the match was a stage of.</param>
         public ResultsScreen(GameShell shell, IMatchView view, int playerId, RunStage stage)
         {
+            // The host may go while everybody reads this, and then the buttons are others.
+            Again = () => new ResultsScreen(shell, view, playerId, stage);
             style.backgroundColor = new Color(Palette.Ink.r, Palette.Ink.g, Palette.Ink.b, 0.94f);
             style.alignItems = Align.Center;
             MatchState match = view.Match;
@@ -131,6 +133,8 @@ namespace GameZombie.Client
             {
                 Label waiting = UiKit.Text(buttons, "t-button is-second", UiText.WaitingForHost);
                 waiting.style.marginRight = 48f;
+                // The host may be another one by now, or somebody is just taking his place.
+                schedule.Execute(() => waiting.text = shell.Rooms.WaitsFor).Every(WaitsForMs);
             }
             if (stage.Exists)
             {
@@ -140,7 +144,7 @@ namespace GameZombie.Client
                 Offer(buttons, UiText.TripPicture, () => shell.Menu.Open(new PictureScreen(shell, trip)));
             }
             if (room == null) Offer(buttons, UiText.ToMenu, shell.ToMenu);
-            else Offer(buttons, room.IsHost ? UiText.CloseRoom : UiText.LeaveRoom, shell.AbandonMatch);
+            else Offer(buttons, room.GoodBye, shell.AbandonMatch);
             var offers = buttons.Query<GzButton>().ToList();
             FirstFocus = offers[0];
             offers[offers.Count - 1].style.marginRight = 0f;

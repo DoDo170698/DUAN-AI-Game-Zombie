@@ -16,6 +16,7 @@ namespace GameZombie.Net
         /// <summary>Another build; its rules or packets differ.</summary>
         public bool OtherVersion { get; internal set; }
         internal uint Id;
+        internal byte Reign;
         internal float Silence;
     }
 
@@ -26,7 +27,7 @@ namespace GameZombie.Net
         private const int MostRooms = 32, MostCards = 8, MostPacketsPerUpdate = 128;
 
         private readonly ulong _rulesHash;
-        private readonly int _port;
+        private readonly int _port, _ports;
         private readonly bool _broadcasts;
         private readonly List<Socket> _sockets = new List<Socket>();
         private readonly List<FoundRoom> _rooms = new List<FoundRoom>();
@@ -36,12 +37,17 @@ namespace GameZombie.Net
         private float _untilAsk, _untilLook;
 
         /// <param name="broadcasts">False looks for rooms on this machine only.</param>
-        public RoomFinder(ulong rulesHash, int port = UdpTransport.DefaultPort, bool broadcasts = true)
+        /// <param name="ports">So many in a row are asked.</param>
+        public RoomFinder(ulong rulesHash, int port = UdpTransport.DefaultPort, bool broadcasts = true, int ports = 1)
         {
             _rulesHash = rulesHash;
             _port = port;
+            _ports = ports;
             _broadcasts = broadcasts;
         }
+
+        /// <summary>These are asked by themselves as well: not every VPN carries a question to everybody.</summary>
+        internal List<IPAddress> Also { get; } = new List<IPAddress>();
 
         /// <summary>In the order they were found.</summary>
         public IReadOnlyList<FoundRoom> Rooms => _rooms;
@@ -95,7 +101,7 @@ namespace GameZombie.Net
             }
         }
 
-        private static void AddCards(List<IPAddress> cards)
+        internal static void AddCards(List<IPAddress> cards)
         {
             try
             {
@@ -118,15 +124,21 @@ namespace GameZombie.Net
             int length = Discovery.WriteQuery(_packet, _nonce);
             foreach (Socket socket in _sockets)
             {
-                IPAddress target = IPAddress.IsLoopback(((IPEndPoint)socket.LocalEndPoint).Address) ? IPAddress.Loopback : IPAddress.Broadcast;
-                try
-                {
-                    socket.SendTo(_packet, 0, length, SocketFlags.None, new IPEndPoint(target, _port));
-                }
-                catch (SocketException)
-                {
-                    // No way out through this card right now.
-                }
+                bool own = IPAddress.IsLoopback(((IPEndPoint)socket.LocalEndPoint).Address);
+                Ask(socket, own ? IPAddress.Loopback : IPAddress.Broadcast, length);
+                if (!own) foreach (IPAddress address in Also) Ask(socket, address, length);
+            }
+        }
+
+        private void Ask(Socket socket, IPAddress address, int length)
+        {
+            try
+            {
+                for (int port = _port; port < _port + _ports; port++) socket.SendTo(_packet, 0, length, SocketFlags.None, new IPEndPoint(address, port));
+            }
+            catch (SocketException)
+            {
+                // No way out through this card right now.
             }
         }
 
@@ -146,7 +158,8 @@ namespace GameZombie.Net
                     return changed;
                 }
                 var info = new RoomInfo();
-                if (((IPEndPoint)_from).Port != _port || !NetProtocol.TryOpen(_packet, length, out PacketKind kind, out BitReader reader) || kind != PacketKind.RoomInfo ||
+                int port = ((IPEndPoint)_from).Port;
+                if (port < _port || port >= _port + _ports || !NetProtocol.TryOpen(_packet, length, out PacketKind kind, out BitReader reader) || kind != PacketKind.RoomInfo ||
                     !info.Read(ref reader) || info.Nonce != _nonce) continue;
                 changed |= Add(info, (IPEndPoint)_from);
             }
@@ -156,13 +169,14 @@ namespace GameZombie.Net
         private bool Add(in RoomInfo info, IPEndPoint from)
         {
             uint id = info.RoomId;
-            FoundRoom room = _rooms.Find(known => known.Id == id);
+            byte reign = info.Reign;
+            // A room that has changed its host is there twice until the old one is forgotten.
+            FoundRoom room = _rooms.Find(known => known.Id == id && known.Reign == reign);
             bool fresh = room == null;
             if (fresh)
             {
                 if (_rooms.Count >= MostRooms) return false;
-                string address = from.Address + (from.Port == UdpTransport.DefaultPort ? "" : ":" + from.Port);
-                _rooms.Add(room = new FoundRoom { Id = id, Address = address });
+                _rooms.Add(room = new FoundRoom { Id = id, Reign = reign, Address = UdpTransport.Write(from) });
             }
             bool other = info.Version != NetProtocol.Version || info.RulesHash != _rulesHash, fighting = info.Phase == RoomPhase.Match;
             bool changed = fresh || room.People != info.People || room.Fighting != fighting || room.Full != info.Full || room.OtherVersion != other || room.HostName != info.HostName;

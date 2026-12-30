@@ -98,7 +98,7 @@ namespace GameZombie.Tests
         {
             Assert.AreEqual(4, WorldLayout.Survivor.Fields[SurvivorField.Action].Full);
             Assert.AreEqual(3, WorldLayout.Special.Fields[SpecialField.Kind].Full);
-            var layout = new WorldLayout(6, 1, 2, 150, 0, WorldLayout.MostCircles);
+            var layout = new WorldLayout(6, 1, 2, 150, 0, WorldLayout.MostCircles, karaoke: WorldLayout.MostKaraoke);
             var data = new byte[256];
             var writer = new BitWriter(data);
             for (int type = 0; type < 128; type++)

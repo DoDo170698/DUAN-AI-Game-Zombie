@@ -61,6 +61,8 @@ Game hiện tiếng Anh thì bấm nút **Tiếng Việt** ở góc dưới bên
 2. **Bị vây thì bấm F trước.** Đẩy chúng ra rồi mới bắn.
 3. **Cứu người gục.** Lại gần, giữ **E** 4 giây. Lần gục đầu có 40 giây để cứu, các lần sau ngắn hơn. Chính bạn gục thì vẫn bắn được súng lục.
 4. **Zombie nghe thấy bạn.** Đi lom khom (giữ **Ctrl**) thì không ra tiếng, chạy ồn gấp đôi đi bộ, tiếng súng vang xa nhất.
+   Dùng tiếng ồn để dụ chúng cũng được: ở **Karaoke Ngõ Nhỏ**, nhấn **E** ở dàn máy trong phòng hát, loa rống 12 giây rồi cháy. Con nào
+   chưa áp sát bạn sẽ bỏ đi mà kéo vào phòng ấy.
 5. **Chết chưa phải là hết.** Trong chuyến đi, chờ 15 giây rồi nhấn **E** để chơi tiếp bằng một BOT. Tới phòng an toàn bạn trở lại, nhưng
    mất lá thẻ mới nhất. Thẻ nghề thì không bao giờ mất.
 
@@ -117,8 +119,9 @@ Từ chặng 2, mỗi người thật một phiếu để chọn một trong hai
 | **Im Ắng** | Hay có Ông Gác, tiếng ồn vang xa hơn 30%. Bù lại bầy lớn ít hơn 35% | 2 túi cứu thương |
 | **Mưa Lớn** | Khó nghe thấy zombie đang tới gần, Câu Điện phóng xa gấp rưỡi | Mọi tiếng động chỉ vang xa 60% |
 | **Kẹt Xe** | Xe bỏ lại chắn đường, lối đi hẹp và nhiều góc khuất | 2 hộp đạn trên xe |
+| **Cúp Điện** | Cả khu tắt đèn, chỉ còn trăng, đèn bão và đèn pin của đội. Bù lại zombie cũng chỉ nhìn xa 15 m thay vì 25 m | Thẻ đội kế tiếp chắc chắn từ Hiếm trở lên |
 
-Mưa và kẹt xe chỉ có ở chặng 2 và 3.
+Mưa, kẹt xe và cúp điện chỉ có ở chặng 2 và 3.
 
 ## Vũ khí nhặt được
 
@@ -236,23 +239,29 @@ Muốn **nói với đồng đội** thì bật thêm **Đồng đội nghe đư
 - Trong trận, gần nghe to, xa nghe nhỏ, đúng hướng bạn đứng, cùng tầm với zombie. Ở phòng chờ thì cả phòng nghe nhau. Người đã chết nói qua bộ
   đàm, zombie không nghe.
 - Nút micro cạnh tên (phòng chờ, menu **Esc**) tắt tiếng một người trên máy bạn. **Âm lượng đồng đội nói** chỉnh chung cho mọi người.
-- Tiếng bạn đi qua máy chủ phòng tới những người nghe được bạn, chưa mã hóa; game không ghi âm. Không bật công tắc này, hoặc chơi một mình, thì không
+- Tiếng bạn đi qua máy chủ phòng tới những người nghe được bạn, có mã hóa; game không ghi âm. Không bật công tắc này, hoặc chơi một mình, thì không
   có tiếng nào rời máy.
 
 ## Chơi cùng bạn
 
 1. Một người chọn **Chơi cùng bạn › Tạo phòng**. Lần đầu Windows hỏi tường lửa: chọn **Cho phép** ở mạng riêng. macOS
    hỏi quyền mạng cục bộ: cũng chọn **Cho phép**.
-2. Máy khác trong cùng mạng thấy phòng trong danh sách: **bấm đúp** để vào. Khác mạng thì hai máy cần chung một mạng ảo (VPN), rồi gõ địa chỉ mà phòng
-   chờ đang hiện vào ô **Vào bằng địa chỉ**.
+2. Phòng chờ hiện một **mã phòng** 8 ký tự. Bấm **Chép mã** rồi gửi cho bạn bè; họ chọn **Chơi cùng bạn**, bấm **Dán**, rồi **Vào**. Ở khác mạng vẫn
+   vào được, không cần mạng ảo hay tài khoản. Người cùng mạng còn thấy phòng trong danh sách: **bấm đúp** để vào.
 3. Mỗi người bấm **Đổi nghề hoặc thẻ** để chọn nghề còn trống. Chủ phòng chọn **Chuyến đi** hoặc **Trận nhanh** và **Mức khó**. Mọi người bấm
    **Sẵn sàng**, chủ phòng bấm **Bắt đầu**.
 
 - Ai cũng phải dùng **cùng một phiên bản** của game. Cả phòng dùng bộ thẻ của chủ phòng.
-- Vào giữa trận thì nhận nhân vật từ BOT; rời đi thì BOT nhận lại. Mất kết nối có 10 giây để tự nối lại. Chủ phòng thoát thì trận kết thúc.
+- Vào giữa trận thì nhận nhân vật từ BOT; rời đi thì BOT nhận lại. Mất kết nối có 10 giây để tự nối lại.
+- Chủ phòng thoát hoặc mất mạng thì người khác tự làm chủ phòng, cùng mã đó. Chuyến đi chơi lại từ đầu chặng, trận nhanh từ đầu trận. Ai chưa về kịp
+  thì BOT giữ nhân vật giúp.
 - Từ hai người trở lên, ai không chạm phím 20 giây thì BOT chơi thay, bấm phím bất kỳ là chơi tiếp.
 - Chủ phòng có nút **Mời ra** cạnh tên từng người.
-- Đường truyền chưa mã hóa, chủ phòng và người vào phòng thấy được địa chỉ IP của nhau: chỉ chơi với người quen.
+- Đường truyền được mã hóa. Chủ phòng và người vào phòng thấy được địa chỉ IP của nhau, và ai có mã cũng vào được: chỉ gửi mã cho người quen.
+- Để hai máy tìm thấy nhau, game hỏi máy chủ của Cloudflare và Google xem địa chỉ Internet của bạn là gì, rồi gửi lời mời đã mã hóa qua ntfy.sh. Chỉ có
+  khi bạn tạo phòng với công tắc **Bạn ở khác mạng vào bằng mã** đang bật, hoặc khi bạn nhập mã. Chơi một mình thì game không liên lạc với ai.
+- Game báo **Không nối được hai máy** là do bộ định tuyến hai bên chặn nhau: để người khác tạo phòng, đổi sang mạng di động, hoặc dùng chung một mạng ảo
+  (VPN) rồi gõ địa chỉ vào ô **Vào bằng địa chỉ**.
 
 ## Chuyến Hôm Nay
 
@@ -327,7 +336,7 @@ Cầm tay cầm lên là chữ trên màn hình đổi sang nút tay cầm, ch�
 - Windows: cài đặt, hồ sơ, chuyến đang lưu và thư mục `Anh` nằm ngay cạnh `DeadWayOut.exe`. Chỉ khi thư mục đó không cho ghi thì game mới chuyển sang
   thư mục riêng của Windows cho người dùng (`AppData\LocalLow`) và chép tệp cũ theo.
 - macOS: tất cả nằm trong `~/Library/Application Support/Dead Way Out`, nên kéo bản mới đè lên bản cũ thì không mất gì.
-- Chuyến lưu từ 0.6.0 trở lên thì bản mới chơi tiếp được. Từ bản cũ hơn 0.6.0 thì **chuyến đang lưu bị bỏ**, menu báo **Bản lưu chuyến trước không dùng được nữa.** Hồ sơ, thẻ đã mở, điểm và cài đặt luôn còn.
+- Bản 0.7.0 đổi bản đồ và luật chơi nên **chuyến đang lưu của mọi bản trước bị bỏ**, menu báo **Bản lưu chuyến trước không dùng được nữa.** Đang đi dở thì chơi nốt bằng bản cũ rồi hãy lên. Hồ sơ, thẻ đã mở, điểm và cài đặt luôn còn.
 - Chép cả thư mục cho bạn mình thì hồ sơ và cài đặt của bạn cũng đi theo. Muốn họ bắt đầu từ đầu thì bỏ `settings.json`, `profile.json` và
   `run*.json` khỏi bản chép.
 

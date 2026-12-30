@@ -6,7 +6,7 @@ namespace GameZombie.Net
     public enum RoomClientState : byte { Entering, Inside, Refused, Lost, Closed }
 
     /// <summary>A player's end of a room. It says the same thing again and again, so a break of a few seconds heals by itself.</summary>
-    public sealed class RoomClient : IDisposable
+    public sealed partial class RoomClient : IDisposable
     {
         public const float LostSeconds = 10f;
         private const float EnterSeconds = 0.25f, LobbySeconds = 0.5f, MatchSeconds = 1f, WishSeconds = 1.5f, LongestFrame = 0.25f;
@@ -93,7 +93,7 @@ namespace GameZombie.Net
             _untilEnter = State == RoomClientState.Entering || Silence > MatchSeconds + 0.5f ? EnterSeconds : Room.Phase == RoomPhase.Lobby ? LobbySeconds : MatchSeconds;
             Send(new Enter
             {
-                Version = NetProtocol.Version, RulesHash = _rulesHash, Ticket = Ticket, Stamp = Now, Name = _name, Ready = _ready, SecondCard = _secondCard, Wish = _wish
+                Version = NetProtocol.Version, RulesHash = _rulesHash, Ticket = Ticket, Stamp = Now, Name = _name, Ready = _ready, SecondCard = _secondCard, Wish = _wish, Will = _willId, IsHard = IsHard
             }.Write(_packet));
         }
 
@@ -123,6 +123,9 @@ namespace GameZombie.Net
                     Match?.HostIsThere();
                     if (sequence <= _sequence) return;
                     OnRoom(sequence, ticket, seat, stamp);
+                    return;
+                case PacketKind.Will:
+                    if (State == RoomClientState.Inside) ReadWill(packet, length - NetProtocol.ChecksumBytes);
                     return;
                 case PacketKind.Voice:
                     if (State == RoomClientState.Inside && VoicePacket.TryRead(packet, length, out VoicePacket voice) && voice.Seat != Seat) Heard?.Invoke(voice);

@@ -1,0 +1,11 @@
+Model Information:
+* title:	MOPED Derbi DS-50 Scooter
+* source:	https://sketchfab.com/3d-models/moped-derbi-ds-50-scooter-5e3ba0954ffc4a8f853c86cb7fdaa91b
+* author:	Scanamatics (https://sketchfab.com/jake.martinez)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "MOPED Derbi DS-50 Scooter" (https://sketchfab.com/3d-models/moped-derbi-ds-50-scooter-5e3ba0954ffc4a8f853c86cb7fdaa91b) by Scanamatics (https://sketchfab.com/jake.martinez) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -68,6 +68,7 @@ namespace GameZombie.Sim
             _input.Early = _ctx.Early;
             _input.GateActivated = _gates.ActivatedSinceDirectorUpdate;
             _gates.ActivatedSinceDirectorUpdate = false;
+            _input.CrowdScale = _ctx.Stage?.CrowdIn(MatchLayout.RegionOf(_ctx.Level, TeamCenter())) ?? 1f;
             _input.GateHordeScale = TeamCardRules.GateHordeScale(_ctx.View);
             _input.RestSeconds = TeamCardRules.RestSeconds(_ctx.View);
             _input.BellSeconds = TeamCardRules.BellSeconds(_ctx.View);
@@ -97,6 +98,19 @@ namespace GameZombie.Sim
                 });
             }
             for (int i = 0; i < _orders.Count; i++) _queue.Add(_orders[i]);
+        }
+
+        private Vector3 TeamCenter()
+        {
+            Vector3 sum = Vector3.zero;
+            int alive = 0;
+            foreach (SurvivorState s in _ctx.Survivors)
+            {
+                if (s.Life == LifeState.Dead) continue;
+                sum += s.Position;
+                alive++;
+            }
+            return alive > 0 ? sum / alive : sum;
         }
 
         private int NearChasers(int survivorId, Vector3 position)

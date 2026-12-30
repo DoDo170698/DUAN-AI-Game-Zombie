@@ -45,6 +45,9 @@ namespace GameZombie.Editor
             });
             if (report.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException("Build " + report.summary.result + " with " + report.summary.totalErrors + " errors.");
+            // Unity calls it a success when the shader compiler was cut off, for lack of memory for example. The player then draws that thing wrong or not at all.
+            string[] broken = report.steps.SelectMany(step => step.messages).Select(message => message.content).Where(text => text.StartsWith("Shader error in", StringComparison.Ordinal)).ToArray();
+            if (broken.Length > 0) throw new InvalidOperationException("The build lacks shader variants, build again:\n" + string.Join("\n", broken));
             CreditsBuilder.CopyLicences(Path.GetDirectoryName(output));
             Debug.Log("Built " + output + ", " + report.summary.totalSize / (1024 * 1024) + " MB.");
         }

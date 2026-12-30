@@ -161,7 +161,7 @@ namespace GameZombie.Client
         private void Wait(bool waits)
         {
             if (waits && !_shell.IsLoading && _shell.Menu.Count == 0)
-                _shell.Menu.Open(_wait = new WaitScreen(_room.IsHost ? UiText.WaitingForTeam : UiText.WaitingForHost, _room.IsHost ? UiText.CloseRoom : UiText.LeaveRoom, _shell.AbandonMatch));
+                _shell.Menu.Open(_wait = new WaitScreen(_room.IsHost ? UiText.WaitingForTeam : UiText.WaitingForHost, _room.GoodBye, _shell.AbandonMatch));
             if (waits || _wait == null) return;
             if (_shell.Menu.Top == _wait) _shell.Menu.CloseTop();
             _wait = null;

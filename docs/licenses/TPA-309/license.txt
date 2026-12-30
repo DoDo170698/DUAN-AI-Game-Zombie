@@ -1,0 +1,11 @@
+Model Information:
+* title:	Aquarium
+* source:	https://sketchfab.com/3d-models/aquarium-e954de85f1f64c7eb5657c8f644fc066
+* author:	lennartburgold (https://sketchfab.com/lennartburgold)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Aquarium" (https://sketchfab.com/3d-models/aquarium-e954de85f1f64c7eb5657c8f644fc066) by lennartburgold (https://sketchfab.com/lennartburgold) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

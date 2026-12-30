@@ -23,6 +23,9 @@ namespace GameZombie.Client
         private static readonly int PaletteId = Shader.PropertyToID("_ZombiePalette"), PreviousId = Shader.PropertyToID("_ZombiePalettePrevious"),
             LooksId = Shader.PropertyToID("_ZombieLooks"), BonesId = Shader.PropertyToID("_ZombieBoneCount");
 
+        /// <summary>The pass of GZ_ZombieLit that a lamp draws, see LampCasts.</summary>
+        private const string CastPass = "LampCast";
+
         // Field names are Unity's: RenderMeshInstanced finds them by name.
         private struct Instance { public Matrix4x4 objectToWorld, prevObjectToWorld; }
 
@@ -48,10 +51,15 @@ namespace GameZombie.Client
         // Per body and LOD: first the batches the camera sees, then those that only cast shadows.
         private Instance[][] _instances;
         private int[] _counts;
+        // Those that cast shadows once more, as lamps want them; half as many batches.
+        private Matrix4x4[][] _casts;
+        private int[] _castPasses;
         // Per piece and level, in the same way. One mesh holds the piece as it fits each of the bodies; the shader drops the others.
         private Mesh[] _wornMeshes;
         private Instance[][] _worn;
         private int[] _wornCounts;
+        private Matrix4x4[][] _wornCasts;
+        private readonly Matrix4x4[] _cartCast = new Matrix4x4[1];
         private readonly Instance[] _cartInstance = new Instance[1];
         private float[] _distances;
         private int[] _order;
@@ -71,6 +79,8 @@ namespace GameZombie.Client
         /// <summary>For measuring and comparing.</summary>
         internal bool ShowContactShadows { get; set; } = true;
         internal ContactShadows ContactShadows => _shadows;
+        /// <summary>Null before the first picture.</summary>
+        internal ZombieAnimator Animator => _animator;
         internal BossStage Boss => _boss;
 
         /// <summary>For the view that measures with as many dead as the game can show.</summary>
@@ -201,37 +211,52 @@ namespace GameZombie.Client
             int rare = slots - _animator.LivingCount + view.Specials.Capacity;
             for (int i = 0; i < _instances.Length; i++) _instances[i] = new Instance[i < _assets.Length * LodCount * 2 ? slots : rare];
             _counts = new int[_instances.Length];
+            _casts = new Matrix4x4[_instances.Length / 2][];
+            for (int i = 0; i < _casts.Length; i++) _casts[i] = new Matrix4x4[_instances[i * 2 + 1].Length];
+            _castPasses = Array.ConvertAll(_bodyMaterials, material => material.FindPass(CastPass));
             if (specials != null) _shadows = new ContactShadows(specials.ContactShadow, slots);
             if (specials != null && specials.Boss.Cart.Length > 0) _boss = new BossStage(specials.Boss, transform, _shadows.Quad, _animator, view, _boneCount);
-            _wornMeshes = new Mesh[ZombieHeadwears.MeshNames.Length * ZombieHeadwears.LodCount];
-            for (int i = 0; i < _wornMeshes.Length; i++) _wornMeshes[i] = ForAllBodies(i);
+            // Everything on heads is one batch per level, and everything on bodies.
+            _wornMeshes = new Mesh[2 * ZombieHeadwears.LodCount];
+            for (int i = 0; i < _wornMeshes.Length; i++) _wornMeshes[i] = ForAllBodies(i >= ZombieHeadwears.LodCount, i % ZombieHeadwears.LodCount);
             _worn = new Instance[_wornMeshes.Length * 2][];
             for (int i = 0; i < _worn.Length; i++) _worn[i] = new Instance[slots];
             _wornCounts = new int[_worn.Length];
+            _wornCasts = new Matrix4x4[_wornMeshes.Length][];
+            for (int i = 0; i < _wornCasts.Length; i++) _wornCasts[i] = new Matrix4x4[slots];
             _distances = new float[slots];
             _order = new int[slots];
             _lods = new byte[slots];
         }
 
-        private Mesh ForAllBodies(int piece)
+        /// <summary>Every hat for every body in one mesh, or everything that hangs on bodies.</summary>
+        private Mesh ForAllBodies(bool carried, int lod)
         {
-            var parts = new CombineInstance[_assets.Length];
+            int first = carried ? ZombieHeadwears.HeadPieces : 0, end = carried ? ZombieHeadwears.MeshNames.Length : ZombieHeadwears.HeadPieces;
+            var parts = new List<CombineInstance>();
             var bones = new List<Vector4>();
-            for (int body = 0; body < parts.Length; body++)
-            {
-                Mesh mesh = Instantiate(_assets[body].Headwear[piece]);
-                mesh.GetUVs(2, bones);
-                // It hangs on one bone, so there is room for the number of the body.
-                for (int i = 0; i < bones.Count; i++) bones[i] = new Vector4(bones[i].x, body + 1, 0f, 0f);
-                mesh.SetUVs(2, bones);
-                parts[body].mesh = mesh;
-            }
-            var all = new Mesh { name = "Headwear " + piece };
-            all.CombineMeshes(parts, true, false);
+            for (int piece = first; piece < end; piece++)
+                for (int body = 0; body < _assets.Length; body++)
+                {
+                    Mesh source = _assets[body].Headwear[piece * ZombieHeadwears.LodCount + lod];
+                    // Not in the project yet.
+                    if (source == null) continue;
+                    Mesh mesh = Instantiate(source);
+                    mesh.GetUVs(2, bones);
+                    // Nobody has a bone in the second place: there is room for the number by which the shader finds the right copy.
+                    for (int i = 0; i < bones.Count; i++) bones[i] = new Vector4(bones[i].x, CopyNumber(piece - first, body), bones[i].z, bones[i].w);
+                    mesh.SetUVs(2, bones);
+                    parts.Add(new CombineInstance { mesh = mesh });
+                }
+            if (parts.Count == 0) return null;
+            var all = new Mesh { name = (carried ? "Carried " : "Headwear ") + lod };
+            all.CombineMeshes(parts.ToArray(), true, false);
             all.UploadMeshData(true);
             foreach (CombineInstance part in parts) DestroyImmediate(part.mesh);
             return all;
         }
+
+        private int CopyNumber(int piece, int body) => piece * _assets.Length + body + 1;
 
         private static GraphicsBuffer Buffer(int count, int stride) => new GraphicsBuffer(GraphicsBuffer.Target.Structured, count, stride);
 
@@ -268,6 +293,7 @@ namespace GameZombie.Client
         {
             Array.Clear(_counts, 0, _counts.Length);
             Array.Clear(_wornCounts, 0, _wornCounts.Length);
+            LampCasts.BeginHorde();
             GeometryUtility.CalculateFrustumPlanes(_camera, _planes);
             Vector3 eye = _camera.transform.position;
             ZombieLodCaps caps = GraphicsTierApplier.ZombieLods;
@@ -278,7 +304,11 @@ namespace GameZombie.Client
                 Vector3 position = _animator.Position(slot);
                 float distance = Vector3.Distance(position, eye);
                 bool corpse = slot >= _animator.LivingCount;
-                if (distance < _shadowDistance) Add(slot, caps.ShadowLod(distance), true);
+                if (distance < _shadowDistance)
+                {
+                    Add(slot, caps.ShadowLod(distance), true);
+                    if (LampCasts.Wanted) LampCasts.AddBody(position, corpse ? 0.3f : 1f);
+                }
                 if (!InView(position, corpse, _animator.IsShowman(slot) ? BossLayout.BodyScale : 1f)) continue;
                 // A body keeps its LOD until it is a tenth nearer or farther than the one it would change places with.
                 _distances[visible] = distance * (1f + 0.1f * _lods[slot]) + (corpse ? 6f : 0f);
@@ -311,16 +341,28 @@ namespace GameZombie.Client
             Matrix4x4 matrix = Matrix4x4.identity;
             matrix.m00 = slot + 1;
             matrix.m11 = _animator.Outfit(slot) + 1;
+            if (shadow) _casts[batch / 2][_counts[batch]] = At(matrix, _animator.Position(slot));
             _instances[batch][_counts[batch]++] = new Instance { objectToWorld = matrix, prevObjectToWorld = matrix };
 
             ZombieHeadwear worn = _animator.Headwear(slot);
             // Too few pixels at the last level, and only near shadows show a brim.
             if (worn == ZombieHeadwear.None || lod >= (shadow ? 2 : 3) || !ShowHeadwear) return;
-            int piece = ZombieHeadwears.MeshOf(worn) * ZombieHeadwears.LodCount + Mathf.Min(lod, ZombieHeadwears.LodCount - 1);
-            batch = piece * 2 + (shadow ? 1 : 0);
+            int piece = ZombieHeadwears.MeshOf(worn), mesh = Mathf.Min(lod, ZombieHeadwears.LodCount - 1);
+            bool carried = piece >= ZombieHeadwears.HeadPieces;
+            if (carried) mesh += ZombieHeadwears.LodCount;
+            if (_wornMeshes[mesh] == null) return;
+            batch = mesh * 2 + (shadow ? 1 : 0);
             matrix.m01 = ZombieHeadwears.UvOffset(worn);
-            matrix.m02 = _animator.Asset(slot) + 1;
+            matrix.m02 = CopyNumber(carried ? piece - ZombieHeadwears.HeadPieces : piece, _animator.Asset(slot));
+            if (shadow) _wornCasts[batch / 2][_wornCounts[batch]] = At(matrix, _animator.Position(slot));
             _worn[batch][_wornCounts[batch]++] = new Instance { objectToWorld = matrix, prevObjectToWorld = matrix };
+        }
+
+        /// <summary>The shader does not read the place. LampCasts does, to leave out who stands too far from a lamp.</summary>
+        private static Matrix4x4 At(Matrix4x4 matrix, Vector3 place)
+        {
+            (matrix.m03, matrix.m13, matrix.m23) = (place.x, place.y, place.z);
+            return matrix;
         }
 
         private void Submit()
@@ -333,13 +375,17 @@ namespace GameZombie.Client
                 if (_counts[batch] == 0) continue;
                 int body = batch / 2 / LodCount, lod = batch / 2 % LodCount;
                 Draw(bounds, _bodyMaterials[body], _bodies[body].Lods[lod], _instances[batch], _counts[batch], (batch & 1) == 1);
+                if (LampCasts.Wanted && (batch & 1) == 1) LampCasts.AddCrowd(_bodies[body].Lods[lod], _bodyMaterials[body], _castPasses[body], _casts[batch / 2], _counts[batch]);
             }
             // The shadow of a hat is the first thing nobody misses.
             for (int i = 0; i < _wornCounts.Length; i++)
             {
                 int half = _wornCounts.Length / 2, batch = i < half ? i * 2 : (i - half) * 2 + 1;
                 if (_wornCounts[batch] == 0) continue;
-                Draw(bounds, _assets[0].HeadwearMaterial, _wornMeshes[batch / 2], _worn[batch], _wornCounts[batch], (batch & 1) == 1);
+                Material material = batch / 2 < ZombieHeadwears.LodCount ? _assets[0].HeadwearMaterial : _assets[0].CarriedMaterial;
+                if (material == null) continue;
+                Draw(bounds, material, _wornMeshes[batch / 2], _worn[batch], _wornCounts[batch], (batch & 1) == 1);
+                if (LampCasts.Wanted && (batch & 1) == 1) LampCasts.AddCrowd(_wornMeshes[batch / 2], material, _castPasses[0], _wornCasts[batch / 2], _wornCounts[batch]);
             }
         }
 
@@ -354,7 +400,10 @@ namespace GameZombie.Client
             _cartInstance[0] = new Instance { objectToWorld = matrix, prevObjectToWorld = matrix };
             Bounds bounds = cart.Bounds;
             if (GeometryUtility.TestPlanesAABB(_planes, bounds)) Draw(bounds, cart.Material, cart.MeshFor(distance), _cartInstance, 1, false);
-            if (distance < _shadowDistance * 1.5f) Draw(bounds, cart.Material, cart.ShadowMesh, _cartInstance, 1, true);
+            if (distance >= _shadowDistance * 1.5f) return;
+            Draw(bounds, cart.Material, cart.ShadowMesh, _cartInstance, 1, true);
+            _cartCast[0] = At(matrix, cart.Place);
+            if (LampCasts.Wanted) LampCasts.AddCrowd(cart.ShadowMesh, cart.Material, _castPasses[0], _cartCast, 1);
         }
 
         private void Draw(Bounds bounds, Material material, Mesh mesh, Instance[] instances, int count, bool shadow)

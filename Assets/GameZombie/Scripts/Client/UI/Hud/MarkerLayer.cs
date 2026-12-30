@@ -133,6 +133,7 @@ namespace GameZombie.Client
             CreateMarks();
             CreateGuns();
             CreateTeam();
+            CreateKaraoke();
         }
 
         public void Refresh(HudContext hud, Goal goal, TeamPanel team)
@@ -171,6 +172,7 @@ namespace GameZombie.Client
             RefreshMarks(hud);
             RefreshGuns(hud);
             RefreshTeam(hud, quiet);
+            RefreshKaraoke(hud, quiet);
             RefreshSpeaker(hud);
         }
 

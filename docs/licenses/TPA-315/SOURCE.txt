@@ -1,0 +1,4 @@
+license.txt lấy nguyên văn từ gói zip glTF của Sketchfab (SHA-256 107cbb5c5daebd6bd668c09b1f5ed292caf59d4b4540eee84e7672f274fc2626, 4602731 byte).
+Trang nguồn: https://sketchfab.com/3d-models/electric-fan-c27f71e432b84353a245fb9b65dcdbf2
+Giấy phép hiện trên trang lúc tải: CC Attribution
+Kiểm lúc: 2026-12-29

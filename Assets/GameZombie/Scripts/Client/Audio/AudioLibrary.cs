@@ -40,7 +40,8 @@ namespace GameZombie.Client
         LauncherFire, LauncherFireFar, LauncherReload, CrossbowFire, CrossbowReload, RevolverFire, RevolverFireFar, RevolverReload, AxeSwing, AxeHit,
         SilencedFire, RoundBlast, RoundFire, ArrowHit, ZombieIgnite,
         GrenadeThrow, MolotovThrow, FirecrackerThrow, GrenadeLand, MolotovBreak, MolotovFire, FirecrackerLoop, FirecrackerEnd, Explosion, ExplosionFar,
-        PickupRounds, PickupGrenade, PickupBottle, PickupFirecracker, PickupVest, PickupDrink, PickupSilencer
+        PickupRounds, PickupGrenade, PickupBottle, PickupFirecracker, PickupVest, PickupDrink, PickupSilencer,
+        BlackoutNight, TransformerFar, GeneratorHum, KaraokeMusic
     }
 
     [Serializable]

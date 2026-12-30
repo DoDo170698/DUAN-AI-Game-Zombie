@@ -21,8 +21,18 @@ namespace GameZombie.Sim
             return Draw(new SimRandom(seed, RandomStream.Cards, Key((uint)survivorId, turnIndex, reroll)), owned, avoid, false, config);
         }
 
-        public static CardOffer Team(ulong seed, int turnIndex, uint owned, CardConfig config) =>
-            Draw(new SimRandom(seed, RandomStream.Cards, Key(TeamKey, turnIndex, 0)), owned, 0u, true, config);
+        /// <param name="rare">Nothing common, even if that leaves fewer than three. It changes nothing when nothing better is left.</param>
+        public static CardOffer Team(ulong seed, int turnIndex, uint owned, CardConfig config, bool rare = false) =>
+            Draw(new SimRandom(seed, RandomStream.Cards, Key(TeamKey, turnIndex, 0)), rare ? WithoutCommon(owned, config) : owned, 0u, true, config);
+
+        /// <summary>The common ones count as taken, unless nothing better is left.</summary>
+        private static uint WithoutCommon(uint owned, CardConfig config)
+        {
+            uint taken = owned;
+            for (int i = 0; i < config.cards.Count; i++)
+                if (config.cards[i].team && config.cards[i].rarity == CardRarity.Common) taken |= Bit(config.cards[i].id);
+            return Count(CardRarity.Rare, taken, true, config) + Count(CardRarity.Unique, taken, true, config) > 0 ? taken : owned;
+        }
 
         /// <summary>For decisions that belong to an offer but must not shift the cards.</summary>
         internal static SimRandom Dice(ulong seed, int survivorId, int offerNumber) =>

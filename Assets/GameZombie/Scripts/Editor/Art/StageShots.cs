@@ -40,6 +40,8 @@ namespace GameZombie.Editor
             ("", "close-fallen", new Vector3(3.4f, 1.65f, 64.4f), new Vector3(6.4f, 0.3f, 67f)), ("", "close-safe-sign", new Vector3(0f, 1.65f, 130f), new Vector3(0f, 3.2f, 136f)),
             ("Stage_P02_P01", "close-kitchen", new Vector3(0.6f, 1.65f, 52.6f), new Vector3(-5.4f, 1f, 49.6f)), ("Stage_P01_P02", "close-kitchen", new Vector3(0.6f, 1.65f, 120.6f), new Vector3(-5.4f, 1f, 117.6f)),
             ("Stage_P04_P02", "close-kitchen", new Vector3(0.6f, 1.65f, 120.6f), new Vector3(-5.4f, 1f, 117.6f)), ("Stage_P02_P01", "close-signs", new Vector3(-19f, 1.65f, 63.4f), new Vector3(-10f, 2.8f, 61.4f)),
+            ("Stage_P01_P02", "market-west", new Vector3(0f, 1.65f, 87f), new Vector3(-18f, 1.4f, 88f)), ("Stage_P01_P02", "market-north", new Vector3(0f, 1.65f, 87f), new Vector3(1f, 1.4f, 112f)),
+            ("Stage_P01_P02", "market-east", new Vector3(0f, 1.65f, 87f), new Vector3(18f, 1.4f, 88f)), ("Stage_P01_P02", "yard-east", new Vector3(0f, 1.65f, 4f), new Vector3(18f, 1.4f, 6f)),
             ("Stage_P01_P05", "close-balcony", new Vector3(-1f, 1.65f, 69.4f), new Vector3(0.6f, 2.4f, 76f)), ("Stage_P01_P05", "close-signs", new Vector3(-6f, 1.65f, 6f), new Vector3(-20f, 2.4f, 6.6f))
         };
 
@@ -86,7 +88,7 @@ namespace GameZombie.Editor
         private static void Capture(string scene, string folder)
         {
             Directory.CreateDirectory(folder);
-            EditorSceneManager.OpenScene(scene, OpenSceneMode.Single);
+            SceneKit.OpenForPicture(scene);
             var level = UnityEngine.Object.FindAnyObjectByType<LevelDefinition>();
             // The doors of one seed, so that nobody looks through an open wall: out by the middle, in by the east, out by the west.
             Shut(level.OutOfFirst, 1);

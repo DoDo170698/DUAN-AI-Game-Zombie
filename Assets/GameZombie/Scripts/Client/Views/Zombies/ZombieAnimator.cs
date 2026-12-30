@@ -179,6 +179,15 @@ namespace GameZombie.Client
             return pose.Position + (pose.Jerk.w > 0f ? _flinch.Moved((int)pose.Jerk.w, _parts[bone], at) : at);
         }
 
+        /// <summary>The front of both eyeballs and the way they look. Measured on all bodies: their faces are the same to 3 mm.</summary>
+        public void Eyes(int slot, out Vector3 left, out Vector3 right, out Vector3 way)
+        {
+            Vector3 skull = _assets[_bodies[slot].Asset].Motions.BoneRest[Head];
+            left = OnBone(slot, Head, skull + new Vector3(-0.032f, 0.096f, 0.1035f));
+            right = OnBone(slot, Head, skull + new Vector3(0.032f, 0.096f, 0.1035f));
+            way = OnBone(slot, Head, skull + new Vector3(0f, 0.096f, 1.1035f)) - (left + right) * 0.5f;
+        }
+
         /// <summary>The rows of a body in which a frame of the shared buffer is, and where it begins in them.</summary>
         private (Vector4[] Rows, int First) Find(int asset, float frame)
         {

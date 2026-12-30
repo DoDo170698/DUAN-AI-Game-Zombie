@@ -35,7 +35,7 @@ namespace GameZombie.Sim
             ref ZombieState zombie = ref Data.States[slot];
             if (zombie.Mode == ZombieMode.Attack || zombie.Mode == ZombieMode.Stagger) return;
             int nearest = -1;
-            float best = Data.Config.visionRange;
+            float best = RunBlackout.SightRange(Ctx.View);
             for (int id = 0; id < Ctx.Survivors.Length; id++)
             {
                 if (!CardRules.Has(Ctx.View, id, CardId.C12) || !CanGoFor(slot, id)) continue;

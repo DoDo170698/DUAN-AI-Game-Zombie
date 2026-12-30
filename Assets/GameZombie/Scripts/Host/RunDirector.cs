@@ -72,6 +72,13 @@ namespace GameZombie.Host
             return Carry != null;
         }
 
+        /// <summary>The run of a room whose host is gone goes on with this player as its leader. The one he has kept for himself stays.</summary>
+        public void TakeOver(RunCarry carry)
+        {
+            Saves = false;
+            Carry = carry ?? throw new ArgumentNullException(nameof(carry));
+        }
+
         /// <summary>Call it when the match of a stage has ended.</summary>
         /// <param name="next">What the match carries over, null when it was the last one.</param>
         /// <returns>True when another stage follows.</returns>
@@ -96,8 +103,11 @@ namespace GameZombie.Host
             if (Saves) _store?.Delete();
         }
 
-        /// <summary>The scene with the two pieces of a stage; the last stage has one.</summary>
+        /// <summary>How the name of a scene without power ends.</summary>
+        public const string Dark = "_Dark";
+
+        /// <summary>The scene with the two pieces of a stage; the last stage has one. Without power it is the same place with other light.</summary>
         public static string SceneFor(in StagePlan plan) =>
-            plan.Second == RoutePiece.None ? "Stage_" + plan.First : "Stage_" + plan.First + "_" + plan.Second;
+            (plan.Second == RoutePiece.None ? "Stage_" + plan.First : "Stage_" + plan.First + "_" + plan.Second) + (plan.Mark == RouteMark.Blackout ? Dark : "");
     }
 }

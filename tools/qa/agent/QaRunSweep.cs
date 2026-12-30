@@ -197,7 +197,7 @@ namespace GameZombie.Qa
             {
                 "Stage_P01_P02", "Stage_P02_P01", "Stage_P04_P02", "Stage_P01_P05", "Stage_P03", "Level_M1", "PerfHorde",
 #if QA_PAIRS
-                "Stage_P06_P02", "Stage_P04_P06", "Stage_P05_P04", "Stage_P05_P01"
+                "Stage_P06_P02", "Stage_P04_P06", "Stage_P05_P04", "Stage_P05_P01", "Stage_P02_P07", "Stage_P05_P07"
 #endif
             };
             var scenes = (List<string>)_here["scenes"];
